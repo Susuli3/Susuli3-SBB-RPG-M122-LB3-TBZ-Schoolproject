@@ -196,9 +196,32 @@ try {
                 $game.StageIndex = 0
                 $game.InRun = $false
                 $game.Ending = ''
-                Add-GameLog $game 'Route neu geladen.'
+
+                # Zeigt die tatsaechlich verwendete Datenquelle an.
+                # Die Offline-Option unterscheidet einen absichtlichen Offline-Start
+                # von einem automatischen Fallback nach einem fehlgeschlagenen API-Aufruf.
+                $routeSource = [string]$game.Route.Source
+
+                if ($Offline) {
+                    $sourceLabel = 'OFFLINE (erzwungen)'
+                }
+                elseif ($routeSource -like 'ECHT:*') {
+                    $sourceLabel = 'LIVE-API'
+                }
+                elseif ($routeSource -like 'OFFLINE*') {
+                    $sourceLabel = 'OFFLINE (API-Fallback)'
+                }
+                elseif ([string]::IsNullOrWhiteSpace($routeSource)) {
+                    $sourceLabel = 'UNBEKANNT'
+                }
+                else {
+                    $sourceLabel = $routeSource
+                }
+
+                $routeMessage = 'Route neu geladen. Quelle: ' + $sourceLabel + '.'
+                Add-GameLog $game $routeMessage
                 Save-Game $game
-                Say 'Route neu geladen.'
+                Say $routeMessage
             }
             '0' {
                 Save-Game $game
