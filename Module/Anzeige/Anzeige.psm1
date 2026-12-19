@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 <#
 Anzeige.psm1 - Konsolenanzeige und Logs. Keine Kampfregeln und kein Speichern.
 Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.
@@ -7,7 +7,6 @@ Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 
 Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -DisableNameChecking
 
-. (Join-Path $PSScriptRoot '../Gemeinsam/FahrtZeit.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/MarkdownDaten.ps1')

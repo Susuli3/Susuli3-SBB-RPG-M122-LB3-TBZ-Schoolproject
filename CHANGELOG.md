@@ -2,13 +2,9 @@
 
 Aktuelle Entwicklungsversion: **v0.22**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
 
-## v0.22.2 – Rückkehr zur langen Fahrtskalierung
-
-- API-Intervalle folgen wieder dem vor v0.22 verwendeten Massstab: ungefähr vier Fahrplanminuten pro Runde, 1–8 Runden je Abschnitt, drei bei fehlenden Zeiten.
-- Pauschale Routenkompression entfernt; XML-Kantendauer bleibt in Spielrunden. Fahrplanende beendet einen Kampf nicht automatisch.
-- Keine Kampf-Simulationen für diese Korrektur ausgeführt.
-
 ## v0.22 – Karriere und Balance
+
+Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Runde; 1–8 pro Abschnitt, Ersatzwert 3). Die frühere Kampfbalance bleibt auf dem bereits erhobenen 1650-Fälle-Datensatz aufgebaut; für diese Wiederherstellung wurden keine neuen Kampfsimulationen ausgeführt.
 
 - Start bei CHF 0, überarbeitete Preise und Aufstieg S → RE → IR → IC mit Stufe, Ruf, besuchten Zielen und Regionalbossen. Standort und abgeschlossene Fahrten werden gespeichert.
 - Kartenwahl verwendet die Transport API (Sitzungscache, lokaler XML-Fallback); bestätigte Fahrplan-Snapshots bleiben offline spielbar.

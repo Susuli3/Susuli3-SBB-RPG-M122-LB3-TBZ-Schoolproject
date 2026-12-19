@@ -77,7 +77,7 @@ function Run-JourneyAndFormationTests {
     Assert-True (
         ($route.JourneyStops[1].TurnsFromPrevious -eq 1) -and
         ($route.JourneyStops[2].TurnsFromPrevious -eq 1) -and
-        ($route.JourneyStops[3].TurnsFromPrevious -eq 1) -and ($null -eq $route.PSObject.Properties['BattleTravelTurns'])
+        ($route.JourneyStops[3].TurnsFromPrevious -eq 1) -and ($route.BattleTravelTurns -eq $null)
     ) 'Fahrplan: Spielzug-Abstaende folgen skalierten Fahrplanminuten'
 
     # Historische Fahrt ohne Budget prüft den alten Countdown unverändert.

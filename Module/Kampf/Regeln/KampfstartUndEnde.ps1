@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 <#
 KampfstartUndEnde.ps1 - Kampfbeginn und Kampfende
 Vergibt Belohnungen/Strafen und setzt den nachfolgenden Spielzustand.
@@ -98,15 +98,30 @@ function Complete-Battle {
         $loot = Roll-MarketLoot $Game
         if ($loot) { Add-GameLog $Game ((Get-GameText 'KampfstartUndEnde.Marktbeute') + $loot) }
         Restore-Wagons $player
-        $Game.StageIndex = [int]$Game.StageIndex + 1
-        if ($Game.StageIndex -ge @($Game.Route.Stages).Count) {
-            Complete-CareerJourney $Game
-            $Game.Ending = 'SIEG: Strecke abgeschlossen!'
-            if ($Game.CurrentStation) { $presentationMessages += ('Ankunft · ' + $Game.CurrentStation) }
-            $Game.InRun = $false
+        $journey = $Game.Battle.Journey
+        if ($null -ne $journey -and -not $journey.Finished) {
+            # Fight win settles normally; route travel only advances during
+            # rounds. Save the stop index/countdown for the next encounter.
+            $Game.Route | Add-Member -NotePropertyName JourneyProgress -NotePropertyValue $journey.PSObject.Copy() -Force
+            $Game.Route.JourneyProgress.StationWindowTurn = 0
             $Game.StageIndex = 0
-            $presentationMessages += $Game.Ending
+            $Game.InRun = $true
+            $Game.Ending = 'SIEG: Fahrt geht weiter.'
+            $presentationMessages += ('Kampf gewonnen · Fahrt geht weiter ab ' + $Game.Route.JourneyStops[$journey.CurrentStopIndex].Name)
             Add-GameLog $Game $Game.Ending
+        }
+        else {
+            $Game.Route | Add-Member -NotePropertyName JourneyProgress -NotePropertyValue $null -Force
+            $Game.StageIndex = [int]$Game.StageIndex + 1
+            if ($Game.StageIndex -ge @($Game.Route.Stages).Count) {
+                Complete-CareerJourney $Game
+                $Game.Ending = 'SIEG: Strecke abgeschlossen!'
+                if ($Game.CurrentStation) { $presentationMessages += ('Ankunft · ' + $Game.CurrentStation) }
+                $Game.InRun = $false
+                $Game.StageIndex = 0
+                $presentationMessages += $Game.Ending
+                Add-GameLog $Game $Game.Ending
+            }
         }
     }
     else {

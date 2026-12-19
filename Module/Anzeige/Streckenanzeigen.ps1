@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 # Streckenquelle, Etappen und Halteplan.
 
 # Get-RouteSourceLabel: Kurzbezeichnung fuer die tatsaechlich genutzte Quelle.
@@ -107,14 +107,10 @@ function Show-JourneyStopList($Route) {
     }
 
     Show-Subsection ((Get-GameText 'Zuganzeigen.Halteplan0Halte') -f $stops.Count)
-    $schedule = @(Get-CompressedJourneySchedule $Route)
     for ($index = 0; $index -lt $stops.Count; $index++) {
         $stop = $stops[$index]
         if ($index -eq 0) {
             $timing = (Get-GameText 'Zuganzeigen.FahrplanStart')
-        }
-        elseif ($schedule.Count) {
-            $timing = 'Ankunft nach Runde ' + $schedule[$index-1]
         }
         else {
             $timing = ((Get-GameText 'Zuganzeigen.Nach0ZugenAbLetztemHalt') -f $stop.TurnsFromPrevious)

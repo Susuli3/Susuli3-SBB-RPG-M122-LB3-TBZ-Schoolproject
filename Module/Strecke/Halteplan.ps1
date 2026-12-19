@@ -37,7 +37,7 @@ function Convert-StopTime([string]$Value) {
 }
 
 # Etwa vier Fahrplanminuten entsprechen einem Spielzug; pro Halt mindestens
-# ein und höchstens acht Züge. Bei fehlenden Zeiten gelten drei Züge.
+# ein und hoechstens acht Zuege. Bei fehlenden Zeiten gelten drei Zuege.
 # Diese Skalierung ist GAMEPLAY und kein Echtzeit-Taktgeber.
 function Get-StopTurnInterval([string]$PreviousDeparture, [string]$NextArrival) {
     $fromTime = Convert-StopTime $PreviousDeparture
@@ -48,6 +48,14 @@ function Get-StopTurnInterval([string]$PreviousDeparture, [string]$NextArrival) 
     if ($minutes -le 0) { return 3 }
 
     return [int][Math]::Max(1, [Math]::Min(8, [Math]::Ceiling($minutes / 4.0)))
+}
+
+# Summiert dieselben API-Zugintervalle, die der Kampf-Countdown verwendet.
+function Get-RouteDuration($Route) {
+    $stops = @($Route.JourneyStops)
+    if ($stops.Count -lt 2) { return 0 }
+    $intervals = [int](($stops | Measure-Object TurnsFromPrevious -Sum).Sum)
+    return $intervals + [Math]::Max(0,$stops.Count - 2)
 }
 
 # Ein durchgehender Kampf entlang einer Fahrplan-Snapshot-Route.

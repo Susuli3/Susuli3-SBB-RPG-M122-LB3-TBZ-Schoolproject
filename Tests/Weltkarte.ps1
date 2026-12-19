@@ -85,6 +85,7 @@ function Run-WorldMapTests {
     $blocked = $false
     try { [void](Set-WorldMapJourney $loaded $network 'OL' 'BS') } catch { $blocked = $true }
     Assert-True ($blocked -and $loaded.Battle.Journey.TurnsToNextStop -ge 1) 'Keine Umplanung im Kampf, Restzüge nach Laden korrekt'
+    Assert-True ($loaded.Route.JourneyStops.Count -gt 2) 'API-/Kartenreise behält mehrere Halte über die Kämpfe hinweg'
     $elapsed = 0
     while ($loaded.Battle.Journey.CurrentStopIndex -lt 4 -and $elapsed -lt 25) {
         [void](Update-JourneyTurn $loaded)

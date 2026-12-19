@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 # Fahrten, regionale Freischaltungen und Kampfbeginn.
 
 function Start-JourneyLoop($Game) {
@@ -9,7 +9,7 @@ function Start-JourneyLoop($Game) {
         Show-Stage $Game
         Write-GameMessage ''
         Show-MenuGrid ([ordered]@{
-            '1' = (Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen')
+            '1' = (if ($Game.Route.JourneyProgress) { 'Fahrt fortsetzen · nächste Zugbegegnung' } else { Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen' })
             'W' = (Get-GameText 'Weltkarte.Menue')
             '2' = (Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline')
             '4' = (Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen')

@@ -1,5 +1,5 @@
 # Halte und Countdown
 
-Echte API-Ankunfts- und Abfahrtszeiten werden wie vor der Verkürzung in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, je Abschnitt mindestens ein und höchstens acht Züge. Fehlen Zeiten, gelten drei Züge. Am Zwischenhalt bleibt der Zug für die Bahnhofaktion eine Runde stehen; danach läuft der Countdown für den nächsten Abschnitt weiter.
+Echte API-Ankunfts- und Abfahrtszeiten werden mit dem ursprünglichen Fahrplanmassstab in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, je Abschnitt mindestens ein und höchstens acht Züge. Fehlen Zeiten, gelten drei Züge. Zwischenhalte bleiben Teil der Reise; das Bahnhoffenster ermöglicht Aktionen, bevor der Countdown zur Weiterfahrt beginnt.
 
-Die Route wird nicht auf ein pauschales Kampfzeitbudget zusammengestaucht. Der Fahrplan endet nicht automatisch den Kampf: Sieg und Niederlage entscheiden den Kampf. Dadurch können Kämpfe auf langen Routen stattfinden, ohne dass die Reise nach wenigen Runden als abgeschlossen gilt.
+Der Fahrplan endet den Kampf nicht. Sieg und Niederlage entscheiden den Kampf. Lange Verbindungen behalten ihre zusätzlichen Abschnitte und Spielzüge, statt auf ein kurzes Zeitbudget komprimiert zu werden.

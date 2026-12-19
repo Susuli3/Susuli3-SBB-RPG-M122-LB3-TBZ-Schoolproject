@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 # Die Sitzungssteuerung verbindet Wirtschaft, Streckenmodell und Anzeige.
 # Die Karte selbst benötigt weder einen API-Schlüssel noch Schreibrechte.
 function Get-WorldMapAccess($Game) {
@@ -104,7 +104,7 @@ function Show-WorldMapPlanner($Game, [switch]$Random) {
             $confirmed = Add-ConfiguredFormation $confirmed
             Show-JourneyStopList $confirmed
             Write-GameMessage ('Quelle · ' + (Get-RouteSourceLabel $confirmed))
-            Write-GameMessage ('Fahrt im Kampf · ' + $confirmed.BattleTravelTurns + ' Runden (bei Sieg frühere Ankunft)')
+            Write-GameMessage ('Fahrtdauer · ' + (Get-RouteDuration $confirmed) + ' Spielrunden gemäss Fahrplan')
             if (-not (Read-SafeConfirmation 'Diese Fahrt und Zielregion übernehmen?')) { if ($Random) { return }; continue }
             $message = Set-WorldMapJourney $Game $network $origin $selection $confirmed
             Clear-ScreenSafe

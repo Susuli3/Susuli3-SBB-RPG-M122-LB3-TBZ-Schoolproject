@@ -11,12 +11,15 @@ JourneyStops nutzen weiter ihre bisherigen Stationsregeln.
 function New-BattleJourney($Route) {
     $stops = @($Route.JourneyStops)
     if ($stops.Count -lt 2) { return $null }
-
-    return [pscustomobject]@{
-            CurrentStopIndex=0; NextStopIndex=1; TurnsToNextStop=$schedule[0]
-            StationWindowTurn=0; Finished=$false; Schedule=$schedule; TravelRound=0
-        }
+    # Eine gewonnene Begegnung beendet den Kampf, aber nicht automatisch
+    # eine lange Fahrt. Der nächste Kampf setzt den gespeicherten Countdown fort.
+    if ($null -ne $Route.PSObject.Properties['JourneyProgress'] -and $Route.JourneyProgress) {
+        $resume = $Route.JourneyProgress.PSObject.Copy()
+        $resume.StationWindowTurn = 0
+        $resume.Finished = $false
+        return $resume
     }
+
     return [pscustomobject]@{
         CurrentStopIndex  = 0
         NextStopIndex     = 1
@@ -34,10 +37,7 @@ function Update-JourneyTurn($Game) {
 
     $journey = $Game.Battle.Journey
     $stops = @($Game.Route.JourneyStops)
-    if ($journey.Finished) {
-        if ($journey.StationWindowTurn -le $Game.Battle.Turn) { $journey.StationWindowTurn = 0 }
-        return ''
-    }
+    if ($journey.Finished) { return '' }
 
     # Die letzte Runde war ein Haltefenster: Fahrt fortsetzen.
     if ([int]$journey.StationWindowTurn -eq [int]$Game.Battle.Turn) {
@@ -59,6 +59,7 @@ function Update-JourneyTurn($Game) {
     $journey.CurrentStopIndex = $arrivedIndex
     $journey.NextStopIndex = $arrivedIndex + 1
     $journey.StationWindowTurn = [int]$Game.Battle.Turn + 1
+    if ($journey.NextStopIndex -ge $stops.Count) { $journey.Finished = $true }
     if ($Game.StationUnlocked -and $null -ne $Game.Battle.Performance) {
         $Game.Battle.Performance.StationOpportunities = [int]$Game.Battle.Performance.StationOpportunities + 1
     }
