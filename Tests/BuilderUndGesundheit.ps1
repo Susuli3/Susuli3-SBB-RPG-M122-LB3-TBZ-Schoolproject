@@ -83,7 +83,7 @@ function Run-BuilderAndHealthTests {
     # Ein leerer Wagenbestand kann keine aktiven Wagen ueberholen.
     Assert-True (-not (Move-Wagon $game.Player -1 0)) 'Builder: Ungültige Position wird abgelehnt'
 
-    # Service ist weiterhin kostenlos und jetzt in vier Aktionen aufgeteilt.
+    # Service ist weiterhin kostenlos und jetzt in drei Aktionen aufgeteilt.
     [void](Add-WagonDamage $game.Player 10)
     $money = $game.Player.Money
     [void](Repair-WagonsAtDepot $game)
@@ -92,12 +92,7 @@ function Run-BuilderAndHealthTests {
         ($game.Player.Money -eq $money)
     ) 'Service: Wagenreparatur stellt HP kostenlos wieder her'
 
-    $game.Player.Energy = 0
-    [void](Refill-EnergyAtDepot $game)
-    Assert-True (
-        ($game.Player.Energy -eq $game.Player.MaxEnergy) -and
-        ($game.Player.Money -eq $money)
-    ) 'Service: Energie kann separat aufgefüllt werden'
+    Assert-True ($null -eq (Get-Command Refill-EnergyAtDepot -ErrorAction SilentlyContinue)) 'Service: ungenutzte Energieaktion entfernt'
 
     # Alten Save ohne Wagen-HP und Bestand migrieren.
     $oldGame = New-Game (Offline-Route)

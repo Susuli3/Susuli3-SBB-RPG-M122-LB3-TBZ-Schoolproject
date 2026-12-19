@@ -52,10 +52,6 @@ function Invoke-StationAction($Game, [string]$Action, [int]$WagonIndex = -1) {
             $amount = Add-Passengers $player 12 $true
             $message = ((Get-GameText 'BahnhofJoker.Bahnhof') + $amount + (Get-GameText 'BahnhofJoker.PassagiereMaximal125JeWagen'))
         }
-        'E' {
-            $player.Energy = [int]$player.MaxEnergy
-            $message = (Get-GameText 'BahnhofJoker.BahnhofEnergieVollstandigAufgefullt')
-        }
         'R' {
             if ($WagonIndex -lt 0 -or
                 $WagonIndex -ge @($player.Wagons).Count -or

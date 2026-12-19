@@ -27,7 +27,7 @@ function Show-CuiAnimationFrames {
             if ($lines.Count -ne $rowCount) { break }
             if (@($lines | Where-Object { (Get-CuiTextWidth $_) -gt $initialWidth }).Count -gt 0) { break }
             if ($frameIndex -gt 0) { [Console]::Write("`e[${rowCount}A") }
-            foreach ($line in $lines) { [Console]::Write("`r`e[2K" + $line + "`n") }
+            foreach ($line in $lines) { [Console]::Write("`r`e[2K" + (' ' * (Get-CuiMargin)) + $line + "`n") }
             Start-Sleep -Milliseconds $frameDelay
         }
     }
@@ -39,7 +39,7 @@ function Show-ConsolePulse([string]$Label = (Get-GameText 'Konsole.Aktion')) {
     $labelWidth = [Math]::Max(1, (Get-DisplayWidth) - 20)
     $shortLabel = if ($Label.Length -gt $labelWidth) { $Label.Substring(0,$labelWidth) } else { $Label }
     $frames = @(for ($animationStep = 1; $animationStep -le 4; $animationStep++) {
-        $bar = Format-CuiAccent (('=' * ($animationStep * 3)) + ('-' * (12 - $animationStep * 3))) 'Warnung'
+        $bar = Format-CuiAccent (('█' * ($animationStep * 3)) + ('░' * (12 - $animationStep * 3))) 'Warnung'
         [pscustomobject]@{ Lines = @("  $shortLabel [$bar]") }
     })
     Show-CuiAnimationFrames $frames 600
@@ -60,17 +60,17 @@ function Show-HealthTransition {
 
 # Der Aufrufer kennt die gültige Aktion. Keine Simulation eines falschen Angriffs.
 function Show-TrainActionAnimation {
-    param($Train, [string]$Action = '1', [switch]$Enemy)
+    param($Train, [string]$Action = '1', [switch]$Enemy, [switch]$Derailment)
     if (-not (Test-ConsoleAnimation)) { return }
-    $animationName = if ($Enemy) { 'Gegner' } else {
+    $animationName = if ($Derailment) { 'Entgleisung' } elseif ($Enemy) { 'Gegner' } else {
         switch ($Action) {
-            '1' { 'Angriff' }; '2' { 'Entgleisung' }; '3' { 'Kontrolle' }; '4' { 'Heilung' }
+            '1' { 'Angriff' }; '3' { 'Kontrolle' }; '4' { 'Heilung' }
             '5' { 'Bahnhof' }; '6' { 'Verteidigung' }; '7' { 'Faehigkeit' }; default { 'Angriff' }
         }
     }
     $definition = $script:VisualAnimations[$animationName]
     $role = switch ($animationName) {
-        'Heilung' { 'Heilung' }; 'Verteidigung' { 'Auswahl' }; 'Gegner' { 'Gegner' }; default { 'Warnung' }
+        'Heilung' { 'Heilung' }; 'Verteidigung' { 'Auswahl' }; 'Gegner' { 'Gegner' }; 'Entgleisung' { 'Schaden' }; default { 'Warnung' }
     }
     $label = Get-GameText "Visual.Animation$animationName"
     $displayWidth = Get-DisplayWidth

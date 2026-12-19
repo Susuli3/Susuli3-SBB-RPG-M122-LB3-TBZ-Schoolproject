@@ -85,7 +85,6 @@ function Battle-Loop($Game) {
                 Clear-ScreenSafe
                 Show-Section (Get-GameText 'Kampfmenue.Spezialaktionen')
                 Say (Get-GameText 'Kampfmenue.GultigeAktionenVerbrauchenEinenZugDerVersuch')
-                Show-MenuOption '2' (Get-GameText 'Kampfmenue.GegnerischenWagenEntgleisen2Energie')
                 Show-MenuOption '3' $inspectorMenuText
                 Show-MenuOption '5' $stationMenuText
                 Show-MenuOption '7' (Get-GameText 'Kampfmenue.WagenfahigkeitenKlassenchaosVipSponsoring')
@@ -95,7 +94,7 @@ function Battle-Loop($Game) {
                 if ($choice -eq 'H') { Show-GameHelp 'Spezialaktionen' }
             } while ($choice -eq 'H')
             if ($choice -eq '0') { continue }
-            if ($choice -notin @('2','3','5','7')) {
+            if ($choice -notin @('3','5','7')) {
                 Say (Get-GameText 'Kampfmenue.UngultigeSpezialaktion')
                 Pause-Info
                 continue
@@ -103,6 +102,8 @@ function Battle-Loop($Game) {
         }
         $previousPlayerHealth = [int]$player.HP
         $previousEnemyHealth = [int]$enemy.HP
+        $previousPlayerDerailments = @($player.Wagons | Where-Object { $_.Derailed }).Count
+        $previousEnemyDerailments = @($enemy.Wagons | Where-Object { $_.Derailed }).Count
         $actionUsed = $false
         switch ($choice) {
             '1' {
@@ -110,28 +111,6 @@ function Battle-Loop($Game) {
                 Say $message
                 Add-GameLog $Game $message
                 $actionUsed = $true
-            }
-            '2' {
-                $target = Read-Choice (Get-GameText 'Kampfmenue.GegnerWagennummer')
-                if ($target -match '^\d+$') {
-                    $index = [int]$target - 1
-                    if ($player.Energy -ge 2 -and
-                        $index -ge 0 -and $index -lt @($enemy.Wagons).Count -and
-                        -not $enemy.Wagons[$index].Derailed) {
-                        $message = Action-Derail $player $enemy $index
-                        Say $message
-                        Add-GameLog $Game $message
-                        $actionUsed = $true
-                    }
-                    else {
-                        Say (Get-GameText 'Kampfmenue.NichtGenugEnergieOderUngultigerEntgleisterWagen')
-                        Pause-Info
-                    }
-                }
-                else {
-                    Say (Get-GameText 'Kampfmenue.BitteEineGultigeGegnerWagennummerEingeben')
-                    Pause-Info
-                }
             }
             '3' {
                 if (-not (Can-Inspect $Game $player)) {
@@ -167,10 +146,9 @@ function Battle-Loop($Game) {
                 else {
                     do {
                         Clear-ScreenSafe
-                        Show-Section (Get-GameText 'Kampfmenue.BahnhofJoker')
+                        Show-SceneHeader (Get-GameText 'Kampfmenue.BahnhofJoker') 'Bahnhof'
                         Show-Stage $Game
                         Show-MenuOption 'P' (Get-GameText 'Kampfmenue.PassagiereAufnehmen12Bis125ProWagen')
-                        Show-MenuOption 'E' (Get-GameText 'Kampfmenue.EnergieVollstandigAuffullen')
                         Show-MenuOption 'R' (Get-GameText 'Kampfmenue.EntgleistenWagenSchrittweiseWiederAnhangen')
                         Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
                         Say ''
@@ -260,6 +238,9 @@ function Battle-Loop($Game) {
         }
         Save-Game $Game
         Show-TrainActionAnimation $player -Action $choice
+        if (@($enemy.Wagons | Where-Object { $_.Derailed }).Count -gt $previousEnemyDerailments) {
+            Show-TrainActionAnimation $enemy -Enemy -Derailment
+        }
         Show-HealthTransition (Get-GameText 'Konsole.DeinHp') $previousPlayerHealth ([int]$player.HP) ([int](Get-Stats $player).MaxHP)
         Show-HealthTransition (Get-GameText 'Konsole.GegnerHp') $previousEnemyHealth ([int]$enemy.HP) ([int](Get-Stats $enemy).MaxHP)
         if ($enemy.HP -le 0 -or $player.HP -le 0) {
@@ -270,8 +251,13 @@ function Battle-Loop($Game) {
         Show-Subsection (Get-GameText 'Kampfmenue.Gegnerzug')
         $previousPlayerHealth = [int]$player.HP
         $previousEnemyHealth = [int]$enemy.HP
+        $previousPlayerDerailments = @($player.Wagons | Where-Object { $_.Derailed }).Count
+        $previousEnemyDerailments = @($enemy.Wagons | Where-Object { $_.Derailed }).Count
         Enemy-Turn $Game
         Show-TrainActionAnimation $enemy -Enemy
+        if (@($player.Wagons | Where-Object { $_.Derailed }).Count -gt $previousPlayerDerailments) {
+            Show-TrainActionAnimation $player -Derailment
+        }
         Show-HealthTransition (Get-GameText 'Konsole.DeinHp') $previousPlayerHealth ([int]$player.HP) ([int](Get-Stats $player).MaxHP)
         Show-HealthTransition (Get-GameText 'Konsole.GegnerHp') $previousEnemyHealth ([int]$enemy.HP) ([int](Get-Stats $enemy).MaxHP)
         if ($enemy.HP -le 0 -or $player.HP -le 0) {

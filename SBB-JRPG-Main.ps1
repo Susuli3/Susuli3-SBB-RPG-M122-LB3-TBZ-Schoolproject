@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v0.17 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
+SBB JRPG v0.18 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -67,10 +67,7 @@ try {
 
     while ($true) {
         Clear-ScreenSafe
-        Show-Section (Get-GameText 'Hauptmenue.SbbJrpgHauptmenu')
-        Show-TitleArt
-        Say (Get-GameText 'Visual.TitelUnterzeile')
-        Show-MenuGrid ([ordered]@{
+        Show-GameTitleScreen ([ordered]@{
             '1' = (Get-GameText 'Hauptmenue.SpielStarten')
             '2' = (Get-GameText 'Hauptmenue.Einstellungen3')
             'H' = (Get-GameText 'Hauptmenue.Spielhandbuch')

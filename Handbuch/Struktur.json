@@ -53,7 +53,10 @@
             "Kinder": [
                 "Spielstart",
                 "Steuerung",
-                "Spielziel"
+                "Spielziel",
+                "EinfuehrungDepot",
+                "EinfuehrungKampf",
+                "EinfuehrungFortschritt"
             ],
             "Datei": "Grundlagen/ErsteSchritte/Kapitel.md"
         },
@@ -267,6 +270,18 @@
         "Niederlage": {
             "Kinder": [],
             "Datei": "Gemeinsam/NiederlageUndWiederherstellung.md"
+        },
+        "EinfuehrungDepot": {
+            "Kinder": [],
+            "Datei": "Einfuehrung/Depot.md"
+        },
+        "EinfuehrungKampf": {
+            "Kinder": [],
+            "Datei": "Einfuehrung/Kampf.md"
+        },
+        "EinfuehrungFortschritt": {
+            "Kinder": [],
+            "Datei": "Einfuehrung/Fortschritt.md"
         }
     },
     "Kontexte": {

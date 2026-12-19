@@ -1,4 +1,4 @@
-# SBB JRPG v0.17 – Native PS7-Visualisierung
+# SBB JRPG v0.18 – Pixel-CUI und Spielverständnis
 
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
@@ -242,13 +242,19 @@ Testausgaben sind bewusst keine Spielsprache. Die Sprachdatei ist keine
 vollständige Mehrsprachigkeits-Engine.
 
 
-## Darstellung v0.17
+## Darstellung
 Unter Windows startet der normale interaktive Spieleinstieg nach Möglichkeit in einem eigenen Windows-Terminal-Vollbild. `-Windowed` behält die aktuelle Konsole. Direkte Aufrufe mit SavePath/API-Parametern bleiben unverändert. Das Layout nutzt die aktuelle Zeichenbreite beim nächsten Neuaufbau; Schriftgrösse und DPI steuert der Terminal-Host. Animationen sind optional.
 
-## v0.17 – Native PS7-Visualisierung
+## Native PS7-Visualisierung
 
-Die neue Darstellung ist direkt im Spiel (`SBB-JRPG-Main.ps1`) aktiv. Keine externe Bibliothek, kein C# und kein Download. Die Farbmasken, ASCII-Zeichnungen, Theme und Animationszeiten liegen in `Assets/`. Der Shop verwendet echte Preise und Verfügbarkeit; Käufe, Kampfrunden und Saves bleiben unverändert. `-VisualDemo` zeigt dieselben Anzeigefunktionen ohne Save.
+Die neue Darstellung ist direkt im Spiel (`SBB-JRPG-Main.ps1`) aktiv. Keine externe Bibliothek, kein C# und kein Download. Die Farbmasken, das Theme und die Animationszeiten liegen in `Assets/`. Der Shop verwendet echte Preise und Verfügbarkeit; Käufe, Kampfrunden und Saves bleiben unverändert. `-VisualDemo` zeigt dieselben Anzeigefunktionen ohne Save.
 
-Bei kleineren Fenstern werden dreizeilige Sprites verwendet. Erst bei sehr wenig Platz wechselt die Zugzeichnung zu einzeiligen Wagenkürzeln. Die Breite wird bei jeder Ansicht neu gelesen. `-Windowed` behält das aktuelle Terminal; die Schriftgrösse wird weiterhin vom Terminal verwaltet. `NO_COLOR=1` aktiviert lesbares ASCII. `SBB_JRPG_ANIMATIONS=0` deaktiviert Bewegung.
+Bei kleineren Fenstern werden dreizeilige Sprites verwendet. Bei sehr wenig Platz verwendet die Zugzeichnung Mikro-Pixelmasken. Die Breite wird bei jeder Ansicht neu gelesen. `-Windowed` behält das aktuelle Terminal; die Schriftgrösse wird weiterhin vom Terminal verwaltet. `NO_COLOR=1` deaktiviert die Farbe; Pixelumrisse und Text bleiben sichtbar. `SBB_JRPG_ANIMATIONS=0` deaktiviert Bewegung.
 
 Native Prüfung: `./SBB-JRPG-Tests.ps1 -SelfTest`, danach `-Demo` und interaktiver Offline-Start. Siehe `Tests/TESTSTATUS-v0.17.md`.
+
+## v0.18 – Pixel-CUI
+
+Die spielbare Oberfläche nutzt native PowerShell-7.6-Funktionen. Titelbild, Menüflächen und Zugmasken sind farbig; drei Spritegrössen unterstützen verschiedene Fenster. Der alte Shop zeigt wieder alle acht Kaufaktionen direkt, mit M/K für Markt und Verträge. Die dreiteilige Einführung und das Handbuch wurden erweitert. Die direkte Entgleisungsaktion und die dadurch ungenutzten Energieoptionen entfallen; Schaden bei 0 Wagen-HP löst weiterhin Entgleisung aus. Die bisherigen Spielstandfelder bleiben erhalten.
+
+Die Schriftgrösse, ANSI-Unterstützung und das tatsächliche Vollbild werden vom Terminal verwaltet. Eine Maus-GUI oder frei begehbare geografische Karte wurde nicht eingebaut.

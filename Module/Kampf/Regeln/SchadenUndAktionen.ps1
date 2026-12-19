@@ -55,24 +55,6 @@ function Action-Attack($Attacker, $Victim, $Stage, [int]$AttackPercentage = 100)
 }
 
 
-# Action-Derail: Spezialaktion: kostet Energie und hat eine feste Erfolgschance auf Entgleisung.
-function Action-Derail($Attacker, $Victim, [int]$Index) {
-    if ($Attacker.Energy -lt 2) { return (Get-GameText 'SchadenUndAktionen.NichtGenugEnergie2Erforderlich') }
-    if ($Index -lt 0 -or $Index -ge @($Victim.Wagons).Count -or $Victim.Wagons[$Index].Derailed) {
-        return (Get-GameText 'SchadenUndAktionen.UngultigesZiel')
-    }
-    $Attacker.Energy = [int]$Attacker.Energy - 2
-    $small = Deal-Damage $Victim 4 0 $Index
-    # Rangieren behaelt die alte 60%-Chance auf sofortige Entgleisung.
-    # Normale Treffer koennen nun ebenfalls einen Wagen auf 0 HP bringen.
-    if ((Random-Number 1 100) -le 60) {
-        [void](Derail-Wagon $Victim $Index)
-        return ((Get-GameText 'SchadenUndAktionen.Rangiermanover') + (Wagon-Label $Victim.Wagons[$Index]) + (Get-GameText 'SchadenUndAktionen.EntgleistAlleEffekteAus') + $small + (Get-GameText 'SchadenUndAktionen.HpSchadenEnde'))
-    }
-    return ((Get-GameText 'SchadenUndAktionen.RangiermanoverGescheitertNur') + $small + (Get-GameText 'SchadenUndAktionen.HpSchaden'))
-}
-
-
 # Action-Eat: Verbraucht Essen und heilt, ohne Fahrgäste zu erzeugen.
 # Die Prüfung auf vorhandenes Essen erfolgt auch im CLI, damit ein ungültiger
 # Versuch keinen Kampfzug kostet. Die Regel selbst prüft das ebenfalls.

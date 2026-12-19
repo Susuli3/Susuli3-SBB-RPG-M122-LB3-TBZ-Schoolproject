@@ -28,6 +28,6 @@ function Get-ShopPrices($Game) {
         BahnhofJoker = Get-ShopPrice $Game 'BahnhofJoker' ([int]$script:DepotUpgrades.BahnhofJoker.Price)
         ZugEvolution = [int]$nextEvolution.Cost
         Traktion = Get-UpgradePrice $Game 'Traktion' ([int]$player.TraktionLevel)
-        Energie = Get-UpgradePrice $Game 'Energie' ([int]$player.EnergieLevel)
+
     }
 }

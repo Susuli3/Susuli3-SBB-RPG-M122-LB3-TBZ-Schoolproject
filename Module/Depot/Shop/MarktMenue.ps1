@@ -14,7 +14,7 @@ function Shop-MarketMenu($Game) {
         Say (Get-GameText 'DepotMenue.NachschubReduziertDenNachfrageaufschlagNichtDenBasispreis')
         Say ''
         Show-Subsection (Get-GameText 'DepotMenue.AktuelleWarennachfrage')
-        $productIdentifiers = @('Second','First','Restaurant','Doppelstock','Compliance','BahnhofJoker','Traktion','Energie')
+        $productIdentifiers = @('Second','First','Restaurant','Doppelstock','Compliance','BahnhofJoker','Traktion')
         $marketOptions = [ordered]@{}
         for ($productIndex=0; $productIndex -lt $productIdentifiers.Count; $productIndex++) {
             $productIdentifier = $productIdentifiers[$productIndex]

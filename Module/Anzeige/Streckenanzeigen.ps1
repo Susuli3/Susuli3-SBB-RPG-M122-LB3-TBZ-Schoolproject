@@ -61,11 +61,15 @@ function Show-Stage($Game) {
             $lastVisibleStop = [Math]::Min($stops.Count - 1, $journeyIndex + 2)
             $stopFields = @(if ($firstVisibleStop -gt 0) { Get-GameText 'Visual.HalteAuslassung' }
             for ($stopIndex = $firstVisibleStop; $stopIndex -le $lastVisibleStop; $stopIndex++) {
-                $marker = if ($stopIndex -lt $journeyIndex) { '[x]' } elseif ($stopIndex -eq $journeyIndex) { '[>]' } else { '[ ]' }
+                $marker = if ($stopIndex -lt $journeyIndex) { '■' } elseif ($stopIndex -eq $journeyIndex) { '◆' } else { '□' }
                 $marker + ' ' + $stops[$stopIndex].Name
             }
             if ($lastVisibleStop -lt $stops.Count - 1) { Get-GameText 'Visual.HalteAuslassung' })
-            Show-InlineFields -Fields $stopFields -Indent 2
+            # Format-InlineFields rechnet ohne ANSI; Marker erst danach einfärben.
+            foreach ($routeLine in @(Format-InlineFields -Fields $stopFields -Indent 2)) {
+                $routeLine = $routeLine.Replace('■',(Format-CuiAccent '■' 'Gesundheit')).Replace('◆',(Format-CuiAccent '◆' 'Warnung')).Replace('□',(Format-CuiAccent '□' 'NebenText'))
+                Say $routeLine
+            }
         }
         if ($null -eq $Game.Battle -or $null -eq $Game.Battle.Journey) {
             Say ((Get-GameText 'Zuganzeigen.Halteplan012HalteGespeichert') -f
@@ -110,7 +114,7 @@ function Show-JourneyStopList($Route) {
         else {
             $timing = ((Get-GameText 'Zuganzeigen.Nach0ZugenAbLetztemHalt') -f $stop.TurnsFromPrevious)
         }
-        Say ('    {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing)
+        Say ((Format-CuiAccent '    ◆' 'Auswahl') + (' {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing))
     }
     Say (Get-GameText 'Zuganzeigen.DerFahrplanBleibtFurDiesenSpielstandUnverandert')
 }

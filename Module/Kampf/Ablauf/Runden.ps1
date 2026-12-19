@@ -40,7 +40,7 @@ function Get-EnemyAttackPercentage([int]$PlayerLevel) {
 }
 
 
-# Enemy-Turn: Einfache Gegner-KI wählt zwischen Kontrolle, Entgleisung, Essen und Angriff.
+# Enemy-Turn: Einfache Gegner-KI wählt zwischen Kontrolle, Wagenfähigkeiten, Essen und Angriff.
 function Get-RegionalEnemyAttackPercentage($Game) {
     $value = Get-EnemyAttackPercentage ([int]$Game.Level)
     if ($Game.Region -eq 'Alpenraum') { $value += 10 }
@@ -64,16 +64,6 @@ function Enemy-Turn($Game) {
     $message = ''
     switch ($action) {
         'Inspect' { $message = Inspector-Check $enemy $player $Game }
-        'Derail' {
-            $candidates = @()
-            for ($wagonIndex=0; $wagonIndex -lt @($player.Wagons).Count; $wagonIndex++) {
-                if (-not $player.Wagons[$wagonIndex].Derailed) {
-                    $candidates += $wagonIndex
-                }
-            }
-            $target = $candidates | Get-Random
-            $message = Action-Derail $enemy $player $target
-        }
         'VIP' {
             $result = Invoke-WagonAbility $enemy $player 'V'
             if ($result.Success) { $message = $result.Message }

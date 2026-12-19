@@ -31,7 +31,6 @@ function Repair-TrainAtDepot($Game) {
         $wagon.HP = Get-WagonMaximumHP $wagon
     }
     [void](Sync-TrainHealth $train)
-    $train.Energy = $train.MaxEnergy
     return (Get-GameText 'DepotService.ZugInstandgesetztUndPassagiereNeuAufgenommen')
 }
 
@@ -59,7 +58,3 @@ function Refill-PassengersAtDepot($Game) {
     return (Get-GameText 'DepotService.PassagiereAufStandardbelegungAufgefullt')
 }
 
-function Refill-EnergyAtDepot($Game) {
-    $Game.Player.Energy = $Game.Player.MaxEnergy
-    return (Get-GameText 'DepotService.EnergieVollstandigAufgefullt')
-}

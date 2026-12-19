@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.17)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.18)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch

@@ -11,7 +11,7 @@ function Show-WagonCatalogue {
         $lines = @(foreach ($heading in @(Split-DisplayText -Text ($product.Taste + ' ' + $product.Artikel) -Width $columnWidth)) {
             Format-CuiAccent $heading 'Auswahl'
         })
-        if ((Get-DisplayHeight) -ge 23 -and $columnCount -ge 2) { $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini:((Get-DisplayHeight) -lt 34)) }
+        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini:((Get-DisplayHeight) -lt 42))
         $priceRole = if ($product.CanBuy) { 'Gesundheit' } else { 'Warnung' }
         foreach ($priceLine in @(Split-DisplayText -Text ($product.Preis + ' | ' + $product.Availability) -Width $columnWidth)) {
             $lines += Format-CuiAccent $priceLine $priceRole
@@ -19,5 +19,51 @@ function Show-WagonCatalogue {
         $lines += @(Split-DisplayText -Text $product.Wirkung -Width $columnWidth)
         [pscustomobject]@{ Lines = $lines }
     })
-    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount
+    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 43) -Centered
+}
+
+function Show-ProductCards([object[]]$Products) {
+    if ($Products.Count -eq 0) { return }
+    $width = Get-DisplayWidth
+    $columnCount = [Math]::Min($Products.Count,[Math]::Max(1,[int][Math]::Floor(($width + 3) / 40)))
+    $columnWidth = [int][Math]::Floor(($width - 3 * ($columnCount - 1)) / $columnCount)
+    $useIcons = $columnWidth -ge 30
+    $textWidth = if ($useIcons) { $columnWidth - 10 } else { $columnWidth - 2 }
+    $cards = @(foreach ($product in $Products) {
+        $lines = @(foreach ($heading in @(Split-DisplayText -Text ($product.Taste + ' ' + $product.Artikel) -Width $textWidth)) {
+            Format-CuiAccent (' ' + $heading) 'Auswahl'
+        })
+        $lines += @(foreach ($price in @(Split-DisplayText -Text $product.Preis -Width $textWidth)) { Format-CuiAccent (' ' + $price) 'Warnung' })
+        $lines += @(Split-DisplayText -Text $product.Wirkung -Width $textWidth | ForEach-Object { ' ' + $_ })
+        if ($useIcons -and $script:VisualProductIcons.ContainsKey($product.Taste)) {
+            $iconRows = $script:VisualProductIcons[$product.Taste]
+            $combined = @(for ($rowIndex = 0; $rowIndex -lt [Math]::Max($lines.Count,$iconRows.Count); $rowIndex++) {
+                $pixelRow = if ($rowIndex -lt $iconRows.Count) { Format-VisualSpriteRow $iconRows[$rowIndex] 'Spieler' -Styled } else { '      ' }
+                $textRow = if ($rowIndex -lt $lines.Count) { $lines[$rowIndex] } else { '' }
+                ' ' + $pixelRow + ' ' + $textRow
+            })
+            $lines = $combined
+        }
+        [pscustomobject]@{ Lines = $lines }
+    })
+    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 43)
+}
+function Show-WagonInventory([object[]]$Wagons) {
+    if ($Wagons.Count -eq 0) { return }
+    $width = Get-DisplayWidth
+    $columnCount = [Math]::Min($Wagons.Count,[Math]::Max(1,[int][Math]::Floor(($width + 3) / 32)))
+    $columnWidth = [int][Math]::Floor(($width - 3 * ($columnCount - 1)) / $columnCount)
+    $wagonNumber = 0
+    $cards = @(foreach ($wagon in $Wagons) {
+        $wagonNumber++
+        $visual = Get-WagonVisual $wagon
+        $lines = @(foreach ($nameLine in @(Split-DisplayText -Text ('[{0}] {1}' -f $wagonNumber,(Get-WagonLabel $wagon)) -Width $columnWidth)) {
+            Format-CuiAccent $nameLine 'Auswahl'
+        })
+        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini)
+        $lines += @(Split-DisplayText -Text ((Get-GameText 'DepotHub.Passagiere01') -f $wagon.Passengers,$wagon.Capacity) -Width $columnWidth)
+        $lines += @(Split-DisplayText -Text ((Get-GameText 'DepotHub.WagenHp01') -f $wagon.HP,(Get-WagonMaximumHP $wagon)) -Width $columnWidth)
+        [pscustomobject]@{ Lines = $lines }
+    })
+    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 40)
 }

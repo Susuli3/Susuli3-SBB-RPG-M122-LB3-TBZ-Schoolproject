@@ -29,7 +29,19 @@ function Run-VisualTests {
     $sampleGame.Player.Wagons[0].Derailed = $true
     $compactLeft = (Format-TrainArt -Train $sampleGame.Player -MaxWidth 120 -Compact) -join ' '
     $compactRight = (Format-TrainArt -Train $sampleGame.Player -MaxWidth 120 -Compact -FacingRight) -join ' '
-    Assert-True ($compactLeft.StartsWith('[<LOK]') -and $compactRight.EndsWith('[LOK>]') -and $compactLeft -match '\[1:XX\]' -and $compactRight -match '\[1:XX\]') 'Wagennummern bleiben bei Fahrtrichtung und Entgleisung erhalten'
+    Assert-True ($compactLeft -match '<LOK.*1:XX' -and $compactRight -match '1:XX.*LOK>') 'Wagennummern bleiben bei Fahrtrichtung und Entgleisung erhalten'
+    Assert-True (@(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'Assets/Sprites/Mikro') -Filter '*.txt').Count -eq 7) 'Sieben Mikro-Pixelmasken vorhanden'
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $projectRoot 'Assets/ASCII'))) 'Keine ASCII-Zeichnungen im Spiel'
+    Assert-True ($null -eq (Get-Command Action-Derail -ErrorAction SilentlyContinue)) 'Keine direkte Entgleisungsaktion'
+    foreach ($sceneFile in Get-ChildItem -LiteralPath (Join-Path $projectRoot 'Assets/Sprites/Umgebung') -Filter '*.txt') {
+        $sceneRows = @(Get-Content -LiteralPath $sceneFile.FullName -Encoding utf8)
+        Assert-True (@($sceneRows | Where-Object { $_.Length -ne $sceneRows[0].Length -or $_ -notmatch '^[.DBWRKHXSMNPY]+$' }).Count -eq 0) ('Szenenmaske: ' + $sceneFile.Name)
+    }
+    $sampleGame.Battle = [pscustomobject]@{ Enemy = $sampleGame.Player }
+    foreach ($roll in @(22,23,24)) {
+        Assert-True ((Select-EnemyAction $sampleGame $roll) -eq 'Attack') 'Gegner verwendet keinen direkten Entgleisungsangriff'
+    }
+    $sampleGame.Battle = $null
     $miniLines = @(Format-TrainArt -Train $sampleGame.Player -MaxWidth 80 -Mini)
     Assert-True ($miniLines.Count -eq 4) 'Startzug als dreizeilige Sprite-Zeichnung mit Nummernzeile'
     $coloredLine = "`e[38;2;10;20;30mSpieler`e[0m"

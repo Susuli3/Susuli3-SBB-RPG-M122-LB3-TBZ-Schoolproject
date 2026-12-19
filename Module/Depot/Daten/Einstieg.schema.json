@@ -14,7 +14,8 @@
                 "additionalProperties": false,
                 "required": [
                     "Titel",
-                    "Text"
+                    "Text",
+                    "Datei"
                 ],
                 "properties": {
                     "Titel": {
@@ -28,6 +29,10 @@
                             "type": "string",
                             "pattern": "^DepotHub\\.[A-Za-z0-9]+$"
                         }
+                    },
+                    "Datei": {
+                        "type": "string",
+                        "pattern": "^Handbuch/Einfuehrung/[A-Za-z]+\\.md$"
                     }
                 }
             }

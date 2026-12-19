@@ -1,0 +1,5 @@
+RRRRR.RRRR..RRRR.......BBB.BBBB..BBBB...BBBB
+R.....R...R.R...R.......B..B...B.B...B.B....
+RRRRR.RRRR..RRRR........B..BBBB..BBBB..B.BBB
+....R.R...R.R...R....B..B..B.B...B.....B...B
+RRRRR.RRRR..RRRR......BB...B..BB.B......BBBB

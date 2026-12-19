@@ -13,13 +13,30 @@ function Show-FirstJourneyGuide($Game) {
     Show-MenuOption '0' (Get-GameText 'DepotHub.DirektLosspielen')
     $answer = Read-Choice (Get-GameText 'DepotHub.Start')
     if ($answer -eq '1') {
-        foreach ($tutorialStep in $script:TutorialDefinition.Schritte) {
+        $tutorialIndex = 0
+        while ($tutorialIndex -lt $script:TutorialDefinition.Schritte.Count) {
+            $tutorialStep = $script:TutorialDefinition.Schritte[$tutorialIndex]
             Clear-ScreenSafe
             Show-Section (Get-GameText $tutorialStep.Titel)
-            foreach ($paragraphKey in $tutorialStep.Text) {
-                Say (Get-GameText $paragraphKey)
+            Show-QuickTrainSummary $Game.Player
+            Say ''
+            $projectRoot = Join-Path $PSScriptRoot '../../..'
+            $tutorialText = Get-Content -LiteralPath (Join-Path $projectRoot $tutorialStep.Datei) -Raw -Encoding utf8
+            # Der Seitentitel steht bereits in der Kopfzeile.
+            $tutorialBody = ($tutorialText -split '\r?\n',2)[1]
+            Show-JrpgMarkdownText $tutorialBody
+            $tutorialOptions = [ordered]@{ '1' = (Get-GameText 'Visual.TutorialWeiter') }
+            if ($tutorialIndex -gt 0) { $tutorialOptions['0'] = Get-GameText 'Visual.TutorialZurueck' }
+            $tutorialOptions['H'] = Get-GameText 'Hauptmenue.Spielhandbuch'
+            $tutorialOptions['Q'] = Get-GameText 'Visual.TutorialUeberspringen'
+            Show-MenuGrid $tutorialOptions
+            $tutorialChoice = Read-Choice (Get-GameText 'DepotHub.Start')
+            switch ($tutorialChoice) {
+                '1' { $tutorialIndex++ }
+                '0' { $tutorialIndex = [Math]::Max(0,$tutorialIndex - 1) }
+                'H' { Show-GameHelp 'Start' }
+                'Q' { $tutorialIndex = $script:TutorialDefinition.Schritte.Count }
             }
-            Pause-Info
         }
     }
     $Game.TutorialSeen = $true

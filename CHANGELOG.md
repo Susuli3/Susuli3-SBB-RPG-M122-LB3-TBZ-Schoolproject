@@ -1,3 +1,12 @@
+# v0.18 – Pixel-CUI und Spielverständnis
+
+- Zentrierter Pixel-Titel, RGB-Panels, drei Zugauflösungen und Szenenbilder.
+- Vollständige Shopübersicht mit bestehenden Preis- und Kaufregeln.
+- Drei strukturierte Einführungstexte und erweiterte Handbuchkapitel.
+- Direkte Entgleisung für Spieler und Gegner sowie ungenutzte Energieaktionen entfernt; HP-Entgleisung und Reparatur bleiben.
+- Animationen mit Pixel-Effekten und Rückmeldung bei tatsächlicher Entgleisung.
+- Keine neue Laufzeit oder Bibliothek.
+
 # v0.17 – Native PS7-Visualisierung
 
 - Farbmasken, ASCII-Fallback, Themes und Animationsdefinitionen als Assets.

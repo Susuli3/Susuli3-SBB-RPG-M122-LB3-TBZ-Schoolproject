@@ -44,6 +44,9 @@ function Run-HandbookTests {
             Abschnitte = @($bodyText.Trim() -split '\n[ \t]*\n(?:[ \t]*\n)*' | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
         }
     }
+    foreach ($introPage in @('Depot','Kampf','Fortschritt')) {
+        Assert-True (Test-Path -LiteralPath (Join-Path $handbookDirectory "Einfuehrung/$introPage.md") -PathType Leaf) ('Einführungsseite: ' + $introPage)
+    }
     $nodes = $structure.Knoten
     # Prüft auch geteilte Kapitel aus jedem Elternpfad. Keine Zyklen zulassen.
     $pendingPaths = [System.Collections.Generic.Queue[string]]::new()

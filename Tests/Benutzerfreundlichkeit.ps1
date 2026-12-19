@@ -8,9 +8,9 @@ function Run-UsabilityTests {
     $fullBar = Format-HealthBar 'HP' 100 100
     $emptyBar = Format-HealthBar 'HP' 0 100
     $halfBar = Format-HealthBar 'HP' 50 100
-    Assert-True (($fullBar -eq ('    HP [' + ('#' * 18) + '] 100/100')) -and
-        ($emptyBar -eq ('    HP [' + ('-' * 18) + '] 0/100')) -and
-        ($halfBar -eq ('    HP [' + ('#' * 9) + ('-' * 9) + '] 50/100'))) `
+    Assert-True (($fullBar -eq ('    HP [' + ('█' * 18) + '] 100/100')) -and
+        ($emptyBar -eq ('    HP [' + ('░' * 18) + '] 0/100')) -and
+        ($halfBar -eq ('    HP [' + ('█' * 9) + ('░' * 9) + '] 50/100'))) `
         'CUI: HP-Balken bei 0, 50, 100% konsistent'
 
     # Pure Formatierung ohne Console.SetCursorPosition; teste die Schleife auch

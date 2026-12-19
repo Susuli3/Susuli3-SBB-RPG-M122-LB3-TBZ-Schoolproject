@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Depot.psm1'
-    ModuleVersion     = '0.17.0'
+    ModuleVersion     = '0.18.0'
     GUID              = '2331f8d6-a99d-5f58-a10f-154b99c3587f'
     Author            = 'SBB-JRPG Team'
     Description       = 'Shop, Upgrades, Zugservice und Recovery.'
@@ -15,7 +15,6 @@
         'Repair-TrainAtDepot'
         'Repair-WagonsAtDepot'
         'Refill-PassengersAtDepot'
-        'Refill-EnergyAtDepot'
         'Depot-Loop'
         'Shop-Loop'
         'Builder-Loop'
@@ -42,7 +41,6 @@
         'DepotHub.ps1'
         'DepotMenue.ps1'
         'DepotService.ps1'
-        'Shop/KategorienMenue.ps1'
         'Shop/KaufMenue.ps1'
         'Shop/MarktMenue.ps1'
         'Shop/VertragsMenue.ps1'

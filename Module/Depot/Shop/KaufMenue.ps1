@@ -1,7 +1,7 @@
 ﻿#requires -Version 7.6
-# Artikel, Preise und Kaufaktionen je Kategorie.
+# Gesamtes Sortiment, Preise und Kaufaktionen auf einer Seite.
 
-function Shop-CategoryLoop($Game, [string]$Category) {
+function Shop-Loop($Game) {
     while ($true) {
         [void](Update-SaveSchema $Game)
         $player = $Game.Player
@@ -9,17 +9,13 @@ function Shop-CategoryLoop($Game, [string]$Category) {
         $nextEvolution = Get-NextTrainEvolution $player
         $maximumComplianceLevel = [int]$script:DepotUpgrades.Compliance.MaxLevel
         $maximumTractionLevel = Get-UpgradeMaximum $Game 'Traktion'
-        $maximumEnergyLevel = Get-UpgradeMaximum $Game 'Energie'
         Clear-ScreenSafe
-        if ($Category -eq 'Wagen') {
-            Show-Section (Get-GameText 'DepotMenue.ShopWagenKaufen')
-            Say (Get-GameText 'DepotMenue.NachDemKaufDepotZugVerwaltenWagen')
-        }
-        else {
-            Show-Section (Get-GameText 'DepotMenue.ShopZugVerbessern')
-            Say (Get-GameText 'DepotMenue.VerbesserungenWirkenDauerhaftDuMusstSieNicht')
-        }
+        Show-SceneHeader (Get-GameText 'DepotMenue.ShopWasBrauchstDu') 'Shop'
         Show-QuickTrainSummary $player
+        Show-InlineFields -Fields @(
+            ((Get-GameText 'Visual.ShopRuf') -f $Game.Reputation)
+            ((Get-GameText 'Visual.ShopMarktKaempfe') -f $Game.Economy.CompletedBattles)
+        )
         Say ''
 
         $wagonOptions = @(foreach ($wagonOptionKey in ($script:ShopDefinition.Wagen.Keys | Sort-Object)) {
@@ -42,33 +38,25 @@ function Shop-CategoryLoop($Game, [string]$Category) {
             New-DepotOption '6' (Get-GameText 'Produkte.BahnhofJoker') $(if ($Game.StationUnlocked) { (Get-GameText 'DepotMenue.Erworben') } else { (Get-GameText 'DepotMenue.Chf') + $prices.BahnhofJoker }) ([string]$script:DepotUpgrades.BahnhofJoker.ShopDescription)
             New-DepotOption '7' (Get-GameText 'DepotMenue.ZugEvolution') $(if ($nextEvolution.Available) { (Get-GameText 'DepotMenue.Chf') + $prices.ZugEvolution } else { (Get-GameText 'DepotMenue.Maximum') }) ([string]$nextEvolution.Description)
             New-DepotOption '8' (Get-GameText 'DepotMenue.Traktionsantrieb') $(if ($player.TraktionLevel -ge $maximumTractionLevel) { (Get-GameText 'DepotMenue.Maximum') } else { (Get-GameText 'DepotMenue.Chf') + $prices.Traktion }) ((Get-GameText 'DepotMenue.5AngriffJeStufeStufe01') -f $player.TraktionLevel, $maximumTractionLevel)
-            New-DepotOption '9' (Get-GameText 'DepotMenue.Energiereserve') $(if ($player.EnergieLevel -ge $maximumEnergyLevel) { (Get-GameText 'DepotMenue.Maximum') } else { (Get-GameText 'DepotMenue.Chf') + $prices.Energie }) ((Get-GameText 'DepotMenue.1MaximaleEnergieJeStufeStufe0') -f $player.EnergieLevel, $maximumEnergyLevel)
         )
-        if ($Category -eq 'Wagen') {
-            Show-WagonCatalogue $wagonOptions
-            Say (Get-GameText 'Visual.KaufHinweis')
-            Say ((Get-GameText 'Visual.BestandHinweis') -f @($player.OwnedWagons).Count)
-            Say ''
-            Show-MenuOption 'D' (Get-GameText 'DepotMenue.WagendetailsMontierteWagen')
-        }
-        else {
-            Show-DepotOptions $upgradeOptions $upgradeOptions
-        }
-        Say ''
-        Show-MenuOption 'H' (Get-GameText 'DepotMenue.SpielhandbuchShop')
-        Show-MenuOption '0' (Get-GameText 'DepotMenue.ZuruckZuShopkategorien')
+        Show-Subsection (Get-GameText 'DepotMenue.ShopWagenKaufen')
+        Show-WagonCatalogue $wagonOptions
+        Say ((Get-GameText 'Visual.BestandHinweis') -f @($player.OwnedWagons).Count)
+        Show-Subsection (Get-GameText 'DepotMenue.ShopZugVerbessern')
+        Show-ProductCards $upgradeOptions
+        Show-Subsection (Get-GameText 'Visual.ShopMarktVertraege')
+        Show-MenuGrid ([ordered]@{
+            'M' = (Get-GameText $script:ShopDefinition.Kategorien['3'])
+            'K' = (Get-GameText $script:ShopDefinition.Kategorien['4'])
+            'D' = (Get-GameText 'DepotMenue.WagendetailsMontierteWagen')
+            'H' = (Get-GameText 'DepotMenue.SpielhandbuchShop')
+            '0' = (Get-GameText 'DepotMenue.ZuruckZumDepot')
+        })
         $choice = Read-Choice (Get-GameText 'DepotMenue.Shop')
         $message = ''
-        if ($choice -eq 'H') { Show-GameHelp $Category; continue }
-        $allowedChoices = if ($Category -eq 'Wagen') {
-            @('1','2','3','D','0')
-        }
-        else { @('4','5','6','7','8','9','0') }
-        if ($choice -notin $allowedChoices) {
-            Say (Get-GameText 'DepotMenue.BitteEineAufDieserSeiteAngezeigteTaste')
-            Pause-Info
-            continue
-        }
+        if ($choice -eq 'H') { Show-GameHelp 'Shop'; continue }
+        if ($choice -eq 'M') { Shop-MarketMenu $Game; continue }
+        if ($choice -eq 'K') { Shop-ContractMenu $Game; continue }
         switch ($choice) {
             '1' {
                 if ((Get-ShopStock $Game 'Second') -le 0) { $message = (Get-GameText 'DepotMenue.2KlasseIstAusverkauft') }
@@ -146,18 +134,6 @@ function Shop-CategoryLoop($Game, [string]$Category) {
                     $message = (Get-GameText 'DepotMenue.TraktionsantriebAufStufe') + $player.TraktionLevel + (Get-GameText 'DepotMenue.Verbessert')
                 }
             }
-            '9' {
-                if ($player.EnergieLevel -ge $maximumEnergyLevel) { $message = (Get-GameText 'DepotMenue.EnergiereserveFurDieseZugklasseMaximal') }
-                elseif (Buy-Item $Game $prices.Energie) {
-                    $player.EnergieLevel = [int]$player.EnergieLevel + 1
-                    $player.MaxEnergy = [int]$player.MaxEnergy + 1
-                    $player.Energy = [int]$player.Energy + 1
-                    Complete-MarketPurchase $Game 'Energie'
-                    $message = (Get-GameText 'DepotMenue.EnergiereserveAufStufe') + $player.EnergieLevel + (Get-GameText 'DepotMenue.Verbessert')
-                }
-            }
-            'M' { Shop-MarketMenu $Game; continue }
-            'K' { Shop-ContractMenu $Game; continue }
             'D' {
                 Clear-ScreenSafe
                 Show-Section (Get-GameText 'DepotMenue.Wagendetails')

@@ -7,15 +7,7 @@ function Show-OwnedWagons($Train) {
         Say (Get-GameText 'DepotHub.NochKeineAbmontiertenOderNeuGekauftenWagen')
         return
     }
-    $number = 1
-    foreach ($wagon in @($Train.OwnedWagons)) {
-        Show-InlineFields -Fields @(
-            ('[{0}] {1}' -f $number, (Get-WagonLabel $wagon))
-            ((Get-GameText 'DepotHub.Passagiere01') -f $wagon.Passengers, $wagon.Capacity)
-            ((Get-GameText 'DepotHub.WagenHp01') -f $wagon.HP, (Get-WagonMaximumHP $wagon))
-        )
-        $number++
-    }
+    Show-WagonInventory @($Train.OwnedWagons)
 }
 
 function Builder-Loop($Game) {

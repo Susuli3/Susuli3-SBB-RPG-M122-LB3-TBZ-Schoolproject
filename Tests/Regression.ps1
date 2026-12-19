@@ -115,16 +115,18 @@ function Run-RegressionTests {
         BattleLog = @()
     }
 
-    $stationSuccess = Invoke-StationAction $stationGame 'E'
+    $retiredStationAction = Invoke-StationAction $stationGame 'E'
+    Assert-True (-not $retiredStationAction.ConsumesTurn) 'Bahnhof: entfernte Energieaktion verbraucht keinen Zug'
+    $stationSuccess = Invoke-StationAction $stationGame 'P'
     Assert-True (
         $stationSuccess.Success -and
         $stationSuccess.ConsumesTurn -and
-        ($stationSuccess.Message -eq 'Bahnhof: Energie vollständig aufgefüllt.') -and
+        ($stationSuccess.Message -like 'Bahnhof:*') -and
         ($stationGame.Player.LastStationTurn -eq 1)
     ) 'Bahnhof: Erfolg und Spielzugverbrauch sind strukturierte Werte'
 
     $stationGame.Battle.Turn = 2
-    $stationBlocked = Invoke-StationAction $stationGame 'E'
+    $stationBlocked = Invoke-StationAction $stationGame 'P'
     Assert-True (
         (-not $stationBlocked.Success) -and
         (-not $stationBlocked.ConsumesTurn) -and

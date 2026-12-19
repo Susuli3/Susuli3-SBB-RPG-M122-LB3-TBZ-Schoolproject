@@ -47,7 +47,6 @@ function Show-TrainValuesGrid($Train, $Stats) {
     )
 
     Show-InlineFields -Fields @(
-        ((Get-GameText 'Zuganzeigen.Energie01') -f $Train.Energy, $Train.MaxEnergy)
         ((Get-GameText 'Zuganzeigen.Essen0') -f $Train.Food)
         ((Get-GameText 'Zuganzeigen.GuthabenChf0') -f $Train.Money)
     )
@@ -120,7 +119,6 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
         (Format-InlineFields -MaxWidth $columnWidth -Indent 2 -Fields @(
             ((Get-GameText 'Zuganzeigen.Angriff0') -f $playerStats.Attack)
             ((Get-GameText 'Zuganzeigen.Passagiere01') -f $playerStats.Passengers, $playerStats.Capacity)
-            ((Get-GameText 'Zuganzeigen.Energie01') -f $player.Energy, $player.MaxEnergy)
             ((Get-GameText 'Zuganzeigen.Essen0') -f $player.Food)
         ))
         (Format-TrainArt -Train $player -MaxWidth $columnWidth -Compact:(Test-CompactTrainArt $player $columnWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34) -FacingRight)
@@ -131,7 +129,6 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
         (Format-InlineFields -MaxWidth $columnWidth -Indent 2 -Fields @(
             $enemyAttackLabel
             ((Get-GameText 'Zuganzeigen.Passagiere01') -f $enemyStats.Passengers, $enemyStats.Capacity)
-            ((Get-GameText 'Zuganzeigen.Energie01') -f $enemy.Energy, $enemy.MaxEnergy)
             ((Get-GameText 'Zuganzeigen.Essen0') -f $enemy.Food)
         ))
         (Format-TrainArt -Train $enemy -MaxWidth $columnWidth -Compact:(Test-CompactTrainArt $enemy $columnWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34) -Enemy)
@@ -183,7 +180,7 @@ function Show-QuickTrainSummary($Train) {
     $width = Get-DisplayWidth
     $columnWidth = if ($width -ge 89) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
     $statusLines = @(
-        ((Get-GameText 'Zuganzeigen.0Chf1Energie23') -f $Train.Name, $Train.Money, $Train.Energy, $Train.MaxEnergy)
+        ((Get-GameText 'Zuganzeigen.0Chf1Energie23') -f $Train.Name, $Train.Money)
         (Format-HealthBar 'HP' ([int]$Train.HP) ([int]$stats.MaxHP) -Styled)
         ((Get-GameText 'Zuganzeigen.Angriff0Passagiere12Wagen3') -f $stats.Attack, $stats.Passengers, $stats.Capacity, @($Train.Wagons).Count)
     )

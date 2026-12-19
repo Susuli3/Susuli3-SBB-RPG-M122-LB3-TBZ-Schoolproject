@@ -3,7 +3,7 @@
 function Format-CuiColumns {
     param([string[]]$Left, [string[]]$Right, [int]$MaxWidth = 0, [int]$MinimumColumnWidth = 38)
     if ($MaxWidth -le 0) { $MaxWidth = Get-DisplayWidth }
-    $gap = '    |    '
+    $gap = '    │    '
     $leftWidth = [int][Math]::Floor(($MaxWidth - $gap.Length) / 2)
     $rightWidth = $MaxWidth - $gap.Length - $leftWidth
     if ($leftWidth -lt $MinimumColumnWidth -or $rightWidth -lt $MinimumColumnWidth) {
@@ -28,59 +28,44 @@ function Format-CuiColumns {
     }
 }
 
-# Optionen bleiben in ihrer Reihenfolge: links oben bis unten, dann rechts.
+# Menükarten mit gemeinsamen Abständen. Die Tasten bleiben unverändert.
 function Show-MenuGrid {
-    param([System.Collections.IDictionary]$Options)
-    $width = Get-DisplayWidth
-    if ($width -ge 150 -and $Options.Count -ge 6) {
-        $columnCount = 3
-        $columnWidth = [int][Math]::Floor(($width - 6) / $columnCount)
-        $cards = @(foreach ($key in $Options.Keys) {
-            $optionLines = @(Format-SimpleMenuOption -Key $key -Description $Options[$key] -MaxWidth $columnWidth -Indent 1)
-            $styledLines = @(foreach ($optionLine in $optionLines) {
-                [regex]::Replace($optionLine, '\[[0-9A-Z]+\]', { param($keyMatch) Format-CuiAccent $keyMatch.Value 'Key' })
-            })
-            [pscustomobject]@{ Lines = $styledLines }
+    param([System.Collections.IDictionary]$Options, [int]$MaxWidth = 0, [switch]$Centered)
+    if ($MaxWidth -le 0) { $MaxWidth = Get-DisplayWidth }
+    $columnCount = if ($MaxWidth -ge 138 -and $Options.Count -ge 6) { 3 } elseif ($MaxWidth -ge 68 -and $Options.Count -ge 4) { 2 } else { 1 }
+    $columnWidth = [int][Math]::Floor(($MaxWidth - 3 * ($columnCount - 1)) / $columnCount)
+    $cards = @(foreach ($key in $Options.Keys) {
+        $optionLines = @(Format-SimpleMenuOption -Key $key -Description $Options[$key] -MaxWidth ($columnWidth - 2) -Indent 1)
+        $styledLines = @(foreach ($optionLine in $optionLines) {
+            [regex]::Replace($optionLine, '\[[0-9A-Z]+\]', { param($keyMatch) Format-CuiAccent $keyMatch.Value 'Key' })
         })
-        Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact
-        return
-    }
-    $columnWidth = [int][Math]::Floor(($width - 9) / 2)
-    if ($columnWidth -lt 38 -or $Options.Count -lt 4) {
-        foreach ($key in $Options.Keys) { Show-MenuOption $key $Options[$key] }
-        return
-    }
-    $middle = [int][Math]::Ceiling($Options.Count / 2.0)
-    $keys = @($Options.Keys)
-    $leftLines = @(for ($index = 0; $index -lt $middle; $index++) {
-        Format-SimpleMenuOption -Key $keys[$index] -Description $Options[$keys[$index]] -MaxWidth $columnWidth -Indent 2
+        [pscustomobject]@{ Lines = $styledLines }
     })
-    $rightLines = @(for ($index = $middle; $index -lt $keys.Count; $index++) {
-        Format-SimpleMenuOption -Key $keys[$index] -Description $Options[$keys[$index]] -MaxWidth $columnWidth -Indent 2
-    })
-    foreach ($line in @(Format-CuiColumns -Left $leftLines -Right $rightLines -MaxWidth $width)) {
-        if (Test-CuiAnsiSupport) {
-            $line = [regex]::Replace($line, '\[[0-9A-Z]+\]', { param($keyMatch) Format-CuiAccent $keyMatch.Value 'Key' })
-        }
-        Say $line
-    }
+    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 38) -Centered:$Centered
 }
 
-# Jede Karte enthält bereits umgebrochene Zeilen. ANSI zählt nicht zur Breite.
+# Jede Karte enthält umgebrochene Zeilen; ANSI zählt nicht zur Breite.
 function Show-CuiCardGrid {
-    param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact)
+    param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact, [switch]$Centered)
     for ($firstCard = 0; $firstCard -lt $Cards.Count; $firstCard += $ColumnCount) {
         $lastCard = [Math]::Min($Cards.Count - 1, $firstCard + $ColumnCount - 1)
         $group = @($Cards[$firstCard..$lastCard])
         $rowCount = 0
         foreach ($card in $group) { $rowCount = [Math]::Max($rowCount, @($card.Lines).Count) }
+        $groupWidth = $group.Count * $ColumnWidth + 3 * ($group.Count - 1)
+        $indent = if ($Centered) { ' ' * [Math]::Max(0,[int][Math]::Floor(((Get-DisplayWidth) - $groupWidth) / 2)) } else { '' }
         for ($rowIndex = 0; $rowIndex -lt $rowCount; $rowIndex++) {
             $columns = @(foreach ($card in $group) {
                 $line = if ($rowIndex -lt $card.Lines.Count) { [string]$card.Lines[$rowIndex] } else { '' }
-                $line + (' ' * [Math]::Max(0,$ColumnWidth - (Get-CuiTextWidth $line)))
+                Format-CuiPanelLine -Text $line -Width $ColumnWidth
             })
-            Say (($columns -join '   ').TrimEnd())
+            Say ($indent + ($columns -join '   '))
         }
         if (-not $Compact) { Say '' }
     }
+}
+
+function Show-CenteredLine([string]$Text) {
+    $indent = [Math]::Max(0,[int][Math]::Floor(((Get-DisplayWidth) - (Get-CuiTextWidth $Text)) / 2))
+    Say ((' ' * $indent) + $Text)
 }

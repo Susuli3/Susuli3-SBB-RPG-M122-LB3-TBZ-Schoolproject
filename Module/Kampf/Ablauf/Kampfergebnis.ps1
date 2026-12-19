@@ -10,7 +10,8 @@ function Complete-BattleWithSummary($Game) {
     $levelBefore = [int]$Game.Level
 
     Clear-ScreenSafe
-    Show-Section (Get-GameText 'Kampfmenue.Kampfergebnis')
+    $resultScene = if ($Game.Battle.Enemy.HP -le 0) { 'Sieg' } else { 'Niederlage' }
+    Show-SceneHeader (Get-GameText 'Kampfmenue.Kampfergebnis') $resultScene
     End-Battle $Game
 
     $moneyDifference = [int]$Game.Player.Money - $moneyBefore

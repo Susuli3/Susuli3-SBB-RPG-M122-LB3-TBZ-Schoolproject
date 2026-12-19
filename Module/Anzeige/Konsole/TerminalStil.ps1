@@ -36,3 +36,14 @@ function Remove-CuiStyle([string]$Text) {
 function Get-CuiTextWidth([string]$Text) {
     return (Remove-CuiStyle $Text).Length
 }
+
+# Panel-Hintergrund bleibt auch nach farbigen Textabschnitten erhalten.
+function Format-CuiPanelLine {
+    param([string]$Text, [int]$Width, [string]$Role = 'Text')
+    $padding = ' ' * [Math]::Max(0, $Width - (Get-CuiTextWidth $Text))
+    if (-not (Test-CuiAnsiSupport)) { return ($Text + $padding) }
+    $background = $PSStyle.Background.FromRgb([Convert]::ToInt32($script:VisualTheme.Panel.Substring(1),16))
+    $foreground = $PSStyle.Foreground.FromRgb([Convert]::ToInt32($script:VisualTheme[$Role].Substring(1),16))
+    $restoredStyle = $PSStyle.Reset + $background + $foreground
+    return ($background + $foreground + $Text.Replace($PSStyle.Reset,$restoredStyle) + $padding + $PSStyle.Reset)
+}

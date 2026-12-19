@@ -1,10 +1,11 @@
-# Visuelle Ressourcen (PS7)
+# Pixelgrafik (PS7)
 
-- `ASCII/Zuege/`: fünfzeilige Textzeichnungen für Terminals ohne RGB.
-- `Sprites/Zuege/`: fünfzeilige Farbmasken, jeweils 15 Zeichen breit. `.` = transparent, `D` = Dach, `B` = Wagenfarbe, `W` = Fenster, `R` = roter Streifen, `K` = Räder, `H` = Restaurantakzent, `X` = Schaden. Eine Zelle entspricht einem Unicode-Block im Farbmodus.
-- `ASCII/Kompakt/` und `Sprites/Kompakt/`: dreizeilige Zeichnungen, 9 Zellen breit, gleiche Farbsymbole.
-- `ASCII/Umgebung/Titel.txt`: Titelzeichnung.
-- `Themes/Standard.json`: RGB-Farben als `#RRGGBB`.
-- `Animationen/Kampf.json`: Dauer und Bewegung je Rückmeldung; keine Spielregeln.
+- `Sprites/Zuege`: 15 × 5 Zellen, Standardauflösung.
+- `Sprites/Kompakt`: 9 × 3 Zellen für kleinere Fenster.
+- `Sprites/Mikro`: 6 × 3 Zellen für lange Formationen oder sehr wenig Platz.
+- `Sprites/Umgebung`: Pixel-Logo, Titelbild und Szenenbilder.
+- `Sprites/Produkte`: Pixel-Icons für Verbesserungen.
+- `Themes/Standard.json`: RGB-Farben.
+- `Animationen/Kampf.json`: Bewegungsabläufe, Pixel-Effekte und Dauer.
 
-Alle Assets werden von `Module/Anzeige/Konsole/VisualDaten.ps1` geladen. Keine DLL, keine eigene C#-Datei und kein Installationsschritt. `NO_COLOR=1` oder `SBB_JRPG_NO_COLOR=1` schaltet die Farbmasken ab; ASCII bleibt lesbar. `SBB_JRPG_ANIMATIONS=0` schaltet Bewegung ab.
+Masken: `.` transparent, `D` Dach, `B` Wagenfarbe, `W` Fenster, `R` Streifen, `K` Räder, `H` Heilung, `X` Schaden, `S` Schiene, `M/N` Landschaft, `P` Bahnsteig, `Y` Gold. Keine ASCII-Zeichnungen und keine externen Renderer. Bei einem Host ohne Farbe bleiben Pixelumrisse und beschriftete Werte sichtbar. `SBB_JRPG_ANIMATIONS=0` deaktiviert Bewegung.

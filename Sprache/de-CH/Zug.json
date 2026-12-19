@@ -52,7 +52,7 @@
         "Halteplan0Halte": "HALTEPLAN: {0} HALTE",
         "Nach0ZugenAbLetztemHalt": "nach {0} Zügen ab letztem Halt",
         "DerFahrplanBleibtFurDiesenSpielstandUnverandert": "    Der Fahrplan bleibt für diesen Spielstand unverändert gespeichert.",
-        "0Chf1Energie23": "    {0} | CHF {1} | Energie {2}/{3}",
+        "0Chf1Energie23": "    {0} | CHF {1}",
         "Angriff0Passagiere12Wagen3": "    Angriff {0} | Passagiere {1}/{2} | Wagen {3}",
         "Entgleist": "ENTGLEIST",
         "Aktiv": "aktiv",
@@ -78,7 +78,7 @@
     "DatenZugtypen": {
         "SLabel": "S -> IR",
         "SResult": "InterRegio",
-        "SDescription": "Bis 7 Wagen und höhere Stufen bei Traktion/Energie; regionale Karriere.",
+        "SDescription": "Bis 7 Wagen und höhere Stufen bei Traktion; regionale Karriere.",
         "SBuyMessage": "Zug evolviert zu InterRegio!",
         "IRLabel": "IR -> IC",
         "IRResult": "InterCity",

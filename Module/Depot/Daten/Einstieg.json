@@ -5,7 +5,8 @@
             "Text": [
                 "DepotHub.DiesIstDeineBasisHierKannstDu",
                 "DepotHub.FurDenErstenKampfBrauchstDuNoch"
-            ]
+            ],
+            "Datei": "Handbuch/Einfuehrung/Depot.md"
         },
         {
             "Titel": "DepotHub.Schritt23Kampf",
@@ -13,7 +14,8 @@
                 "DepotHub.ImKampfSindAngriff1UndVerteidigung",
                 "DepotHub.Essen4HeiltSofernVerfugbar",
                 "DepotHub.WeitereAktionenFindestDuUnterA"
-            ]
+            ],
+            "Datei": "Handbuch/Einfuehrung/Kampf.md"
         },
         {
             "Titel": "DepotHub.Schritt33Fortschritt",
@@ -21,7 +23,8 @@
                 "DepotHub.SiegeBringenGeldUndXpShopwagenLanden",
                 "DepotHub.ImZugBuilderMontierstDuGekaufteWagen",
                 "DepotHub.0FuhrtZuruckHOffnetInVielen"
-            ]
+            ],
+            "Datei": "Handbuch/Einfuehrung/Fortschritt.md"
         }
     ]
 }

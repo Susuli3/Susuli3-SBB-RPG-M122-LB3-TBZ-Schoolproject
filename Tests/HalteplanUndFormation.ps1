@@ -106,7 +106,7 @@ function Run-JourneyAndFormationTests {
     ) 'Ankunft: Der Bahnhof wird erst in der nächsten Spielerrunde freigegeben'
 
     $game.Battle.Turn++
-    $station = Invoke-StationAction $game 'E'
+    $station = Invoke-StationAction $game 'P'
     Assert-True ($station.Success -and $station.ConsumesTurn) 'Bahnhof-Joker: Ankunft ist eine gültige Aktionsrunde'
 
     [void](Advance-JourneyTurn $game)

@@ -1,23 +1,26 @@
 ﻿#requires -Version 7.6
-# Native Markdown-Ausgabe nur bei ANSI-fähigen interaktiven Hosts.
-# Die Textversion bleibt in Tests und umgeleiteten Terminals lesbar.
+# Kapitel werden bewusst schmaler als der Spielbildschirm gesetzt.
+# Überschriften, Listen und Absätze behalten ihre Struktur, auch ohne ANSI.
 function Show-JrpgMarkdownText([string]$Markdown) {
     if ([string]::IsNullOrWhiteSpace($Markdown)) { return }
-    if (Test-CuiAnsiSupport) {
-        try {
-            $renderedMarkdown = ConvertFrom-Markdown -InputObject $Markdown -AsVT100EncodedString -ErrorAction Stop
-            if (-not [string]::IsNullOrWhiteSpace($renderedMarkdown.VT100EncodedString)) {
-                Say $renderedMarkdown.VT100EncodedString
-                return
-            }
-        }
-        catch { } # Optionales Styling darf das Spiel nicht unterbrechen.
-    }
-    $availableWidth = [Math]::Max(10, (Get-DisplayWidth) - 4)
+    $availableWidth = [Math]::Max(10,[Math]::Min(96,(Get-DisplayWidth) - 4))
+    $indent = ' ' * [Math]::Max(0,[int][Math]::Floor(((Get-DisplayWidth) - $availableWidth) / 2))
     foreach ($markdownLine in ($Markdown -split '\r?\n')) {
         if ([string]::IsNullOrWhiteSpace($markdownLine)) { Say ''; continue }
-        foreach ($displayLine in @(Split-DisplayText -Text $markdownLine -Width $availableWidth)) {
-            Say ('    ' + $displayLine)
+        if ($markdownLine -match '^#{1,6}\s+(.+)$') {
+            foreach ($headingLine in @(Split-DisplayText -Text $Matches[1] -Width $availableWidth)) {
+                Say ($indent + (Format-CuiAccent $headingLine 'Auswahl'))
+            }
+            continue
+        }
+        $lineText = $markdownLine.Replace('**','').Replace('`','')
+        $listPrefix = ''
+        if ($lineText -match '^\s*[-*]\s+(.+)$') { $lineText = $Matches[1]; $listPrefix = '▪ ' }
+        elseif ($lineText -match '^\s*(\d+\.)\s+(.+)$') { $listPrefix = $Matches[1] + ' '; $lineText = $Matches[2] }
+        $wrapped = @(Split-DisplayText -Text $lineText -Width ([Math]::Max(1,$availableWidth - $listPrefix.Length)))
+        for ($lineIndex = 0; $lineIndex -lt $wrapped.Count; $lineIndex++) {
+            $prefix = if ($lineIndex -eq 0) { Format-CuiAccent $listPrefix 'Auswahl' } else { ' ' * $listPrefix.Length }
+            Say ($indent + $prefix + $wrapped[$lineIndex])
         }
     }
     Say ''

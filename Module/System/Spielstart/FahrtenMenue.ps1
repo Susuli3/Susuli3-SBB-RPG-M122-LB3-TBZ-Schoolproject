@@ -4,7 +4,7 @@
 function Journey-Loop($Game) {
     while ($true) {
         Clear-ScreenSafe
-        Show-Section (Get-GameText 'Hauptmenue.FahrtenUndKampfe')
+        Show-SceneHeader (Get-GameText 'Hauptmenue.FahrtenUndKampfe') 'Fahrten'
         Show-QuickTrainSummary $Game.Player
         Show-Stage $Game
         Say ''

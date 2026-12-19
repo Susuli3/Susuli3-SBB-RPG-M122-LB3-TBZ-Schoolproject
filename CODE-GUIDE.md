@@ -553,3 +553,7 @@ im Ereignislog statt vor einer gelöschten Bildschirmansicht.
 ## Native Darstellung ab v0.17
 
 `Assets/` enthält ausschliesslich visuelle Daten. `VisualDaten.ps1` lädt die Ressourcen, `TerminalStil.ps1` setzt RGB-Stile, `ZugArt.ps1` formatiert echte Wagen, `BildschirmLayout.ps1` richtet nach sichtbarer Breite aus, `Produktansicht.ps1` zeigt Produktkarten und `Animationen.ps1` zeichnet nur ihren reservierten Zeilenbereich neu. Die Kampf- und Depot-Module rufen diese Funktionen auf, ohne visuelle Daten selbst zu berechnen. Keine zweite Programmiersprache und keine Abhängigkeit von externen Modulen.
+
+## Pixel-CUI ab v0.18
+
+`Assets/Sprites/` enthält Standard-, Kompakt-, Mikro- und Umgebungsmasken. `Konsole.ps1` definiert Inhaltsbreite und Rand, `BildschirmLayout.ps1` Karten und Spalten, `ZugArt.ps1` die Pixelmasken. `Handbuch/Einfuehrung` enthält die drei separat lesbaren Einführungsseiten. Die Shopansicht `KaufMenue.ps1` vereint die Produkte, ohne Kaufregeln zu duplizieren.

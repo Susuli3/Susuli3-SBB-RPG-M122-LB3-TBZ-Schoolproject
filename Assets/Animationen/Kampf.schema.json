@@ -43,7 +43,7 @@
                     "items": {
                         "type": "string",
                         "maxLength": 16,
-                        "pattern": "^[ <>*+!=.\\[\\]|-]*$"
+                        "pattern": "^[ ■]*$"
                     }
                 }
             }
@@ -79,7 +79,7 @@
                     "items": {
                         "type": "string",
                         "maxLength": 16,
-                        "pattern": "^[ <>*+!=.\\[\\]|-]*$"
+                        "pattern": "^[ ■]*$"
                     }
                 }
             }
@@ -115,7 +115,7 @@
                     "items": {
                         "type": "string",
                         "maxLength": 16,
-                        "pattern": "^[ <>*+!=.\\[\\]|-]*$"
+                        "pattern": "^[ ■]*$"
                     }
                 }
             }
@@ -151,7 +151,7 @@
                     "items": {
                         "type": "string",
                         "maxLength": 16,
-                        "pattern": "^[ <>*+!=.\\[\\]|-]*$"
+                        "pattern": "^[ ■]*$"
                     }
                 }
             }
@@ -187,7 +187,7 @@
                     "items": {
                         "type": "string",
                         "maxLength": 16,
-                        "pattern": "^[ <>*+!=.\\[\\]|-]*$"
+                        "pattern": "^[ ■]*$"
                     }
                 }
             }
@@ -223,7 +223,7 @@
                     "items": {
                         "type": "string",
                         "maxLength": 16,
-                        "pattern": "^[ <>*+!=.\\[\\]|-]*$"
+                        "pattern": "^[ ■]*$"
                     }
                 }
             }
@@ -259,7 +259,7 @@
                     "items": {
                         "type": "string",
                         "maxLength": 16,
-                        "pattern": "^[ <>*+!=.\\[\\]|-]*$"
+                        "pattern": "^[ ■]*$"
                     }
                 }
             }
@@ -295,7 +295,7 @@
                     "items": {
                         "type": "string",
                         "maxLength": 16,
-                        "pattern": "^[ <>*+!=.\\[\\]|-]*$"
+                        "pattern": "^[ ■]*$"
                     }
                 }
             }

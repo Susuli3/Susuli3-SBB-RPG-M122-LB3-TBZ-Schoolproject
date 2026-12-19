@@ -17,7 +17,7 @@ function Depot-Loop($Game) {
     while ($true) {
         [void](Update-SaveSchema $Game)
         Clear-ScreenSafe
-        Show-Section (Get-GameText 'DepotHub.DepotDeinAusgangspunkt')
+        Show-SceneHeader (Get-GameText 'DepotHub.DepotDeinAusgangspunkt') 'Depot'
         Show-QuickTrainSummary $Game.Player
         $nextLevelXP = [int]$Game.Level * 50
         Say ((Get-GameText 'DepotHub.Stufe0Xp12Siege3') -f

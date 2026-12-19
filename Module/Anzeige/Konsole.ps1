@@ -8,7 +8,15 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
 # Say: Gibt eine Textzeile aus; gemeinsame Ausgabestelle für alle Spielbereiche.
-function Say([string]$Message) { Write-Host $Message }
+function Say([string]$Message) {
+    $margin = ' ' * (Get-CuiMargin)
+    foreach ($line in ($Message -split '\r?\n')) {
+        if ($line.Length -eq 0) { Write-Host ''; continue }
+        # Sehr lange Fremdtexte bleiben lesbar und erhalten keinen zusätzlichen Rand.
+        if ((Get-CuiTextWidth $line) -gt (Get-DisplayWidth)) { Write-Host $line }
+        else { Write-Host ($margin + $line) }
+    }
+}
 
 
 # Clear-ScreenSafe: Räumt das Terminal. try/catch verhindert Absturz in nicht-interaktiven Hosts.
@@ -18,7 +26,7 @@ function Clear-ScreenSafe { try { Clear-Host } catch {} }
 # Get-DisplayWidth: Eine Stelle fuer die Fensterbreite aller Spielansichten.
 # Ein Zeichen Reserve verhindert unerwuenschte Terminal-Autoumbrueche.
 # Ein nicht-interaktiver Host verwendet deshalb 79 statt 80 Zeichen.
-function Get-DisplayWidth {
+function Get-CuiPhysicalWidth {
     try {
         $width = [int]$Host.UI.RawUI.WindowSize.Width
         if ($width -ge 25) { return ($width - 1) }
@@ -27,6 +35,16 @@ function Get-DisplayWidth {
     return 79
 }
 
+
+# Ein breiter Bildschirm erhält einen zentrierten, begrenzten Inhaltsbereich.
+function Get-DisplayWidth {
+    $physicalWidth = Get-CuiPhysicalWidth
+    if ($physicalWidth -lt 60) { return $physicalWidth }
+    return [Math]::Min(156, $physicalWidth - 6)
+}
+function Get-CuiMargin {
+    return [int][Math]::Floor(((Get-CuiPhysicalWidth) - (Get-DisplayWidth)) / 2)
+}
 
 # Fensterhöhe bestimmt die Dichte der Zugdarstellung, nicht die Schriftgrösse.
 function Get-DisplayHeight {
@@ -41,39 +59,35 @@ function Get-DisplayHeight {
 # Show-Section: Zeigt eine grosse Überschrift als Bereichstrennung.
 function Show-Section([string]$Title) {
     $separatorWidth = [Math]::Min(180, (Get-DisplayWidth) - 1)
-    Say (Format-CuiAccent ('  ' + $Title))
-    Say (Format-CuiAccent ('=' * $separatorWidth) 'Linie')
+    foreach ($titleLine in @(Split-DisplayText -Text $Title -Width ($separatorWidth - 2))) {
+        Say (Format-CuiPanelLine -Text ('  ' + $titleLine) -Width $separatorWidth -Role 'Titel')
+    }
+    if ((Get-DisplayHeight) -ge 32) { Say '' }
 }
 
 
 # Show-Subsection: Zeigt eine kleine Überschrift für Informationen innerhalb einer Ansicht.
 function Show-Subsection([string]$Title) {
-    Say (Format-CuiAccent ('  -- ' + $Title + ' --') 'Subheading')
+    Say (Format-CuiAccent ('  ▪ ' + $Title) 'Subheading')
 }
 
 
 # Show-MenuOption: Stellt eine auswählbare Menüoption einheitlich dar.
 function Show-MenuOption([string]$Key, [string]$Description) {
-    foreach ($line in @(Format-SimpleMenuOption -Key $Key -Description $Description)) {
-        if (Test-CuiAnsiSupport) {
-            $pattern = '^(\s*)(\[[^]]+\])(.*)$'
-            if ($line -match $pattern) {
-                Say ($Matches[1] + (Format-CuiAccent $Matches[2] 'Key') + $Matches[3])
-                continue
-            }
-        }
-        Say $line
+    $panelWidth = [Math]::Min(104,(Get-DisplayWidth))
+    foreach ($line in @(Format-SimpleMenuOption -Key $Key -Description $Description -MaxWidth ($panelWidth - 1) -Indent 1)) {
+        $styledLine = [regex]::Replace($line, '\[[^]]+\]', { param($keyMatch) Format-CuiAccent $keyMatch.Value 'Key' })
+        Say (Format-CuiPanelLine -Text $styledLine -Width $panelWidth)
     }
 }
 
-
 # Pause-Info: Wartet auf Enter, damit eine Meldung vor der nächsten Ansicht lesbar bleibt.
-function Pause-Info([string]$Message = (Get-GameText 'Konsole.WeiterMitEnter')) { Read-Host $Message | Out-Null }
+function Pause-Info([string]$Message = (Get-GameText 'Konsole.WeiterMitEnter')) { Read-Host ((' ' * (Get-CuiMargin)) + $Message) | Out-Null }
 
 
 # Read-Choice: Liest eine Eingabe, entfernt Leerzeichen und macht sie gross für das switch.
 function Read-Choice([string]$Prompt) {
-    $answer = Read-Host $Prompt
+    $answer = Read-Host ((' ' * (Get-CuiMargin)) + $Prompt)
     return ([string]$answer).Trim().ToUpperInvariant()
 }
 

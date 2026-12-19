@@ -1,9 +1,21 @@
 # Einkauf und Ausrüstung
 
-Der Shop ist in Wagen, Verbesserungen, Marktlager und Lieferantenverträge unterteilt. Wagen sind Ausrüstung und müssen im Builder montiert werden. Upgrades wirken dauerhaft. Fähigkeiten der Wagen werden nicht als Personen-Items gekauft.
+## Das Sortiment auf einen Blick
 
-**Erster Wagenkauf:** Depot [3] -> Wagen [1] -> gewünschten Wagen kaufen. Zurück ins Depot, dann [2] Zug verwalten -> [1] Wagen aus dem Bestand montieren. Der gekaufte Wagen kämpft erst nach der Montage.
+Der Shop zeigt alle Produkte auf einer Seite. [1–3] sind Wagen, [4–8] sind Verbesserungen und Evolutionen. [M] öffnet das Marktlager, [K] die Lieferantenverträge. [D] zeigt die montierten Wagen im Detail. [H] öffnet das Handbuch, [0] kehrt ins Depot zurück.
 
-**Verbesserungen:** Die meisten Upgrades wirken dauerhaft. Doppelstock wird auf einem geeigneten montierten Wagen installiert. Im Markt setzt du erhaltene Lieferungen ein, um Nachfrageaufschläge zu senken; im Builder kannst du gelagerte Wagen verkaufen.
+Die Produktkarten zeigen den aktuellen Preis, die Verfügbarkeit und die Wirkung. Kaufbar bedeutet, dass der Wagen vorrätig ist und dein Geld ausreicht. Die Artikelnummer und ENTER lösen den Kauf direkt aus. Ausverkaufte oder zu teure Artikel werden nicht gekauft. Die Preise können sich durch Marktbewegungen ändern.
 
-Die Produktkarten zeigen den echten Preis, Lagerbestand und die Wirkung eines Wagens. **Kaufbar** bedeutet, dass der Wagen vorrätig und dein Guthaben ausreichend ist. Mit der Artikelnummer und ENTER löst du den Kauf direkt aus. Ausverkaufte oder zu teure Artikel werden nicht gekauft. Der Bestand unter dem Katalog zählt deine noch nicht montierten Wagen.
+## Einen Wagen kaufen und tatsächlich einsetzen
+
+1. Depot [3] Shop öffnen.
+2. [1] für 2. Klasse, [2] für 1. Klasse oder [3] für Restaurantwagen wählen.
+3. Nach dem Kauf [0] zurück zum Depot. Der Wagen liegt im Bestand und kämpft noch nicht.
+4. Depot [2] Zug verwalten, dort [1] Wagen aus Bestand montieren. Die angezeigte Bestandsnummer wählen.
+5. Prüfe die neue Formation und das Wagenlimit. Die Reihenfolge bestimmt, welche Wagen zuerst Schaden erleiden.
+
+## Wagen und Upgrades unterscheiden
+
+Wagen sind Ausrüstung. Die meisten Upgrades wirken dauerhaft. Doppelstock wird direkt auf einem geeigneten montierten Wagen eingebaut. Fähigkeiten der Wagen werden nicht als Personen-Items gekauft.
+
+Marktlieferungen reduzieren Nachfrageaufschläge; Lieferantenverträge können wirtschaftliche Vorteile bringen. Gelagerte Wagen können im Builder verkauft werden.

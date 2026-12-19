@@ -3,20 +3,19 @@
 $visualAssetDirectory = Join-Path $PSScriptRoot '../../../Assets'
 $script:VisualTheme = Import-JrpgStaticData (Join-Path $visualAssetDirectory 'Themes/Standard.json')
 $script:VisualAnimations = Import-JrpgStaticData (Join-Path $visualAssetDirectory 'Animationen/Kampf.json')
-$script:VisualAscii = @{}
 $script:VisualSprites = @{}
-$script:VisualMiniAscii = @{}
+$script:VisualMicroSprites = @{}
 $script:VisualMiniSprites = @{}
 foreach ($spriteName in @('LokRechts','LokLinks','ErsteKlasse','ZweiteKlasse','Restaurant','Doppelstock','Entgleist')) {
-    $script:VisualAscii[$spriteName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "ASCII/Zuege/$spriteName.txt") -Encoding utf8)
     $script:VisualSprites[$spriteName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Zuege/$spriteName.txt") -Encoding utf8)
-    $script:VisualMiniAscii[$spriteName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "ASCII/Kompakt/$spriteName.txt") -Encoding utf8)
+    $script:VisualMicroSprites[$spriteName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Mikro/$spriteName.txt") -Encoding utf8)
     $script:VisualMiniSprites[$spriteName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Kompakt/$spriteName.txt") -Encoding utf8)
     if ($script:VisualSprites[$spriteName].Count -ne 5 -or
         @($script:VisualSprites[$spriteName] | Where-Object { $_ -notmatch '^[.DBWRKHX]{15}$' }).Count -ne 0 -or
         $script:VisualMiniSprites[$spriteName].Count -ne 3 -or
         @($script:VisualMiniSprites[$spriteName] | Where-Object { $_ -notmatch '^[.DBWRKHX]{9}$' }).Count -ne 0 -or
-        $script:VisualAscii[$spriteName].Count -ne 5 -or $script:VisualMiniAscii[$spriteName].Count -ne 3) {
+        $script:VisualMicroSprites[$spriteName].Count -ne 3 -or
+        @($script:VisualMicroSprites[$spriteName] | Where-Object { $_ -notmatch '^[.DBWRKHX]{6}$' }).Count -ne 0) {
         throw "Ungültige Sprite-Datei: $spriteName (Assets)"
     }
 }
@@ -25,4 +24,16 @@ foreach ($animationName in $script:VisualAnimations.Keys) {
     if ($animation.Bewegung.Count -ne $animation.Effekt.Count) { throw "Ungleiche Animationslängen: $animationName" }
 }
 
-$script:VisualTitle = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory 'ASCII/Umgebung/Titel.txt') -Encoding utf8)
+$script:VisualTitle = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory 'Sprites/Umgebung/Titel.txt') -Encoding utf8)
+
+$script:VisualScenes = @{}
+foreach ($sceneName in @('Depot','Shop','Bahnhof','Fahrten','Service','Sieg','Niederlage')) {
+    $script:VisualScenes[$sceneName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Umgebung/$sceneName.txt") -Encoding utf8)
+}
+
+$script:VisualLogo = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory 'Sprites/Umgebung/Logo.txt') -Encoding utf8)
+
+$script:VisualProductIcons = @{}
+foreach ($productNumber in 4..8) {
+    $script:VisualProductIcons["[$productNumber]"] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Produkte/$productNumber.txt") -Encoding utf8)
+}

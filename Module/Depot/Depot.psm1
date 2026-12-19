@@ -22,7 +22,6 @@ $script:ShopDefinition = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/S
 . (Join-Path $PSScriptRoot 'DepotMenue.ps1')
 . (Join-Path $PSScriptRoot 'Shop/MarktMenue.ps1')
 . (Join-Path $PSScriptRoot 'Shop/VertragsMenue.ps1')
-. (Join-Path $PSScriptRoot 'Shop/KategorienMenue.ps1')
 . (Join-Path $PSScriptRoot 'Shop/KaufMenue.ps1')
 . (Join-Path $PSScriptRoot 'DepotHub.ps1')
 . (Join-Path $PSScriptRoot 'Ansichten/ZugBuilder.ps1')
