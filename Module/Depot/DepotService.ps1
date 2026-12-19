@@ -18,14 +18,46 @@ function Buy-Item($Game, [int]$Cost) {
 }
 
 
-# Depot-Service: nach Niederlage bewusst ausführen; kein Auto-Heal beim Kampfende.
+# Depot-Service: jede Leistung ist kostenlos und explizit waehlbar.
+# Derailed = false erst nach Service oder automatischer Kampf-Rueckkehr.
 function Repair-TrainAtDepot($Game) {
-    Restore-Wagons $Game.Player
-    foreach ($wagon in @($Game.Player.Wagons)) {
+    $train = $Game.Player
+    foreach ($wagon in @($train.Wagons)) {
         $wagon.Passengers = [int][Math]::Floor($wagon.Capacity * 0.85)
         $wagon.InvalidTickets = [int][Math]::Floor($wagon.Passengers * 0.10)
+        $wagon.Derailed = $false
+        $wagon.RepairProgress = 0
+        $wagon.HP = Get-WagonMaximumHP $wagon
     }
-    $Game.Player.HP = (Get-Stats $Game.Player).MaxHP
-    $Game.Player.Energy = $Game.Player.MaxEnergy
+    [void](Sync-TrainHealth $train)
+    $train.Energy = $train.MaxEnergy
     return 'Zug instandgesetzt und Passagiere neu aufgenommen.'
+}
+
+function Repair-WagonsAtDepot($Game) {
+    foreach ($wagon in @($Game.Player.Wagons)) {
+        $wagon.Derailed = $false
+        $wagon.RepairProgress = 0
+        $wagon.HP = Get-WagonMaximumHP $wagon
+    }
+    [void](Sync-TrainHealth $Game.Player)
+    return 'Alle Wagen repariert und wieder angehängt.'
+}
+
+function Refill-PassengersAtDepot($Game) {
+    foreach ($wagon in @($Game.Player.Wagons)) {
+        $oldMaximum = Get-WagonMaximumHP $wagon
+        $wagon.Passengers = [int][Math]::Floor($wagon.Capacity * 0.85)
+        $wagon.InvalidTickets = [int][Math]::Floor($wagon.Passengers * 0.10)
+        if (-not $wagon.Derailed) {
+            Update-WagonPassengerHealth $Game.Player $wagon $oldMaximum
+        }
+    }
+    [void](Sync-TrainHealth $Game.Player)
+    return 'Passagiere auf Standardbelegung aufgefüllt.'
+}
+
+function Refill-EnergyAtDepot($Game) {
+    $Game.Player.Energy = $Game.Player.MaxEnergy
+    return 'Energie vollständig aufgefüllt.'
 }

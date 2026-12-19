@@ -63,7 +63,7 @@ function End-Battle($Game) {
         # Die HP bleiben nach einer Niederlage bei 0. Der Spieler entscheidet
         # im Depot selbst, wann er die kostenlose Wiederherstellung verwendet.
         # Wichtig: Ohne Passagiere ist MaxHP/ATK weiter nur 1 (kein Bug).
-        $p.HP = 0
+        Set-TrainHealth $p 0
         # Der Launcher öffnet nach dem Kampf automatisch das Depot.
         # Das Flag wird gespeichert, damit es einen Neustart übersteht.
         $Game.ReturnToDepot = $true

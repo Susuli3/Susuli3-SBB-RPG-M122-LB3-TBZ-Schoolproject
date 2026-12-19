@@ -14,6 +14,7 @@ $script:DepotUpgrades = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot
 
 . (Join-Path $PSScriptRoot 'DepotService.ps1')
 . (Join-Path $PSScriptRoot 'DepotMenue.ps1')
+. (Join-Path $PSScriptRoot 'DepotHub.ps1')
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

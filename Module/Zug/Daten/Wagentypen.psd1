@@ -24,6 +24,7 @@
     }
 
     Restaurant = @{
+        StructuralHitPoints    = 20
         Name                   = 'Restaurant'
         CapacityPerDeck        = 0
         HitPointsPerPassenger  = 0.0

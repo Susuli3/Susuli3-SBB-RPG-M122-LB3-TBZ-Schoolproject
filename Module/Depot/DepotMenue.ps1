@@ -26,10 +26,10 @@ function Show-DepotOptions([object[]]$Options, [object[]]$AllOptions) {
 }
 
 
-# Depot-Loop: Hauptschleife des Shops.
+# Shop-Loop: Nur die Kaufseite, nicht mehr der Depot-Hub.
 # Jeder Kauf prüft das Guthaben über Buy-Item. Im Anschluss an die Auswahl
 # wird gespeichert. Der kostenlose Service wird bewusst manuell ausgefuehrt.
-function Depot-Loop($Game) {
+function Shop-Loop($Game) {
     while ($true) {
         $nextEvolution = Get-NextTrainEvolution $Game.Player
 
@@ -57,7 +57,7 @@ function Depot-Loop($Game) {
         }
 
         Clear-ScreenSafe
-        Show-Section 'DEPOT / SHOP'
+        Show-Section 'DEPOT - SHOP'
         Show-DepotTrainSummary $Game.Player
         Show-InlineFields -Fields @(
             ('Bahnhof-Joker: {0}' -f $stationStatus)
@@ -100,7 +100,6 @@ function Depot-Loop($Game) {
         }
 
         $supplyOptions = @(
-            New-DepotOption '8' 'Service' 'GRATIS' ([string]$script:DepotUpgrades.Service.ShopDescription)
             New-DepotOption '9' 'Schülergruppe' ('CHF ' + $schoolGroupPrice) ([string]$schoolGroup.ShopDescription)
             New-DepotOption 'A' 'VIP-Gruppe' ('CHF ' + $vipGroupPrice) ([string]$vipGroup.ShopDescription)
         )
@@ -120,30 +119,30 @@ function Depot-Loop($Game) {
 
         Say ''
         Show-MenuOption 'D' 'Wagendetails anzeigen'
-        Show-MenuOption '0' 'Zurück zum Hauptmenü'
+        Show-MenuOption '0' 'Zurück zum Depot'
         Say ''
         $choice = Read-Choice '  Depot'
         switch ($choice) {
             '1' {
                 if (Buy-Item $Game $secondClassPrice) {
-                    Attach-Wagon $Game.Player (New-Wagon 'Second')
-                    $message = '2.-Klasse-Wagen gekauft.'
+                    $Game.Player.OwnedWagons = @($Game.Player.OwnedWagons) + @(New-Wagon 'Second')
+                    $message = '2.-Klasse-Wagen gekauft. Im Wagenbestand; im Builder montieren.'
                     Say $message
                     Add-GameLog $Game $message
                 }
             }
             '2' {
                 if (Buy-Item $Game $firstClassPrice) {
-                    Attach-Wagon $Game.Player (New-Wagon 'First')
-                    $message = '1.-Klasse-Wagen gekauft.'
+                    $Game.Player.OwnedWagons = @($Game.Player.OwnedWagons) + @(New-Wagon 'First')
+                    $message = '1.-Klasse-Wagen gekauft. Im Wagenbestand; im Builder montieren.'
                     Say $message
                     Add-GameLog $Game $message
                 }
             }
             '3' {
                 if (Buy-Item $Game $restaurantPrice) {
-                    Attach-Wagon $Game.Player (New-Wagon 'Restaurant')
-                    $message = 'Restaurantwagen gekauft.'
+                    $Game.Player.OwnedWagons = @($Game.Player.OwnedWagons) + @(New-Wagon 'Restaurant')
+                    $message = 'Restaurantwagen gekauft. Im Wagenbestand; im Builder montieren.'
                     Say $message
                     Add-GameLog $Game $message
                 }
@@ -214,12 +213,6 @@ function Depot-Loop($Game) {
                     Say 'Höchste Klasse erreicht.'
                     Pause-Info
                 }
-            }
-            '8' {
-                # Der Service selbst steht im Shop-Untermodul: keine Doppelimplementierung.
-                $message = Repair-TrainAtDepot $Game
-                Say $message
-                Add-GameLog $Game $message
             }
             '9' {
                 if (Buy-Item $Game $schoolGroupPrice) {

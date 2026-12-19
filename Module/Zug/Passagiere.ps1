@@ -11,27 +11,27 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 function Eject-Passengers($Train, [int]$Count) {
     # Nach dem Auswurf sinken HP UND Angriff; normale Treffer ändern nur HP.
     $remaining = $Count
-    $lostHitPoints = 0.0
     $wagons = @($Train.Wagons | Where-Object { -not $_.Derailed -and $_.Passengers -gt 0 })
     # 1) Verstösse zuerst: Passagiere ohne gültige Tickets verlassen den Zug.
     foreach ($wagon in @($wagons | Sort-Object InvalidTickets -Descending)) {
         if ($remaining -le 0) { break }
         $removedPassengers = [Math]::Min($remaining, [int]$wagon.InvalidTickets)
+        $oldMaximum = Get-WagonMaximumHP $wagon
         $wagon.Passengers = [int]$wagon.Passengers - $removedPassengers
         $wagon.InvalidTickets = [int]$wagon.InvalidTickets - $removedPassengers
-        $lostHitPoints += $removedPassengers * (Get-PassengerHPValue $wagon.Kind)
+        Update-WagonPassengerHealth $Train $wagon $oldMaximum
         $remaining -= $removedPassengers
     }
     # 2) Falls nötig weitere Fahrgäste entfernen; HP und MaxHP sinken.
     foreach ($wagon in @($wagons | Sort-Object Passengers -Descending)) {
         if ($remaining -le 0) { break }
         $removedPassengers = [Math]::Min($remaining, [int]$wagon.Passengers)
+        $oldMaximum = Get-WagonMaximumHP $wagon
         $wagon.Passengers = [int]$wagon.Passengers - $removedPassengers
-        $lostHitPoints += $removedPassengers * (Get-PassengerHPValue $wagon.Kind)
+        Update-WagonPassengerHealth $Train $wagon $oldMaximum
         $remaining -= $removedPassengers
     }
     $totalRemoved = $Count - $remaining
-    $Train.HP = [Math]::Max(0, [int]$Train.HP - [int][Math]::Ceiling($lostHitPoints))
     Clamp-HP $Train
     return $totalRemoved
 }
@@ -40,19 +40,18 @@ function Eject-Passengers($Train, [int]$Count) {
 # Add-Passengers: Lässt neue Personen einsteigen und erhöht die HP; Überfüllung bis 125% kann erlaubt sein.
 function Add-Passengers($Train, [int]$Count, [bool]$AllowOvercrowding = $true) {
     $remaining = $Count
-    $restored = 0.0
     foreach ($wagon in @($Train.Wagons | Where-Object { -not $_.Derailed -and $_.Capacity -gt 0 })) {
         if ($remaining -le 0) { break }
         $maxPassengers = [int]$wagon.Capacity
         if ($AllowOvercrowding) { $maxPassengers = [int][Math]::Ceiling($maxPassengers * 1.25) }
         $space = [Math]::Max(0, $maxPassengers - [int]$wagon.Passengers)
         $addedPassengers = [Math]::Min($space, $remaining)
+        $oldMaximum = Get-WagonMaximumHP $wagon
         $wagon.Passengers = [int]$wagon.Passengers + $addedPassengers
         $wagon.InvalidTickets = [int]$wagon.InvalidTickets + [int][Math]::Floor($addedPassengers * (Random-Number 5 20) / 100.0)
-        $restored += $addedPassengers * (Get-PassengerHPValue $wagon.Kind)
+        Update-WagonPassengerHealth $Train $wagon $oldMaximum
         $remaining -= $addedPassengers
     }
-    $Train.HP = [int]$Train.HP + [int][Math]::Ceiling($restored)
     Clamp-HP $Train
     return ($Count - $remaining)
 }
@@ -95,10 +94,10 @@ function Invoke-PassengerItemAction($Train, [string]$Type) {
             continue
         }
 
+        $oldMaximum = Get-WagonMaximumHP $wagon
         $wagon.Passengers = [int]$wagon.Passengers + $addedPassengers
         $Train.$inventoryProperty = [int]$Train.$inventoryProperty - 1
-        $hitPointsPerPassenger = Get-PassengerHPValue $kind
-        $Train.HP = [int]$Train.HP + [int][Math]::Ceiling($addedPassengers * $hitPointsPerPassenger)
+        Update-WagonPassengerHealth $Train $wagon $oldMaximum
         Clamp-HP $Train
 
         $outcome.Success = $true

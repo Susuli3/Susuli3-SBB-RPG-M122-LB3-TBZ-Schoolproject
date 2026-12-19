@@ -3,9 +3,27 @@
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v1.6.2. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v1.7. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 
-## v1.6.2 – Klarere Testmeldungen (aktuell)
+## v1.7 – Depot-Hub, Zug-Builder und segmentierte Wagen-HP (aktuell)
+
+**Grundlage:** v1.6.2, vollständiger Projektstand.
+
+- Hauptmenü → Spielstandwahl (laden, erstellen, löschen) → Depot als Hub.
+- Zug-Builder trennt gekauftes Eigentum von aktiv montierten Wagen. Montieren,
+  Abstellen und Umordnen bestimmen die tatsächliche Zugformation.
+- Shop ist ein Untermenü des Depots; gekaufte Wagen gehen zunächst in den Bestand.
+- Vier kostenlose Depot-Serviceaktionen statt einer Shop-Schaltfläche.
+- Neue Wagen-HP; normale Angriffe treffen vorn, Entgleisung deaktiviert
+  Wagon-Effekte. Alte Fahrgast-/Kampfsysteme bleiben erhalten.
+- Alte Saves erhalten per Migration die neuen Felder; bestehende Slots und
+  Backups bleiben verwendbar.
+- Neue Regressionstests für HP, Builder, Migration und Save/Load.
+- API-Ausbau, WPF und Weltkarte sind weiterhin bewusst ausgenommen.
+
+Einzelheiten: `Versions/AENDERUNGEN-v1.7.md`.
+
+## v1.6.2 – Klarere Testmeldungen
 
 **Grundlage:** v1.6.1; ausschliesslich Tests und Dokumentation geaendert.
 

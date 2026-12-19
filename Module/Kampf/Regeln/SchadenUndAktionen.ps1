@@ -8,7 +8,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
 # Deal-Damage: Rechnet Schaden, Schutz und Überfüllungs-Effekte ein; ändert NUR HP, nicht Angriff.
-function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0) {
+function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0, [int]$WagonIndex = -1) {
     $amount = [Math]::Max(0, $Amount - $StagePenalty)
     if ($Victim.Guard) {
         $amount = [int][Math]::Ceiling($amount / 2.0)
@@ -17,8 +17,7 @@ function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0) {
     if ((Get-Stats $Victim).Overcrowded -gt 0) {
         $amount = [int][Math]::Ceiling($amount * 1.15)
     }
-    $Victim.HP = [Math]::Max(0, [int]$Victim.HP - $amount)
-    return $amount
+    return (Add-WagonDamage $Victim $amount $WagonIndex)
 }
 
 
@@ -44,9 +43,9 @@ function Action-Derail($Attacker, $Victim, [int]$Index) {
         return 'Ungültiges Ziel.'
     }
     $Attacker.Energy = [int]$Attacker.Energy - 2
-    $small = Deal-Damage $Victim 4
-    # Derzeit entgleisen Wagen durch diese Aktion (60% Chance),
-    # NICHT weil ein Wagen eine eigene HP-Leiste verliert.
+    $small = Deal-Damage $Victim 4 0 $Index
+    # Rangieren behaelt die alte 60%-Chance auf sofortige Entgleisung.
+    # Normale Treffer koennen nun ebenfalls einen Wagen auf 0 HP bringen.
     if ((Random-Number 1 100) -le 60) {
         [void](Derail-Wagon $Victim $Index)
         return ('Rangiermanöver: ' + (Wagon-Label $Victim.Wagons[$Index]) + ' entgleist! Alle Effekte aus. (+' + $small + ' HP-Schaden)')
@@ -61,7 +60,7 @@ function Action-Derail($Attacker, $Victim, [int]$Index) {
 function Action-Eat($Train) {
     if ([int]$Train.Food -le 0) { return 'Kein Essen vorhanden.' }
     $Train.Food--
-    $Train.HP = Limit ([int]$Train.HP + 20) 0 (Get-Stats $Train).MaxHP
+    [void](Add-WagonHealing $Train 20)
     return 'Essen: +20 HP (bis Maximum).'
 }
 

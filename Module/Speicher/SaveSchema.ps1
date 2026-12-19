@@ -20,5 +20,53 @@ function Update-SaveSchema($Game) {
     if ($null -eq $Game.PSObject.Properties['EventLog']) {
         $Game | Add-Member -NotePropertyName EventLog -NotePropertyValue @()
     }
+    # v1.7: Gekaufte Wagen werden separat von der aktiven Formation verwaltet.
+    # Ein altes Save besitzt diesen Bestand nicht: alle alten Wagen bleiben
+    # am Zug, es wird kein Kauf und keine Person entfernt.
+    $trains = @($Game.Player)
+    if ($null -ne $Game.Battle -and $null -ne $Game.Battle.Enemy) {
+        $trains += $Game.Battle.Enemy
+    }
+    foreach ($train in $trains) {
+        if ($null -eq $train) { continue }
+        if ($null -eq $train.PSObject.Properties['OwnedWagons']) {
+            $train | Add-Member -NotePropertyName OwnedWagons -NotePropertyValue @()
+        }
+
+        $legacyHealth = @($train.Wagons | Where-Object {
+            $null -eq $_.PSObject.Properties['HP']
+        }).Count -gt 0
+
+        if ($legacyHealth) {
+            $previousHitPoints = [int]$train.HP
+            # Frueher besass das Restaurant keine eigenen HP. Der Anteil
+            # des alten Zug-HP-Maximums wird auf das neue Wagen-Maximum
+            # abgebildet: Ein zuvor voller Zug bleibt dadurch voll.
+            $previousMaximum = 0.0
+            foreach ($wagon in @($train.Wagons)) {
+                if ($wagon.Derailed -or $wagon.Kind -eq 'Restaurant') { continue }
+                $definition = Get-WagonDefinition ([string]$wagon.Kind)
+                if ($null -ne $definition) {
+                    $previousMaximum += [int]$wagon.Passengers *
+                        [double]$definition.HitPointsPerPassenger
+                }
+            }
+            $previousMaximum = [Math]::Max(1, [int][Math]::Ceiling($previousMaximum))
+            $newMaximum = (Get-Stats $train).MaxHP
+            $ratio = [Math]::Min(1.0, $previousHitPoints / [double]$previousMaximum)
+            $migratedHitPoints = [int][Math]::Round($ratio * $newMaximum)
+
+            foreach ($wagon in @($train.Wagons)) {
+                Initialize-WagonHealth $wagon
+            }
+            Set-TrainHealth $train $migratedHitPoints
+        }
+        else {
+            [void](Sync-TrainHealth $train)
+        }
+        foreach ($wagon in @($train.OwnedWagons)) {
+            Initialize-WagonHealth $wagon
+        }
+    }
     return $Game
 }

@@ -1,169 +1,114 @@
-# SBB JRPG v1.6.2 – PowerShell-Spiel (ICT M122)
+# SBB JRPG v1.7 – Depot, Zug-Builder und Wagen-HP
 
-Ein rundenbasiertes Zug-JRPG für **Windows PowerShell 5.1**. Du steuerst einen
-Zug, kämpfst gegen andere Züge, kaufst Wagen und Verbesserungen im Depot und
-kannst echte Fahrplandaten verwenden. Bei fehlender API-Verbindung stehen
-Offline-Daten zur Verfügung.
-
-**Dokumentation:**
-
-- **`README.md`** (diese Datei): Starten, spielen, testen, Spielstände übernehmen.
-- **`CODE-GUIDE.md`**: Aufbau der Module, Datentabellen, Regeln und Anzeige verstehen.
-- **`CHANGELOG.md`**: Entwicklung und Änderungen der einzelnen Versionen.
+Rundenbasiertes Zug-JRPG für **Windows PowerShell 5.1**. Die CLI bleibt die
+vollständige Benutzeroberfläche; WPF und Weltkarte sind **noch nicht eingebaut**.
 
 ## Schnellstart
 
-ZIP in einen eigenen Ordner entpacken und Windows PowerShell 5.1 im Ordner
+Die ZIP in einen eigenen Ordner entpacken. Windows PowerShell 5.1 im Ordner
 `SBB-JRPG` öffnen:
 
 ```powershell
-# Neues Spiel; zuerst Live-Fahrplan-API, bei Fehlern Offline-Fallback
-.\SBB-JRPG-Main.ps1 -NewGame
-
-# Neues Spiel vollständig ohne API-Fahrplanaufruf
+.\SBB-JRPG-Main.ps1
 .\SBB-JRPG-Main.ps1 -Offline -NewGame
-
-# Alle integrierten Selbsttests (ohne Bildschirmbereinigung)
 .\SBB-JRPG-Tests.ps1 -SelfTest
-
-# Nicht-interaktive Demonstration
 .\SBB-JRPG-Tests.ps1 -Demo
 ```
 
-Ohne `-NewGame` kannst du einen vorhandenen Spielstand auswählen oder einen
-neuen anlegen. Mit `-SavePath` wird eine konkrete Speicherdatei angegeben:
+Ein expliziter Pfad startet direkt mit diesem Spielstand:
 
 ```powershell
-.\SBB-JRPG-Main.ps1 -Offline -NewGame -SavePath '.\saves\mein-zug.json'
+.\SBB-JRPG-Main.ps1 -Offline -SavePath '.\saves\Test.json'
 ```
 
-Standardmässig sind Start und Ziel **Zürich HB** und **Bern**. Andere Orte:
+Das Spiel beginnt im **Hauptmenü** (Spiel starten, Einstellungen, Spiel
+beenden). Danach werden Spielstände geladen, neu erstellt oder nach einer
+Bestätigung gelöscht. Nach dem Laden befindet sich der Spieler **im Depot**.
 
-```powershell
-.\SBB-JRPG-Main.ps1 -NewGame -From 'Zürich HB' -To 'Bern'
-```
+## Depot und Builder
 
-## Spielprinzip
+- **Zug-Builder:** Aktive Wagen ansehen, gekaufte Wagen montieren, Wagen wieder
+  im Bestand abstellen und die Formation von vorne nach hinten umordnen.
+  Mindestens ein Personenwagen (1./2. Klasse) muss angehängt bleiben.
+- **Shop:** Gekaufte Wagen erscheinen zunächst im **Wagenbestand** und müssen
+  im Builder montiert werden. Bestehende Upgrades und Personen-Items bleiben.
+- **Service:** Vier kostenlose Aktionen: Komplettservice, alle Wagen
+  reparieren, Passagiere auffüllen oder Energie auffüllen. Die reparierten
+  Wagen behalten die bestehende Montageposition.
+- **Zugstatus und Inventar:** Separate Depot-Untermenüs, ohne Shopzwang.
+- **Fahrten und Kämpfe:** Aktuelle Route spielen, eine neue Fahrt via
+  API-first/Offline-Fallback laden oder die Offline-Teststrecke wählen.
+  Eine grafische Weltkarte folgt in einer späteren Version.
 
-- **Wagen:** Zweite Klasse bietet mehr Kapazität/HP, erste Klasse mehr Schaden;
-  das Restaurant produziert Essen. Züge und Wagen lassen sich weiterentwickeln.
-- **Passagiere:** Normale HP-Verluste reduzieren den Angriff nicht unmittelbar.
-  Entfernte Passagiere können dagegen HP **und** Angriff reduzieren.
-- **Entgleisungen:** Entgleiste Wagen verlieren vorübergehend ihre Effekte.
-  Die Wiederanbindung erfordert Bahnhof-Aktionen in getrennten Runden.
-- **Billetkontrolle:** Eine Person/Fähigkeit mit Zufallseffekten und Abklingzeit.
-- **Depot:** Wagen, Verbesserungen, Personen-Items und kostenloser Service.
-  Nach einer Niederlage kommst du mit 0 HP zurück; erst Service `[8]` stellt
-  den Zug wieder her.
-- **Spielstände:** JSON, Save-Slots, Autosave und drei rotierende Backups je
-  Spielstand. Neue Saves werden vor dem Ersetzen als temporaere Datei geprueft.
-  Wenn die Hauptdatei beschaedigt ist, wird das juengste gueltige Backup geladen.
-  Alte Saves werden ueber `Update-SaveSchema` ergaenzt; Schema-Version 1.
+In allen Depot-Unterseiten bleibt eine Übersicht des aktiven Zuges sichtbar.
+Die Ausgangsmenüs führen ins Depot zurück. Zum Titelbildschirm gelangt man
+nur über die Depotoption „Zurück zum Hauptmenü“.
 
-## Live-Daten und Offline-Modus
+## Wagen-HP und Entgleisung
 
-Bei einem neuen Spiel bzw. einer neu geladenen Route wird ohne `-Offline`
-zuerst die Swiss Transport API versucht. Misslingt die Anfrage oder liefert
-sie keine brauchbare Verbindung, nutzt das Spiel die Offline-Beispielroute.
+Jeder Wagen besitzt eigene HP. Normale Angriffe treffen **von vorne nach
+hinten**, bis ein Wagen 0 HP erreicht. Dann entgleist er und verliert seine
+passiven Wirkungen. Der nächste Treffer trifft den nächsten aktiven Wagen.
+Die Reihenfolge im Builder bestimmt also die Trefferreihenfolge.
 
-Die tatsächlich verwendete Quelle ist unter anderem in `LETZTE MELDUNGEN`
-und bei `Zugstatus und Strecke` erkennbar:
+- Normale Treffer verändern die Passagierzahl nicht; der Angriff bleibt
+  deshalb bis zur Entgleisung unverändert.
+- Fahrgastentfernung beeinflusst weiterhin HP-Maximum **und** Angriff.
+- Das Restaurant hat 20 eigene Wagen-HP, auch ohne Passagiere.
+- Das bisherige Rangiermanöver kann einen Wagen weiterhin gezielt entgleisen
+  lassen. Es kostet 2 Energie und hat die bisherige 60%-Chance.
+- Der Bahnhof-Joker hängt einen entgleisten Wagen nach zwei
+  **nicht aufeinanderfolgenden** Nutzungen wieder an, dann mit halben HP.
+- Am Kampfende werden provisorische Entgleisungen wie bisher zurückgesetzt.
+  Nach einer Niederlage benötigt der Zug weiter den kostenlosen Depot-Service.
+- Heilung wirkt auf aktive Wagen, nicht auf bereits entgleiste Wagen.
 
-- `LIVE-API (Fahrplan)` – Fahrplan wurde aus der API übernommen.
-- `OFFLINE (manuell)` – Start mit `-Offline`.
-- `OFFLINE (API-Fallback)` – API-Versuch schlug fehl.
-- `OFFLINE (simuliert)` – mögliche Kennzeichnung älterer Spielstände.
+Die Anzeige zeigt weiterhin die alten beschrifteten Wagenzeilen mit
+**dynamischer Ausrichtung**, ergänzt um eine separate Wagen-HP-Zeile.
+Es gibt keine neue tabellarische Oberfläche und **keine Emojis im Spiel**.
 
-**Grenzen:** Die Auslastung wird in der bestehenden Implementierung aus
-`journey.capacity2nd` abgeleitet; dieser Wert ist nicht zuverlässig als
-Auslastungsstufe nachgewiesen. Echte Gegnerformationen bleiben experimentell.
-Das sind bestehende Einschränkungen, keine Neuerungen dieser Dokumentation.
+## Spielstände und API
 
-## Darstellung und Stabilitaet in v1.6
+Das JSON-Schema bleibt `Version = 1`. Alte v1.6.x-Saves werden beim Laden
+um `OwnedWagons` und individuelle Wagen-HP ergänzt. Alte montierte Wagen
+bleiben montiert; ihre damalige HP-Proportion wird auf die neue Gesamt-HP
+übertragen. Bestehende Backups werden nicht absichtlich überschrieben.
+Die drei rotierenden Backups und die atomare Save-Ersetzung bleiben.
 
-`Module/Anzeige/Raster.ps1` berechnet Abstände und Textumbrüche dynamisch,
-**ohne** das vertraute Interface in Tabellen mit Spaltenüberschriften zu
-verwandeln:
+Die Routen-API, Offline-Fallback, Baustellenstufen und Gegnerformationen sind
+unverändert. Die bestehende Ableitung von Auslastung aus `capacity2nd` ist
+weiterhin unbestätigt. WPF und Weltkarte werden später entwickelt.
 
-- Wagen eines Zuges richten sich nach gemeinsam ermittelten Feldbreiten.
-- Alle drei Depot-Bereiche teilen ihre Abstände für Taste, Artikel und Preis.
-- Vollständige Erklärungen sollen auch in schmalen Fenstern erhalten bleiben.
-- Zugwerte, Kampfstatus, Streckendetails und Meldungen erhalten bei Bedarf
-  mehrere Zeilen.
-
-Die Spieltexte und der Code enthalten keine Emojis.
-
-## Grundlegender Projektaufbau
+## Verzeichnisaufbau
 
 ```text
 SBB-JRPG/
-├── SBB-JRPG-Main.ps1                   Spiel-Launcher und Hauptmenü
-├── SBB-JRPG-Tests.ps1                  -SelfTest und -Demo
-├── Tests/                              Zusätzliche automatische Regressionstests
-├── SBB-JRPG-Core-Modules-Router.ps1    Importiert sieben Module
+├── SBB-JRPG-Main.ps1
+├── SBB-JRPG-Tests.ps1
+├── SBB-JRPG-Core-Modules-Router.ps1
 ├── Module/
-│   ├── Zug/                            Wagen, Passagiere und Zugwerte
-│   │   └── Daten/                      Wagen, Zugtypen, Personengruppen
-│   ├── Anzeige/                        Konsole, Raster und Meldungen
-│   ├── Speicher/                       Neues Spiel, JSON und Backups
-│   ├── Strecke/                        API, Offline-Strecken, Formationen
-│   │   └── Daten/                      Offline-Strecken, Gegnerformationen
-│   ├── Kampf/
-│   │   ├── Regeln/                     Schaden, Fähigkeiten und Ergebnis
-│   │   └── Ablauf/                     Kampfmenü und Runden
-│   └── Depot/                          Shop und Service
-│       └── Daten/                      Upgrade-Preise
+│   ├── Zug/              Wagen.ps1, Gesundheit.ps1, Werte.ps1, Daten/
+│   ├── Depot/            DepotHub.ps1, DepotMenue.ps1, DepotService.ps1
+│   ├── Anzeige/          Raster, Zuganzeigen, Meldungen
+│   ├── Speicher/         JSON-Saves, Migration, Backups
+│   ├── Strecke/          API, Offline-Daten und Zugformationen
+│   └── Kampf/            Regeln/ und Ablauf/
+├── Tests/                Regression.ps1, BuilderUndGesundheit.ps1
 ├── README.md
 ├── CODE-GUIDE.md
 ├── CHANGELOG.md
-└── Versions/                           Versionseigene Änderungsnotizen
+└── Versions/             Historische Versionsdokumente
 ```
 
-Jedes der sieben Module besitzt eine gleichnamige `.psm1` und `.psd1` im
-Modulordner. Die **Daten-`.psd1`** liegen dagegen in `Daten/`. Das ist die
-konventionelle Unterscheidung zwischen Modulmanifest und Spieldatentabelle.
+Alle sieben Module verwenden weiterhin gleichnamige `.psd1`-Manifeste und
+`.psm1`-Eintrittspunkte. `Daten/*.psd1` enthalten reine Spieldefinitionen.
 
-## Fehlerbehebung in v1.6.1
+## Sicherheit und Tests
 
-- Behebt den Absturz von `Save-Game` beim zweiten und allen weiteren
-  Speichervorgaengen unter Windows PowerShell 5.1.
-- Neues Spiel, Depot, Autosaves und Streckenfortschritt koennen wieder
-  denselben Save-Slot aktualisieren.
-- Der Selbsttest prueft jetzt fuenf aufeinanderfolgende Speicherungen,
-  Etappenfortschritt, alle drei Backups und temporaere Dateien.
-- Bestehende JSON-Saves bleiben kompatibel. Details: `CHANGELOG.md`.
+Teste v1.7 zunächst in einem separaten Verzeichnis und **kopiere deine
+`/saves` und `/saves/backups` erst nach einem erfolgreichen Selbsttest**.
+Die Tests benötigen keinen Netzwerkzugriff. Das ZIP ist nicht signiert.
 
-## Was v1.6 eingefuehrt hat
-
-- Der Kampfablauf verwendet ausdrueckliche Aktionsergebnisse mit `Success`,
-  `ConsumesTurn` und `Message`. Bisherige Textfunktionen bleiben verfuegbar.
-- Das Speichermodul prueft neue JSON-Dateien **vor** dem atomaren Ersetzen
-  und kann `backup1`, `backup2` oder `backup3` einlesen.
-- Depot-Texte, Wagen-Effekttexte und Upgrade-Grenzen stammen nun aus ihren
-  vorhandenen `.psd1`-Datentabellen statt aus mehrfachen Textkonstanten.
-- Die Modulmanifeste sind die einzige Liste oeffentlicher Funktionen.
-- `Tests/Regression.ps1` erweitert `-SelfTest` um Syntax-, Speicher-,
-  Modul- und Aktionsergebnis-Tests. Es braucht weder Pester noch Internet.
-
-Diese Version aendert keine beabsichtigten Kampfwerte, Kosten oder Ausgaben.
-Die API wird nicht erweitert; WPF ist weiterhin ein separates Vorhaben.
-
-## Bestehende Spielstände übernehmen
-
-1. Den bisher funktionierenden Projektordner **behalten**.
-2. Die neue ZIP in einen **separaten** Ordner entpacken.
-3. Vorhandene `saves/` und zugehörige `backups/` bei Bedarf in die entsprechenden
-   relativen Verzeichnisse der neuen Kopie übernehmen.
-4. Zuerst `-SelfTest` ausführen und ein neues Test-Save verwenden.
-5. Erst danach vorhandene Spielstände ausprobieren. Bei Problemen zur alten
-   Projektkopie zurückkehren.
-
-## Hinweise zum Testen und Signieren
-
-Die bereitgestellte Version wurde bei der Erstellung **nicht unter Windows
-PowerShell 5.1 ausgeführt**. Ein bestandener Strukturcheck ersetzt den
-Selbsttest und das tatsächliche Durchspielen auf deinem Windows-PC nicht.
-
-Die Skripte sind **nicht Authenticode-signiert**. Für einen Release können
-`.ps1`, `.psm1` und `.psd1` nach dem letzten Bearbeiten signiert werden.
-Entwicklungsdateien sollten unsigniert bleiben, wenn sie laufend geändert werden.
+**Wichtig:** Die Generierung dieser Version erfolgte ohne Ausführung unter
+Windows PowerShell 5.1. Die Selbsttests und ein manueller Durchlauf auf dem
+Zielrechner sind notwendig. Bei Problemen die bisherige v1.6.2-Kopie behalten.

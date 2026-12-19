@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Zug.psm1'
-    ModuleVersion     = '1.1.0'
+    ModuleVersion     = '1.2.0'
     GUID              = '381f6475-bb96-56cb-8a44-5d208c3be130'
     Author            = 'SBB-JRPG Team'
     Description       = 'Zuege, Wagen, Passagiere, Werte und Entgleisung.'
@@ -12,6 +12,12 @@
     FunctionsToExport = @(
         'Get-WagonDefinition'
         'Get-WagonLabel'
+        'Get-WagonMaximumHP'
+        'Sync-TrainHealth'
+        'Set-TrainHealth'
+        'Add-WagonDamage'
+        'Add-WagonHealing'
+        'Update-WagonPassengerHealth'
         'Get-PassengerItemDefinition'
         'New-Wagon'
         'Get-NextTrainEvolution'
@@ -19,6 +25,9 @@
         'Derail-Wagon'
         'Restore-Wagons'
         'Attach-Wagon'
+        'Store-Wagon'
+        'Equip-OwnedWagon'
+        'Move-Wagon'
         'Has-Restaurant'
         'Random-Number'
         'Limit'
@@ -42,6 +51,7 @@
         'Zug.psd1'
         'Zug.psm1'
         'Passagiere.ps1'
+        'Gesundheit.ps1'
         'Wagen.ps1'
         'Werte.ps1'
     )

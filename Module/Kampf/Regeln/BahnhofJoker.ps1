@@ -64,17 +64,11 @@ function Invoke-StationAction($Game, [string]$Action, [int]$WagonIndex = -1) {
                 $wagon.Derailed = $false
                 $wagon.RepairProgress = 0
 
-                # Die HP-Werte stammen nun aus derselben Definition wie die
-                # Zugberechnung. Die bisherige Rundung bleibt unveraendert.
-                $wagonDefinition = Get-WagonDefinition ([string]$wagon.Kind)
-                $hitPointsPerPassenger = 0.0
-                if ($null -ne $wagonDefinition) {
-                    $hitPointsPerPassenger = [double]$wagonDefinition.HitPointsPerPassenger
-                }
-
-                $restoredHitPoints = [int][Math]::Ceiling($wagon.Passengers * $hitPointsPerPassenger)
-                $player.HP = [int]$player.HP + $restoredHitPoints
-                Clamp-HP $player
+                # Nach zwei nicht aufeinanderfolgenden Bahnhofaktionen kommt
+                # der Wagen mit einem Teil seiner eigenen HP zurueck.
+                $maximum = Get-WagonMaximumHP $wagon
+                $wagon.HP = [Math]::Max(1, [int][Math]::Ceiling($maximum / 2.0))
+                [void](Sync-TrainHealth $player)
                 $message = 'Bahnhof: Wagen wieder angehängt! Alle Effekte sind zurück.'
             }
             else {

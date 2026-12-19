@@ -36,15 +36,15 @@ function Get-Stats($Train) {
         $passengerCount += $passengers
         $capacity += [int]$wagon.Capacity
         if ($passengers -gt [int]$wagon.Capacity) { $extraPassengers += ($passengers - [int]$wagon.Capacity) }
+        # MaxHP ist die Summe der einzelnen Wagen-Maxima.
+        $hitPoints += Get-WagonMaximumHP $wagon
         switch ($wagon.Kind) {
             'Second' {
                 $wagonDefinition = Get-WagonDefinition 'Second'
-                $hitPoints += $passengers * [double]$wagonDefinition.HitPointsPerPassenger
                 $attackPower += $passengers * [double]$wagonDefinition.AttackPerPassenger
             }
             'First' {
                 $wagonDefinition = Get-WagonDefinition 'First'
-                $hitPoints += $passengers * [double]$wagonDefinition.HitPointsPerPassenger
                 $attackPower += $passengers * [double]$wagonDefinition.AttackPerPassenger
             }
             'Restaurant' { } # Restaurant bleibt ein reiner Supportwagen.
@@ -67,5 +67,5 @@ function Get-Stats($Train) {
 # Clamp-HP: Stellt sicher, dass HP nie kleiner als 0 oder grösser als MaxHP sind.
 function Clamp-HP($Train) {
     $maximum = (Get-Stats $Train).MaxHP
-    $Train.HP = Limit ([int]$Train.HP) 0 $maximum
+    [void](Sync-TrainHealth $Train)
 }

@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Depot.psm1'
-    ModuleVersion     = '1.1.0'
+    ModuleVersion     = '1.2.0'
     GUID              = '2331f8d6-a99d-5f58-a10f-154b99c3587f'
     Author            = 'SBB-JRPG Team'
     Description       = 'Shop, Upgrades, Zugservice und Recovery.'
@@ -12,7 +12,13 @@
     FunctionsToExport = @(
         'Buy-Item'
         'Repair-TrainAtDepot'
+        'Repair-WagonsAtDepot'
+        'Refill-PassengersAtDepot'
+        'Refill-EnergyAtDepot'
         'Depot-Loop'
+        'Shop-Loop'
+        'Builder-Loop'
+        'Service-Loop'
     )
     CmdletsToExport   = @()
     VariablesToExport = @()
@@ -24,6 +30,7 @@
         'Depot.psd1'
         'Depot.psm1'
         'DepotMenue.ps1'
+        'DepotHub.ps1'
         'DepotService.ps1'
     )
 }

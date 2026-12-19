@@ -69,10 +69,10 @@ function Show-WagonGrid($Train) {
 
     foreach ($wagon in $wagons) {
         $wagonStatus = if ($wagon.Derailed) { 'ENTGLEIST' } else { 'aktiv' }
-        $repairText = ''
+        $repairText = 'Wagen-HP {0}/{1}' -f $wagon.HP, (Get-WagonMaximumHP $wagon)
 
         if ($wagon.Derailed) {
-            $repairText = 'Wiederanhängen {0}/{1} Aktionen' -f $wagon.RepairProgress, $wagon.RepairNeeded
+            $repairText += '   |   Wiederanhängen {0}/{1} Aktionen' -f $wagon.RepairProgress, $wagon.RepairNeeded
         }
 
         $wagonRows += [pscustomobject]@{

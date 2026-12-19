@@ -1,8 +1,47 @@
 # SBB JRPG – Code-Guide
 
-Dieser Guide erklärt die **vorhandene Architektur von v1.6.1**, ohne die
+Dieser Guide erklärt die **vorhandene Architektur von v1.7**, ohne die
 Spiellogik zu ändern. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
+
+## Neu in v1.7: So haengen Depot, Builder und Wagen-HP zusammen
+
+1. **`SBB-JRPG-Main.ps1`**: Titelbildschirm, Save-Auswahl und Fahrtenmenü.
+   Die Spielschleife startet nach der Save-Wahl im Depot.
+2. **`Module/Depot/DepotHub.ps1`**: `Depot-Loop`, `Builder-Loop` und
+   `Service-Loop`. Untermenüs geben an den Depot-Hub zurück.
+3. **`Module/Depot/DepotMenue.ps1`**: `Shop-Loop`; Käufe legen Wagen
+   in `Train.OwnedWagons`, nicht direkt in `Train.Wagons`.
+4. **`Module/Zug/Wagen.ps1`**: `Store-Wagon`, `Equip-OwnedWagon` und
+   `Move-Wagon`. Reihenfolge ist die Schadensreihenfolge.
+5. **`Module/Zug/Gesundheit.ps1`**: Wagen-HP, normaler Schaden,
+   Heilung und Synchronisation des gesamten Zug-HP-Werts.
+6. **`Module/Speicher/SaveSchema.ps1`**: ergänzt fehlende v1.7-Felder.
+   Alte Zug-HP-Werte werden proportional übertragen.
+7. **`Tests/BuilderUndGesundheit.ps1`**: testet diese neuen Regeln ohne Menüs.
+
+**Wichtig:** `Train.HP` ist weiterhin im JSON vorhanden. Er wird nun aus
+`Wagon.HP` abgeleitet. Die Spieldaten sind nicht in der Oberfläche gespeichert;
+Builder, Kampf und Service benutzen dieselben Zugobjekte.
+
+### Schadensablauf
+
+```text
+Deal-Damage → Add-WagonDamage → ggf. Entgleisung → Sync-TrainHealth
+                                          ↓
+                                        Get-Stats
+```
+
+`Deal-Damage` behält Schutz und Überfüllungs-Malus. Danach werden HP
+von vorne nach hinten einzelnen aktiven Wagen abgezogen. Erst bei
+Entgleisung verliert ein Wagen seinen Beitrag zu Angriff, Kapazität und
+Restaurant-Effekten. Essen und gegnerische Restaurantheilung verwenden
+`Add-WagonHealing` und heilen keine bereits entgleisten Wagen.
+
+Die Station stellt einen Wagen nach den bisherigen zwei getrennten Aktionen
+mit 50% seiner maximalen Wagen-HP wieder her. Der Depot-Service kann Wagen
+jederzeit vollständig reparieren. Beide Oberflächen sind hier noch die
+vorhandene CUI; eine spätere WPF-Schicht kann dieselben Funktionen aufrufen.
 
 ## 1. Dateitypen und Modulgrenzen
 
@@ -102,8 +141,8 @@ Für komplexe Fähigkeiten bleibt die Logik in `.ps1`, nicht in Tabellen.
 - Wagen-Namen, Shop-Beschreibungen und Wagen-Effekttexte lesen gemeinsam
   die jeweiligen `.psd1`-Definitionen; der Depot-Text wird nicht dupliziert.
 - Der maximale Compliance-Level steht in `Depot/Daten/Upgrades.psd1`.
-- Bahnhof-Reparatur berechnet die HP mit `Get-WagonDefinition`, nicht aus
-  einer zweiten Liste hartcodierter Multiplikatoren.
+- Bahnhof-Reparatur nutzt ab v1.7 `Get-WagonMaximumHP` und stellt
+  einen Wagen nach zwei getrennten Aktionen mit halben HP wieder her.
 
 ## 4. Modulspezifischer Zustand statt globaler Variablen
 
@@ -128,7 +167,8 @@ können damit in einem separaten Testpfad arbeiten, ohne Spielerdateien zu
 
 ## 5. Kampfablauf: Wer macht was?
 
-1. `Main.ps1` startet einen Kampf über `Begin-Battle` aus **Kampf/Regeln**.
+1. `Main.ps1` startet aus dem Depot über das Fahrtenmenü einen Kampf
+   mit `Begin-Battle` aus **Kampf/Regeln**.
 2. `Battle-Loop` aus **Kampf/Ablauf** zeichnet die Ansicht und liest die Eingabe.
 3. Regel-Funktionen wie `Action-Attack` oder `Inspector-Check` berechnen die Folgen.
 4. `Get-Stats` und `Eject-Passengers` aus **Zug** liefern bzw. verändern Werte.
@@ -136,7 +176,9 @@ können damit in einem separaten Testpfad arbeiten, ohne Spielerdateien zu
 6. `Enemy-Turn` aus **Kampf/Ablauf** führt die Gegneraktion aus.
 7. `End-Battle` aus **Kampf/Regeln** bestimmt Sieg bzw. Niederlage.
 8. Bei Niederlage wird `ReturnToDepot` gesetzt; der Launcher öffnet das Depot.
-9. `Repair-TrainAtDepot` wird erst beim manuellen Service `[8]` ausgeführt.
+9. `Repair-TrainAtDepot` wird erst bei Auswahl von Depot → Service →
+   Komplettservice ausgeführt. Weitere Servicefunktionen reparieren nur
+   Wagen, füllen Passagiere oder Energie separat auf.
 
 Regeln, Ablauf und Anzeige bleiben getrennt: Berechnungen ändern Spielobjekte;
 der Ablauf bestimmt den Zeitpunkt; die Anzeige schreibt Texte. Diese Trennung

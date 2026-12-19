@@ -44,7 +44,7 @@ function Enemy-Turn($Game) {
         }
         'Heal' {
             $enemy.Food--
-            $enemy.HP = Limit ([int]$enemy.HP + 15) 0 (Get-Stats $enemy).MaxHP
+            [void](Add-WagonHealing $enemy 15)
             $message = 'Restaurant: +15 HP.'
         }
         default {

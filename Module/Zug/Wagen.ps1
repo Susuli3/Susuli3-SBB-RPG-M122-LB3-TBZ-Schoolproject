@@ -18,7 +18,7 @@ function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {
     }
     $capacity = $capacityPerDeck * $Decks
     if ($Passengers -lt 0) { $Passengers = [int][Math]::Floor($capacity * 0.85) }
-    [pscustomobject]@{
+    $wagon = [pscustomobject]@{
         Id = [guid]::NewGuid().ToString('N').Substring(0, 8)
         Kind = $Kind
         Decks = $Decks
@@ -28,7 +28,10 @@ function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {
         Derailed = $false
         RepairProgress = 0
         RepairNeeded = 2
+        HP = 0
     }
+    $wagon.HP = Get-WagonMaximumHP $wagon
+    return $wagon
 }
 
 
@@ -65,6 +68,7 @@ function New-Train([string]$Name, [string]$Category, [object[]]$Wagons, [bool]$I
         Name = $Name
         Category = $Category
         Wagons = @($Wagons)
+        OwnedWagons = @()
         HP = 1
         Energy = 6
         MaxEnergy = 6
@@ -84,46 +88,88 @@ function New-Train([string]$Name, [string]$Category, [object[]]$Wagons, [bool]$I
 }
 
 
-# Derail-Wagon: Markiert einen Wagen als entgleist; er verliert alle passiven Effekte bis zum Wiederanhängen.
+# Derail-Wagon: Ein Wagen verliert bis zum Wiederanhaengen alle Effekte.
 function Derail-Wagon($Train, [int]$Index) {
     if ($Index -lt 0 -or $Index -ge @($Train.Wagons).Count) { return $false }
     $wagon = $Train.Wagons[$Index]
     if ($wagon.Derailed) { return $false }
     $wagon.Derailed = $true
+    $wagon.HP = 0
     $wagon.RepairProgress = 0
-    Clamp-HP $Train
+    [void](Sync-TrainHealth $Train)
     return $true
 }
 
 
-# Restore-Wagons: Hängt nach dem Kampf alle entgleisten Wagen wieder an und gibt ihre HP-Beiträge zurück.
+# Restore-Wagons: Nach dem Kampf kehren alle entgleisten Wagen zurueck.
+# Fahrgastverluste bleiben erhalten. Der Service bietet weitere Reparaturen.
 function Restore-Wagons($Train) {
-    $restoredHP = 0
     foreach ($wagon in @($Train.Wagons)) {
         if ($wagon.Derailed) {
-            # Ein entgleister Wagen gibt beim Wiederanhaengen seinen HP-Anteil zurueck.
-            $wagonDefinition = Get-WagonDefinition ([string]$wagon.Kind)
-            $hpMultiplier = 0.0
-            if ($null -ne $wagonDefinition) {
-                $hpMultiplier = [double]$wagonDefinition.HitPointsPerPassenger
-            }
-            $restoredHP += [int][Math]::Ceiling($wagon.Passengers * $hpMultiplier)
+            $wagon.Derailed = $false
+            $wagon.HP = Get-WagonMaximumHP $wagon
         }
-        $wagon.Derailed = $false
         $wagon.RepairProgress = 0
     }
-    $Train.HP = [int]$Train.HP + $restoredHP
-    Clamp-HP $Train
+    [void](Sync-TrainHealth $Train)
 }
 
 
-# Attach-Wagon: Fügt einen gekauften Wagen hinzu und erhöht die HP um den neu gewonnenen MaxHP-Anteil.
+# Attach-Wagon: Nimmt einen Wagen in die aktive Zugformation auf.
 function Attach-Wagon($Train, $Wagon) {
-    $oldMaximum = (Get-Stats $Train).MaxHP
+    Initialize-WagonHealth $Wagon
     $Train.Wagons = @($Train.Wagons) + @($Wagon)
-    $newMaximum = (Get-Stats $Train).MaxHP
-    $Train.HP = [int]$Train.HP + ($newMaximum - $oldMaximum)
-    Clamp-HP $Train
+    [void](Sync-TrainHealth $Train)
+}
+
+
+# Store-Wagon: Nimmt einen aktiven Wagen in den eigenen Wagenbestand auf.
+# Mindestens ein passagiertragender Wagen muss angehaengt bleiben.
+function Store-Wagon($Train, [int]$Index) {
+    if ($Index -lt 0 -or $Index -ge @($Train.Wagons).Count) { return $false }
+    $chosen = $Train.Wagons[$Index]
+    $remainingWagons = @()
+    for ($i = 0; $i -lt @($Train.Wagons).Count; $i++) {
+        if ($i -ne $Index) { $remainingWagons += $Train.Wagons[$i] }
+    }
+    if (@($remainingWagons | Where-Object { $_.Kind -in @('First', 'Second') }).Count -lt 1) {
+        return $false
+    }
+    $Train.Wagons = @($remainingWagons)
+    $Train.OwnedWagons = @($Train.OwnedWagons) + @($chosen)
+    [void](Sync-TrainHealth $Train)
+    return $true
+}
+
+
+# Equip-OwnedWagon: Montiert einen zuvor gekauften oder abgenommenen Wagen.
+function Equip-OwnedWagon($Train, [int]$Index) {
+    if ($Index -lt 0 -or $Index -ge @($Train.OwnedWagons).Count) { return $false }
+    $wagon = $Train.OwnedWagons[$Index]
+    $remaining = @()
+    for ($i = 0; $i -lt @($Train.OwnedWagons).Count; $i++) {
+        if ($i -ne $Index) { $remaining += $Train.OwnedWagons[$i] }
+    }
+    $Train.OwnedWagons = @($remaining)
+    Attach-Wagon $Train $wagon
+    return $true
+}
+
+
+# Move-Wagon: Verschiebt einen Wagen in der aktiven Formation.
+function Move-Wagon($Train, [int]$FromIndex, [int]$ToIndex) {
+    $count = @($Train.Wagons).Count
+    if ($FromIndex -lt 0 -or $FromIndex -ge $count -or
+        $ToIndex -lt 0 -or $ToIndex -ge $count) { return $false }
+    if ($FromIndex -eq $ToIndex) { return $true }
+
+    $wagon = $Train.Wagons[$FromIndex]
+    $ordered = New-Object System.Collections.ArrayList
+    foreach ($current in @($Train.Wagons)) { [void]$ordered.Add($current) }
+    $ordered.RemoveAt($FromIndex)
+    $ordered.Insert($ToIndex, $wagon)
+    $Train.Wagons = @($ordered.ToArray())
+    return $true
 }
 
 

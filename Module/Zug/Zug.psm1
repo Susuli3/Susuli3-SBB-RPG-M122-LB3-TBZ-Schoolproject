@@ -11,6 +11,7 @@ $script:TrainEvolutions = Import-PowerShellDataFile -Path (Join-Path $PSScriptRo
 $script:PassengerGroups = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot 'Daten\Personengruppen.psd1') -ErrorAction Stop
 
 . (Join-Path $PSScriptRoot 'Definitionen.ps1')
+. (Join-Path $PSScriptRoot 'Gesundheit.ps1')
 . (Join-Path $PSScriptRoot 'Wagen.ps1')
 . (Join-Path $PSScriptRoot 'Werte.ps1')
 . (Join-Path $PSScriptRoot 'Passagiere.ps1')

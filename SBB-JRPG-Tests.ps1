@@ -30,6 +30,7 @@ $script:SaveFile = $SavePath
 Set-SaveFile $SavePath
 
 . (Join-Path $PSScriptRoot 'Tests\Regression.ps1')
+. (Join-Path $PSScriptRoot 'Tests\BuilderUndGesundheit.ps1')
 
 # ---------- Automatisierte Tests ----------
 # Die Tests pruefen Spielregeln und Persistenz mit der Offline-Strecke.
@@ -345,6 +346,7 @@ function Run-SelfTest {
 
     # Zusatzregressionen in eigener Datei; die bisherigen Tests bleiben erhalten.
     Run-RegressionTests
+    Run-BuilderAndHealthTests
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'

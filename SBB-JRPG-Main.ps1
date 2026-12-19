@@ -1,15 +1,19 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Game launcher (M122, PowerShell 5.1)
+SBB JRPG v1.7 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
 
-Starts the CLI game and loads the shared functions from SBB-JRPG-Core-Modules-Router.ps1.
-Automated tests and the demonstration have been moved to SBB-JRPG-Tests.ps1.
-Die Hauptdateien liegen nebeneinander. Der Unterordner Module/ ist zwingend.
-SBB-JRPG-Core-Modules-Router.ps1 ist der Loader; dort liegt kein zweiter spielbarer Modus.
+Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
+Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
+Builder, Shop, Service, Inventar und die Fahrten verfuegbar.
 
-Examples:
-    .\SBB-JRPG-Main.ps1 -Offline -NewGame
-    .\SBB-JRPG-Main.ps1 -NewGame -From 'Zürich HB' -To 'Bern'
+Der CLI-Kampf und das bestehende Streckensystem bleiben unveraendert erreichbar.
+Eine grafische WPF-Oberflaeche und eine frei begehbare Weltkarte sind noch
+nicht Teil dieser Version.
+
+Beispiele:
+  .\SBB-JRPG-Main.ps1
+  .\SBB-JRPG-Main.ps1 -Offline -NewGame
+  .\SBB-JRPG-Main.ps1 -Offline -SavePath '.\saves\Test.json'
 #>
 [CmdletBinding()]
 param(
@@ -25,205 +29,254 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$script:From = $From
-$script:To = $To
-# Dot-sourcing makes the game functions available without starting a second game.
+$script:OfflineMode = [bool]$Offline
+$script:SelectedSavePath = ''
 . (Join-Path $PSScriptRoot 'SBB-JRPG-Core-Modules-Router.ps1')
-# Modul-Zustand gehört zum Streckenmodul, nicht zur Main.ps1.
 Set-RouteEndpoints $From $To
 
-# Save-Slot-Auswahl: Hier wird nur ein Pfad ausgewählt.
-# Das Speicher-Modul verwaltet den gewählten Pfad nach Set-SaveFile.
-# Rückgabe ist immer ein JSON-Pfad; mit Q beendet man das Programm.
 function Select-SaveSlot {
-    $saveDir = Join-Path $PSScriptRoot 'saves'
-    if (-not (Test-Path $saveDir)) { New-Item -ItemType Directory -Path $saveDir -Force | Out-Null }
-    $files = @(Get-ChildItem -Path $saveDir -Filter '*.json' -File | Sort-Object Name)
+    $saveDirectory = Join-Path $PSScriptRoot 'saves'
+    if (-not (Test-Path -LiteralPath $saveDirectory)) {
+        New-Item -ItemType Directory -Path $saveDirectory -Force | Out-Null
+    }
+
     while ($true) {
+        # Bei jeder Wiederholung erneut einlesen: gerade geloeschte/angelegte
+        # Savefiles werden sofort sichtbar.
+        $files = @(Get-ChildItem -LiteralPath $saveDirectory -Filter '*.json' -File |
+            Sort-Object Name)
         Clear-ScreenSafe
-        Show-Section 'SAVEFILE WÄHLEN'
+        Show-Section 'SPIELSTAND WÄHLEN'
         if ($files.Count -eq 0) {
             Say '    Noch keine Savefiles vorhanden.'
         }
         else {
-            $slotNumber = 1
-            foreach ($slotFile in $files) {
-                Show-MenuOption ([string]$slotNumber) $slotFile.BaseName
-                $slotNumber++
+            for ($index = 0; $index -lt $files.Count; $index++) {
+                Show-MenuOption ([string]($index + 1)) $files[$index].BaseName
             }
         }
         Say ''
-        Show-MenuOption 'N' 'Neuen Save-Slot anlegen'
-        Show-MenuOption 'Q' 'Beenden'
+        Show-MenuOption 'N' 'Neuen Spielstand erstellen'
+        Show-MenuOption 'D' 'Spielstand löschen (mit Bestätigung)'
+        Show-MenuOption '0' 'Zurück zum Hauptmenü'
         Say ''
-        $pick = Read-Choice 'Auswahl'
-        if ($pick -eq 'Q') { return $null }
-        if ($pick -eq 'N') {
-            $name = Read-Host 'Name des neuen Save-Slots'
-            if (-not [string]::IsNullOrWhiteSpace($name)) {
-                $safe = ($name -replace '[^a-zA-Z0-9äöüÄÖÜ _\-]', '').Trim()
-                if ([string]::IsNullOrWhiteSpace($safe)) { $safe = 'save' }
-                return (Join-Path $saveDir ($safe + '.json'))
+        $choice = Read-Choice '  Spielstand'
+
+        if ($choice -eq '0' -or $choice -eq 'Q') { return $null }
+        if ($choice -eq 'N') {
+            $name = Read-Host 'Name des neuen Spielstandes'
+            $cleanName = ([string]$name -replace '[^a-zA-Z0-9äöüÄÖÜ _\-]', '').Trim()
+            if ([string]::IsNullOrWhiteSpace($cleanName)) {
+                Say 'Der Name darf nicht leer sein.'
+                Pause-Info
+                continue
+            }
+            $newPath = Join-Path $saveDirectory ($cleanName + '.json')
+            if (Test-Path -LiteralPath $newPath) {
+                Say 'Ein Spielstand mit diesem Namen existiert bereits.'
+                Pause-Info
+                continue
+            }
+            return $newPath
+        }
+        if ($choice -eq 'D') {
+            if ($files.Count -eq 0) { continue }
+            $number = Read-Choice 'Nummer des zu löschenden Spielstandes'
+            if ($number -notmatch '^\d+$') { continue }
+            $index = [int]$number - 1
+            if ($index -lt 0 -or $index -ge $files.Count) { continue }
+            $target = $files[$index]
+            Say ('Ausgewählt: ' + $target.Name)
+            $confirmation = Read-Choice 'Endgültig löschen? (JA / NEIN)'
+            if ($confirmation -ne 'JA') { continue }
+
+            Remove-Item -LiteralPath $target.FullName -Force
+            $backupDirectory = Join-Path $saveDirectory 'backups'
+            if (Test-Path -LiteralPath $backupDirectory) {
+                Get-ChildItem -LiteralPath $backupDirectory -File |
+                    Where-Object { $_.Name -match ('^' + [regex]::Escape($target.BaseName) + '\.backup[123]\.json$') } |
+                    Remove-Item -Force
             }
             continue
         }
-        if ($pick -match '^\d+$') {
-            $index = [int]$pick - 1
+        if ($choice -match '^\d+$') {
+            $index = [int]$choice - 1
             if ($index -ge 0 -and $index -lt $files.Count) {
                 return $files[$index].FullName
             }
         }
     }
 }
-if ([string]::IsNullOrWhiteSpace($SavePath)) {
-    $selected = Select-SaveSlot
-    if ($null -eq $selected) { return }
-    $SavePath = $selected
-}
-$script:SaveFile = $SavePath
-# Übergibt den gewählten Speicherpfad an das Speicher-Modul.
-Set-SaveFile $SavePath
 
-try {
-    Clear-ScreenSafe
-    Show-Section 'SBB JRPG - M122 (CLI-Prototyp)'
-    $game = $null
-    # Ohne -NewGame laden wir den gewählten Spielstand, falls vorhanden.
-    if (-not $NewGame) { $game = Load-Game }
-    if ($null -eq $game) {
-        $route = Get-Route ([bool]$Offline)
-        if ($EnemyFormation) {
-            $types = @(
-                $EnemyFormation.Split(',') |
-                    ForEach-Object { $_.Trim() } |
-                    Where-Object { $_ -in @('First','Second','Restaurant') } |
-                    Select-Object -First 5
-            )
-            if ($types.Count -gt 0) {
-                $route.Formation = $types
-                $route.FormationSource = 'BENUTZER-TESTFORMATION (simuliert)'
-            }
+function New-ConfiguredGame {
+    $route = Get-Route ([bool]$script:OfflineMode)
+
+    # Vorhandene Test- und Formationsoptionen des Launchers bleiben erhalten.
+    if ($EnemyFormation) {
+        $types = @($EnemyFormation.Split(',') |
+            ForEach-Object { $_.Trim() } |
+            Where-Object { $_ -in @('First', 'Second', 'Restaurant') } |
+            Select-Object -First 5)
+        if ($types.Count -gt 0) {
+            $route.Formation = $types
+            $route.FormationSource = 'BENUTZER-TESTFORMATION (simuliert)'
         }
-        elseif (-not $Offline -and $FormationKey -and $FormationTrainNumber) {
-            $route.Formation = @(Get-FormationTypes $FormationKey $FormationTrainNumber $FormationEVU)
-            if (@($route.Formation).Count -gt 0) {
-                $route.FormationSource = 'API (erkennbare Fahrzeugklassen, teilweise)'
-            }
-        }
-        $game = New-Game $route
-        # Auch eine neu angelegte Route soll ihre echte Datenquelle im Log zeigen.
-        $routeMessage = 'Route geladen. Quelle: ' + (Get-RouteSourceLabel $game.Route) + '.'
-        Add-GameLog $game $routeMessage
-        Save-Game $game
     }
-    Say ('Spielstand: ' + $script:SaveFile)
-    # Hauptmenü-Schleife. Ein gespeicherter Kampf wird direkt fortgesetzt.
+    elseif (-not $script:OfflineMode -and $FormationKey -and $FormationTrainNumber) {
+        $route.Formation = @(Get-FormationTypes $FormationKey $FormationTrainNumber $FormationEVU)
+        if (@($route.Formation).Count -gt 0) {
+            $route.FormationSource = 'API (erkennbare Fahrzeugklassen, teilweise)'
+        }
+    }
+
+    $newGame = New-Game $route
+    Add-GameLog $newGame ('Route geladen. Quelle: ' + (Get-RouteSourceLabel $route) + '.')
+    Save-Game $newGame
+    return $newGame
+}
+
+function Open-SaveSlot([string]$Path, [bool]$ForceNew = $false) {
+    $script:SelectedSavePath = $Path
+    Set-SaveFile $Path
+    $loaded = $null
+    if (-not $ForceNew) { $loaded = Load-Game }
+    if ($null -eq $loaded) { return (New-ConfiguredGame) }
+    return $loaded
+}
+
+function Show-Settings {
     while ($true) {
-        # Nach Niederlage (auch nach Neustart) direkt ins Depot zur Reparatur.
-        # Das Flag wird vor dem Depot-Aufruf zurückgesetzt und gesichert,
-        # damit kein endloses automatisches Öffnen entsteht.
-        if ($game.ReturnToDepot) {
-            $game.ReturnToDepot = $false
-            Save-Game $game
-            Depot-Loop $game
-            continue
-        }
-        if ($null -ne $game.Battle) {
-            Battle-Loop $game
-            continue
-        }
         Clear-ScreenSafe
-        Show-Section 'HAUPTMENÜ'
-        Say ('    Savefile: ' + [System.IO.Path]::GetFileName($script:SaveFile))
-        Show-InlineFields -Fields @(
-            ('Level {0}' -f $game.Level)
-            ('Siege {0}' -f $game.Wins)
-            ('Niederlagen {0}' -f $game.Losses)
-            ('Guthaben CHF {0}' -f $game.Player.Money)
-        )
-        if ($game.Ending) { Say ('    Letztes Ende: ' + $game.Ending) }
-        Show-RecentLog $game
+        Show-Section 'EINSTELLUNGEN'
+        $routeMode = if ($script:OfflineMode) { 'Offline erzwingen' } else { 'API zuerst / Offline-Fallback' }
+        Say ('    Streckenquelle: ' + $routeMode)
+        Say '    Darstellung: native Konsole (WPF noch nicht eingebaut)'
         Say ''
-        Show-MenuOption '1' 'Nächster Kampf / Fahrt'
-        Show-MenuOption '2' 'Depot / Shop'
-        Show-MenuOption '3' 'Zugstatus und Strecke'
-        Show-MenuOption '4' 'Savefile wechseln'
-        if ($Offline) {
-            Show-MenuOption '5' 'Neue Route (Offline-Modus)'
+        Show-MenuOption '1' 'Streckenquelle umschalten (gilt für neu geladene Routen)'
+        Show-MenuOption '0' 'Zurück zum Hauptmenü'
+        $choice = Read-Choice '  Einstellungen'
+        switch ($choice) {
+            '1' { $script:OfflineMode = -not $script:OfflineMode }
+            '0' { return }
+            default { Say 'Ungültige Eingabe.'; Pause-Info }
         }
-        else {
-            Show-MenuOption '5' 'Neue Route (API zuerst, Offline-Fallback)'
-        }
+    }
+}
+
+function Journey-Loop($Game) {
+    while ($true) {
+        Clear-ScreenSafe
+        Show-Section 'FAHRTEN UND KÄMPFE'
+        Show-DepotTrainSummary $Game.Player
+        Show-Stage $Game
         Say ''
-        Show-MenuOption '0' 'Spiel beenden'
+        Show-MenuOption '1' 'Aktuelle Strecke: nächsten Kampf beginnen / fortsetzen'
+        Show-MenuOption '2' 'Zufallsfahrt: Strecke neu laden (API zuerst / Offline-Fallback)'
+        Show-MenuOption '3' 'Offline-Teststrecke laden'
+        Show-MenuOption '0' 'Zurück zum Depot'
         Say ''
-        $choice = Read-Choice 'Auswahl'
+        $choice = Read-Choice '  Fahrt'
         switch ($choice) {
             '1' {
-                # Besiegte Züge müssen erst den kostenlosen Depot-Service nutzen.
-                if ([int]$game.Player.HP -le 0) {
-                    Clear-ScreenSafe
-                    Say 'Zug fahrunfähig. Im Depot [8] Service nutzen.'
+                if ($Game.Player.HP -le 0 -or
+                    @($Game.Player.Wagons | Where-Object { -not $_.Derailed -and
+                        $_.Kind -in @('First', 'Second') }).Count -eq 0) {
+                    Say 'Der Zug ist fahrunfähig. Zuerst den Depot-Service nutzen.'
                     Pause-Info
-                    Depot-Loop $game
+                    return
                 }
-                else {
-                    if (-not $game.InRun) {
-                        $game.StageIndex = 0
-                        $game.InRun = $true
-                        $game.Ending = ''
-                    }
-                    Begin-Battle $game
-                    Battle-Loop $game
+                if (-not $Game.InRun) {
+                    $Game.StageIndex = 0
+                    $Game.InRun = $true
+                    $Game.Ending = ''
                 }
-            }
-            '2' { Depot-Loop $game }
-            '3' {
-                Clear-ScreenSafe
-                Show-Section 'ZUGSTATUS UND STRECKE'
-                Show-Train $game.Player
-                Show-Stage $game
-                Pause-Info
-            }
-            '4' {
-                # Aktuellen Spielstand zuerst sichern, dann erst den Slot wechseln.
-                Save-Game $game
-                $selected = Select-SaveSlot
-                if ($selected) {
-                    $script:SaveFile = $selected
-                    Set-SaveFile $selected
-                    $loaded = Load-Game
-                    if ($loaded) {
-                        $game = $loaded
-                        Say 'Savefile geladen.'
-                    }
-                    else {
-                        $route = Get-Route ([bool]$Offline)
-                        $game = New-Game $route
-                        Save-Game $game
-                        Say 'Neues Savefile erstellt.'
-                    }
-                }
-            }
-            '5' {
-                $game.Route = Get-Route ([bool]$Offline)
-                $game.StageIndex = 0
-                $game.InRun = $false
-                $game.Ending = ''
-                # Die Meldung erscheint sowohl direkt als auch nach dem nächsten
-                # Bildschirmwechsel unter LETZTE MELDUNGEN.
-                $routeMessage = 'Route neu geladen. Quelle: ' +
-                    (Get-RouteSourceLabel $game.Route) + '.'
-                Add-GameLog $game $routeMessage
-                Save-Game $game
-                Say $routeMessage
-            }
-            '0' {
-                Save-Game $game
-                Say 'Spiel beendet.'
+                Begin-Battle $Game
+                Battle-Loop $Game
                 return
             }
-            default { Say 'Ungültige Auswahl.' }
+            '2' {
+                $Game.Route = Get-Route ([bool]$script:OfflineMode)
+                $Game.StageIndex = 0
+                $Game.InRun = $false
+                $Game.Ending = ''
+                $message = 'Route neu geladen. Quelle: ' + (Get-RouteSourceLabel $Game.Route) + '.'
+                Add-GameLog $Game $message
+                Save-Game $Game
+                Say $message
+                Pause-Info
+            }
+            '3' {
+                $Game.Route = Offline-Route
+                $Game.StageIndex = 0
+                $Game.InRun = $false
+                $Game.Ending = ''
+                Add-GameLog $Game 'Offline-Teststrecke geladen.'
+                Save-Game $Game
+                Say 'Offline-Teststrecke geladen.'
+                Pause-Info
+            }
+            '0' { return }
+            default { Say 'Ungültige Eingabe.'; Pause-Info }
+        }
+    }
+}
+
+function Play-Game($Game) {
+    while ($true) {
+        # Ein gespeichert begonnener Kampf wird unmittelbar fortgesetzt.
+        if ($null -ne $Game.Battle) {
+            Battle-Loop $Game
+            continue
+        }
+        if ($Game.ReturnToDepot) {
+            $Game.ReturnToDepot = $false
+            Save-Game $Game
+        }
+
+        $destination = Depot-Loop $Game
+        switch ($destination) {
+            'F' { Journey-Loop $Game }
+            'S' {
+                $selectedPath = Select-SaveSlot
+                if ($selectedPath) {
+                    $Game = Open-SaveSlot $selectedPath $false
+                }
+            }
+            'Q' { return }
+        }
+    }
+}
+
+try {
+    # Ein expliziter SavePath bleibt als praktischer Direktstart fuer Tests erhalten.
+    # Ohne SavePath beginnt der Spieler im richtigen Titelbildschirm.
+    if (-not [string]::IsNullOrWhiteSpace($SavePath)) {
+        $game = Open-SaveSlot $SavePath ([bool]$NewGame)
+        Play-Game $game
+        return
+    }
+
+    while ($true) {
+        Clear-ScreenSafe
+        Show-Section 'SBB JRPG - HAUPTMENÜ'
+        Say ''
+        Show-MenuOption '1' 'Spiel starten'
+        Show-MenuOption '2' 'Einstellungen'
+        Show-MenuOption '0' 'Spiel beenden'
+        Say ''
+        $choice = Read-Choice '  Hauptmenü'
+        switch ($choice) {
+            '1' {
+                $selectedPath = Select-SaveSlot
+                if ($selectedPath) {
+                    $game = Open-SaveSlot $selectedPath ([bool]$NewGame)
+                    Play-Game $game
+                    $NewGame = $false
+                }
+            }
+            '2' { Show-Settings }
+            '0' { return }
+            default { Say 'Ungültige Eingabe.'; Pause-Info }
         }
     }
 }
