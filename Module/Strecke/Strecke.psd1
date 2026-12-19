@@ -1,0 +1,33 @@
+﻿@{
+    # Eindeutiger Modulname und konstante Identitaet fuer neue Releases.
+    RootModule        = 'Strecke.psm1'
+    ModuleVersion     = '1.0.0'
+    GUID              = '216db411-b469-516a-b996-77919e8e51e7'
+    Author            = 'SBB-JRPG Team'
+    Description       = 'Schweizer Fahrplan-API, Offline-Fallback und Gegnerformationen.'
+    PowerShellVersion = '5.1'
+
+    # Oeffentliche Funktionen sind explizit aufgelistet.
+    # Bei neuen Exporten auch die Liste in der .psm1 aktualisieren.
+    FunctionsToExport = @(
+        'New-Stage'
+        'Offline-Route'
+        'Set-RouteEndpoints'
+        'Get-Route'
+        'Get-FormationTypes'
+        'New-Enemy'
+    )
+    CmdletsToExport   = @()
+    VariablesToExport = @()
+    AliasesToExport   = @()
+
+    # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
+    FileList = @(
+        'Strecke.psd1'
+        'Strecke.psm1'
+        'FahrplanAPI.ps1'
+        'OfflineStrecken.ps1'
+        'Streckenmodelle.ps1'
+        'Zugformationen.ps1'
+    )
+}

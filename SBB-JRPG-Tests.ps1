@@ -9,7 +9,7 @@ Run:
 
 All tests call the REAL functions from SBB-JRPG-Core-Modules-Router.ps1.
 Default test/demo saves are separate from the normal game save.
-Core/ muss ebenfalls im Projektordner liegen.
+Module/ muss ebenfalls im Projektordner liegen.
 #>
 [CmdletBinding()]
 param(
@@ -26,6 +26,8 @@ if ([string]::IsNullOrWhiteSpace($SavePath)) {
 $script:SaveFile = $SavePath
 
 . (Join-Path $PSScriptRoot 'SBB-JRPG-Core-Modules-Router.ps1')
+# Der Save-Pfad liegt im Speicher-Modul, nicht im Tests-Script.
+Set-SaveFile $SavePath
 
 # ---------- Assertions and automated checks ----------
 function Assert-True([bool]$Condition, [string]$Message) {
@@ -97,6 +99,42 @@ function Run-SelfTest {
     Add-EnemyLog $altGeladen '[Gegner] Testaktion.'
     Assert-True ((@($altGeladen.EnemyEventLog).Count -eq 1) -and
         (@($altGeladen.EventLog).Count -eq 0)) 'Getrennte Gegner-Meldungen funktionieren'
+
+    # TEST 12: Der neue Depot-Service stellt einen Zug mit 0 HP wieder her.
+    $probe = New-Game (Offline-Route)
+    $probe.Player.HP = 0
+    foreach ($w in @($probe.Player.Wagons)) { $w.Passengers = 0 }
+    [void](Repair-TrainAtDepot $probe)
+    Assert-True (($probe.Player.HP -eq (Get-Stats $probe.Player).MaxHP) -and
+        ($probe.Player.HP -gt 1) -and ((Get-Stats $probe.Player).Passengers -gt 0)) 'Depot-Service: HP und Passagiere wiederhergestellt'
+
+    # TEST 13: Alle sieben echten Module sind importiert.
+    $moduleNames = @('Zug','Anzeige','Speicher','Strecke','Regeln','Ablauf','Depot')
+    foreach ($n in $moduleNames) {
+        Assert-True ($null -ne (Get-Module -Name $n)) ('PowerShell-Modul geladen: ' + $n)
+    }
+
+    # TEST 14: Jedes Modul besitzt ein gueltiges Manifest mit eigener Version.
+    $manifestPfade = @(
+        'Zug\Zug.psd1',
+        'Anzeige\Anzeige.psd1',
+        'Speicher\Speicher.psd1',
+        'Strecke\Strecke.psd1',
+        'Kampf\Regeln\Regeln.psd1',
+        'Kampf\Ablauf\Ablauf.psd1',
+        'Depot\Depot.psd1'
+    )
+    foreach ($relativerPfad in $manifestPfade) {
+        $manifestPfad = Join-Path (Join-Path $PSScriptRoot 'Module') $relativerPfad
+        $manifestInfo = Test-ModuleManifest -Path $manifestPfad -ErrorAction Stop
+        $name = [System.IO.Path]::GetFileNameWithoutExtension($manifestPfad)
+        $geladen = Get-Module -Name $name
+        Assert-True (($null -ne $manifestInfo) -and
+            ($null -ne $geladen) -and
+            ($geladen.Version.ToString() -eq '1.0.0') -and
+            ($null -ne (Get-Command -Module $name -ErrorAction SilentlyContinue)))
+            ('Manifest und Exporte geladen: ' + $name)
+    }
 
     Say ''; Say '    ALLE SELBSTTESTS BESTANDEN'
     if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }

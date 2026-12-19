@@ -1,17 +1,8 @@
 ﻿#requires -Version 5.1
 <#
-DEPOT / SHOP (CLI)
-Zeigt Wagen, Upgrades, Evolutionen und Items und verarbeitet Einkäufe.
-Die Preise sind derzeit feste Demo-Werte. Sie hängen nicht vom Zufall ab.
-Die tatsächlichen Zug-Evolutionen sind S -> IR (CHF 90) -> IC (CHF 140).
+DepotMenue.ps1 - Shop, Upgrades, manuelle Recovery und Depot-Bildschirm.
+Diese Datei wird nur von Depot.psm1 geladen. Nicht direkt starten.
 #>
-
-# Buy-Item: Kontrolliert das Guthaben und zieht einen Preis nur bei ausreichendem Geld ab.
-function Buy-Item($Game, [int]$Cost) {
-    if ($Game.Player.Money -lt $Cost) { Say ('Zu teuer. Benötigt: CHF ' + $Cost); return $false }
-    $Game.Player.Money -= $Cost
-    return $true
-}
 
 # Depot-Loop: Beinhaltet den Depot-Shop; jede Menüaktion wird über Funktionen verarbeitet und gespeichert.
 function Depot-Loop($Game) {
@@ -86,11 +77,8 @@ function Depot-Loop($Game) {
                 else { Say 'Höchste Klasse erreicht.'; Pause-Info }
             }
             '8' {
-                Restore-Wagons $Game.Player
-                foreach ($w in @($Game.Player.Wagons)) { $w.Passengers = [int][Math]::Floor($w.Capacity * 0.85); $w.InvalidTickets = [int][Math]::Floor($w.Passengers * 0.10) }
-                $Game.Player.HP = (Get-Stats $Game.Player).MaxHP
-                $Game.Player.Energy = $Game.Player.MaxEnergy
-                $msg = 'Zug instandgesetzt und Passagiere neu aufgenommen.'
+                # Der Service selbst steht im Shop-Untermodul: keine Doppelimplementierung.
+                $msg = Repair-TrainAtDepot $Game
                 Say $msg
                 Add-GameLog $Game $msg
             }
@@ -116,3 +104,4 @@ function Depot-Loop($Game) {
         Save-Game $Game
     }
 }
+

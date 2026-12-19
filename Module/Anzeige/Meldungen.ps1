@@ -1,0 +1,49 @@
+﻿#requires -Version 5.1
+<#
+Meldungen.ps1 - Konsolenanzeige und Logs. Keine Kampfregeln und kein Speichern.
+Diese Datei wird nur von Anzeige.psm1 geladen. Nicht direkt starten.
+#>
+
+# Add-GameLog: Speichert eine neue Spielmeldung vorne im Verlauf; höchstens zehn bleiben.
+function Add-GameLog($Game, [string]$Message) {
+    if ($null -eq $Game) { return }
+    if ($null -eq $Game.EventLog) { $Game | Add-Member -NotePropertyName EventLog -NotePropertyValue @() -Force }
+    $Game.EventLog = @($Message) + @($Game.EventLog | Select-Object -First 9)
+}
+
+
+# Add-EnemyLog: Protokolliert nur Gegneraktionen; trennt sie von Spielermeldungen.
+function Add-EnemyLog($Game, [string]$Message) {
+    if ($null -eq $Game) { return }
+    if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
+        $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
+    }
+    $Game.EnemyEventLog = @($Message) + @($Game.EnemyEventLog | Select-Object -First 9)
+}
+
+
+# Show-BattleLogs: Zwei kurze Listen statt einer langen Ausgabe im Kampf.
+# Es wird nichts gelöscht; die Meldungen bleiben bis zum neuen Kampf gespeichert.
+function Show-BattleLogs($Game) {
+    if ($null -eq $Game) { return }
+    if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
+        $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
+    }
+    if (@($Game.EventLog).Count -gt 0) {
+        Show-Subsection 'LETZTE MELDUNGEN - DEIN ZUG'
+        foreach ($entry in @($Game.EventLog | Select-Object -First 2)) { Say ('    - ' + $entry) }
+    }
+    if (@($Game.EnemyEventLog).Count -gt 0) {
+        Show-Subsection 'LETZTE MELDUNGEN - GEGNER'
+        foreach ($entry in @($Game.EnemyEventLog | Select-Object -First 2)) { Say ('    - ' + $entry) }
+    }
+}
+
+
+# Show-RecentLog: Zeigt die vier aktuellsten Spielereignisse (z.B. Kauf oder Angriff).
+function Show-RecentLog($Game) {
+    if ($null -eq $Game -or $null -eq $Game.EventLog -or @($Game.EventLog).Count -eq 0) { return }
+    Show-Subsection 'LETZTE MELDUNGEN'
+    foreach ($entry in @($Game.EventLog | Select-Object -First 4)) { Say ('    - ' + $entry) }
+}
+

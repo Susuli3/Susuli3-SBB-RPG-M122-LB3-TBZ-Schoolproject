@@ -1,32 +1,27 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Core-Loader (nur Laden, keine eigenen Spielregeln)
+MODUL-ROUTER: NICHT SELBST EIN MODUL
 
-Warum diese Datei?
-- Main.ps1 und Tests.ps1 importieren weiterhin genau EINE gemeinsame Datei.
-- Die eigentlichen Funktionen liegen geordnet in Core/*.ps1.
-- Der Loader startet weder ein Spiel noch einen Test.
-- Dadurch können CLI, Tests und eine spätere GUI dieselben Regeln nutzen.
+Main und Tests laden diesen kleinen Router per Dot-Sourcing. Der Router
+importiert richtige .psd1-Manifeste (RootModule: .psm1) in den jeweiligen Skriptbereich.
+Jedes Modul importiert seine Abhängigkeiten auch selbst: Sie können
+es für spätere GUIs unabhängig wiederverwenden.
 #>
 
-# Die Reihenfolge folgt dem logischen Aufbau des Projekts.
-# Alle Dateien werden per Dot-Sourcing in denselben Funktionsbereich geladen.
-$moduleOrdner = Join-Path $PSScriptRoot 'Core'
-$moduleDateien = @(
-    '01-KonsolenUI.ps1'
-    '02-ZugUndPassagiere.ps1'
-    '03-StreckenUndAPI.ps1'
-    '03a-OfflineStrecken.ps1'
-    '04-Spielstand.ps1'
-    '05-Kampfregeln.ps1'
-    '06-Kampfablauf.ps1'
-    '07-Depot.ps1'
+$moduleRoot = Join-Path $PSScriptRoot 'Module'
+$moduleFiles = @(
+    'Zug\Zug.psd1'
+    'Anzeige\Anzeige.psd1'
+    'Speicher\Speicher.psd1'
+    'Strecke\Strecke.psd1'
+    'Kampf\Regeln\Regeln.psd1'
+    'Kampf\Ablauf\Ablauf.psd1'
+    'Depot\Depot.psd1'
 )
-
-foreach ($datei in $moduleDateien) {
-    $pfad = Join-Path $moduleOrdner $datei
-    if (-not (Test-Path -LiteralPath $pfad -PathType Leaf)) {
-        throw ('Fehlendes Core-Modul: ' + $pfad)
+foreach ($relativePath in $moduleFiles) {
+    $modulePath = Join-Path $moduleRoot $relativePath
+    if (-not (Test-Path -LiteralPath $modulePath -PathType Leaf)) {
+        throw ('Fehlendes PowerShell-Modulmanifest: ' + $modulePath)
     }
-    . $pfad
+    Import-Module $modulePath -ErrorAction Stop -DisableNameChecking
 }

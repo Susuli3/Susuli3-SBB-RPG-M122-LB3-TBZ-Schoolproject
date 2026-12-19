@@ -1,152 +1,167 @@
-﻿# SBB JRPG – Code-Guide für M122
+﻿# SBB JRPG – Code-Guide: echte PowerShell-Module mit Manifesten
 
-## 1. Wie startet die Anwendung?
+## 1. Der Grundgedanke
 
-1. `SBB-JRPG-Main.ps1` erhält Startparameter wie `-Offline`, `-From`, `-To` und `-SavePath`.
-2. Der Hauptcode ruft `. SBB-JRPG-Core-Modules-Router.ps1` auf. Der Punkt und das Leerzeichen bedeuten **Dot-Sourcing**: Funktionen werden in den aktuellen PowerShell-Bereich geladen.
-3. Der Core-Loader liest acht Dateien aus dem Unterordner `Core/`. Er beginnt selbst keinen Kampf.
-4. Main zeigt bei Bedarf die Save-Auswahl und lädt einen existierenden Spielstand. Sonst erzeugt `New-Game` einen neuen.
-5. Eine Schleife zeigt das Hauptmenü. Das Depot wird mit `Depot-Loop` geöffnet, ein Kampf mit `Begin-Battle` und `Battle-Loop` gestartet.
-6. `SBB-JRPG-Tests.ps1` importiert denselben Loader, startet aber nur Prüfungen. So wird die produktive Kampfmechanik geprüft statt einer zweiten Kopie.
+Du kannst dir jede `.psm1` als kleines Werkzeug vorstellen. Ein Werkzeug liefert
+Funktionen für **ein** Thema: z. B. `Get-Stats` für den Zug oder `Save-Game` für Saves.
+Ein `.ps1` unterhalb eines Moduls ist lediglich ein **internes Kapitel**, das vom Modul
+geladen wird. Das ist einfacher zu lesen als eine einzige 300-Zeilen-Datei.
 
-## 2. Was ist ein PowerShell-Objekt?
+- **`.ps1`:** Skriptdatei (zum Ausführen oder per Dot-Sourcing einbinden).
+- **`.psm1`:** PowerShell-Modul mit eigenem Variablenbereich und definierten Exporten.
+- **`.psd1`:** Modulmanifest; Version, Metadaten, Dateiliste und erlaubte Exporte.
+- **Dot-Sourcing `.`:** Bindet die Funktionen aus einer Unterdatei in das Modul ein.
+- **`Import-Module`:** Macht die exportierten Funktionen eines anderen Moduls verfügbar.
+- **`Export-ModuleMember`:** Legt fest, welche Funktionen als öffentliche Schnittstelle gelten.
 
-Der Prototyp speichert den Zustand in `PSCustomObject`-Objekten. Punktnotation liest Eigenschaften: `$Game.Player.HP` bedeutet *HP des Spielerzugs*.
+Beispiel aus `Module/Zug/Zug.psm1`:
 
-| Objekt | Wichtige Felder | Zweck |
-|---|---|---|
-| `$Game` | `Player`, `Route`, `Battle`, `Level`, `Wins`, `Losses`, `StageIndex`, `StationUnlocked` | Ganzer Spielstand |
-| `$Game.Player` | `Wagons`, `HP`, `Energy`, `Food`, `Money`, `InspectorUpgrade` | Spielerzug |
-| `$Wagon` | `Kind`, `Decks`, `Capacity`, `Passengers`, `InvalidTickets`, `Derailed`, `RepairProgress` | Ein einzelner Wagen |
-| `$Game.Route` | `Stages`, `Category`, `Formation`, `Source` | Strecke und API-/Offline-Daten |
-| `$Game.Battle` | `Enemy`, `Turn`, `TurnStarted` | Laufender Kampf; ausserhalb `null` |
-
-**Wichtig:** `Get-Stats` berechnet Werte aus den Wagen neu. Die angezeigten Werte werden nicht alle dauerhaft in das Savefile geschrieben.
-
-## 3. Aufbau der Module
-
-### `01-KonsolenUI.ps1`
-
-- `Say`: Text ausgeben. `Show-Section` / `Show-Subsection`: Überschriften.
-- `Show-BattleSummary`: HP, Angriff, **Passagiere**, Energie und Essen werden im Kampf automatisch angezeigt.
-- `Show-Train`: detaillierte Zugliste; `Show-DepotTrainSummary`: kompakte Shop-Anzeige.
-- `Read-Choice`: benutzt `Read-Host`, bereinigt die Eingabe für `switch`.
-- `Clear-ScreenSafe`: leert nur den interaktiven Spielbildschirm. **Tests rufen das nicht auf.**
-
-### `02-ZugUndPassagiere.ps1`
-
-- `New-Wagon` und `New-Train` erstellen die Ausgangsobjekte.
-- `Get-Stats` addiert pro **nicht entgleistem** Wagen die Beiträge der Passagiere.
-- In der 2. Klasse bringt eine Person 2 MaxHP und 0.35 Angriff, in der 1. Klasse 1.3 MaxHP und 1.05 Angriff.
-- Die Summe wird für MaxHP aufgerundet und für Angriff abgerundet; beide haben mindestens den vorgesehenen Grenzwert.
-- `Deal-Damage` (in Kampfregeln) senkt nur die gespeicherten aktuellen HP. **Der Angriff bleibt gleich.**
-- `Eject-Passengers` verändert die Personenzahl in Wagen; dadurch ändern sich MaxHP und Angriff.
-- `Derail-Wagon` setzt `Derailed = $true`; diese Wagen werden in `Get-Stats` ignoriert.
-- `Add-Passengers` lädt Reisende auf; bei der Option Überfüllung sind maximal 125% pro Wagen erlaubt.
-
-**Beispiel:** Ein 2.-Klasse-Wagen hat 10 Passagiere: 20 MaxHP und 3.5 Angriff vor der Abrundung der Zugsumme. Nach 5 reinem HP-Schaden bleibt der Angriff gleich. Nach Auswurf von 2 Personen sinkt dieser Wagenbeitrag auf 16 MaxHP und 2.8 Angriff.
-
-### `03-StreckenUndAPI.ps1`
-
-- `Get-Route` ruft die Swiss Transport API per `Invoke-RestMethod` auf und erstellt daraus drei vereinfachte Stages.
-- `Offline-Route` liegt in `03a-OfflineStrecken.ps1` und ist die immer verfügbare Teststrecke. `Get-Route` benutzt sie bei `-Offline` oder API-Fehler.
-- `Get-FormationTypes` ist experimentell und benötigt bei Echtbetrieb ein API-Token und eine konkrete Zugnummer.
-- `New-Enemy` wählt nach Möglichkeit erkannte Wagentypen, sonst feste Muster je Zugklasse. Belegung beeinflusst teilweise die generierte Passagierzahl.
-
-### `04-Spielstand.ps1`
-
-- `New-Game` startet mit einem S-Bahn-Zug, Geld und einer Strecke.
-- `Save-Game` serialisiert das Game-Objekt mit `ConvertTo-Json` in eine `.json`-Datei.
-- `Load-Game` lädt es mittels `ConvertFrom-Json`.
-- `Write-SaveBackup` verschiebt die **vorherigen** drei Speicherstände (`backup1` ist der jüngste).
-- Nach einer Niederlage bleiben die HP auf 0; der Spielstand wird gespeichert. Die Wiederherstellung erfolgt später über den Depot-Service `[8]`.
-
-### `05-Kampfregeln.ps1`
-
-- `Action-Attack`: Basis-Angriff abhängig von Wagen, dazu Baustellen-, Verspätungs- und Zufallseinfluss.
-- `Inspector-Check`: zufällige Billetkontrolle mit kleineren Bussen/Status-Effekten oder Passagierauswurf.
-- `Action-Derail`: kostet 2 Energie; der Zielwagen entgleist derzeit mit 60% Chance.
-- `Use-Station`: führt Bahnhof-Joker aus. Der Joker darf nicht in zwei aufeinanderfolgenden **eigenen** Runden verwendet werden.
-- `Enemy-Turn`: einfacher KI-Zufallsentscheid.
-- `End-Battle`: verarbeitet Sieg/Niederlage. **Nach Niederlage bleiben HP bei 0 und die Depot-Rückkehr wird vorgemerkt.**
-
-### `06-Kampfablauf.ps1`
-
-- `Battle-Loop` zeigt die Aktionen und liest die Wahl.
-- Nur erfolgreiche Aktionen setzen `$used = $true`; Fehler verbrauchen keinen Zug.
-- Danach folgt bei laufendem Kampf der Gegnerzug und die nächste Runde.
-- Wichtig: `TurnStarted` verhindert das doppelte Ausführen von Rundeneffekten nach einem Speichern/Laden.
-
-### `07-Depot.ps1`
-
-- `Buy-Item` prüft, ob das Geld reicht, und zieht dann den Kaufpreis ab.
-- `Depot-Loop` bietet Wagenkäufe, Doppelstock-Umbau, Compliance, Bahnhof-Joker, Zug-Evolution, Service und Passagiergruppen.
-- Der Zug-Evolutionspreis ist **nicht zufällig**: S → IR kostet 90, IR → IC kostet 140 CHF.
-- Das Depot speichert den geänderten Zustand automatisch.
-
-## 4. Was passiert bei einer Niederlage?
-
-```text
-HP des Spielerzugs fällt auf 0
-         ↓
-Battle-Loop ruft End-Battle auf
-         ↓
-Geld −10 CHF, Niederlage +1, Route endet
-         ↓
-Restore-Wagons: alle entgleisten Wagen wieder aktivieren
-         ↓
-Spieler-HP bleibt 0 bis Depot-Service [8]
-         ↓
-Battle = null, Save-Game schreibt JSON (+ Backup)
-         ↓
-Depot erscheint; erst Service [8] stellt Passagiere / HP wieder her
+```powershell
+. (Join-Path $PSScriptRoot 'Werte.ps1')
+Export-ModuleMember -Function 'Get-Stats'
 ```
 
-Es werden **keine Passagiere neu erfunden**: Die HP werden relativ zur vorhandenen Passagierzahl restauriert. Will man Fahrgäste nachfüllen, gibt es weiterhin die Depot-Service-Funktion.
+Im Projekt exportiert das Zugmodul ausserdem seine weiteren Funktionen.
 
-## 5. Wie funktionieren die Tests?
+## 2. Wer ist wofür zuständig?
 
-`SBB-JRPG-Tests.ps1 -SelfTest` erstellt Objekte ohne Benutzerinteraktion, ruft Funktionen auf und prüft Bedingungen mit `Assert-True`.
+| Modul | Zuständigkeit | Wichtige Funktionen |
+|---|---|---|
+| `Zug/Zug.psm1` | Passagiere, Wagen, Stats, Entgleisung | `New-Wagon`, `Get-Stats`, `Eject-Passengers`, `Restore-Wagons` |
+| `Anzeige/Anzeige.psm1` | Texte, Konsolenansichten, Meldungen | `Show-Train`, `Show-BattleLogs`, `Read-Choice` |
+| `Speicher/Speicher.psm1` | Neues Spiel, JSON, Backup, Kompatibilität | `New-Game`, `Set-SaveFile`, `Save-Game`, `Load-Game` |
+| `Strecke/Strecke.psm1` | Fahrplan, Offline-Strecke, Formationen | `Get-Route`, `Offline-Route`, `New-Enemy` |
+| `Kampf/Regeln/Regeln.psm1` | Kampfrechnungen, Fähigkeiten, Ergebnis | `Deal-Damage`, `Inspector-Check`, `End-Battle` |
+| `Kampf/Ablauf/Ablauf.psm1` | Rundenreihenfolge, Gegnerzug, CLI-Kampf | `Battle-Loop`, `Enemy-Turn`, `Turn-Start` |
+| `Depot/Depot.psm1` | Shop, Evolutionsmenü, Reparatur | `Buy-Item`, `Repair-TrainAtDepot`, `Depot-Loop` |
 
-- Beispiel: HP-Schaden verändert Angriff nicht.
-- Beispiel: Auswurf vermindert Fahrgäste und Angriff.
-- Beispiel: Wiederanhängen erfordert zwei nicht-konsekutive Joker-Aktionen.
-- **Neuer Test:** Nach `End-Battle` im Verlustfall bleiben HP bei 0, die Depot-Rückkehr ist markiert und der Zustand wird korrekt gespeichert.
+## 3. Warum gibt es noch einen Router?
 
-Ein bestandener Selbsttest beweist nur die **abgedeckten Regeln**, nicht das komplette Spiel.
+`SBB-JRPG-Core-Modules-Router.ps1` importiert **einmal alle sieben `.psd1`-Manifeste** für
+`Main.ps1` bzw. `Tests.ps1`. Er ist bewusst nur ein kleines Skript; er hat keine
+Game-Logik und braucht keine eigene `.psm1`-Hülle.
 
-## 6. Begriffe, die ihr bei der Präsentation erklären könnt
+Die Module importieren ihre benötigten Abhängigkeiten **zusätzlich selbst**.
+Damit kann man z. B. `Zug.psd1` ohne das komplette Spiel separat nutzen.
+Es gibt keine beabsichtigten zirkulären Modul-Abhängigkeiten.
 
-- **Dot-Sourcing (`. <Pfad>`):** Lädt Funktionen aus einer anderen PowerShell-Datei in denselben Bereich.
-- **PSCustomObject:** Einfaches Objekt mit benannten Eigenschaften.
-- **Array (`@(...)`):** Geordnete Liste, zum Beispiel die Wagen.
-- **`switch`:** Fallunterscheidung nach einer Menüauswahl.
-- **`foreach`:** Wiederholt eine Aktion für jeden Wagen.
-- **`Invoke-RestMethod`:** HTTP-Abfrage einer API; JSON-Antwort wird zu PowerShell-Objekten.
-- **`ConvertTo-Json` / `ConvertFrom-Json`:** Spielstand in eine Datei schreiben beziehungsweise daraus laden.
-- **`[Math]::Min/Max/Floor/Ceiling`:** Grenzen einhalten, Werte abrunden oder aufrunden.
-- **`Get-Random`:** Zufallsereignisse simulieren, z.B. Kontrollen.
-- **Autosave:** Speichert automatisch nach entscheidenden Zustandsänderungen.
-- **Backup-Rotation:** Nur die letzten drei vorigen Save-Versionen bleiben erhalten.
+## 4. Warum gab es mit `$script:SaveFile` vorher ein Problem?
 
-## 7. Noch nicht implementiert
+Vorher wurden alle `.ps1`-Dateien in einen gemeinsamen Funktionsbereich geladen.
+`Main.ps1` setzte `$script:SaveFile`, und `Save-Game` griff darauf zu.
 
-- Pro-Wagen-HP und automatische Entgleisung beim Verlust dieser HP (aktuell Spezialaktion).
-- Fertige GUI und Multiplayer.
-- Verlässliche Echtzeit-Baustellenwarnungen aus der offiziellen Incident-API.
-- Vollständige reale Wagenformationen für sämtliche Züge.
-- Umfassende Balance- und Integrationstests.
+Mit einem Modul hat `$script:` eine **andere Bedeutung**: den Variablenbereich
+**dieses Moduls**, nicht den der Main-Datei. Deshalb gibt es jetzt:
 
-**Projektziel:** Erst die Funktionen verstehen und stabilisieren, danach die grafische Oberfläche anhand des draw.io-Mockups aufbauen.
+```powershell
+Set-SaveFile 'C:\Projekte\SBB-JRPG\saves\mein-zug.json'
+Save-Game $game
+$geladen = Load-Game
+```
 
-## 8. Warum liegen Offline-Strecken in einer eigenen Datei?
+`Set-SaveFile` setzt den Pfad innerhalb von `Speicher.psm1`. Der Launcher ruft
+es zu Spielbeginn und bei jedem Save-Slot-Wechsel auf. Die Tests verwenden
+ihren eigenen Test-Pfad, sodass sie nicht die Spielerdateien überschreiben.
 
-Die Streckenerzeugung besitzt zwei Datenquellen, aber eine gemeinsame Spiellogik:
+Das API-Modul benutzt dieselbe Idee mit `Set-RouteEndpoints`.
 
-- **`03-StreckenUndAPI.ps1`**: ruft reale Verbindungen ab, bildet drei Stages und erzeugt Gegner.
-- **`03a-OfflineStrecken.ps1`**: definiert die Offline-Route als Ersatz ohne Internet.
-- **Core-Loader**: lädt `03` vor `03a`, damit `New-Stage` auch im Offline-Modul vorhanden ist.
+## 5. So läuft ein Kampf durch die Module
 
-`Get-Route($false)` versucht die API und nimmt bei Fehlern `Offline-Route`;
-`Get-Route($true)` nimmt die Offline-Route direkt. Alle anderen Game-Funktionen
-arbeiten mit derselben Route-Objektstruktur.
+1. `Main.ps1` beginnt einen Kampf über `Begin-Battle` aus **Regeln**.
+2. `Battle-Loop` aus **Ablauf** zeigt die Ansicht und liest eine Wahl.
+3. `Action-Attack`, `Inspector-Check` usw. aus **Regeln** berechnen Folgen.
+4. `Get-Stats` und `Eject-Passengers` aus **Zug** verändern Passagierwerte.
+5. `Save-Game` aus **Speicher** schreibt den Zustand nach Aktionen.
+6. `Enemy-Turn` aus **Ablauf** lässt die KI handeln.
+7. `End-Battle` aus **Regeln** berechnet Sieg oder Niederlage.
+8. Bei Niederlage setzt es `ReturnToDepot = $true`; `Main.ps1` öffnet das Depot.
+9. `Repair-TrainAtDepot` wird nur bei Wahl von Service `[8]` ausgeführt.
+
+## 6. API und Offline-Strecken
+
+Die `Strecke` enthält vier logisch getrennte Dateien:
+
+- `Streckenmodelle.ps1`: Datenstruktur eines Streckenabschnitts.
+- `OfflineStrecken.ps1`: Demonstrationsroute als Ersatzdaten.
+- `FahrplanAPI.ps1`: Abfrage der echten Verbindung mit Offline-Fallback.
+- `Zugformationen.ps1`: liest erkannte Formationstypen oder nimmt Vorlagen.
+
+So kann man die Offline-Strecken erweitern, ohne HTTP-Code anfassen zu müssen.
+Die aktuellen Offline-Daten sind simuliert; die Formation-API ist experimentell.
+
+## 7. Funktion selbst testen
+
+Beispiel: Spieleigenschaften isoliert überprüfen:
+
+```powershell
+. .\SBB-JRPG-Core-Modules-Router.ps1
+$zug = New-Train 'Testzug' 'S' @((New-Wagon 'Second'))
+(Get-Stats $zug).Attack
+```
+
+Autosave (nur in einem Testordner!):
+
+```powershell
+Set-SaveFile (Join-Path $PWD 'test.json')
+$spiel = New-Game (Offline-Route)
+Save-Game $spiel
+Load-Game
+```
+
+## 8. Debugging bei Modulfehlern
+
+Bei `CommandNotFoundException`: Prüfe zuerst, ob das Modul importiert wurde,
+ob der relative Dateipfad stimmt und ob die Funktion in `Export-ModuleMember` steht.
+Bei falschem Speicherpfad: Prüfe den Aufruf `Set-SaveFile`.
+Bei fehlenden Route-Werten: Prüfe `Set-RouteEndpoints`.
+
+Syntax-Check in Windows PowerShell, im Projektordner:
+
+```powershell
+Get-ChildItem -Recurse -File | Where-Object { $_.Extension -in '.ps1','.psm1' } |
+    ForEach-Object {
+        $tokens = $null; $errors = $null
+        [System.Management.Automation.Language.Parser]::ParseFile(
+            $_.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+        if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Host $_ -ForegroundColor Red } }
+    }
+```
+
+**Wichtig:** Tests ersetzen kein komplettes Playtesting. Die PowerShell-Runtime
+war beim Erstellen dieser Version nicht verfügbar; führe `-SelfTest` zuerst aus.
+
+
+## 9. Modulmanifeste (`.psd1`)
+
+Bei jedem Modul liegen ein Manifest und eine Implementierung nebeneinander:
+
+```text
+Module/Zug/
+  Zug.psd1          Manifest und oeffentliche Funktionsliste
+  Zug.psm1          Modul-Scope, interne Skripte laden, Exporte
+  Wagen.ps1         Wagentypen
+  Werte.ps1         Werte berechnen
+  Passagiere.ps1    Passagiere und Personen-Items
+```
+
+`RootModule = 'Zug.psm1'` im Manifest verbindet beide. Der Router und die
+Abhaengigkeits-Importe verwenden `.psd1` statt `.psm1`. Dadurch sind
+`Get-Module Zug | Select Name, Version, Path` und `Test-ModuleManifest` sinnvoll.
+
+`ModuleVersion = '1.0.0'` ist die erste Manifest-Version der Module. Eine neue
+Gameplay-Version bedeutet nicht automatisch eine Aenderung jedes einzelnen
+Moduls. Wenn du neue Funktionen exportierst, musst du beide Stellen pflegen:
+
+- `Export-ModuleMember` im `.psm1` (tatsaechlicher Export).
+- `FunctionsToExport` im `.psd1` (oeffentliche Schnittstelle/Metadaten).
+
+`FileList` dokumentiert die Unterdateien, laedt sie aber nicht. Die interne
+Dot-Sourcing-Struktur bleibt gleich. Abhaengigkeiten werden weiterhin
+innerhalb der `.psm1` ueber `Import-Module` geladen, um keine zwei separaten
+Abhaengigkeitslisten pflegen zu muessen.
+
+**Test:** `Test-ModuleManifest .\Module\Zug\Zug.psd1` prueft den Aufbau;
+`-SelfTest` prueft darueber hinaus alle sieben geladenen Manifeste.
+
+**Signierung:** Diese neue Version ist absichtlich unsigniert. Nach Updates
+kannst du beim Release alle `.ps1`, `.psm1` und `.psd1` gemeinsam signieren.
