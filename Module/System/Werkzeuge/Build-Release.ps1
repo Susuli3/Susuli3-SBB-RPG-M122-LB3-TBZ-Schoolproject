@@ -75,5 +75,20 @@ try {
     [IO.File]::Move($candidate, $archive)
     Write-Host "Geprüft und unsigniert: $archive"
 } finally {
-    $temp.Delete($true)
+    # Ein kurzzeitiger Dateizugriff unter Windows darf weder ein geprüftes ZIP
+    # verwerfen noch den eigentlichen Fehler eines fehlgeschlagenen Builds verdecken.
+    for ($attempt = 1; $attempt -le 6; $attempt++) {
+        try {
+            $temp.Delete($true)
+            break
+        } catch [System.IO.DirectoryNotFoundException] {
+            break
+        } catch [System.IO.IOException], [System.UnauthorizedAccessException] {
+            if ($attempt -eq 6) {
+                Write-Warning "Temporärer Ordner konnte nicht vollständig gelöscht werden: $($temp.FullName) – $($_.Exception.Message)"
+                break
+            }
+            Start-Sleep -Milliseconds (200 * $attempt)
+        }
+    }
 }
