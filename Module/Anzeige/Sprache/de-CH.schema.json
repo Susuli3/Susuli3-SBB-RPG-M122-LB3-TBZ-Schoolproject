@@ -2604,7 +2604,10 @@
         "KapitelNavigation",
         "Uebersicht",
         "Zurueck",
-        "Kapitel"
+        "Schliessen",
+        "Pfad",
+        "Knoten",
+        "Kontexte"
       ],
       "properties": {
         "Titel": {
@@ -2631,35 +2634,79 @@
           "type": "string",
           "minLength": 1
         },
-        "Kapitel": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
+        "Schliessen": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Pfad": {
+          "type": "string",
+          "minLength": 1
+        },
+        "Knoten": {
+          "type": "object",
+          "required": [
+            "Bibliothek"
+          ],
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+          },
+          "additionalProperties": {
             "type": "object",
             "required": [
-              "Id",
               "Titel",
-              "Abschnitte"
+              "Abschnitte",
+              "Kinder"
             ],
             "properties": {
-              "Id": {
-                "type": "string",
-                "minLength": 1
-              },
               "Titel": {
                 "type": "string",
                 "minLength": 1
               },
               "Abschnitte": {
                 "type": "array",
-                "minItems": 1,
                 "items": {
                   "type": "string",
                   "minLength": 1
                 }
+              },
+              "Kinder": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                },
+                "uniqueItems": true
               }
             },
             "additionalProperties": false
+          }
+        },
+        "Kontexte": {
+          "type": "object",
+          "required": [
+            "Start",
+            "Settings",
+            "Fahrten",
+            "Kampf",
+            "Spezialaktionen",
+            "Bahnhof",
+            "Depot",
+            "Builder",
+            "Shop",
+            "Wagen",
+            "Upgrades",
+            "Markt",
+            "Vertraege",
+            "Regionen"
+          ],
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^Bibliothek(?:/[A-Za-z][A-Za-z0-9]*)*$"
           }
         }
       },

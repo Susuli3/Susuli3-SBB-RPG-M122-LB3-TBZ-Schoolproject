@@ -144,69 +144,83 @@ function Show-ConsolePulse([string]$Label = (Get-GameText 'Konsole.Aktion')) {
     catch { } # Ein ungeeigneter Host darf die Spiellogik nie unterbrechen.
 }
 
-# Das Spielhandbuch zeigt ein Kapitel oder das Inhaltsverzeichnis.
+# Handbuch: Knoten werden über stabile IDs verknüpft. Der vollständige Pfad
+# bestimmt den Elternknoten, auch wenn ein Kapitel in mehreren Büchern vorkommt.
 function Get-GameGuideChapters {
-    foreach ($chapter in $script:JrpgLanguage.Handbuch.Kapitel) {
-        # Kopie verhindert, dass Aufrufer den geladenen Text verändern.
-        [pscustomobject]@{ Id = [string]$chapter.Id; Titel = [string]$chapter.Titel; Abschnitte = @($chapter.Abschnitte) }
+    foreach ($id in $script:JrpgLanguage.Handbuch.Knoten.Keys) {
+        $node = $script:JrpgLanguage.Handbuch.Knoten[$id]
+        if (@($node.Abschnitte).Count -gt 0) {
+            [pscustomobject]@{ Id = [string]$id; Titel = [string]$node.Titel; Abschnitte = @($node.Abschnitte) }
+        }
     }
 }
 
-# Navigation: -1 = Inhaltsverzeichnis, -2 = Handbuch verlassen.
-# Die Zurück-Taste geht immer genau eine Ebene nach oben.
-function Get-GameGuideNextIndex([int]$CurrentIndex, [string]$Choice, [int]$ChapterCount) {
+function Get-GameGuideNode([string]$Path) {
+    $nodes = $script:JrpgLanguage.Handbuch.Knoten
+    $parts = $Path.Split('/')
+    if ($parts[0] -cne 'Bibliothek') { throw "Ungültiger Handbuchpfad: $Path" }
+    $node = $nodes['Bibliothek']
+    for ($i = 1; $i -lt $parts.Count; $i++) {
+        $id = $parts[$i]
+        if ($id -cnotin $node.Kinder -or -not $nodes.Contains($id)) {
+            throw "Ungültiger Handbuchpfad: $Path"
+        }
+        $node = $nodes[$id]
+    }
+    return $node
+}
+
+function Get-GameGuideStartPath([string]$Topic) {
+    $contexts = $script:JrpgLanguage.Handbuch.Kontexte
+    if (-not $contexts.Contains($Topic)) { return 'Bibliothek' }
+    return [string]$contexts[$Topic]
+}
+
+# Leerer Pfad bedeutet: Handbuch schliessen. 0 geht genau einen Knoten zurück.
+# H bleibt als Abkürzung zur Bibliothek erhalten; Q schliesst aus jeder Tiefe.
+function Get-GameGuideNextPath([string]$Path, [string]$Choice) {
+    if ($Choice -eq 'Q') { return '' }
+    if ($Choice -eq 'H') { return 'Bibliothek' }
     if ($Choice -eq '0' -or $Choice -eq '') {
-        if ($CurrentIndex -ge 0) { return -1 }
-        return -2
+        $separator = $Path.LastIndexOf('/')
+        if ($separator -lt 0) { return '' }
+        return $Path.Substring(0, $separator)
     }
-    if ($CurrentIndex -ge 0) {
-        # H bleibt als bisherige Abkürzung zum Inhaltsverzeichnis erhalten.
-        if ($Choice -eq 'H') { return -1 }
-        return $CurrentIndex
-    }
+    $node = Get-GameGuideNode $Path
     $number = 0
-    if ([int]::TryParse($Choice, [ref]$number) -and $number -ge 1 -and $number -le $ChapterCount) {
-        return ($number - 1)
+    if ([int]::TryParse($Choice, [ref]$number) -and $number -ge 1 -and $number -le @($node.Kinder).Count) {
+        return ($Path + '/' + $node.Kinder[$number - 1])
     }
-    return $CurrentIndex
+    return $Path
 }
 
 function Show-GameHelp([string]$Topic = 'Start') {
-    $chapters = @(Get-GameGuideChapters)
-    $currentIndex = -1
-    if ($Topic -ne 'Start') {
-        for ($index = 0; $index -lt $chapters.Count; $index++) {
-            if ($chapters[$index].Id -eq $Topic) {
-                $currentIndex = $index
-                break
-            }
-        }
-    }
-
-    while ($currentIndex -ne -2) {
+    $path = Get-GameGuideStartPath $Topic
+    $nodes = $script:JrpgLanguage.Handbuch.Knoten
+    while ($path -ne '') {
+        $node = Get-GameGuideNode $path
         Clear-ScreenSafe
         Show-Section (Get-GameText 'Handbuch.Titel')
-        if ($currentIndex -eq -1) {
+        if ($path -eq 'Bibliothek') {
             Say (Get-GameText 'Handbuch.Einleitung')
-            Say ''
-            for ($index = 0; $index -lt $chapters.Count; $index++) {
-                Show-MenuOption ([string]($index + 1)) $chapters[$index].Titel
-            }
-            Show-MenuOption '0' (Get-GameText 'Handbuch.Zurueck')
-            $choice = Read-Choice (Get-GameText 'Handbuch.Kapitelwahl')
         }
         else {
-            $chapter = $chapters[$currentIndex]
-            Show-Subsection $chapter.Titel
-            foreach ($paragraph in $chapter.Abschnitte) {
-                foreach ($line in @(Split-DisplayText -Text ([string]$paragraph) -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) {
-                    Say ('    ' + $line)
-                }
-                Say ''
-            }
-            Show-MenuOption '0' (Get-GameText 'Handbuch.Uebersicht')
-            $choice = Read-Choice (Get-GameText 'Handbuch.KapitelNavigation')
+            $titles = foreach ($id in $path.Split('/')) { $nodes[$id].Titel }
+            $breadcrumb = (Get-GameText 'Handbuch.Pfad') -f ($titles -join ' > ')
+            foreach ($line in @(Split-DisplayText -Text $breadcrumb -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) { Say ('    ' + $line) }
+            Show-Subsection $node.Titel
         }
-        $currentIndex = Get-GameGuideNextIndex -CurrentIndex $currentIndex -Choice $choice -ChapterCount $chapters.Count
+        foreach ($paragraph in $node.Abschnitte) {
+            foreach ($line in @(Split-DisplayText -Text ([string]$paragraph) -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) { Say ('    ' + $line) }
+            Say ''
+        }
+        for ($i = 0; $i -lt @($node.Kinder).Count; $i++) {
+            Show-MenuOption ([string]($i + 1)) $nodes[$node.Kinder[$i]].Titel
+        }
+        Say ''
+        if ($path -ne 'Bibliothek') { Show-MenuOption '0' (Get-GameText 'Handbuch.Zurueck') }
+        else { Show-MenuOption '0' (Get-GameText 'Handbuch.Schliessen') }
+        Show-MenuOption 'Q' (Get-GameText 'Handbuch.Schliessen')
+        $path = Get-GameGuideNextPath -Path $path -Choice (Read-Choice (Get-GameText 'Handbuch.KapitelNavigation'))
     }
 }

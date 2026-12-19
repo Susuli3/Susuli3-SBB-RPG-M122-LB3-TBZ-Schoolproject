@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.13.1)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.13.2)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
@@ -404,7 +404,7 @@ function Assert-Demo([bool]$Condition, [string]$Description) {
 }
 
 function Run-Demo {
-    Show-Section 'SBB JRPG v0.13.1 - SPIELREGEL-DEMO (OFFLINE)'
+    Show-Section 'SBB JRPG v0.13.2 - SPIELREGEL-DEMO (OFFLINE)'
     Say '    Keine Spielereingaben, keine Internetverbindung.'
     Say '    Das Demo prüft neue Wirtschaft und Wagenfähigkeiten, keine echten UI-Klicks.'
     $game = New-Game (Offline-Route)
@@ -479,8 +479,21 @@ function Run-Demo {
     Say ''
     Show-Subsection '8/8: Spielhandbuch und zentrale Texte'
     $chapters = @(Get-GameGuideChapters)
-    foreach ($chapter in $chapters) { Say ('    ' + $chapter.Titel) }
-    Assert-Demo ($chapters.Count -ge 11) 'Spielhandbuch ist ohne Benutzereingaben abrufbar'
+    $anzeige = Get-Module Anzeige | Select-Object -First 1
+    $guide = & $anzeige {
+        $root = Get-GameGuideNode 'Bibliothek'
+        foreach ($id in $root.Kinder) {
+            (Get-GameGuideNode ('Bibliothek/' + $id)).Titel
+        }
+    }
+    foreach ($title in $guide) { Say ('    ' + $title) }
+    Assert-Demo ($guide.Count -eq 3 -and $chapters.Count -ge 11) 'Spielhandbuch mit drei Büchern ist ohne Benutzereingaben abrufbar'
+    $navigationOk = & $anzeige {
+        $path = Get-GameGuideStartPath 'Kampf'
+        ((Get-GameGuideNextPath $path '0') -eq 'Bibliothek/Kampfbuch') -and
+        ((Get-GameGuideNextPath $path 'Q') -eq '')
+    }
+    Assert-Demo $navigationOk 'Kontextnavigation: zurück zum Buch oder direkt schliessen'
     Assert-Demo ((Get-WagonDefinition 'Second').Name -eq (Get-GameText 'DatenWagentypen.SecondName')) 'Wagentext stammt aus der Sprachdatei'
     Say ''
     Say ('Demo-Spielstand: ' + (Get-SaveFile))

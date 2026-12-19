@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v0.13.1 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
+SBB JRPG v0.13.2 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -200,7 +200,7 @@ function Show-Settings {
                 if ($env:SBB_JRPG_ANIMATIONS -eq '0') { $env:SBB_JRPG_ANIMATIONS = '1' }
                 else { $env:SBB_JRPG_ANIMATIONS = '0' }
             }
-            'H' { Show-GameHelp 'Start' }
+            'H' { Show-GameHelp 'Settings' }
             '0' { return }
             default { Say (Get-GameText 'Hauptmenue.UngultigeEingabe'); Pause-Info }
         }
@@ -274,20 +274,24 @@ function Journey-Loop($Game) {
                 Pause-Info
             }
             '5' {
-                Clear-ScreenSafe
-                Show-Section (Get-GameText 'Hauptmenue.RegionenFreischaltungen')
-                $regions = @(Get-RegionCatalog)
-                for ($i=0; $i -lt $regions.Count; $i++) {
-                    $region = $regions[$i]
-                    Show-MenuOption ([string]($i+1)) (
-                        (Get-GameText 'Hauptmenue.0AbStufe1Ruf2') -f $region.Name,
-                        $region.MinimumLevel, $region.MinimumReputation
-                    )
-                }
-                Say (Get-GameText 'Hauptmenue.NeueRegionenBenotigenStufeReputationUndDen')
-                Say (Get-GameText 'Hauptmenue.DieAuswahlVerandertZunachstNurRegionaleBegegnungen')
-                Say (Get-GameText 'Hauptmenue.EineGeografischeWeltkarteWirdSpaterEingebaut')
-                $answer = Read-Choice (Get-GameText 'Hauptmenue.RegionWahlen')
+                do {
+                    Clear-ScreenSafe
+                    Show-Section (Get-GameText 'Hauptmenue.RegionenFreischaltungen')
+                    $regions = @(Get-RegionCatalog)
+                    for ($i=0; $i -lt $regions.Count; $i++) {
+                        $region = $regions[$i]
+                        Show-MenuOption ([string]($i+1)) (
+                            (Get-GameText 'Hauptmenue.0AbStufe1Ruf2') -f $region.Name,
+                            $region.MinimumLevel, $region.MinimumReputation
+                        )
+                    }
+                    Say (Get-GameText 'Hauptmenue.NeueRegionenBenotigenStufeReputationUndDen')
+                    Say (Get-GameText 'Hauptmenue.DieAuswahlVerandertZunachstNurRegionaleBegegnungen')
+                    Say (Get-GameText 'Hauptmenue.EineGeografischeWeltkarteWirdSpaterEingebaut')
+                    Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
+                    $answer = Read-Choice (Get-GameText 'Hauptmenue.RegionWahlen')
+                    if ($answer -eq 'H') { Show-GameHelp 'Regionen' }
+                } while ($answer -eq 'H')
                 $index = -1
                 if ($answer -match '^\d+$') { $index = [int]$answer - 1 }
                 if ($index -ge 0 -and $index -lt $regions.Count -and

@@ -1,3 +1,11 @@
+## v0.13.2 - Handbuchbibliothek
+
+- Bücher, Kapitel und Unterkapitel; Kontext bestimmt Einstiegsposition.
+- [0] eine Ebene zurück, [Q] direkt zur ursprünglichen Spielansicht.
+- Gemeinsames Kapitel Niederlage in Kampf und Depot ohne Textduplikat.
+- Zusätzliche Kontexte für Spezialaktionen, Markt und Verträge.
+- Keine Änderungen an Regeln, Balancing oder Saves.
+
 ## v0.13.1 - Hierarchische Handbuchnavigation
 
 - Kontextzugriff bleibt erhalten: [H] öffnet das passende Kapitel.

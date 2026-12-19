@@ -52,9 +52,11 @@ function Shop-MarketMenu($Game) {
         }
         Say ''
         Show-MenuOption 'A' (Get-GameText 'DepotMenue.MarktberuhigungAlleProdukte1Nachfrage')
+        Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
         Show-MenuOption '0' (Get-GameText 'DepotMenue.ZuruckZumShop')
         $choice = Read-Choice (Get-GameText 'DepotMenue.Markt')
         if ($choice -eq '0') { return }
+        if ($choice -eq 'H') { Show-GameHelp 'Markt'; continue }
         $success = $false
         if ($choice -eq 'A') { $success = Use-MarketCooling $Game 'Alle' }
         elseif ($choice -match '^[1-8]$') { $success = Use-MarketCooling $Game 'Einzel' $codes[[int]$choice - 1] }
@@ -87,9 +89,11 @@ function Shop-ContractMenu($Game) {
             Show-MenuOption ([string]($i+1)) ($entry.Name + (Get-GameText 'DepotMenue.Ruf') + $entry.MinimumReputation + ')')
             Say ('        ' + $entry.Description)
         }
+        Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
         Show-MenuOption '0' (Get-GameText 'DepotMenue.ZuruckZumShop')
         $choice = Read-Choice (Get-GameText 'DepotMenue.Auftrag')
         if ($choice -eq '0') { return }
+        if ($choice -eq 'H') { Show-GameHelp 'Vertraege'; continue }
         $index = -1
         if ($choice -match '^\d+$') { $index = [int]$choice - 1 }
         if ($index -lt 0 -or $index -ge $catalog.Count) {
@@ -177,7 +181,7 @@ function Shop-CategoryLoop($Game, [string]$Category) {
         Show-MenuOption '0' (Get-GameText 'DepotMenue.ZuruckZuShopkategorien')
         $choice = Read-Choice (Get-GameText 'DepotMenue.Shop')
         $message = ''
-        if ($choice -eq 'H') { Show-GameHelp 'Shop'; continue }
+        if ($choice -eq 'H') { Show-GameHelp $Category; continue }
         $allowedChoices = if ($Category -eq 'Wagen') {
             @('1','2','3','D','0')
         }

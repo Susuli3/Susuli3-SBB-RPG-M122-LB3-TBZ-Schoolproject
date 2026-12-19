@@ -1,4 +1,4 @@
-# SBB JRPG v0.13.1 - Hierarchische Handbuchnavigation
+# SBB JRPG v0.13.2 - Handbuchbibliothek
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
 Diese Ausgabe enthaelt den gesamten spielbaren CUI-Stand aus v0.11 sowie die
@@ -209,20 +209,21 @@ Formation bleibt eine experimentelle, optionale Quelle.
 
 ## Spielhandbuch und Sprache
 
-Im Hauptmenü öffnet [H] das Spielhandbuch mit Inhaltsverzeichnis. [H] in
-Depot, Shop, Zugbau, Kampf und Fahrten öffnet das passende Kapitel. Dort
-führt [0] oder ENTER zum Inhaltsverzeichnis. Dort führen [0] oder ENTER
-zurück zur ursprünglichen Spielansicht. [H] bleibt im Kapitel als Abkürzung
-zum Inhaltsverzeichnis erhalten.
-Es werden keine Kampfzüge verbraucht und kein Spielstand verändert.
+[H] öffnet die Bibliothek oder den passenden Knoten im aktuellen Kontext.
+Die Fahrtenansicht öffnet das Buch Fahrten und Kampf; der aktive Kampf
+öffnet das Kapitel Aktiver Kampf. Depot, Shop, Zugbau, Markt und Verträge
+besitzen eigene Einstiege. [0] oder ENTER geht eine Ebene zurück,
+[Q] schliesst das Handbuch aus jeder Tiefe und kehrt zur ursprünglichen
+Spielansicht zurück. [H] führt innerhalb des Handbuchs zum Gesamtindex.
+Es werden keine Kampfzüge verbraucht und keine Spielstände verändert.
 
-Texte stehen in `Module/Anzeige/Sprache/de-CH.json`, gruppiert nach Bereich.
-`Hauptmenue.Spielhandbuch` ist die Beschriftung des Hauptmenüeintrags.
-`Handbuch.Kapitel` enthält alle Kapitel: `Id` ist ein stabiler Schlüssel,
-`Titel` die Beschriftung und `Abschnitte` die einzelnen Textabsätze. Neue
-Kapitel können ohne Änderung der Menülogik ergänzt werden. Platzhalter wie
-`{0}` oder `{1}` und erforderliche Leerzeichen beibehalten. JSON wird beim
-Modulimport eingelesen; Spiel nach Änderungen neu starten.
+Texte stehen in `Module/Anzeige/Sprache/de-CH.json`. Unter `Handbuch.Knoten`
+stehen Titel, Abschnitte und Kinder (stabile IDs). `Handbuch.Kontexte` ordnet
+Menüs vollständigen Knotenpfaden zu. Mehrere Bücher können dieselbe ID
+referenzieren, z. B. Niederlage; der aktuelle Pfad bestimmt die Elternansicht.
+Neue Knoten können ohne Änderung der Menülogik ergänzt werden. Keine Zyklen
+oder fehlenden Verweise anlegen. Platzhalter wie `{0}` beibehalten.
+Das Spiel nach Änderungen neu starten.
 
 Statische JSON-Definitionen enthalten `@Text:`-Verweise für sichtbare Namen
 und Beschreibungen. Spielwerte, IDs, gespeicherte Namen, alte Protokolle,

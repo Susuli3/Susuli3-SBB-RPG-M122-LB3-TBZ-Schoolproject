@@ -131,15 +131,19 @@ function Battle-Loop($Game) {
             continue
         }
         if ($choice -eq 'A') {
-            Clear-ScreenSafe
-            Show-Section (Get-GameText 'Kampfmenue.Spezialaktionen')
-            Say (Get-GameText 'Kampfmenue.GultigeAktionenVerbrauchenEinenZugDerVersuch')
-            Show-MenuOption '2' (Get-GameText 'Kampfmenue.GegnerischenWagenEntgleisen2Energie')
-            Show-MenuOption '3' $inspectorMenuText
-            Show-MenuOption '5' $stationMenuText
-            Show-MenuOption '7' (Get-GameText 'Kampfmenue.WagenfahigkeitenKlassenchaosVipSponsoring')
-            Show-MenuOption '0' (Get-GameText 'Kampfmenue.ZuruckZumKampf')
-            $choice = Read-Choice (Get-GameText 'Kampfmenue.Spezialaktion')
+            do {
+                Clear-ScreenSafe
+                Show-Section (Get-GameText 'Kampfmenue.Spezialaktionen')
+                Say (Get-GameText 'Kampfmenue.GultigeAktionenVerbrauchenEinenZugDerVersuch')
+                Show-MenuOption '2' (Get-GameText 'Kampfmenue.GegnerischenWagenEntgleisen2Energie')
+                Show-MenuOption '3' $inspectorMenuText
+                Show-MenuOption '5' $stationMenuText
+                Show-MenuOption '7' (Get-GameText 'Kampfmenue.WagenfahigkeitenKlassenchaosVipSponsoring')
+                Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
+                Show-MenuOption '0' (Get-GameText 'Kampfmenue.ZuruckZumKampf')
+                $choice = Read-Choice (Get-GameText 'Kampfmenue.Spezialaktion')
+                if ($choice -eq 'H') { Show-GameHelp 'Spezialaktionen' }
+            } while ($choice -eq 'H')
             if ($choice -eq '0') { continue }
             if ($choice -notin @('2','3','5','7')) {
                 Say (Get-GameText 'Kampfmenue.UngultigeSpezialaktion')
@@ -209,14 +213,18 @@ function Battle-Loop($Game) {
                     Pause-Info
                 }
                 else {
-                    Clear-ScreenSafe
-                    Show-Section (Get-GameText 'Kampfmenue.BahnhofJoker')
-                    Show-Stage $Game
-                    Show-MenuOption 'P' (Get-GameText 'Kampfmenue.PassagiereAufnehmen12Bis125ProWagen')
-                    Show-MenuOption 'E' (Get-GameText 'Kampfmenue.EnergieVollstandigAuffullen')
-                    Show-MenuOption 'R' (Get-GameText 'Kampfmenue.EntgleistenWagenSchrittweiseWiederAnhangen')
-                    Say ''
-                    $option = Read-Choice (Get-GameText 'Kampfmenue.Bahnhofaktion')
+                    do {
+                        Clear-ScreenSafe
+                        Show-Section (Get-GameText 'Kampfmenue.BahnhofJoker')
+                        Show-Stage $Game
+                        Show-MenuOption 'P' (Get-GameText 'Kampfmenue.PassagiereAufnehmen12Bis125ProWagen')
+                        Show-MenuOption 'E' (Get-GameText 'Kampfmenue.EnergieVollstandigAuffullen')
+                        Show-MenuOption 'R' (Get-GameText 'Kampfmenue.EntgleistenWagenSchrittweiseWiederAnhangen')
+                        Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
+                        Say ''
+                        $option = Read-Choice (Get-GameText 'Kampfmenue.Bahnhofaktion')
+                        if ($option -eq 'H') { Show-GameHelp 'Bahnhof' }
+                    } while ($option -eq 'H')
                     $index = -1
                     if ($option -eq 'R') {
                         Show-Train $player
@@ -241,14 +249,18 @@ function Battle-Loop($Game) {
                 $actionUsed = $true
             }
             '7' {
-                Clear-ScreenSafe
-                Show-Section (Get-GameText 'Kampfmenue.Wagenfahigkeiten')
-                Say (Get-GameText 'Kampfmenue.DieseFahigkeitenKommenVonDenMontiertenWagen')
-                Say (Get-GameText 'Kampfmenue.SieBrauchenKeineGekauftenPersonenItems')
-                Show-MenuOption 'S' (Get-GameText 'Kampfmenue.Klassenchaos15UngultigeBilletteGegnerische1Klasse')
-                Show-MenuOption 'V' (Get-GameText 'Kampfmenue.VipSponsoring20UmklassierungEigene2Klasse')
-                Say ''
-                $type = Read-Choice (Get-GameText 'Kampfmenue.Fahigkeit')
+                do {
+                    Clear-ScreenSafe
+                    Show-Section (Get-GameText 'Kampfmenue.Wagenfahigkeiten')
+                    Say (Get-GameText 'Kampfmenue.DieseFahigkeitenKommenVonDenMontiertenWagen')
+                    Say (Get-GameText 'Kampfmenue.SieBrauchenKeineGekauftenPersonenItems')
+                    Show-MenuOption 'S' (Get-GameText 'Kampfmenue.Klassenchaos15UngultigeBilletteGegnerische1Klasse')
+                    Show-MenuOption 'V' (Get-GameText 'Kampfmenue.VipSponsoring20UmklassierungEigene2Klasse')
+                    Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
+                    Say ''
+                    $type = Read-Choice (Get-GameText 'Kampfmenue.Fahigkeit')
+                    if ($type -eq 'H') { Show-GameHelp 'Spezialaktionen' }
+                } while ($type -eq 'H')
                 $result = Invoke-WagonAbility $player $enemy $type
                 Say $result.Message
                 if ($result.ConsumesTurn) {
