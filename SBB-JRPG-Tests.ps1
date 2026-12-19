@@ -252,8 +252,8 @@ function Run-SelfTest {
     $wideMenu = @(Format-MenuOptions -Options $menuOptions -MaxWidth 120)
     Assert-True (
         ($wideMenu.Count -eq 2) -and
-        ($wideMenu[0].StartsWith('    [1] ')) -and
-        ($wideMenu[1].StartsWith('    [7] ')) -and
+        ($wideMenu[0].StartsWith('    [1]')) -and
+        ($wideMenu[1].StartsWith('    [7]')) -and
         (($wideMenu -join ' ') -like '*Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.*') -and
         (-not (($wideMenu -join ' ') -like '*Taste*Artikel*Preis*Wirkung*'))
     ) 'Layout: [Taste]-Menue statt unnoetiger Tabellenkoepfe'
@@ -288,6 +288,47 @@ function Run-SelfTest {
         (($statusLines -join ' ') -like '*Passagiere 54/64*') -and
         (($statusLines -join ' ') -like '*Energie 6/6*')
     ) 'Layout: dynamische Statuszeilen im bisherigen Stil'
+
+    # TEST 21: Wagenzeilen werden aus allen Zeilen gemeinsam ausgerichtet.
+    # In einem breiten Terminal stehen die Passagier- und Statuswerte
+    # in denselben Spalten, unabhaengig von Wagennamen und Zahlenlaengen.
+    $wagonRows = @(
+        [pscustomobject]@{ Fields = @('Wagen 1: 2. Klasse', 'Passagiere 34/40', 'aktiv') }
+        [pscustomobject]@{ Fields = @('Wagen 2: Restaurant', 'Passagiere 0/0', 'ENTGLEIST') }
+    )
+    $wideWagons = @(Format-AlignedRows -Rows $wagonRows -MaxWidth 100)
+    Assert-True (
+        ($wideWagons.Count -eq 2) -and
+        ($wideWagons[0].IndexOf('Passagiere') -eq $wideWagons[1].IndexOf('Passagiere')) -and
+        ($wideWagons[0].IndexOf('aktiv') -eq $wideWagons[1].IndexOf('ENTGLEIST'))
+    ) 'Layout: Wagen- und Statusspalten sind zeilenuebergreifend ausgerichtet'
+
+    # Bei 45 Zeichen muessen BEIDE Wagen auf dieselbe vertikale
+    # Darstellung umschalten; keine sichtbare Information geht verloren.
+    $narrowWagons = @(Format-AlignedRows -Rows $wagonRows -MaxWidth 45)
+    $narrowWagonsText = $narrowWagons -join ' '
+    Assert-True (
+        ($narrowWagons.Count -ge 4) -and
+        (@($narrowWagons | Where-Object { $_.Length -gt 45 }).Count -eq 0) -and
+        ($narrowWagonsText.Contains('Wagen 1: 2. Klasse')) -and
+        ($narrowWagonsText.Contains('Wagen 2: Restaurant')) -and
+        ($narrowWagonsText.Contains('Passagiere 34/40')) -and
+        ($narrowWagonsText.Contains('Passagiere 0/0'))
+    ) 'Layout: schmale Wagenansicht bleibt einheitlich und vollstaendig'
+
+    # TEST 22: Beschreibungen bleiben an der gleichen Spalte, auch
+    # wenn zwei Depot-Kategorien getrennt ausgegeben werden.
+    $wideAligned = @(
+        Format-MenuOptions -Options @($menuOptions[0]) -WidthOptions $menuOptions -MaxWidth 120
+    )
+    $wideAlignedOther = @(
+        Format-MenuOptions -Options @($menuOptions[1]) -WidthOptions $menuOptions -MaxWidth 120
+    )
+    Assert-True (
+        ($wideAligned[0].IndexOf('Robuster Standardwagen') -eq
+            $wideAlignedOther[0].IndexOf('Doppelte Kapazitaet')) -and
+        (@($wideAligned + $wideAlignedOther | Where-Object { $_.Length -gt 120 }).Count -eq 0)
+    ) 'Layout: Depot-Optionen bleiben ueber Kategorien hinweg identisch ausgerichtet'
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'

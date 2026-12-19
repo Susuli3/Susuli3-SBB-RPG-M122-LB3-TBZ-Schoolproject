@@ -55,90 +55,97 @@ function Person-ItemDescription([string]$Code) {
 }
 
 
-# Show-TrainStatLines: Einheitliche, beschriftete Werte in jeder Zugansicht.
-# Es werden keine Tabellenueberschriften erzeugt, nur die Abstaende variieren.
-function Show-TrainStatLines($Train, $Stats, [bool]$IncludeMoney = $false) {
+# Show-TrainValuesGrid: Einheitliche Werte-Spalten fuer alle Zugansichten.
+# Die Spaltenbreite passt sich an die aktuellen Werte an.
+function Show-TrainValuesGrid($Train, $Stats) {
+    # Dieselbe vertraute Statuszeile fuer Depot und Zugansicht.
+    # Bei schmalem Fenster werden ganze Felder in weitere Zeilen verschoben.
     Show-InlineFields -Fields @(
         ('HP {0}/{1}' -f $Train.HP, $Stats.MaxHP)
         ('Angriff {0}' -f $Stats.Attack)
         ('Passagiere {0}/{1}' -f $Stats.Passengers, $Stats.Capacity)
-    )
-
-    $extraFields = @(
         ('Energie {0}/{1}' -f $Train.Energy, $Train.MaxEnergy)
         ('Essen {0}' -f $Train.Food)
+        ('Guthaben CHF {0}' -f $Train.Money)
     )
-    if ($IncludeMoney) {
-        $extraFields += ('Guthaben CHF {0}' -f $Train.Money)
-    }
-    Show-InlineFields -Fields $extraFields
 }
 
 
-# Show-WagonGrid: Die bisherigen "Wagen N: ..."-Zeilen bleiben erhalten.
-# Laengere Bezeichnungen werden ohne feste Spaltenbreiten beruecksichtigt.
+# Show-WagonGrid: Kompakte Wagenzeilen mit gemeinsam ausgemessenen Spalten.
+# Breite Fenster zeigen Wagen | Passagiere | Status nebeneinander.
+# Bei schmalen Fenstern werden alle Wagen einheitlich umgebrochen.
 function Show-WagonGrid($Train) {
     $wagons = @($Train.Wagons)
+
     if ($wagons.Count -eq 0) {
         Say '    Keine Wagen vorhanden.'
         return
     }
 
-    $names = @()
-    $counts = @()
+    # Alle Wagen zuerst sammeln, statt jede Zeile einzeln zu formatieren.
+    # Nur so bleiben die Passagier- und Status-Spalten exakt ausgerichtet.
+    $rows = @()
+    $wagonNumber = 1
+
     foreach ($wagon in $wagons) {
-        $names += [string](Wagon-Label $wagon)
-        $counts += ('{0}/{1}' -f $wagon.Passengers, $wagon.Capacity)
-    }
-
-    $nameWidth = 0
-    $countWidth = 0
-    for ($index = 0; $index -lt $wagons.Count; $index++) {
-        $nameWidth = [Math]::Max($nameWidth, $names[$index].Length)
-        $countWidth = [Math]::Max($countWidth, $counts[$index].Length)
-    }
-    $numberWidth = ([string]$wagons.Count).Length
-
-    for ($index = 0; $index -lt $wagons.Count; $index++) {
-        $wagon = $wagons[$index]
-        $number = ([string]($index + 1)).PadLeft($numberWidth)
-        $name = $names[$index].PadRight($nameWidth)
-        $count = $counts[$index].PadRight($countWidth)
         $status = if ($wagon.Derailed) { 'ENTGLEIST' } else { 'aktiv' }
 
-        $fields = @(
-            ('Wagen {0}: {1}' -f $number, $name)
-            ('Passagiere {0}' -f $count)
+        if ($wagon.Derailed) {
+            $status += ('; Wiederanhängen {0}/{1} Aktionen' -f
+                $wagon.RepairProgress, $wagon.RepairNeeded)
+        }
+
+        $cells = @(
+            ('Wagen {0}: {1}' -f $wagonNumber, (Wagon-Label $wagon))
+            ('Passagiere {0}/{1}' -f $wagon.Passengers, $wagon.Capacity)
             $status
         )
-        if ($wagon.Derailed) {
-            $fields += ('Wiederanhängen: {0}/{1} Aktionen' -f $wagon.RepairProgress, $wagon.RepairNeeded)
-        }
-        Show-InlineFields -Fields $fields
+
+        # Jede Zeile bleibt ein eigenstaendiger Datensatz mit drei Feldern.
+        $rows += [pscustomobject]@{ Fields = $cells }
+        $wagonNumber++
+    }
+
+    foreach ($line in @(Format-AlignedRows -Rows $rows)) {
+        Say $line
     }
 }
 
-
-# Show-BattleSummary: Spieler und Gegner bekommen dieselben Statuszeilen.
+# Show-BattleSummary: Spieler- und Gegnerstatus im gleichen beschrifteten Stil.
 function Show-BattleSummary($Game) {
     $player = $Game.Player
     $enemy = $Game.Battle.Enemy
+    $playerStats = Get-Stats $player
+    $enemyStats = Get-Stats $enemy
 
     Show-Subsection 'KAMPFSTATUS'
+
     Say ('    DU: {0} [{1}]' -f $player.Name, $player.Category)
-    Show-TrainStatLines $player (Get-Stats $player)
-    Say ''
+    Show-InlineFields -Fields @(
+        ('HP {0}/{1}' -f $player.HP, $playerStats.MaxHP)
+        ('Angriff {0}' -f $playerStats.Attack)
+        ('Passagiere {0}/{1}' -f $playerStats.Passengers, $playerStats.Capacity)
+        ('Energie {0}/{1}' -f $player.Energy, $player.MaxEnergy)
+        ('Essen {0}' -f $player.Food)
+    )
+
     Say ('    GEGNER: {0} [{1}]' -f $enemy.Name, $enemy.Category)
-    Show-TrainStatLines $enemy (Get-Stats $enemy)
+    Show-InlineFields -Fields @(
+        ('HP {0}/{1}' -f $enemy.HP, $enemyStats.MaxHP)
+        ('Angriff {0}' -f $enemyStats.Attack)
+        ('Passagiere {0}/{1}' -f $enemyStats.Passengers, $enemyStats.Capacity)
+        ('Energie {0}/{1}' -f $enemy.Energy, $enemy.MaxEnergy)
+        ('Essen {0}' -f $enemy.Food)
+    )
 }
 
 
-# Show-DepotTrainSummary: Zug- und Wagenwerte im bisherigen Stil.
+# Show-DepotTrainSummary: Dieselbe Werte- und Wagenanzeige wie beim Zugstatus.
 function Show-DepotTrainSummary($Train) {
     $stats = Get-Stats $Train
     Show-Subsection 'DEIN ZUG'
     Say ('    {0} [{1}]' -f $Train.Name, $Train.Category)
-    Show-TrainStatLines $Train $stats $true
+    Show-TrainValuesGrid $Train $stats
     Say ''
     Show-WagonGrid $Train
 
@@ -148,11 +155,11 @@ function Show-DepotTrainSummary($Train) {
 }
 
 
-# Show-Train: Ausfuehrlicher Zugstatus, derselbe Stil wie im Depot.
+# Show-Train: Detaillierte Zuganzeige mit denselben Spalten wie im Depot.
 function Show-Train($Train) {
     $stats = Get-Stats $Train
     Say ('    {0} [{1}]' -f $Train.Name, $Train.Category)
-    Show-TrainStatLines $Train $stats $true
+    Show-TrainValuesGrid $Train $stats
 
     if ($stats.Overcrowded -gt 0) {
         Say ('    ! ÜBERFÜLLT: +{0} Passagiere; Angriffs-/Abwehrmalus' -f $stats.Overcrowded)
@@ -160,7 +167,26 @@ function Show-Train($Train) {
 
     Say ''
     Say '    WAGEN'
-    Show-WagonGrid $Train
+
+    $wagonNumber = 1
+    foreach ($wagon in @($Train.Wagons)) {
+        $status = if ($wagon.Derailed) { 'ENTGLEIST' } else { 'aktiv' }
+
+        # Die Detailansicht bleibt wie frueher bewusst vertikal.
+        Show-MenuOption ([string]$wagonNumber) ((Wagon-Label $wagon) + ' - ' + $status)
+        Show-InlineFields -Indent 8 -Fields @(
+            ('Passagiere: {0}/{1}' -f $wagon.Passengers, $wagon.Capacity)
+        )
+
+        if ($wagon.Derailed) {
+            Show-InlineFields -Indent 8 -Fields @(
+                ('Wiederanhängen: {0}/{1} Aktionen' -f
+                    $wagon.RepairProgress, $wagon.RepairNeeded)
+            )
+        }
+
+        $wagonNumber++
+    }
 }
 
 
@@ -192,21 +218,25 @@ function Get-RouteSourceLabel($Route) {
 }
 
 
-# Show-Stage: Streckendetails mit flexiblen, beschrifteten Feldern.
+# Show-Stage: Zeigt Streckenabschnitt, Halt, Baustelle, Verspätung und Datenquelle.
 function Show-Stage($Game) {
     $stage = $Game.Route.Stages[$Game.StageIndex]
     Show-Subsection ('STRECKE {0}/{1}: {2}' -f ($Game.StageIndex + 1), @($Game.Route.Stages).Count, $stage.Name)
+
     $stationLabel = if ($stage.Station) { 'Ja' } else { 'Nein' }
     $constructionLabel = if ($stage.Construction) { 'Ja' } else { 'Nein' }
 
-    Show-InlineFields -Fields @(
+    # Keine neue Merkmal/Wert-Tabelle: nur die urspruenglichen beschrifteten
+    # Wertezeilen. Lange Quellenangaben bleiben vollstaendig sichtbar.
+    $fields = @(
         ('Bahnhof: {0}' -f $stationLabel)
         ('Verspätung: {0} Min.' -f $stage.Delay)
-    )
-    Show-InlineFields -Fields @(
         ('Auslastungsstufe: {0}' -f $stage.Occupancy)
         ('Baustelle: {0}' -f $constructionLabel)
+        ('Quelle: {0}' -f (Get-RouteSourceLabel $Game.Route))
+        ('Zugformation: {0}' -f $Game.Route.FormationSource)
     )
-    Show-InlineFields -Fields @(('Quelle: {0}' -f (Get-RouteSourceLabel $Game.Route)))
-    Show-InlineFields -Fields @(('Zugformation: {0}' -f $Game.Route.FormationSource))
+    foreach ($field in $fields) {
+        Show-InlineFields -Fields @($field)
+    }
 }

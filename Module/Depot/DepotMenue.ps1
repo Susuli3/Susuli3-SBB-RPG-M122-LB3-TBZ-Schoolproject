@@ -95,8 +95,8 @@ function Depot-Loop($Game) {
 
         $supplyOptions = @(
             New-DepotOption '8' 'Service' 'GRATIS' 'Stellt HP, Energie, Wagen und Standard-Passagiere wieder her.'
-            New-DepotOption '9' 'Schülergruppe' ('CHF ' + $schoolGroupPrice) 'Einsetzbares Personen-Item für 2.-Klasse-Wagen.'
-            New-DepotOption 'A' 'VIP-Gruppe' ('CHF ' + $vipGroupPrice) 'Einsetzbares Personen-Item für 1.-Klasse-Wagen.'
+            New-DepotOption '9' 'Schülergruppe' ('CHF ' + $schoolGroupPrice) (Person-ItemDescription 'S')
+            New-DepotOption 'A' 'VIP-Gruppe' ('CHF ' + $vipGroupPrice) (Person-ItemDescription 'V')
         )
 
         # Gemeinsame Maximalbreiten verhindern verschobene [Taste]-Eintraege,

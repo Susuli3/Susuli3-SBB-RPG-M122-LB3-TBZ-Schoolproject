@@ -1,17 +1,17 @@
-﻿# SBB JRPG v1.5.1 – Start hier
+﻿> **v1.5.1:** Dynamische Spaltenabstaende mit dem urspruenglichen, beschrifteten
+> Menue-Stil. Keine neuen Tabellenkoepfe. Details: `AENDERUNGEN-v1.5.1.md`.
 
-Die alten `[Taste]`-Menues und beschrifteten Zugzeilen sind wieder da.
-`Module/Anzeige/Raster.ps1` berechnet nur Abstaende und Zeilenumbrueche.
-Es werden keine Tabellenkoepfe eingefuehrt oder Beschreibungen gekuerzt.
+# SBB JRPG v1.5 – Gleichmaessige Tabellen
 
-**Schnelltest (Windows PowerShell 5.1):**
+**Was ist neu?** Alle strukturierten Anzeigen benutzen jetzt dieselbe
+Tabellenfunktion. Im Depot sind Tasten, Preise und Wirkungen ausgerichtet;
+Wagen, Zugwerte und Kampfstatus werden ebenfalls gleich formatiert.
+Lange Texte werden umgebrochen statt abgeschnitten.
 
-```powershell
-.\SBB-JRPG-Tests.ps1 -SelfTest
-.\SBB-JRPG-Tests.ps1 -Demo
-```
+**Wo steht das?** `Module/Anzeige/Raster.ps1` (Funktionen `Format-Grid`
+und `Show-Grid`). Die Spielregeln wurden nicht absichtlich geaendert.
 
-**Neu:** `AENDERUNGEN-v1.5.1.md` dokumentiert die Unterschiede zu v1.5.
+**Schnelltest:** `.\SBB-JRPG-Tests.ps1 -SelfTest`.
 
 ---
 

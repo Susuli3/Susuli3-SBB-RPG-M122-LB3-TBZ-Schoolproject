@@ -47,9 +47,18 @@ function Show-Subsection([string]$Title) {
 }
 
 
-# Show-MenuOption: Vertraute [Taste]-Zeile; lange Texte umbrechen bei Bedarf.
+# Show-MenuOption: Stellt eine auswählbare Menüoption einheitlich dar.
 function Show-MenuOption([string]$Key, [string]$Description) {
-    Show-InlineFields -Fields @(('[{0}] {1}' -f $Key, $Description))
+    $heading = '    [' + $Key + '] '
+    $available = [Math]::Max(1, (Get-DisplayWidth) - $heading.Length)
+    $wrapped = @(Split-DisplayText -Text $Description -Width $available)
+
+    Say ($heading + $wrapped[0])
+
+    # Lange Optionstexte bleiben vollstaendig lesbar.
+    for ($index = 1; $index -lt $wrapped.Count; $index++) {
+        Say ((' ' * $heading.Length) + $wrapped[$index])
+    }
 }
 
 

@@ -16,6 +16,7 @@
         'Show-Subsection'
         'Show-MenuOption'
         'Format-InlineFields'
+        'Format-AlignedRows'
         'Show-InlineFields'
         'Format-MenuOptions'
         'Show-MenuOptions'

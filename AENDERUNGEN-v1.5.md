@@ -1,6 +1,4 @@
-﻿> **Historisch (v1.5):** Die Tabellenansicht wurde in v1.5.1 korrigiert. Siehe `AENDERUNGEN-v1.5.1.md`.
-
-# SBB JRPG v1.5 – Einheitliche Raster für Konsolenanzeigen
+﻿# SBB JRPG v1.5 – Einheitliche Raster für Konsolenanzeigen
 
 ## Was hat sich geändert?
 
