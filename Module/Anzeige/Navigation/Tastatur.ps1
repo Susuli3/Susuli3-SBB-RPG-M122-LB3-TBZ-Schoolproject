@@ -13,8 +13,8 @@ function Reset-MenuNavigation {
     $script:MenuGroup = 0
 }
 function Add-MenuEntry {
-    param([string]$Key, [string]$Label, [int]$Column = 0, [int]$Row = 0, [int]$Left = -1, [int]$Top = -1)
-    $script:MenuEntries.Add([pscustomobject]@{ Key = $Key; Label = (Remove-CuiStyle $Label); Column = $Column; Row = $Row; Left = $Left; Top = $Top })
+    param([string]$Key, [string]$Label, [int]$Column = 0, [int]$Row = 0, [int]$Left = -1, [int]$Top = -1, [int]$Width = 0, [int]$Height = 0)
+    $script:MenuEntries.Add([pscustomobject]@{ Key = $Key; Label = (Remove-CuiStyle $Label); Column = $Column; Row = $Row; Left = $Left; Top = $Top; Width = $Width; Height = $Height })
 }
 # Geometrische Navigation: vertikal zur nächstgelegenen Spalte, horizontal innerhalb der Zeile.
 function Get-NextMenuIndex {
@@ -40,14 +40,23 @@ function Get-NextMenuIndex {
 # Fokuszeichen in der vorhandenen Karte; bei gescrollten Ansichten bleibt die Fusszeile lesbar.
 function Set-MenuFocusMarker {
     param($Entry, [bool]$Selected)
-    if ($Entry.Left -lt 0 -or $Entry.Top -lt 0) { return }
+    if ($Entry.Left -lt 0 -or $Entry.Top -lt 0 -or $Entry.Width -le 1 -or $Entry.Height -le 1) { return }
     try {
         $originalLeft = [Console]::CursorLeft
         $originalTop = [Console]::CursorTop
         if ($Entry.Top -lt [Console]::WindowTop -or $Entry.Top -ge ([Console]::WindowTop + [Console]::WindowHeight) -or $Entry.Left -ge [Console]::BufferWidth - 1) { return }
+        $borderRole = if ($Selected) { 'Auswahl' } else { 'Linie' }
+        $innerWidth = [Math]::Max(1,$Entry.Width - 2)
         [Console]::SetCursorPosition($Entry.Left,$Entry.Top)
-        $marker = if ($Selected) { '▶' } else { ' ' }
-        [Console]::Write((Format-CuiPanelLine -Text $marker -Width 1 -Role 'Auswahl'))
+        [Console]::Write((Format-CuiBorderLine -InnerWidth $innerWidth -Position 'Top' -BorderRole $borderRole))
+        for ($rowOffset = 1; $rowOffset -lt ($Entry.Height - 1); $rowOffset++) {
+            [Console]::SetCursorPosition($Entry.Left,$Entry.Top + $rowOffset)
+            [Console]::Write((Format-CuiBorderCharacter '│' $borderRole))
+            [Console]::SetCursorPosition($Entry.Left + $Entry.Width - 1,$Entry.Top + $rowOffset)
+            [Console]::Write((Format-CuiBorderCharacter '│' $borderRole))
+        }
+        [Console]::SetCursorPosition($Entry.Left,$Entry.Top + $Entry.Height - 1)
+        [Console]::Write((Format-CuiBorderLine -InnerWidth $innerWidth -Position 'Bottom' -BorderRole $borderRole))
         [Console]::SetCursorPosition($originalLeft,$originalTop)
     }
     catch { Write-Verbose $_.Exception.Message }

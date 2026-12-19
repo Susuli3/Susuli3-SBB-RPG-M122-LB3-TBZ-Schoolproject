@@ -52,12 +52,13 @@ function Show-MenuGrid {
 function Format-CuiCardGrid {
     param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact, [switch]$Centered, [int]$MaxWidth = 0)
     if ($MaxWidth -le 0) { $MaxWidth = Get-DisplayWidth }
+    $innerWidth = [Math]::Max(1,$ColumnWidth - 2)
     for ($firstCard = 0; $firstCard -lt $Cards.Count; $firstCard += $ColumnCount) {
         $lastCard = [Math]::Min($Cards.Count - 1, $firstCard + $ColumnCount - 1)
         $group = @(foreach ($card in $Cards[$firstCard..$lastCard]) {
             $lines = @(foreach ($line in $card.Lines) {
-                if ((Get-CuiTextWidth $line) -gt $ColumnWidth) {
-                    Split-DisplayText -Text (Remove-CuiStyle $line) -Width $ColumnWidth
+                if ((Get-CuiTextWidth $line) -gt $innerWidth) {
+                    Split-DisplayText -Text (Remove-CuiStyle $line) -Width $innerWidth
                 } else { [string]$line }
             })
             [pscustomobject]@{ Lines = $lines }
@@ -66,14 +67,20 @@ function Format-CuiCardGrid {
         foreach ($card in $group) { $rowCount = [Math]::Max($rowCount, @($card.Lines).Count) }
         $groupWidth = $group.Count * $ColumnWidth + 3 * ($group.Count - 1)
         $indent = if ($Centered) { ' ' * [Math]::Max(0,[int][Math]::Floor(($MaxWidth - $groupWidth) / 2)) } else { '' }
+
+        $topColumns = @($group | ForEach-Object { Format-CuiBorderLine -InnerWidth $innerWidth -Position 'Top' -BorderRole 'Linie' })
+        $indent + ($topColumns -join '   ')
+
         for ($rowIndex = 0; $rowIndex -lt $rowCount; $rowIndex++) {
             $columns = @(foreach ($card in $group) {
-                # Eine kurze Karte endet hier; keinen Hintergrund in leere Folgezeilen malen.
-                if ($rowIndex -ge $card.Lines.Count) { ' ' * $ColumnWidth }
-                else { Format-CuiPanelLine -Text ([string]$card.Lines[$rowIndex]) -Width $ColumnWidth }
+                if ($rowIndex -ge $card.Lines.Count) { Format-CuiBorderedPanelLine -Text '' -InnerWidth $innerWidth -BorderRole 'Linie' }
+                else { Format-CuiBorderedPanelLine -Text ([string]$card.Lines[$rowIndex]) -InnerWidth $innerWidth -BorderRole 'Linie' }
             })
             $indent + ($columns -join '   ')
         }
+
+        $bottomColumns = @($group | ForEach-Object { Format-CuiBorderLine -InnerWidth $innerWidth -Position 'Bottom' -BorderRole 'Linie' })
+        $indent + ($bottomColumns -join '   ')
         if (-not $Compact) { '' }
     }
 }
@@ -93,7 +100,8 @@ function Show-CuiCardGrid {
                 $card = $group[$columnIndex]
                 if ($card.PSObject.Properties['Key']) {
                     $left = (Get-CuiMargin) + $indent + $columnIndex * ($ColumnWidth + 3)
-                    Add-MenuEntry -Key $card.Key -Label $card.Label -Column $columnIndex -Row $script:MenuGroup -Left $left -Top $top
+                    $cardHeight = (@($card.Lines).Count + 2)
+                    Add-MenuEntry -Key $card.Key -Label $card.Label -Column $columnIndex -Row $script:MenuGroup -Left $left -Top $top -Width $ColumnWidth -Height $cardHeight
                 }
             }
             $script:MenuGroup++

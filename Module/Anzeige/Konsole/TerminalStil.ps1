@@ -29,6 +29,28 @@ function Format-CuiAccent([string]$Text, [string]$Tone = 'Heading') {
     return (Format-VisualColor $Text $role -Highlight:($Tone -eq 'Key'))
 }
 
+
+function Format-CuiBorderCharacter([string]$Character, [string]$BorderRole = 'Linie') {
+    return (Format-VisualColor $Character $BorderRole)
+}
+
+function Format-CuiBorderedPanelLine {
+    param([string]$Text, [int]$InnerWidth, [string]$Role = 'Text', [string]$BorderRole = 'Linie')
+    $leftBorder = Format-CuiBorderCharacter '│' $BorderRole
+    $rightBorder = Format-CuiBorderCharacter '│' $BorderRole
+    $innerPanel = Format-CuiPanelLine -Text $Text -Width $InnerWidth -Role $Role
+    return ($leftBorder + $innerPanel + $rightBorder)
+}
+
+function Format-CuiBorderLine {
+    param([int]$InnerWidth, [string]$Position = 'Top', [string]$BorderRole = 'Linie')
+    $leftCharacter = if ($Position -eq 'Bottom') { '└' } else { '┌' }
+    $rightCharacter = if ($Position -eq 'Bottom') { '┘' } else { '┐' }
+    return ((Format-CuiBorderCharacter $leftCharacter $BorderRole) +
+        (Format-CuiBorderCharacter ('─' * [Math]::Max(0,$InnerWidth)) $BorderRole) +
+        (Format-CuiBorderCharacter $rightCharacter $BorderRole))
+}
+
 # Nur SGR-Stile werden von unseren Format-Funktionen erzeugt. Breite immer ohne ANSI.
 function Remove-CuiStyle([string]$Text) {
     return [regex]::Replace($Text, '\x1b\[[0-9;]*m', '')
