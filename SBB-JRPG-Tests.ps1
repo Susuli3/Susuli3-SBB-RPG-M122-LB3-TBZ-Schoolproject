@@ -35,6 +35,7 @@ Set-SaveFile $SavePath
 . (Join-Path $PSScriptRoot 'Tests\Regression.ps1')
 . (Join-Path $PSScriptRoot 'Tests\BuilderUndGesundheit.ps1')
 . (Join-Path $PSScriptRoot 'Tests\HalteplanUndFormation.ps1')
+. (Join-Path $PSScriptRoot 'Tests\SpielablaufUndBelohnungen.ps1')
 
 # ---------- Automatisierte Tests ----------
 # Die Tests pruefen Spielregeln und Persistenz mit der Offline-Strecke.
@@ -352,6 +353,7 @@ function Run-SelfTest {
     Run-RegressionTests
     Run-BuilderAndHealthTests
     Run-JourneyAndFormationTests
+    Run-GameplayQualityTests
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'

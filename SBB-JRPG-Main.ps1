@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v1.8.1 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
+SBB JRPG v1.9 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -148,8 +148,29 @@ function Open-SaveSlot([string]$Path, [bool]$ForceNew = $false) {
     Set-SaveFile $Path
     $loaded = $null
     if (-not $ForceNew) { $loaded = Load-Game }
-    if ($null -eq $loaded) { return (New-ConfiguredGame) }
-    return $loaded
+    if ($null -ne $loaded) { return $loaded }
+
+    # Ein beschädigter Spielstand darf nicht unbemerkt als neues Spiel
+    # überschrieben werden. Bestehende Sicherungen bleiben unangetastet.
+    if (-not $ForceNew) {
+        $backupDirectory = Join-Path (Split-Path -Parent $Path) 'backups'
+        $name = [System.IO.Path]::GetFileNameWithoutExtension($Path)
+        $hasExistingBackup = $false
+        for ($backupNumber = 1; $backupNumber -le 3; $backupNumber++) {
+            $backupPath = Join-Path $backupDirectory (
+                $name + '.backup' + $backupNumber + '.json'
+            )
+            if (Test-Path -LiteralPath $backupPath -PathType Leaf) {
+                $hasExistingBackup = $true
+                break
+            }
+        }
+        if ((Test-Path -LiteralPath $Path -PathType Leaf) -or $hasExistingBackup) {
+            throw ('Spielstand konnte nicht geladen werden: ' + $Path +
+                '. Vorhandene Dateien und Backups wurden NICHT überschrieben.')
+        }
+    }
+    return (New-ConfiguredGame)
 }
 
 function Show-Settings {
@@ -200,7 +221,11 @@ function Journey-Loop($Game) {
                     $Game.Ending = ''
                 }
                 Begin-Battle $Game
-                Battle-Loop $Game
+                $battleResult = Battle-Loop $Game
+                if ($battleResult -eq 'Q') {
+                    # Spieler hat den Kampf gespeichert und verlassen.
+                    return 'Q'
+                }
                 return
             }
             '2' {
@@ -240,7 +265,8 @@ function Play-Game($Game) {
     while ($true) {
         # Ein gespeichert begonnener Kampf wird unmittelbar fortgesetzt.
         if ($null -ne $Game.Battle) {
-            Battle-Loop $Game
+            $battleResult = Battle-Loop $Game
+            if ($battleResult -eq 'Q') { return }
             continue
         }
         if ($Game.ReturnToDepot) {
@@ -250,7 +276,10 @@ function Play-Game($Game) {
 
         $destination = Depot-Loop $Game
         switch ($destination) {
-            'F' { Journey-Loop $Game }
+            'F' {
+                $journeyResult = Journey-Loop $Game
+                if ($journeyResult -eq 'Q') { return }
+            }
             'S' {
                 $selectedPath = Select-SaveSlot
                 if ($selectedPath) {

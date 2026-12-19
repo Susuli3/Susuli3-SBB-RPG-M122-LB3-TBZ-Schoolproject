@@ -7,15 +7,69 @@ Diese Implementierungsdatei wird von Ablauf.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# Battle-Loop: Eine Menüwahl entspricht genau dann einem Spielzug,
-# wenn $actionUsed auf $true gesetzt wird. Ungültige Eingaben verbrauchen
-# keinen Zug; erst danach folgen Autosave, Prüfung des Kampfendes und Gegnerzug.
-# Der getrennte TurnStarted-Wert verhindert doppelte Rundeneffekte nach dem Laden.
+# Complete-BattleWithSummary: Eine sichtbare Ergebnisansicht verhindert,
+# dass Siegesmeldungen beim automatischen Depot-Wechsel verschwinden.
+# End-Battle bleibt die einzige Funktion, die Belohnungen/Strafen vergibt.
+function Complete-BattleWithSummary($Game) {
+    $moneyBefore = [int]$Game.Player.Money
+    $xpBefore = [int]$Game.XP
+    $levelBefore = [int]$Game.Level
+
+    Clear-ScreenSafe
+    Show-Section 'KAMPFERGEBNIS'
+    End-Battle $Game
+
+    $moneyDifference = [int]$Game.Player.Money - $moneyBefore
+    $xpDifference = [int]$Game.XP - $xpBefore
+    Say ''
+    Show-Subsection 'FORTSCHRITT'
+    $moneyDifferenceText = if ($moneyDifference -gt 0) {
+        '+' + $moneyDifference
+    }
+    else {
+        [string]$moneyDifference
+    }
+    Show-InlineFields -Fields @(
+        ('Geld: {0} CHF' -f $moneyDifferenceText)
+        ('Guthaben: CHF {0}' -f $Game.Player.Money)
+    )
+    Show-InlineFields -Fields @(
+        ('XP: +{0} (gesamt {1})' -f $xpDifference, $Game.XP)
+        ('Stufe: {0}' -f $Game.Level)
+    )
+    if ([int]$Game.Level -gt $levelBefore) {
+        Say ('    Neue Stufe erreicht: {0}' -f $Game.Level)
+    }
+    Say ''
+    Pause-Info 'Zum Depot: ENTER'
+}
+
+
+# Battle-Loop: Eine Menüwahl verbraucht genau dann einen Spielzug,
+# wenn $actionUsed auf $true gesetzt wurde. Falsche Eingaben, Details und
+# das Speichern/Verlassen über [9] verändern den Rundenstand nicht.
+# TurnStarted verhindert doppelte Ressourceneffekte nach einem Neustart.
 function Battle-Loop($Game) {
     while ($null -ne $Game.Battle) {
         $player = $Game.Player
         $enemy = $Game.Battle.Enemy
         $stage = $Game.Route.Stages[$Game.StageIndex]
+
+        # Auch ein zuvor gespeicherter, bereits beendeter Kampf wird sauber
+        # abgerechnet. Der Spieler kann nicht versehentlich erneut angreifen.
+        if ($enemy.HP -le 0 -or $player.HP -le 0) {
+            Complete-BattleWithSummary $Game
+            return
+        }
+
+        # Zuerst die Ressourcen der neuen Runde aktualisieren.
+        # So sind Essen und Abklingzeiten in der Anzeige nicht veraltet.
+        if ($Game.Battle.TurnStarted -ne $Game.Battle.Turn) {
+            Turn-Start $Game
+            $Game.Battle.TurnStarted = $Game.Battle.Turn
+            Save-Game $Game
+        }
+
         Clear-ScreenSafe
         Show-Section ('KAMPF - RUNDE ' + $Game.Battle.Turn)
         Show-Stage $Game
@@ -23,23 +77,37 @@ function Battle-Loop($Game) {
         $enemyAttackPercentage = Get-EnemyAttackPercentage ([int]$Game.Level)
         Show-BattleSummary $Game $enemyAttackPercentage
         Show-BattleLogs $Game  # Getrennte und kompakte Spieler-/Gegner-Meldungen
-        # Beim Wiederladen nicht doppelt Essen produzieren oder Cooldowns senken.
-        # Turn-Start und Enemy-Turn stehen hier, weil sie Rundenphasen steuern.
-        if ($Game.Battle.TurnStarted -ne $Game.Battle.Turn) {
-            Turn-Start $Game
-            $Game.Battle.TurnStarted = $Game.Battle.Turn
-            Save-Game $Game
+        $inspectorMenuText = if (-not $player.Inspector) {
+            'Billetkontrolleur (nicht vorhanden)'
         }
+        elseif ($player.InspectorCooldown -gt 0) {
+            'Billetkontrolleur (noch {0} Runden)' -f $player.InspectorCooldown
+        }
+        else {
+            'Billetkontrolleur (bereit)'
+        }
+
+        $stationMenuText = if (-not $Game.StationUnlocked) {
+            'Bahnhof-Joker (gesperrt)'
+        }
+        elseif (Can-Use-Station $Game) {
+            'Bahnhof-Joker (noch nicht bereit)'
+        }
+        else {
+            'Bahnhof-Joker (bereit)'
+        }
+
         Show-Subsection 'AKTION WÄHLEN'
         Show-MenuOption '1' 'Angriff'
         Show-MenuOption '2' 'Wagen entgleisen lassen (2 Energie)'
-        Show-MenuOption '3' 'Billetkontrolleur einsetzen'
+        Show-MenuOption '3' $inspectorMenuText
         Show-MenuOption '4' 'Essen verwenden (+20 HP)'
-        Show-MenuOption '5' 'Bahnhof-Joker'
+        Show-MenuOption '5' $stationMenuText
         Show-MenuOption '6' 'Verteidigen (nächster Treffer halbiert)'
         Show-MenuOption '7' 'Personengruppe einsetzen (S / V)'
         Show-MenuOption '8' 'Details zu allen Wagen anzeigen'
-        Show-MenuOption '0' 'Rückzug'
+        Show-MenuOption '9' 'Kampf speichern und zum Hauptmenü'
+        Show-MenuOption '0' 'Rückzug (Kampf aufgeben)'
         Say ''
         Show-InlineFields -Fields @(
             ('Inventar: Schülergruppen {0}' -f $player.SchoolGroups)
@@ -73,6 +141,10 @@ function Battle-Loop($Game) {
                         Pause-Info
                     }
                 }
+                else {
+                    Say 'Bitte eine gültige Gegner-Wagennummer eingeben.'
+                    Pause-Info
+                }
             }
             '3' {
                 if ($player.Inspector -and $player.InspectorCooldown -eq 0) {
@@ -83,6 +155,7 @@ function Battle-Loop($Game) {
                 }
                 else {
                     Say 'Kontrolleur nicht bereit.'
+                    Pause-Info
                     Pause-Info
                 }
             }
@@ -163,11 +236,21 @@ function Battle-Loop($Game) {
                 Show-Train $enemy
                 Pause-Info
             }
+            '9' {
+                # Ein Spielzug wird NICHT verbraucht. Sämtliche Kampfwerte,
+                # Gegner, Halte und Countdown stehen bereits im Saveobjekt.
+                Add-GameLog $Game 'Kampf pausiert und Spielstand gespeichert.'
+                Save-Game $Game
+                Say 'Spielstand gespeichert. Derselbe Kampf wird beim Laden fortgesetzt.'
+                Pause-Info 'Zum Hauptmenü: ENTER'
+                return 'Q'
+            }
             '0' {
                 $message = Action-Retreat $Game
                 Say $message
                 Add-GameLog $Game $message
                 Save-Game $Game
+                Pause-Info 'Zum Depot: ENTER'
             }
             default {
                 Say 'Ungültige Eingabe; kein Zug verbraucht.'
@@ -179,14 +262,14 @@ function Battle-Loop($Game) {
         if (-not $actionUsed) { continue }
         Save-Game $Game
         if ($enemy.HP -le 0 -or $player.HP -le 0) {
-            End-Battle $Game
+            Complete-BattleWithSummary $Game
             break
         }
         Say ''
         Show-Subsection 'GEGNERZUG'
         Enemy-Turn $Game
         if ($enemy.HP -le 0 -or $player.HP -le 0) {
-            End-Battle $Game
+            Complete-BattleWithSummary $Game
             break
         }
         # Ankunft und Haltefenster erst nach beiden Aktionen fortschreiben.

@@ -164,9 +164,14 @@ function Shop-Loop($Game) {
                             }
                         } else {
                             Say 'Wagen kann nicht evolvieren.'
-                            Pause-Info
                         }
                     }
+                    else {
+                        Say 'Ungültige Wagennummer.'
+                    }
+                }
+                else {
+                    Say 'Bitte eine Wagennummer eingeben.'
                 }
             }
             '5' {
@@ -183,13 +188,11 @@ function Shop-Loop($Game) {
                 }
                 else {
                     Say 'Upgrade schon maximal.'
-                    Pause-Info
                 }
             }
             '6' {
                 if ($Game.StationUnlocked) {
                     Say 'Schon freigeschaltet.'
-                    Pause-Info
                 }
                 elseif (Buy-Item $Game $stationJokerPrice) {
                     $Game.StationUnlocked = $true
@@ -211,7 +214,6 @@ function Shop-Loop($Game) {
                 }
                 else {
                     Say 'Höchste Klasse erreicht.'
-                    Pause-Info
                 }
             }
             '9' {
@@ -255,7 +257,12 @@ function Shop-Loop($Game) {
                 Pause-Info
             }
         }
-        # Autosave nach der Menüauswahl; auch bei mehreren Einkäufen.
+        # Alle Kaufaktionen zeigen ihr Ergebnis bis ENTER: sonst verschwinden
+        # Erfolgsmeldungen und Kostenfehler beim direkten Neuzeichnen.
+        # Details, Zurück und ungültige Tasten besitzen bereits eigene Abläufe.
         Save-Game $Game
+        if ($choice -in @('1', '2', '3', '4', '5', '6', '7', '9', 'A')) {
+            Pause-Info 'Zurück zum Shop: ENTER'
+        }
     }
 }

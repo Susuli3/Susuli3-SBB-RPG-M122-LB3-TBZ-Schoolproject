@@ -1,4 +1,4 @@
-# SBB JRPG v1.8.1 – Halteplan und Bahnhofs-Countdown
+# SBB JRPG v1.9 – Bedienbarkeit und verlässliche Belohnungen
 
 Rundenbasiertes Zug-JRPG für **Windows PowerShell 5.1**. Die CLI bleibt die
 vollständige Benutzeroberfläche; WPF und Weltkarte sind **noch nicht eingebaut**.
@@ -44,7 +44,24 @@ Bestätigung gelöscht. Nach dem Laden befindet sich der Spieler **im Depot**.
 
 In allen Depot-Unterseiten bleibt eine Übersicht des aktiven Zuges sichtbar.
 Die Ausgangsmenüs führen ins Depot zurück. Zum Titelbildschirm gelangt man
-nur über die Depotoption „Zurück zum Hauptmenü“.
+normalerweise über die Depotoption „Zurück zum Hauptmenü“.
+
+## Kampf, Belohnungen und Spielpause
+
+- Nach einem Sieg erhält der Spieler weiterhin **CHF 35, 25 XP und einen Sieg**.
+  Die **Ergebnisansicht bleibt bis ENTER geöffnet** und zeigt auch den aktuellen
+  Kontostand, die gesamte XP-Zahl und die Spielerstufe.
+- Der Depot-Hub zeigt die kumulierten XP und die Schwelle zur nächsten Stufe.
+  Die Belohnung steht zusätzlich in „LETZTE MELDUNGEN“.
+- Kaufmeldungen und Hinweise bei zu wenig Geld bleiben im Shop bis ENTER
+  lesbar, statt beim nächsten Neuzeichnen zu verschwinden.
+- Im Kampf bedeutet **[9] „Kampf speichern und zum Hauptmenü“**:
+  Der aktuelle Gegner, die Wagengesundheit, die Kampfrunde und der
+  Halte-Countdown bleiben gespeichert. Beim Laden geht der Kampf weiter.
+- **[0] „Rückzug“** gibt den Kampf dagegen weiterhin ohne Belohnung auf.
+- Die normale Offline-Fahrt, Formation-API und der Bahnhof-Joker bleiben wie
+  in v1.8.3. Für WPF und Weltkarte gibt es weiterhin keine Implementierung.
+
 
 ## Wagen-HP und Entgleisung
 
@@ -98,7 +115,7 @@ SBB-JRPG/
 │   ├── Strecke/          FahrplanAPI.ps1, Halteplan.ps1, Zugformationen.ps1
 │   └── Kampf/            Regeln/HaltEreignisse.ps1 und Ablauf/
 ├── Tests/                Regression.ps1, BuilderUndGesundheit.ps1,
-│                         HalteplanUndFormation.ps1
+│                         HalteplanUndFormation.ps1, SpielablaufUndBelohnungen.ps1
 ├── README.md
 ├── CODE-GUIDE.md
 ├── CHANGELOG.md
@@ -110,13 +127,13 @@ Alle sieben Module verwenden weiterhin gleichnamige `.psd1`-Manifeste und
 
 ## Sicherheit und Tests
 
-Teste v1.8 zunächst in einem separaten Verzeichnis und **kopiere deine
+Teste v1.9 zunächst in einem separaten Verzeichnis und **kopiere deine
 `/saves` und `/saves/backups` erst nach einem erfolgreichen Selbsttest**.
 Die Tests benötigen keinen Netzwerkzugriff. Das ZIP ist nicht signiert.
 
 **Wichtig:** Die Generierung dieser Version erfolgte ohne Ausführung unter
 Windows PowerShell 5.1. Die Selbsttests und ein manueller Durchlauf auf dem
-Zielrechner sind notwendig. Bei Problemen die bisherige v1.7-Kopie behalten.
+Zielrechner sind notwendig. Bei Problemen die bisherige v1.8.3-Kopie behalten.
 
 ## Fahrplan, Ankunft und Gegnerformation
 
@@ -165,3 +182,10 @@ Mit jeder Spielerstufe steigt der Anteil um zehn Prozentpunkte, ab Stufe 6
 auf 100 %. Das gilt nur fuer normale Gegnerangriffe; Spielerangriffe bleiben
 unveraendert. Der Launcher und die Tests verwenden dieselbe UTF-8-Konfiguration
 (`SBB-JRPG-KonsolenEncoding.ps1`, `chcp.com 65001`).
+
+## Änderungen in v1.9
+
+Der Schwerpunkt liegt auf sichtbaren Kampfergebnissen, einem echten
+Speichern-und-Verlassen im Kampf, verständlicherer Eingaberückmeldung und
+zusätzlichen automatisierten Regressionstests. Details stehen in
+`Versions/AENDERUNGEN-v1.9.md` und im `CHANGELOG.md`.

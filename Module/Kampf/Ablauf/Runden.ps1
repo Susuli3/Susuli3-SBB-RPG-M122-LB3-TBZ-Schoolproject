@@ -11,8 +11,11 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 function Turn-Start($Game) {
     $player = $Game.Player
     if (Has-Restaurant $player) {
-        $player.Food = [Math]::Min(5, [int]$player.Food + 1)
-        Say 'Restaurantwagen produziert +1 Essen.'
+        $foodBefore = [int]$player.Food
+        $player.Food = [Math]::Min(5, $foodBefore + 1)
+        if ([int]$player.Food -gt $foodBefore) {
+            Add-GameLog $Game 'Restaurantwagen produziert +1 Essen.'
+        }
     }
     if ($player.InspectorCooldown -gt 0) { $player.InspectorCooldown-- }
     if ($player.FineTurns -gt 0) { $player.FineTurns-- }

@@ -1,0 +1,116 @@
+﻿#requires -Version 5.1
+<#
+SpielablaufUndBelohnungen.ps1 - Regressionstests für Kampfergebnisse
+
+Prüft die echten Regeln und JSON-Saves ohne interaktive Eingaben.
+Die Tests nutzen einen eigenen Temp-Ordner und verändern keine Spielersaves.
+#>
+
+function Run-GameplayQualityTests {
+    Show-Subsection 'REGRESSIONSTESTS V1.9 - KAMPFERGEBNIS UND SPIELSTAND'
+
+    $previousSavePath = Get-SaveFile
+    $testDirectory = Join-Path ([System.IO.Path]::GetTempPath()) (
+        'SBB-JRPG-Belohnungen-' + [guid]::NewGuid().ToString('N')
+    )
+    New-Item -ItemType Directory -Path $testDirectory -Force | Out-Null
+
+    try {
+        Set-SaveFile (Join-Path $testDirectory 'belohnungen.json')
+
+        # Die Anzeige arbeitet nach Turn-Start mit aktuellen Ressourcen.
+        $roundGame = New-Game (Offline-Route)
+        $roundGame.Player.Food = 0
+        $roundGame.Player.InspectorCooldown = 2
+        Turn-Start $roundGame
+        Assert-True (
+            ($roundGame.Player.Food -eq 1) -and
+            ($roundGame.Player.InspectorCooldown -eq 1) -and
+            (@($roundGame.EventLog).Count -gt 0)
+        ) 'Rundenstart: Essen, Cooldown und Ereignislog aktualisiert'
+
+        $roundGame.Player.Food = 5
+        $logCount = @($roundGame.EventLog).Count
+        Turn-Start $roundGame
+        Assert-True (
+            ($roundGame.Player.Food -eq 5) -and
+            (@($roundGame.EventLog).Count -eq $logCount)
+        ) 'Rundenstart: Kein falscher Essensbonus bei vollem Vorrat'
+
+        # Einen vollständigen Sieg simulieren, ohne Zufall oder Eingaben.
+        $victoryGame = New-Game (Offline-Route)
+        $enemy = New-Enemy $victoryGame
+        $victoryGame.Battle = [pscustomobject]@{
+            Enemy       = $enemy
+            Turn        = 3
+            TurnStarted = 3
+            BattleLog   = @()
+        }
+        Set-TrainHealth $enemy 0
+        End-Battle $victoryGame
+
+        Assert-True (
+            ($victoryGame.Player.Money -eq 155) -and
+            ($victoryGame.XP -eq 25) -and
+            ($victoryGame.Wins -eq 1) -and
+            ($null -eq $victoryGame.Battle)
+        ) 'Sieg: CHF 35, 25 XP und ein Sieg werden gutgeschrieben'
+
+        $reloadedVictory = Load-Game
+        Assert-True (
+            ($reloadedVictory.Player.Money -eq 155) -and
+            ($reloadedVictory.XP -eq 25) -and
+            ($reloadedVictory.Wins -eq 1) -and
+            ($null -eq $reloadedVictory.Battle)
+        ) 'Sieg: Belohnungen bleiben im JSON-Spielstand erhalten'
+
+        # Die Kampfabrechnung darf nicht versehentlich zweimal erfolgen.
+        End-Battle $victoryGame
+        Assert-True (
+            ($victoryGame.Player.Money -eq 155) -and
+            ($victoryGame.XP -eq 25) -and
+            ($victoryGame.Wins -eq 1)
+        ) 'Sieg: Mehrfaches Abschliessen zahlt keine doppelte Belohnung'
+
+        # XP-Schwellen wie bisher, aber auch nach dem Speichern nachvollziehbar.
+        $levelGame = New-Game (Offline-Route)
+        $levelGame.XP = 45
+        $levelGame.Battle = [pscustomobject]@{
+            Enemy       = (New-Enemy $levelGame)
+            Turn        = 1
+            TurnStarted = 1
+            BattleLog   = @()
+        }
+        Set-TrainHealth $levelGame.Battle.Enemy 0
+        End-Battle $levelGame
+        Assert-True (
+            ($levelGame.XP -eq 70) -and ($levelGame.Level -eq 2)
+        ) 'Aufstieg: 50-XP-Schwelle wird erreicht und Stufe erhöht'
+
+        # Ein pausierter Kampf besteht aus Gegner, Rundenzahl und ggf. Reise.
+        # Das Kopieren/Laden darf keine neue Gegnerformation erzeugen.
+        $pausedGame = New-Game (New-OfflineJourneyRoute)
+        $pausedGame.Battle = [pscustomobject]@{
+            Enemy       = (New-Enemy $pausedGame)
+            Turn        = 5
+            TurnStarted = 5
+            BattleLog   = @()
+            Journey     = (New-BattleJourney $pausedGame.Route)
+        }
+        $pausedGame.Battle.Journey.TurnsToNextStop = 2
+        Save-Game $pausedGame
+        $resumedGame = Load-Game
+        Assert-True (
+            ($null -ne $resumedGame.Battle) -and
+            ($resumedGame.Battle.Turn -eq 5) -and
+            ($resumedGame.Battle.Journey.TurnsToNextStop -eq 2) -and
+            ($resumedGame.Battle.Enemy.Name -eq $pausedGame.Battle.Enemy.Name)
+        ) 'Pausieren: Gegner, Runde und Halte-Countdown bleiben gespeichert'
+    }
+    finally {
+        Set-SaveFile $previousSavePath
+        if (Test-Path -LiteralPath $testDirectory) {
+            Remove-Item -LiteralPath $testDirectory -Recurse -Force
+        }
+    }
+}

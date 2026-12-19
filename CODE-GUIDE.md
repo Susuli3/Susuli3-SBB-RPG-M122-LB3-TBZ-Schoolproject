@@ -1,6 +1,6 @@
 # SBB JRPG – Code-Guide
 
-Dieser Guide erklärt die **vorhandene Architektur von v1.8**, ohne die
+Dieser Guide erklärt die **vorhandene Architektur von v1.9**, ohne die
 Spiellogik zu ändern. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
 
@@ -391,3 +391,28 @@ bisherige Wirkung behalten.
 `SBB-JRPG-KonsolenEncoding.ps1` ist ein gemeinsames Startskript fuer Launcher
 und Tests. Beide Quellen dot-sourcen es. Keine der internen Module stellt
 bei jedem Import die Codepage erneut um.
+
+## v1.9 – Kampfergebnis und Spielunterbrechung
+
+`End-Battle` im Modul `Kampf/Regeln` ist die einzige Funktion, die Sieg,
+CHF/XP, Stufen und Niederlagenstrafe verrechnet. Sie protokolliert das
+Ergebnis und speichert es. Ein erneuter Aufruf ohne aktiven Kampf bewirkt
+keine zweite Auszahlung.
+
+`Complete-BattleWithSummary` in `Kampf/Ablauf/Kampfmenue.ps1` ist ein
+**interner Anzeigehelfer**: Erst verrechnet `End-Battle` den Kampf, dann
+zeigt er ein dauerhaft lesbares Ergebnis, bis ENTER gedrückt wird.
+
+Die Kampfmenüoption `[9]` speichert den noch aktiven Kampf und gibt
+`'Q'` an die aufrufenden Menüs zurück. Der Launcher beendet die aktive
+Spielsitzung. Beim erneuten Laden ruft `Play-Game` direkt `Battle-Loop`
+mit dem vorhandenen `Game.Battle` auf. Ein Rückzug `[0]` bleibt eine
+andere, ausdrücklich aufgebende Spielaktion.
+
+Die Datei `Tests/SpielablaufUndBelohnungen.ps1` prüft Siege, XP, CHF,
+Idempotenz sowie das Speichern und Laden eines laufenden Kampfes, ohne
+interaktive Eingaben und ohne Internetverbindung.
+
+`Turn-Start` wird vor der Statusanzeige ausgeführt, damit Essen und
+Abklingzeit zur aktuellen Runde gehören. Restaurantmeldungen stehen
+im Ereignislog statt vor einer gelöschten Bildschirmansicht.

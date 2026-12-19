@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Ablauf.psm1'
-    ModuleVersion     = '1.8.0'
+    ModuleVersion     = '1.9.0'
     GUID              = '41658bd1-492a-50ac-afc4-3e947fb59cf8'
     Author            = 'SBB-JRPG Team'
     Description       = 'Rundensteuerung und interaktiver Kampfablauf.'

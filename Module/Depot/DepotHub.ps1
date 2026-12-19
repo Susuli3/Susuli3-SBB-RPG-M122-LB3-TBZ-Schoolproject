@@ -127,8 +127,12 @@ function Depot-Loop($Game) {
         Clear-ScreenSafe
         Show-Section 'DEPOT - DEINE WERKSTATT'
         Show-DepotTrainSummary $Game.Player
+        # XP ist kumulativ. Der nächste Stufenaufstieg liegt bei
+        # Stufe * 50 XP. Fortschritt bleibt auch nach dem Neustart sichtbar.
+        $nextLevelXP = [int]$Game.Level * 50
         Show-InlineFields -Fields @(
-            ('Level {0}' -f $Game.Level)
+            ('Stufe {0}' -f $Game.Level)
+            ('XP {0}/{1}' -f $Game.XP, $nextLevelXP)
             ('Siege {0}' -f $Game.Wins)
             ('Niederlagen {0}' -f $Game.Losses)
         )

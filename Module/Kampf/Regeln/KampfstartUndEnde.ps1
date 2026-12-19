@@ -27,49 +27,71 @@ function Begin-Battle($Game) {
 }
 
 
-# End-Battle: Gibt Belohnung oder Niederlagenstrafe, repariert temporäre Entgleisungen und speichert.
+# End-Battle: Vergibt die bisherigen Belohnungen bzw. Strafen EINMAL.
+# Auch nach einem Neustart darf ein abgeschlossener Kampf nicht erneut
+# Geld oder XP vergeben. Das Ergebnis steht zusätzlich im Ereignisprotokoll.
 function End-Battle($Game) {
+    if ($null -eq $Game.Battle) {
+        return
+    }
+
     [void](Update-SaveSchema $Game)
-    $p = $Game.Player
-    $e = $Game.Battle.Enemy
-    if ($e.HP -le 0) {
+    $player = $Game.Player
+    $enemy = $Game.Battle.Enemy
+
+    if ($enemy.HP -le 0) {
         $Game.ReturnToDepot = $false
-        Say 'SIEG! +35 CHF / +25 XP.'
-        $p.Money = [int]$p.Money + 35
-        $Game.XP = [int]$Game.XP + 25
+
+        # Die etablierten Belohnungen bleiben unverändert.
+        $rewardMoney = 35
+        $rewardXP = 25
+        $player.Money = [int]$player.Money + $rewardMoney
+        $Game.XP = [int]$Game.XP + $rewardXP
         $Game.Wins = [int]$Game.Wins + 1
-        if ($Game.XP -ge $Game.Level * 50) {
-            $Game.Level++
-            Say ('STUFENAUFSTIEG! Stufe ' + $Game.Level)
+
+        $message = 'SIEG! +{0} CHF / +{1} XP.' -f $rewardMoney, $rewardXP
+        Say $message
+        Add-GameLog $Game $message
+
+        # XP ist ein kumulativer Wert. Die Schwellen steigen pro Stufe.
+        # Die Schleife behandelt auch künftig grössere XP-Belohnungen korrekt.
+        while ([int]$Game.XP -ge ([int]$Game.Level * 50)) {
+            $Game.Level = [int]$Game.Level + 1
+            $levelMessage = 'STUFENAUFSTIEG! Stufe ' + $Game.Level
+            Say $levelMessage
+            Add-GameLog $Game $levelMessage
         }
-        Restore-Wagons $p
-        $Game.StageIndex++
+
+        Restore-Wagons $player
+        $Game.StageIndex = [int]$Game.StageIndex + 1
         if ($Game.StageIndex -ge @($Game.Route.Stages).Count) {
             $Game.Ending = 'SIEG: Strecke abgeschlossen!'
             $Game.InRun = $false
             $Game.StageIndex = 0
             Say $Game.Ending
+            Add-GameLog $Game $Game.Ending
         }
     }
     else {
-        Say 'NIEDERLAGE! Zurück zum Depot, -10 CHF.'
-        $p.Money = [Math]::Max(0, [int]$p.Money - 10)
-        $Game.Losses++
+        $penalty = 10
+        $player.Money = [Math]::Max(0, [int]$player.Money - $penalty)
+        $Game.Losses = [int]$Game.Losses + 1
         $Game.InRun = $false
         $Game.StageIndex = 0
         $Game.Ending = 'NIEDERLAGE'
-        # Entgleisungen sind nur für den Kampf gültig: Wagen sind im Depot
-        # wieder angebracht. Fahrgäste kommen dadurch NICHT zurück.
-        Restore-Wagons $p
-        # Die HP bleiben nach einer Niederlage bei 0. Der Spieler entscheidet
-        # im Depot selbst, wann er die kostenlose Wiederherstellung verwendet.
-        # Wichtig: Ohne Passagiere ist MaxHP/ATK weiter nur 1 (kein Bug).
-        Set-TrainHealth $p 0
-        # Der Launcher öffnet nach dem Kampf automatisch das Depot.
-        # Das Flag wird gespeichert, damit es einen Neustart übersteht.
+
+        # Entgleisungen sind nur kampfbedingt; Passagierverluste bleiben.
+        Restore-Wagons $player
+        # Kein automatisches Heilen nach Niederlage: Depot-Service wählen.
+        Set-TrainHealth $player 0
         $Game.ReturnToDepot = $true
-        Add-GameLog $Game 'Niederlage: Zug fahrunfähig. Im Depot unter Service instand setzen.'
+
+        $message = 'NIEDERLAGE! Zurück zum Depot, -{0} CHF.' -f $penalty
+        Say $message
+        Add-GameLog $Game $message
+        Add-GameLog $Game 'Zug fahrunfähig. Im Depot unter Service instand setzen.'
     }
+
     $Game.Battle = $null
     Save-Game $Game
 }

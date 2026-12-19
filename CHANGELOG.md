@@ -13,7 +13,23 @@
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v1.8.1. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v1.9. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+
+## v1.9 – Kampfbelohnungen und CUI-Qualität (aktuell)
+
+- Sichtbare Ergebnisansicht nach jedem Sieg / jeder Niederlage; kein
+  automatisches Verschwinden der Belohnung durch die nächste Bildschirmreinigung.
+- XP-Stand und nächste Stufenschwelle im Depot sichtbar; Siegergebnis im Log.
+- `Battle-Loop` kann den aktiven Kampf über `[9]` ohne Rückzug speichern und
+  zum Titelbildschirm verlassen; der vorhandene Save-/Snapshot-Code bleibt bestehen.
+- Abrechnungen sind idempotent, falls `End-Battle` versehentlich erneut aufgerufen wird.
+- Vorhandene, nicht lesbare Saves werden nicht still durch ein neues Spiel ersetzt.
+- Klarere Fehlermeldung bei nichtnumerischer Wagenwahl, Statushinweise für
+  Billetkontrolleur und Bahnhof-Joker sowie aktuelle Rundenressourcen.
+- Shop-Meldungen bleiben bei Kauf, Fehler und Upgrade bis zur Bestätigung
+  sichtbar; weitere Offline-Regressionschecks.
+- Keine Änderungen an Schadensformeln, Wagen-HP, Gegnerbalance oder API-Antworten.
+- `Versions/AENDERUNGEN-v1.9.md` enthält die Details.
 
 ## v1.8.1 – Windows-PowerShell-Kompatibilitaet und Testkorrekturen (aktuell)
 
