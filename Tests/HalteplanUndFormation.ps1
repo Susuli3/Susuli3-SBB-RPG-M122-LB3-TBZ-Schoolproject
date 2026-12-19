@@ -1,13 +1,13 @@
 ﻿#requires -Version 5.1
 <#
-HalteplanUndFormation.ps1 - Regressionstests fuer v1.8.
+HalteplanUndFormation.ps1 - Regressionstests fuer v0.8.
 
 Testet die reine Umrechnung synthetischer API-Antworten. Kein echter
 HTTP-Zugriff, keine Eingabe und kein Eingriff in Spieler-Savefiles.
 #>
 
 function Run-JourneyAndFormationTests {
-    Show-Subsection 'REGRESSIONSTESTS V1.8 - HALTEPLAN UND ZUGFORMATION'
+    Show-Subsection 'REGRESSIONSTESTS V0.8 - HALTEPLAN UND ZUGFORMATION'
 
     $start = [pscustomobject]@{
         station = [pscustomobject]@{ name = 'Zürich HB' }

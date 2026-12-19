@@ -1,4 +1,4 @@
-# Änderungen v1.7 – Depot und Zug-Builder
+# Änderungen v0.7 – Depot und Zug-Builder
 
 Diese Datei ist die historische, versionsspezifische Ergänzung.
 Der aktuelle Einstieg ist `README.md`, die Technik steht in `CODE-GUIDE.md`.
@@ -16,7 +16,7 @@ Der aktuelle Einstieg ist `README.md`, die Technik steht in `CODE-GUIDE.md`.
 - Depot-Service hat Komplettservice, Wagen-Reparatur, Passagiere und Energie.
   Keine neuen Reparaturkosten; Bahnhof-Reparatur bleibt zweistufig und
   nicht in aufeinanderfolgenden Runden erlaubt.
-- `Update-SaveSchema` migriert v1.6.x-Saves (neuer Bestand und neue HP).
+- `Update-SaveSchema` migriert v0.6.x-Saves (neuer Bestand und neue HP).
   JSON-Version, Dateinamen und bestehende Backups bleiben kompatibel.
 - `Tests/BuilderUndGesundheit.ps1` erweitert die bisherigen Selbsttests.
 

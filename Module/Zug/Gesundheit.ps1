@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-Gesundheit.ps1 - Segmentierte Wagen-HP (v1.7)
+Gesundheit.ps1 - Segmentierte Wagen-HP (v0.7)
 
 Ein Wagen hat seine eigenen HP. Der Zugwert HP ist die Summe der HP
 aller aktiven Wagen und wird nach jeder Aenderung neu berechnet.

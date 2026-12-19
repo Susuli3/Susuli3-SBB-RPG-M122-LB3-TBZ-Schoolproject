@@ -1,6 +1,6 @@
-﻿# SBB JRPG v1.8.1 – Reparatur: Modulsichtbarkeit und UTF-8
+﻿# SBB JRPG v0.8.1 – Reparatur: Modulsichtbarkeit und UTF-8
 
-**Basis:** Vollstaendiger Projektstand v1.8.
+**Basis:** Vollstaendiger Projektstand v0.8.
 
 ## Fehlerbehebung
 

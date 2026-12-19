@@ -1,6 +1,6 @@
-﻿# SBB JRPG v1.5.2 - Layout-Reparatur
+﻿# SBB JRPG v0.5.2 - Layout-Reparatur
 
-Ausgangspunkt: v1.5.1 (Dynamic Alignment Fix).
+Ausgangspunkt: v0.5.1 (Dynamic Alignment Fix).
 
 ## Behoben
 - Alle Wagen werden aus einem gemeinsamen Satz Spaltenbreiten ausgerichtet.

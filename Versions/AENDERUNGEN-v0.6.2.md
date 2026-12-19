@@ -1,10 +1,10 @@
-# SBB JRPG v1.6.2 – Verständlichere Regressionstests
+# SBB JRPG v0.6.2 – Verständlichere Regressionstests
 
-**Grundlage:** Offizielle v1.6.1 mit reparierter Save-Ersetzung.
+**Grundlage:** Offizielle v0.6.1 mit reparierter Save-Ersetzung.
 
 ## Änderungen
 
-- `Tests/Regression.ps1`: Die Überschrift lautet `REGRESSIONSTESTS V1.6.2`.
+- `Tests/Regression.ps1`: Die Überschrift lautet `REGRESSIONSTESTS V0.6.2`.
 - Die Tests kündigen absichtlich verursachte JSON-Lesefehler mit `[TEST]` an.
 - Die erwartete Warnung beim Speichern nach einer Wiederherstellung wird
   unmittelbar vorher gekennzeichnet.
@@ -17,7 +17,7 @@
 ## Unverändert
 
 Spielmechaniken, Module, Daten, API-Logik, Anzeige, Save-Schema und
-Speicheralgorithmus sind identisch zu v1.6.1.
+Speicheralgorithmus sind identisch zu v0.6.1.
 
 ## Prüfen
 

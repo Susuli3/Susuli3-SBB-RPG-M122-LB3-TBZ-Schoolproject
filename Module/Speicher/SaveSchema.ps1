@@ -34,7 +34,7 @@ function Update-SaveSchema($Game) {
         $Game.Player.VIPGroups = 0
         $Game | Add-Member -NotePropertyName LegacyPassengerItemsRefunded -NotePropertyValue $true
     }
-    # v1.7: Gekaufte Wagen werden separat von der aktiven Formation verwaltet.
+    # v0.7: Gekaufte Wagen werden separat von der aktiven Formation verwaltet.
     # Ein altes Save besitzt diesen Bestand nicht: alle alten Wagen bleiben
     # am Zug, es wird kein Kauf und keine Person entfernt.
     $trains = @($Game.Player)

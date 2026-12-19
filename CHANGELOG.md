@@ -1,21 +1,21 @@
 
 
-## v1.8.2 - Fruehspiel-Balance und Zeichensatz
+## v0.8.2 - Fruehspiel-Balance und Zeichensatz
 
 - Normale Gegnerangriffe werden nach der Spielerstufe skaliert (55 % auf Stufe 1, schrittweise bis 100 % ab Stufe 6). Spielerangriffe sind unveraendert.
 - Einheitliche UTF-8-Konsolenkonfiguration fuer Launcher und Tests; weiterhin `chcp.com 65001`.
 - Deutsche Meldungen und Testtexte vereinheitlicht, ohne API-Logik oder Speicherschema zu aendern.
 - Zusaetzliche Regressionstests zur Angriffs-Skalierung und zu einzelnen BOMs.
-- Einzelheiten: `Versions/AENDERUNGEN-v1.8.2.md`.
+- Einzelheiten: `Versions/AENDERUNGEN-v0.8.2.md`.
 
 # SBB JRPG – Änderungsverlauf
 
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v2.0. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v0.10. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 
-## v2.0 - Ökonomie, Wagenfähigkeiten und regionale Herausforderungen (aktuell)
+## v0.10 - Ökonomie, Wagenfähigkeiten und regionale Herausforderungen (aktuell)
 
 - Neues Wirtschaft-Modul: Nachfrage, Lieferbestand, automatische Erholung,
   Rückverkauf, Marktnachschub und Lieferantenaufträge.
@@ -27,9 +27,9 @@ heutigen v2.0. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 - Dynamische Sieg-/Niederlagen-Belohnungen, Ausbaupreise ab Stufe zwei,
   neue Traktion/Energie-Upgrades, stärkere Evolutionen und Boss-Regionen.
 - Neues Testpaket, alte Saves und Strecken-Snapshots bleiben nutzbar.
-- Details in `Versions/AENDERUNGEN-v2.0.md`.
+- Details in `Versions/AENDERUNGEN-v0.10.md`.
 
-## v1.9 – Kampfbelohnungen und CUI-Qualität (aktuell)
+## v0.9 – Kampfbelohnungen und CUI-Qualität (aktuell)
 
 - Sichtbare Ergebnisansicht nach jedem Sieg / jeder Niederlage; kein
   automatisches Verschwinden der Belohnung durch die nächste Bildschirmreinigung.
@@ -43,9 +43,9 @@ heutigen v2.0. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 - Shop-Meldungen bleiben bei Kauf, Fehler und Upgrade bis zur Bestätigung
   sichtbar; weitere Offline-Regressionschecks.
 - Keine Änderungen an Schadensformeln, Wagen-HP, Gegnerbalance oder API-Antworten.
-- `Versions/AENDERUNGEN-v1.9.md` enthält die Details.
+- `Versions/AENDERUNGEN-v0.9.md` enthält die Details.
 
-## v1.8.1 – Windows-PowerShell-Kompatibilitaet und Testkorrekturen (aktuell)
+## v0.8.1 – Windows-PowerShell-Kompatibilitaet und Testkorrekturen (aktuell)
 
 - Fehlenden Export `Initialize-WagonHealth` in `Zug.psd1` ergaenzt.
   Die Save-Migration kann damit auch aus `Speicher.psm1` ausgefuehrt werden.
@@ -54,9 +54,9 @@ heutigen v2.0. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 - Main und Tests setzen bei klassischem Windows-Konsolenhost `chcp.com 65001`.
 - Selbsttests pruefen jetzt auch BOM-Duplikate und den Modulvertrag.
 - Kampfmechanik, Halteplan, Formationsdaten, Saveformat und Menues bleiben
-  unveraendert. Details in `Versions/AENDERUNGEN-v1.8.1.md`.
+  unveraendert. Details in `Versions/AENDERUNGEN-v0.8.1.md`.
 
-## v1.8 – Halteplan, Countdown und Formationsdaten
+## v0.8 – Halteplan, Countdown und Formationsdaten
 
 - Neue Live-Strecken bewahren die erkennbaren Zwischenhalte und Zugabschnitte
   statt sie in drei generische Etappen umzuwandeln.
@@ -71,11 +71,11 @@ heutigen v2.0. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 - Neue Offline-Regressionstests fuer Umstiege, Countdown, Station, Saves,
   Formation und klassische Altstrecken.
 - Kein WPF und keine Weltkarte. Weitere Angaben in
-  `Versions/AENDERUNGEN-v1.8.md`.
+  `Versions/AENDERUNGEN-v0.8.md`.
 
-## v1.7 – Depot-Hub, Zug-Builder und segmentierte Wagen-HP
+## v0.7 – Depot-Hub, Zug-Builder und segmentierte Wagen-HP
 
-**Grundlage:** v1.6.2, vollständiger Projektstand.
+**Grundlage:** v0.6.2, vollständiger Projektstand.
 
 - Hauptmenü → Spielstandwahl (laden, erstellen, löschen) → Depot als Hub.
 - Zug-Builder trennt gekauftes Eigentum von aktiv montierten Wagen. Montieren,
@@ -89,13 +89,13 @@ heutigen v2.0. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 - Neue Regressionstests für HP, Builder, Migration und Save/Load.
 - API-Ausbau, WPF und Weltkarte sind weiterhin bewusst ausgenommen.
 
-Einzelheiten: `Versions/AENDERUNGEN-v1.7.md`.
+Einzelheiten: `Versions/AENDERUNGEN-v0.7.md`.
 
-## v1.6.2 – Klarere Testmeldungen
+## v0.6.2 – Klarere Testmeldungen
 
-**Grundlage:** v1.6.1; ausschliesslich Tests und Dokumentation geaendert.
+**Grundlage:** v0.6.1; ausschliesslich Tests und Dokumentation geaendert.
 
-- Regressionstest-Ueberschrift nennt jetzt v1.6.2.
+- Regressionstest-Ueberschrift nennt jetzt v0.6.2.
 - Erwartete Fehlermeldungen bei absichtlich beschaedigtem JSON werden
   unmittelbar vorher als `[TEST]` angekuendigt.
 - Ebenso werden die erwartete Warnung beim Speichern nach der
@@ -103,11 +103,11 @@ Einzelheiten: `Versions/AENDERUNGEN-v1.7.md`.
 - Die Tests bleiben unveraendert streng: Alle Assertions laufen wie zuvor.
 - Keine Aenderungen an Spiellogik, Saves, API, Layout oder Modulen.
 
-Einzelheiten: `Versions/AENDERUNGEN-v1.6.2.md`.
+Einzelheiten: `Versions/AENDERUNGEN-v0.6.2.md`.
 
-## v1.6.1 – Fehlerbehebung bei wiederholtem Speichern
+## v0.6.1 – Fehlerbehebung bei wiederholtem Speichern
 
-**Grundlage:** v1.6; reines Speicher- und Regressionstest-Update.
+**Grundlage:** v0.6; reines Speicher- und Regressionstest-Update.
 
 - Behebt den Windows-PowerShell-5.1-Fehler bei `File.Replace`:
   Der dritte Parameter erhaelt einen gueltigen temporaeren Backup-Pfad
@@ -119,11 +119,11 @@ Einzelheiten: `Versions/AENDERUNGEN-v1.6.2.md`.
   gespeicherten Etappenfortschritt, Backup-Rotation und Dateibereinigung.
 - Keine beabsichtigten Aenderungen an Kampf, API, GUI, Daten oder Layout.
 
-Einzelheiten: `Versions/AENDERUNGEN-v1.6.1.md`.
+Einzelheiten: `Versions/AENDERUNGEN-v0.6.1.md`.
 
-## v1.6 – Stabilitaet, strukturierte Aktionen und sichere Saves
+## v0.6 – Stabilitaet, strukturierte Aktionen und sichere Saves
 
-**Grundlage:** v1.5.2 mit Dokumentationsarchiv.
+**Grundlage:** v0.5.2 mit Dokumentationsarchiv.
 
 - Weitere automatische Regressionstests ohne zusaetzliche Pflichtmodule.
 - Bahnhof- und Personengruppen-Aktionen geben strukturierte Ergebnisse an
@@ -134,11 +134,11 @@ Einzelheiten: `Versions/AENDERUNGEN-v1.6.1.md`.
   mehr auf die Anzeige fuer Wagen-Bezeichnungen angewiesen.
 - Keine beabsichtigte Aenderung an Balancing, API, WPF oder Save-Feldnamen.
 
-Einzelheiten: `Versions/AENDERUNGEN-v1.6.md`.
+Einzelheiten: `Versions/AENDERUNGEN-v0.6.md`.
 
-## v1.5.2 – Layout-Reparatur
+## v0.5.2 – Layout-Reparatur
 
-**Grundlage:** v1.5.1.
+**Grundlage:** v0.5.1.
 
 - Wagen verwenden gemeinsame berechnete Spaltenbreiten über den ganzen Zug.
 - Schmale Fenster zeigen alle Wagen im gleichen mehrzeiligen Layout.
@@ -160,10 +160,10 @@ Datentabellen, API-/Offline-Verhalten, Save-Format, Modulorganisation und
 **Prüfung:** Statische Checks; echter Laufzeittest unter Windows PowerShell
 5.1 ist weiterhin auf dem Zielrechner erforderlich.
 
-## v1.5.1 – Zurück zum vertrauten Menü-Stil
+## v0.5.1 – Zurück zum vertrauten Menü-Stil
 
-Die v1.5 hatte neue Tabellenüberschriften eingeführt, obwohl nur die
-Leerschläge dynamisch werden sollten. v1.5.1 korrigierte diesen Ansatz:
+Die v0.5 hatte neue Tabellenüberschriften eingeführt, obwohl nur die
+Leerschläge dynamisch werden sollten. v0.5.1 korrigierte diesen Ansatz:
 
 - Tabellenüberschriften für Depot, Wagen, Kampfstatus, Route, Inventar und
   Save-Slots entfernt.
@@ -175,10 +175,10 @@ Leerschläge dynamisch werden sollten. v1.5.1 korrigierte diesen Ansatz:
 - Layout-Tests angepasst, ohne Kampfregeln, Preise, API, Saves oder Zugwerte
   absichtlich zu ändern.
 
-**Historische Einschränkung:** v1.5.1 enthielt noch Fehler bei Layout-Tests
-und übergreifender Spaltenausrichtung; v1.5.2 korrigiert diese Fälle.
+**Historische Einschränkung:** v0.5.1 enthielt noch Fehler bei Layout-Tests
+und übergreifender Spaltenausrichtung; v0.5.2 korrigiert diese Fälle.
 
-## v1.5 – Erstes dynamisches Raster (später überarbeitet)
+## v0.5 – Erstes dynamisches Raster (später überarbeitet)
 
 Das neue `Module/Anzeige/Raster.ps1` berechnete Spalten aus tatsächlichen
 Werten und orientierte den Zeilenumbruch an der Konsolenbreite.
@@ -192,13 +192,13 @@ Werten und orientierte den Zeilenumbruch an der Konsolenbreite.
 
 **Wichtig:** Das waren Zwischenlösungen. Die sichtbaren Tabellenköpfe und
 die damaligen `Format-Grid`/`Show-Grid`-Aufrufe wurden später zurückgenommen.
-Die aktuelle v1.5.2 soll das alte Layout mit berechneten Abständen erhalten.
+Die aktuelle v0.5.2 soll das alte Layout mit berechneten Abständen erhalten.
 Spielregeln, Preise, Zugabläufe, API-Fallback, Saves, sieben Module und sechs
 Datentabellen sollten unverändert bleiben.
 
-## v1.4 – UI-Korrekturen und eindeutige Streckenquelle
+## v0.4 – UI-Korrekturen und eindeutige Streckenquelle
 
-**Grundlage:** offizielle v1.3.
+**Grundlage:** offizielle v0.3.
 
 - `Neue Route` zeigt im Log und als Rückmeldung die verwendete Quelle:
   `LIVE-API`, manuelles `OFFLINE` oder `OFFLINE (API-Fallback)`.
@@ -216,9 +216,9 @@ Backups, Entwicklung, sieben Module, sieben Standard-Manifeste, sechs
 Datentabellen und JSON-Schema 1. Die API-Auslastung aus `journey.capacity2nd`
 bleibt fachlich ungeprüft; Live-Gegnerformationen bleiben experimentell.
 
-## v1.3 – Datentabellen und konventionelle Modulmanifeste
+## v0.3 – Datentabellen und konventionelle Modulmanifeste
 
-**Offizielle v1.3 und Grundlage der späteren Versionen.**
+**Offizielle v0.3 und Grundlage der späteren Versionen.**
 
 - Sieben echte PowerShell-Module mit gleichnamigen `.psd1`-Manifesten
   (z. B. `Zug.psd1` neben `Zug.psm1`).
@@ -232,9 +232,9 @@ bleibt fachlich ungeprüft; Live-Gegnerformationen bleiben experimentell.
 Die zuvor erwogene Variante mit `*-Manifest.psd1`-Dateinamen wurde verworfen
 und zählt **nicht** als eigenständige offizielle Version.
 
-## v1.1R – Historischer Lesbarkeits-Refactor
+## v0.1R – Historischer Lesbarkeits-Refactor
 
-Auf Basis von v1.1 mit denselben sieben `.psm1`-Modulen und Manifesten:
+Auf Basis von v0.1 mit denselben sieben `.psm1`-Modulen und Manifesten:
 
 - Zusammengedrängte Anweisungen wurden in lesbare Blöcke aufgeteilt.
 - Aussagekräftigere lokale Variablennamen und präzisere Dateikommentare.
@@ -246,8 +246,8 @@ Auf Basis von v1.1 mit denselben sieben `.psm1`-Modulen und Manifesten:
 Beabsichtigt waren **keine Änderungen** an Kampfregeln, Zufall, Zahlen,
 Anzeigen, API-Adressen, Save-Schema, Funktionsnamen, Exporten oder Startbefehlen.
 
-Die separate v1.2 war eine alternative Vereinfachungsrichtung; die offizielle
-v1.3 wurde aus dem **lesbaren v1.1R-Zweig** entwickelt.
+Die separate v0.2 war eine alternative Vereinfachungsrichtung; die offizielle
+v0.3 wurde aus dem **lesbaren v0.1R-Zweig** entwickelt.
 
 ## Testbefehle und Versionswechsel
 

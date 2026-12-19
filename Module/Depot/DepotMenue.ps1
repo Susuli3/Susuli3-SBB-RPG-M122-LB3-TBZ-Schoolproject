@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-Depot-Shop (v2.0): Nachfrage, Warenbestand, Upgrades, Evolutionen.
+Depot-Shop (v0.10): Nachfrage, Warenbestand, Upgrades, Evolutionen.
 Preise werden immer neu aus Wirtschaft + Datentabellen gelesen.
 Die Auswahl bleibt ein normales CUI-Menü mit dynamischer Ausrichtung.
 #>

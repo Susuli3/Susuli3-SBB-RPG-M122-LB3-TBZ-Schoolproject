@@ -1,6 +1,6 @@
-# SBB JRPG v1.8.2 - Fruehspiel-Balance und Textkorrekturen
+# SBB JRPG v0.8.2 - Fruehspiel-Balance und Textkorrekturen
 
-Basis: v1.8.1. Die sieben Modulgruppen, das bestehende Depot,
+Basis: v0.8.1. Die sieben Modulgruppen, das bestehende Depot,
 der Strecken-Snapshot, der Bahnhofzaehler und das Speicherformat bleiben erhalten.
 
 ## Kampf-Balance

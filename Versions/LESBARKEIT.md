@@ -1,8 +1,8 @@
-# SBB JRPG – Lesbarkeitsfassung (Basis: v1.1)
+# SBB JRPG – Lesbarkeitsfassung (Basis: v0.1)
 
 ## Was geändert wurde
 
-Diese Version hat dieselben PowerShell-Module und Manifeste wie v1.1.
+Diese Version hat dieselben PowerShell-Module und Manifeste wie v0.1.
 Die Implementierungen wurden **nicht neu programmiert**. Stattdessen wurden
 lange, zusammengedrängte Ausdrücke auf mehrere Zeilen verteilt,
 lokale Variablen in klar benannte Variablen umbenannt, und die Kommentare
@@ -48,7 +48,7 @@ Windows PowerShell 5.1 im Projektordner öffnen:
 .\SBB-JRPG-Main.ps1 -Offline -NewGame
 ```
 
-Die statische Analyse hat die Ausführungstokens von v1.1 mit dieser
+Die statische Analyse hat die Ausführungstokens von v0.1 mit dieser
 Version verglichen: Abgesehen von lokalen Variablennamen, Kommentaren,
 Leerraum und überflüssigen Anweisungs-Trennzeichen sind sie identisch.
 Ein Laufzeittest unter **Windows PowerShell 5.1** war in der

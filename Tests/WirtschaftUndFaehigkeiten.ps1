@@ -1,11 +1,11 @@
 ﻿#requires -Version 5.1
 <#
-Regressionstests v2.0: Markt, Verträge, Fähigkeitskosten, Schwarzfahrer,
+Regressionstests v0.10: Markt, Verträge, Fähigkeitskosten, Schwarzfahrer,
 Kontrolleur pro Fahrtabschnitt und unveränderte JSON-Save-Kompatibilität.
 Keine Internetverbindung und keine interaktive Eingabe notwendig.
 #>
 function Run-EconomyAndAbilitiesTests {
-    Show-Subsection 'REGRESSIONSTESTS V2.0 - WIRTSCHAFT UND FÄHIGKEITEN'
+    Show-Subsection 'REGRESSIONSTESTS V0.10 - WIRTSCHAFT UND FÄHIGKEITEN'
     $previousSave = Get-SaveFile
     $testDirectory = Join-Path ([System.IO.Path]::GetTempPath()) (
         'SBB-JRPG-Wirtschaft-' + [guid]::NewGuid().ToString('N')

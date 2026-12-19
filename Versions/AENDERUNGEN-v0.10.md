@@ -1,6 +1,6 @@
-# SBB JRPG v2.0 - Wirtschaft und Kampfstrategie
+# SBB JRPG v0.10 - Wirtschaft und Kampfstrategie
 
-Ausgangsversion: v1.9. Dies ist eine große Spielmechanik-Version, kein
+Ausgangsversion: v0.9. Dies ist eine große Spielmechanik-Version, kein
 reines UI-Refactoring. Es gelten dieselben Save-Grundstruktur und die
 bestehenden Fahrplan-Snapshots.
 
@@ -24,7 +24,7 @@ bestehenden Fahrplan-Snapshots.
 8. Regressionstests in `Tests/WirtschaftUndFaehigkeiten.ps1`, samt
    aktualisierten Rewards-/Manifest-Tests.
 
-## Migration von v1.9
+## Migration von v0.9
 
 Neue `Economy`, `Reputation`, `Region`, Fähigkeitszähler und
 `Battle.Performance` werden bei alten Saves ergänzt.

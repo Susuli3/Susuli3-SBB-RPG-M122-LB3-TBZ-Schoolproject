@@ -1,6 +1,6 @@
-# SBB JRPG v1.9 – Spielbarkeit und Codequalität
+# SBB JRPG v0.9 – Spielbarkeit und Codequalität
 
-**Basis:** v1.8.3, keine WPF- oder Weltkarten-Änderungen.
+**Basis:** v0.8.3, keine WPF- oder Weltkarten-Änderungen.
 
 ## Bestätigte Probleme im Quellcode
 

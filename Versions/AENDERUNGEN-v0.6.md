@@ -1,6 +1,6 @@
-﻿# SBB JRPG v1.6 – Stabilität und Architektur
+﻿# SBB JRPG v0.6 – Stabilität und Architektur
 
-**Grundlage:** Offizielle v1.5.2 mit zusammengefuehrten Root-Dokumenten
+**Grundlage:** Offizielle v0.5.2 mit zusammengefuehrten Root-Dokumenten
 und dem unveraenderten Archiv `Versions/`.
 
 ## 1. Tests

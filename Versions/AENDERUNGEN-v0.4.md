@@ -1,4 +1,4 @@
-﻿# SBB JRPG v1.4 – UI-Korrekturen (offizielle v1.3 als Grundlage)
+﻿# SBB JRPG v0.4 – UI-Korrekturen (offizielle v0.3 als Grundlage)
 
 ## Behoben
 
@@ -11,7 +11,7 @@
 4. Beim Depot werden bereits maximale bzw. freigeschaltete Upgrades direkt gekennzeichnet.
 5. Personen-Item-Optionen `[S]` und `[V]` verwenden `Show-MenuOption`.
 6. Der Selbsttest prüft die Quellbezeichnungen einschließlich alter Offline-Saves.
-7. README und START-HIER nennen die offizielle v1.3 als Grundlage.
+7. README und START-HIER nennen die offizielle v0.3 als Grundlage.
 
 ## Unverändert
 
@@ -36,4 +36,4 @@ nicht stillschweigend verändert. Ebenso sind Live-Gegnerformationen experimente
 .\SBB-JRPG-Main.ps1 -Offline -NewGame
 ```
 
-Die Quelltexte sind unsigniert. Die bisherigen v1.3-Dateien als Rollback behalten.
+Die Quelltexte sind unsigniert. Die bisherigen v0.3-Dateien als Rollback behalten.

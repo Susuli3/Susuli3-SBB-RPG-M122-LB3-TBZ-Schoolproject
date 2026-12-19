@@ -7,7 +7,7 @@ Die Tests nutzen einen eigenen Temp-Ordner und verändern keine Spielersaves.
 #>
 
 function Run-GameplayQualityTests {
-    Show-Subsection 'REGRESSIONSTESTS V2.0 - KAMPFERGEBNIS UND SPIELSTAND'
+    Show-Subsection 'REGRESSIONSTESTS V0.10 - KAMPFERGEBNIS UND SPIELSTAND'
 
     $previousSavePath = Get-SaveFile
     $testDirectory = Join-Path ([System.IO.Path]::GetTempPath()) (

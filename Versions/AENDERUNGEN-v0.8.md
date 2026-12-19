@@ -1,4 +1,4 @@
-﻿# SBB JRPG v1.8 – Fahrplan-Snapshots, Bahnhof-Countdown und Zugformationen
+﻿# SBB JRPG v0.8 – Fahrplan-Snapshots, Bahnhof-Countdown und Zugformationen
 
 **Windows PowerShell 5.1**, komplette native Konsole, keine GUI/Weltkarte.
 

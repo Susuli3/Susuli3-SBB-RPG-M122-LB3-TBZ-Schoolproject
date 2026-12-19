@@ -65,7 +65,7 @@ function Convert-FormationResponseToTypes($Response) {
         }
 
         if ($kind) { $kinds += $kind }
-        # Die maximale Gegnergroesse aus v1.7 bleibt bestehen.
+        # Die maximale Gegnergroesse aus v0.7 bleibt bestehen.
         if ($kinds.Count -ge 5) { break }
     }
     # Ein Gegner ohne Personenwagen waere nicht kaempfbar. Fuer diesen Fall

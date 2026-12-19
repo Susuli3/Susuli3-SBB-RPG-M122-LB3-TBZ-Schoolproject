@@ -1,4 +1,4 @@
-﻿# SBB JRPG v1.5 – Einheitliche Raster für Konsolenanzeigen
+﻿# SBB JRPG v0.5 – Einheitliche Raster für Konsolenanzeigen
 
 ## Was hat sich geändert?
 
@@ -46,5 +46,5 @@ also auch bei einem Doppelstockwagen korrekt ausgerichtet.
 ```
 
 **Hinweis:** Die ZIP-Struktur wurde geprüft. Ein echter Windows-PowerShell-5.1-
-Laufzeittest konnte hier nicht durchgeführt werden. Die bisherige v1.4
+Laufzeittest konnte hier nicht durchgeführt werden. Die bisherige v0.4
 als Rollback behalten.

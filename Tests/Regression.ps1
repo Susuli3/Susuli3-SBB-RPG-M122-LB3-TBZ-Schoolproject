@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-Regression.ps1 - Zusatztests fuer die v1.6-Architektur.
+Regression.ps1 - Zusatztests fuer die v0.6-Architektur.
 
 Wird vom vorhandenen -SelfTest geladen und niemals beim normalen Spielen.
 Jeder Speichertest verwendet einen eigenen temporaeren Ordner. Spieler-Saves
@@ -8,7 +8,7 @@ werden nicht beruehrt, auch wenn ein Test fehlschlaegt.
 #>
 
 function Run-RegressionTests {
-    Show-Subsection 'REGRESSIONSTESTS V1.8.2'
+    Show-Subsection 'REGRESSIONSTESTS V0.8.2'
 
     # Parser-Pruefung ohne Zusatzprogramme: alle Quell- und Daten-Dateien.
     # Damit fallen versehentlich unvollstaendige Klammern oder Syntaxfehler
@@ -37,7 +37,7 @@ function Run-RegressionTests {
 
     # Windows PowerShell 5.1 verarbeitet genau einen UTF-8-BOM am Dateianfang.
     # Ein doppelter BOM macht aus dem nachfolgenden #requires ein unbekanntes
-    # Kommando. Das wurde in v1.8 bei DepotHub.ps1 uebersehen.
+    # Kommando. Das wurde in v0.8 bei DepotHub.ps1 uebersehen.
     $filesWithDoubleBom = @()
     foreach ($file in $sourceFiles) {
         $fileBytes = [System.IO.File]::ReadAllBytes($file.FullName)
@@ -175,12 +175,12 @@ function Run-RegressionTests {
     # Alle Speichertests arbeiten in einem isolierten temporaeren Verzeichnis.
     $originalSavePath = Get-SaveFile
     $testFolder = Join-Path ([System.IO.Path]::GetTempPath()) (
-        'SBB-JRPG-v1.6-' + [guid]::NewGuid().ToString('N')
+        'SBB-JRPG-v0.6-' + [guid]::NewGuid().ToString('N')
     )
     New-Item -ItemType Directory -Path $testFolder -Force | Out-Null
 
     try {
-        # Regression fuer den Fehler aus v1.6: Die erste Speicherung benutzt
+        # Regression fuer den Fehler aus v0.6: Die erste Speicherung benutzt
         # File.Move, alle folgenden muessen auch ueber File.Replace funktionieren.
         # Gleichzeitig pruefen wir, dass Etappenfortschritt nicht auf dem
         # Zustand der ersten Speicherung stehen bleibt.

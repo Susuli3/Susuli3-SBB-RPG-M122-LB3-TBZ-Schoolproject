@@ -1,5 +1,5 @@
 ﻿@{
-    # Dieselbe Test- und Fallbackstrecke wie in v1.1R.
+    # Dieselbe Test- und Fallbackstrecke wie in v0.1R.
     Source          = 'OFFLINE / SIMULIERT'
     Category        = 'IR'
     Formation       = @()

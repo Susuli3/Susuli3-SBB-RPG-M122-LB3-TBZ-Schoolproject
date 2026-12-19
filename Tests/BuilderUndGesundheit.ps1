@@ -1,13 +1,13 @@
 ﻿#requires -Version 5.1
 <#
-BuilderUndGesundheit.ps1 - Regressionstests fuer v1.7.
+BuilderUndGesundheit.ps1 - Regressionstests fuer v0.7.
 
 Keine Tastatureingaben, keine GUI und kein API-Zugriff erforderlich.
 Die Regeln werden mit deterministischen Testzuegen geprueft.
 #>
 
 function Run-BuilderAndHealthTests {
-    Show-Subsection 'REGRESSIONSTESTS V1.7 - BUILDER UND WAGEN-HP'
+    Show-Subsection 'REGRESSIONSTESTS V0.7 - BUILDER UND WAGEN-HP'
 
     # Normale Treffer duerfen den Angriff nicht schrittweise verringern.
     $front = New-Wagon 'Second' 1 20

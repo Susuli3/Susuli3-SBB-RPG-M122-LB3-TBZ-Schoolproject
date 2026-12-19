@@ -1,6 +1,6 @@
-﻿# SBB JRPG v1.3 – Datentabellen und konventionelle Modulmanifeste
+﻿# SBB JRPG v0.3 – Datentabellen und konventionelle Modulmanifeste
 
-Diese Version ist die **offizielle v1.3** und die Grundlage der späteren Versionen.
+Diese Version ist die **offizielle v0.3** und die Grundlage der späteren Versionen.
 
 - Sieben richtige PowerShell-Module mit je einem gleichnamigen Modulmanifest
   (`Zug.psd1` neben `Zug.psm1`, usw.).

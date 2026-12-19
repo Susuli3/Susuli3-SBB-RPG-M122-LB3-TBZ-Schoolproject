@@ -1,10 +1,10 @@
 # SBB JRPG – Code-Guide
 
-Dieser Guide erklärt die **vorhandene Architektur von v2.0**, ohne die
+Dieser Guide erklärt die **vorhandene Architektur von v0.10**, ohne die
 Spiellogik zu ändern. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
 
-## v2.0: Verantwortlichkeiten für die neuen Systeme
+## v0.10: Verantwortlichkeiten für die neuen Systeme
 
 | Datei | Verantwortung |
 |---|---|
@@ -49,7 +49,7 @@ Alte Schüler-/VIP-Verbrauchsgegenstände werden einmalig vergütet.
 
 ---
 
-## Seit v1.7: So haengen Depot, Builder und Wagen-HP zusammen
+## Seit v0.7: So haengen Depot, Builder und Wagen-HP zusammen
 
 1. **`SBB-JRPG-Main.ps1`**: Titelbildschirm, Save-Auswahl und Fahrtenmenü.
    Die Spielschleife startet nach der Save-Wahl im Depot.
@@ -100,7 +100,7 @@ vorhandene CUI; eine spätere WPF-Schicht kann dieselben Funktionen aufrufen.
 
 **Dot-Sourcing** (`. <Pfad>`) lädt die Funktionen aus einer internen `.ps1`
 innerhalb des jeweiligen Modul-Scope. `Import-Module` importiert ein anderes
-Modul; der Router importiert dessen **Manifest**. `FunctionsToExport` im jeweiligen Manifest ist ab v1.6 die **einzige
+Modul; der Router importiert dessen **Manifest**. `FunctionsToExport` im jeweiligen Manifest ist ab v0.6 die **einzige
 Liste der oeffentlichen Funktionen**. Interne Hilfsfunktionen koennen von
 Dateien desselben Moduls weiterhin aufgerufen werden. Die `.psm1`-Datei
 muss ihre Exporte nicht noch einmal wiederholen.
@@ -151,13 +151,13 @@ sodass sie grundsätzlich unabhängig vom vollständigen Launcher ladbar sind.
 
 ## 3. Datentabellen: Definitionen statt Spielzustand
 
-Sechs `.psd1`-Datentabellen wurden in der offiziellen v1.3 eingeführt:
+Sechs `.psd1`-Datentabellen wurden in der offiziellen v0.3 eingeführt:
 
 | Pfad unter `Module/` | Bedeutung |
 |---|---|
 | `Zug/Daten/Wagentypen.psd1` | Kapazität, HP/Angriff pro Passagier, Wagenpreise |
 | `Zug/Daten/Zugtypen.psd1` | Zugentwicklungen S → IR → IC und deren Kosten |
-| `Zug/Daten/Personengruppen.psd1` | Historische Schüler-/VIP-Gruppen für v1.9-Kompatibilität (in v2.0 keine Shop-Artikel) |
+| `Zug/Daten/Personengruppen.psd1` | Historische Schüler-/VIP-Gruppen für v0.9-Kompatibilität (in v0.10 keine Shop-Artikel) |
 | `Strecke/Daten/OfflineStrecken.psd1` | Die drei simulierten Streckenabschnitte |
 | `Strecke/Daten/Gegnerformationen.psd1` | Vorlagen für simulierte Gegnerzüge |
 | `Depot/Daten/Upgrades.psd1` | Preise für Doppelstock, Compliance und Bahnhof-Joker |
@@ -181,12 +181,12 @@ sind **Vorlagen**, keine Spielstände: aktive Passagierzahlen, HP, Energie und
 Upgrades werden weiterhin als Laufzeitobjekte verwaltet und als JSON gespeichert.
 Für komplexe Fähigkeiten bleibt die Logik in `.ps1`, nicht in Tabellen.
 
-### Ergänzungen aus v1.6
+### Ergänzungen aus v0.6
 
 - Wagen-Namen, Shop-Beschreibungen und Wagen-Effekttexte lesen gemeinsam
   die jeweiligen `.psd1`-Definitionen; der Depot-Text wird nicht dupliziert.
 - Der maximale Compliance-Level steht in `Depot/Daten/Upgrades.psd1`.
-- Bahnhof-Reparatur nutzt seit v1.7 `Get-WagonMaximumHP` und stellt
+- Bahnhof-Reparatur nutzt seit v0.7 `Get-WagonMaximumHP` und stellt
   einen Wagen nach zwei getrennten Aktionen mit halben HP wieder her.
 
 ## 4. Modulspezifischer Zustand statt globaler Variablen
@@ -229,7 +229,7 @@ Regeln, Ablauf und Anzeige bleiben getrennt: Berechnungen ändern Spielobjekte;
 der Ablauf bestimmt den Zeitpunkt; die Anzeige schreibt Texte. Diese Trennung
 ist wichtiger als möglichst wenige Zeilen Code.
 
-### Strukturierte Aktionen (v1.6)
+### Strukturierte Aktionen (v0.6)
 
 Vorher erkannte das Kampfmenue den Erfolg einer Bahnhof- oder
 Personengruppen-Aktion durch Pruefung ihrer deutschen Meldung. Das war
@@ -251,7 +251,7 @@ $ergebnis = Invoke-PassengerItemAction $game.Player 'S'
 Die aelteren `Use-Station` und `Use-PassengerItem` geben weiterhin die
 bisherigen Textmeldungen zurueck. Dadurch bleiben alte Aufrufer kompatibel.
 
-### Sichere Speicherung (v1.6)
+### Sichere Speicherung (v0.6)
 
 1. `Save-Game` erzeugt den JSON-Text mit der bisherigen Tiefe 24.
 2. Es prueft die notwendigen Spielstrukturen (Version 1, Spieler, Wagen,
@@ -302,7 +302,7 @@ und sollte nicht ohne gezielte Tests als echte Auslastung verstanden werden.
 
 ## 7. Dynamische Anzeige statt statischer Leerzeichen
 
-Seit v1.5.2 ist das Ziel ausdrücklich, das **ursprüngliche Design** zu
+Seit v0.5.2 ist das Ziel ausdrücklich, das **ursprüngliche Design** zu
 behalten: keine zusätzlichen Tabellenüberschriften und keine gekürzten Texte.
 
 Die Helfer stehen in `Module/Anzeige/Raster.ps1`:
@@ -319,12 +319,12 @@ Die Helfer stehen in `Module/Anzeige/Raster.ps1`:
 Zug- und Wagenansichten verwenden unter anderem `Show-DepotTrainSummary` und
 `Show-WagonGrid` in `Module/Anzeige/Zuganzeigen.ps1`.
 
-## 8. Lesbarkeitsgrundsätze und historischer v1.1R-Refactor
+## 8. Lesbarkeitsgrundsätze und historischer v0.1R-Refactor
 
-v1.1R war ein Lesbarkeits-Refactor auf Basis von v1.1: lange Einzeiler wurden
+v0.1R war ein Lesbarkeits-Refactor auf Basis von v0.1: lange Einzeiler wurden
 auf mehrere Zeilen verteilt, lokale Variablen verständlicher benannt und
 Kommentare den tatsächlichen Dateien zugeordnet. **Beabsichtigt war keine
-Änderung der Spielregeln oder Schnittstellen.** Die offizielle v1.3 setzte
+Änderung der Spielregeln oder Schnittstellen.** Die offizielle v0.3 setzte
 später diesen lesbaren Zweig fort.
 
 Das zeigt sich insbesondere hier:
@@ -388,7 +388,7 @@ Danach `-SelfTest`, `-Demo` und den Depot/Kampfablauf manuell prüfen.
 Die statischen Checks ersetzen keinen Laufzeittest unter Windows PowerShell 5.1.
 
 
-## Halteplan-Snapshot (v1.8)
+## Halteplan-Snapshot (v0.8)
 
 `Strecke/FahrplanAPI.ps1` liest die Verbindung und laesst die reine Funktion
 `Convert-ConnectionToJourneyRoute` einen Fahrplan-Snapshot erstellen.
@@ -411,7 +411,7 @@ simulierte Formation aus `Daten/Gegnerformationen.psd1`.
 `JourneyStops` bzw. `Journey`: Sie werden deshalb weiterhin nach den alten
 Stage-/Stationsregeln behandelt. Die gespeicherte JSON-Version bleibt 1.
 
-## Hinweise zur Kompatibilitaet in v1.8.1
+## Hinweise zur Kompatibilitaet in v0.8.1
 
 - Die aus `Speicher/SaveSchema.ps1` aufgerufene Funktion `Initialize-WagonHealth`
   wird im Manifest `Zug/Zug.psd1` bewusst exportiert. Funktionen in einem
@@ -425,7 +425,7 @@ Stage-/Stationsregeln behandelt. Die gespeicherte JSON-Version bleibt 1.
 
 
 
-## v1.8.2: Gegner-Balance und UTF-8
+## v0.8.2: Gegner-Balance und UTF-8
 
 `Runden.ps1` berechnet fuer normale Gegnerangriffe eine Prozentzahl auf Basis
 der Spielerstufe (55, 65, 75, 85, 95, ab Stufe 6 dann 100). Die Prozentzahl
@@ -437,7 +437,7 @@ bisherige Wirkung behalten.
 und Tests. Beide Quellen dot-sourcen es. Keine der internen Module stellt
 bei jedem Import die Codepage erneut um.
 
-## v1.9 – Kampfergebnis und Spielunterbrechung
+## v0.9 – Kampfergebnis und Spielunterbrechung
 
 `End-Battle` im Modul `Kampf/Regeln` ist die einzige Funktion, die Sieg,
 CHF/XP, Stufen und Niederlagenstrafe verrechnet. Sie protokolliert das

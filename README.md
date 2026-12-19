@@ -1,4 +1,4 @@
-# SBB JRPG v2.0 - Wirtschaft, Wagenfähigkeiten und Regionalbosszüge
+# SBB JRPG v0.10 - Wirtschaft, Wagenfähigkeiten und Regionalbosszüge
 
 Rundenbasiertes Zugsystem in **Windows PowerShell 5.1**. Die CUI ist vollständig
 spielbar; eine optionale WPF-GUI und eine grafische Weltkarte bleiben spätere
@@ -37,7 +37,7 @@ der JSON-Schemawert bleibt aus Kompatibilitätsgründen `Version = 1`.
 Ein begonnener Kampf wird **nicht** über das Netz aktualisiert. Gegner,
 Passagiere, Abfahrten, Zähler und Buffs bleiben im Spielstand erhalten.
 
-## Neuer Wagenkampf (v2.0)
+## Neuer Wagenkampf (v0.10)
 
 - **1. Klasse / VIP-Sponsoring:** Ab vier eigenen 1.-Klasse-Passagieren.
   20% (aufgerundet) wechseln in eine aktive 2. Klasse mit freien Sitzplätzen.

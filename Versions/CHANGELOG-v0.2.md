@@ -1,6 +1,6 @@
-﻿# SBB JRPG v1.2 — Vereinfachung ohne Gameplay-Änderungen
+﻿# SBB JRPG v0.2 — Vereinfachung ohne Gameplay-Änderungen
 
-**Basis:** v1.1 mit sieben echten Modulen und sieben Manifesten.
+**Basis:** v0.1 mit sieben echten Modulen und sieben Manifesten.
 
 ## Änderungen
 - Die `.psd1`-Manifeste sind die einzige Quelle für öffentliche Funktionen.
@@ -26,8 +26,8 @@
 ```
 
 Die ZIP wurde statisch validiert. Ein PowerShell-5.1-Interpreter war hier nicht verfügbar; bitte unter Windows testen.
-Als Rollback gilt die unveränderte v1.1 (`SBB-JRPG-ModuleManifests-v1.1.zip`).
+Als Rollback gilt die unveränderte v0.1 (`SBB-JRPG-ModuleManifests-v0.1.zip`).
 
 ## Signaturen
 
-Die Quelle dieser Version ist **unsigniert**. Authenticode-Signaturen aus v1.1 wären durch Änderungen ungültig und müssen beim Erstellen einer Release-Kopie erneuert werden.
+Die Quelle dieser Version ist **unsigniert**. Authenticode-Signaturen aus v0.1 wären durch Änderungen ungültig und müssen beim Erstellen einer Release-Kopie erneuert werden.

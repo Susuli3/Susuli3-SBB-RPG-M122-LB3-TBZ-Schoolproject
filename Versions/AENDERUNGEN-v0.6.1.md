@@ -1,6 +1,6 @@
-# SBB JRPG v1.6.1 – Korrektur der Save-Ersetzung
+# SBB JRPG v0.6.1 – Korrektur der Save-Ersetzung
 
-**Grundlage:** Offizielle v1.6. Die sieben Module, Spielmechaniken und
+**Grundlage:** Offizielle v0.6. Die sieben Module, Spielmechaniken und
 Speicherdatei-Struktur bleiben erhalten.
 
 ## Fehler

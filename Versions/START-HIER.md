@@ -1,4 +1,4 @@
-﻿# SBB JRPG v1.5.2 – Hier anfangen
+﻿# SBB JRPG v0.5.2 – Hier anfangen
 
 **Es gibt keine neuen Tabellenkoepfe.** Die Ausgaben sehen aus wie die
 bekannten Menues, mit berechneten Leerzeichen und Zeilenumbruechen.
@@ -22,11 +22,11 @@ unter Windows PowerShell 5.1 ausgefuehrt.
 
 ---
 
-## Hintergrund – v1.4 und die Datentabellen
+## Hintergrund – v0.4 und die Datentabellen
 
-### Grundlagen aus v1.4
+### Grundlagen aus v0.4
 
-Diese Version setzt die **offizielle v1.3** fort. Sie verbessert Menüs und die
+Diese Version setzt die **offizielle v0.3** fort. Sie verbessert Menüs und die
 Anzeige der API-/Offline-Quelle; Spielregeln und JSON-Schema bleiben erhalten.
 Teste sie zuerst in einem **separaten Ordner**.
 
