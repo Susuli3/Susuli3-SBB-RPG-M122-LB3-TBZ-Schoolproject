@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v0.10 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
+SBB JRPG v0.11 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -182,10 +182,18 @@ function Show-Settings {
         Say '    Darstellung: native Konsole (WPF noch nicht eingebaut)'
         Say ''
         Show-MenuOption '1' 'Streckenquelle umschalten (gilt für neu geladene Routen)'
+        $animationStatus = if ($env:SBB_JRPG_ANIMATIONS -eq '0') { 'aus' } else { 'ein (falls Konsole geeignet)' }
+        Show-MenuOption '2' ('Kurze Animationen: ' + $animationStatus)
+        Show-MenuOption 'H' 'Hilfe'
         Show-MenuOption '0' 'Zurück zum Hauptmenü'
         $choice = Read-Choice '  Einstellungen'
         switch ($choice) {
             '1' { $script:OfflineMode = -not $script:OfflineMode }
+            '2' {
+                if ($env:SBB_JRPG_ANIMATIONS -eq '0') { $env:SBB_JRPG_ANIMATIONS = '1' }
+                else { $env:SBB_JRPG_ANIMATIONS = '0' }
+            }
+            'H' { Show-GameHelp 'Start' }
             '0' { return }
             default { Say 'Ungültige Eingabe.'; Pause-Info }
         }
@@ -205,6 +213,7 @@ function Journey-Loop($Game) {
         Show-MenuOption '4' 'Fahrplan mit allen Halten anzeigen'
         Show-MenuOption '5' ('Regionaler Fortschritt: ' + $Game.Region)
         Show-MenuOption '6' 'Bosszug auf aktueller Strecke herausfordern'
+        Show-MenuOption 'H' 'Fahrten erklären'
         Show-MenuOption '0' 'Zurück zum Depot'
         Say ''
         $choice = Read-Choice '  Fahrt'
@@ -303,6 +312,7 @@ function Journey-Loop($Game) {
                 if ($battleResult -eq 'Q') { return 'Q' }
                 return
             }
+            'H' { Show-GameHelp 'Fahrten' }
             '0' { return }
             default { Say 'Ungültige Eingabe.'; Pause-Info }
         }
@@ -354,6 +364,7 @@ try {
         Say ''
         Show-MenuOption '1' 'Spiel starten'
         Show-MenuOption '2' 'Einstellungen'
+        Show-MenuOption 'H' 'Spiel erklären (für Einsteiger)'
         Show-MenuOption '0' 'Spiel beenden'
         Say ''
         $choice = Read-Choice '  Hauptmenü'
@@ -367,6 +378,7 @@ try {
                 }
             }
             '2' { Show-Settings }
+            'H' { Show-GameHelp 'Start' }
             '0' { return }
             default { Say 'Ungültige Eingabe.'; Pause-Info }
         }

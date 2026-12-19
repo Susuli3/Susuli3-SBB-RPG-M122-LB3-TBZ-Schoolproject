@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 5.1)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 5.1, v0.11)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
@@ -37,6 +37,7 @@ Set-SaveFile $SavePath
 . (Join-Path $PSScriptRoot 'Tests\HalteplanUndFormation.ps1')
 . (Join-Path $PSScriptRoot 'Tests\SpielablaufUndBelohnungen.ps1')
 . (Join-Path $PSScriptRoot 'Tests\WirtschaftUndFaehigkeiten.ps1')
+. (Join-Path $PSScriptRoot 'Tests\Benutzerfreundlichkeit.ps1')
 
 # ---------- Automatisierte Tests ----------
 # Die Tests pruefen Spielregeln und Persistenz mit der Offline-Strecke.
@@ -358,6 +359,7 @@ function Run-SelfTest {
     Run-JourneyAndFormationTests
     Run-GameplayQualityTests
     Run-EconomyAndAbilitiesTests
+    Run-UsabilityTests
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'
@@ -371,51 +373,90 @@ function Run-SelfTest {
     }
 }
 
-# ---------- Noninteractive mechanic demonstration ----------
+# ---------- Noninteractive mechanic demonstration (v0.11) ----------
+# Demo verwendet die echten Spielmodule, nicht eine zweite Modellimplementation.
+# Alle Zufallsentscheidungen mit Testwerten werden explizit vorgegeben.
+function Assert-Demo([bool]$Condition, [string]$Description) {
+    if (-not $Condition) { throw ('DEMO NICHT MEHR AKTUELL: ' + $Description) }
+    Say ('    [OK] ' + $Description)
+}
+
 function Run-Demo {
-    Show-Section 'SBB JRPG - DEMO'
+    Show-Section 'SBB JRPG v0.11 - SPIELREGEL-DEMO (OFFLINE)'
+    Say '    Keine Spielereingaben, keine Internetverbindung.'
+    Say '    Das Demo prüft neue Wirtschaft und Wagenfähigkeiten, keine echten UI-Klicks.'
     $game = New-Game (Offline-Route)
-    Show-Train $game.Player
-    Show-Subsection 'Normale HP-Schäden lassen den Angriff unverändert'
-    $before = (Get-Stats $game.Player).Attack
-    Say ('15 Schaden: ' + (Deal-Damage $game.Player 15))
-    Say ('Angriff vorher/nachher: ' + $before + '/' + (Get-Stats $game.Player).Attack)
-    Show-Subsection 'Ticket-Kontrolle / Personenentfernung'
-    $enemy = New-Enemy $game
-    Say (Inspector-Check $game.Player $enemy)
-    Say ('5 Fahrgäste entfernt: ' + (Eject-Passengers $enemy 5) + ' | Gegnerangriff: ' + (Get-Stats $enemy).Attack)
-    Show-Subsection 'Wagenfähigkeit: Klassenchaos'
-    Say ((Invoke-WagonAbility $game.Player $enemy 'S').Message)
-    Show-Subsection 'Wagen entgleisen; Restaurant-Effekte aus'
-    [void](Derail-Wagon $game.Player 2)
-    Say ('Restaurant aktiv? ' + (Has-Restaurant $game.Player))
-    Show-Subsection 'Depot: Joker gekauft, Doppelstock-Wagen'
-    $game.StationUnlocked = $true
-    $game.Player.Wagons[0].Decks = 2
-    $game.Player.Wagons[0].Capacity *= 2
-    Say ('Wagenkapazität nach Evolution: ' + $game.Player.Wagons[0].Capacity)
-    $game.Battle = [pscustomobject]@{
-        Enemy = $enemy
-        Turn = 1
-        BattleLog = @()
-    }
-    Say (Use-Station $game 'R' 2)
-    $game.Battle.Turn = 2
-    Say (Use-Station $game 'R' 2)
-    $game.Battle.Turn = 3
-    Say (Use-Station $game 'R' 2)
-    Say ('Restaurant aktiv nach Reparatur? ' + (Has-Restaurant $game.Player))
-    Show-Subsection 'Bahnhof: Passagiere aufstocken / Überfüllung'
-    $game.Battle.Turn = 5
-    Say (Use-Station $game 'P')
-    Show-Subsection 'Etappe 2: kein Bahnhof'
-    $game.StageIndex = 1
-    $game.Battle.Turn = 7
-    Say (Can-Use-Station $game)
-    $game.StageIndex = 0
+
+    Show-Subsection '1/7: Spielerzug und Grundwerte'
+    Show-QuickTrainSummary $game.Player
+    $attackBefore = (Get-Stats $game.Player).Attack
+    [void](Deal-Damage $game.Player 10)
+    Assert-Demo ((Get-Stats $game.Player).Attack -eq $attackBefore) `
+        '10 HP Schaden verändern den Angriff nicht'
+
+    Show-Subsection '2/7: Einkaufen und Warenbestand'
+    $basePrice = Get-ShopPrice $game 'Second' 45
+    $stockBefore = Get-ShopStock $game 'Second'
+    Complete-MarketPurchase $game 'Second'
+    $currentPrice = Get-ShopPrice $game 'Second' 45
+    Say ('    2. Klasse: CHF {0} -> CHF {1}' -f $basePrice, $currentPrice)
+    Say ('    Warenbestand: {0} -> {1}' -f $stockBefore, (Get-ShopStock $game 'Second'))
+    Assert-Demo (($currentPrice -gt $basePrice) -and
+        ((Get-ShopStock $game 'Second') -eq ($stockBefore - 1))) `
+        'Kauf erhöht Nachfragepreis und reduziert Lieferbestand'
+
+    Show-Subsection '3/7: Wagenfähigkeit statt gekaufter Personen-Items'
+    $actor = New-Train 'Fähigkeitstest' 'S' @(
+        (New-Wagon 'First' 1 20), (New-Wagon 'Second' 1 12)
+    ) $true
+    $opponent = New-Train 'Gegner' 'S' @(
+        (New-Wagon 'First' 1 12), (New-Wagon 'Second' 1 20)
+    ) $true
+    $vip = Invoke-WagonAbility $actor $opponent 'V'
+    Say ('    ' + $vip.Message)
+    Assert-Demo ($vip.Success -and $actor.VIPAbilityCooldown -eq 3 -and
+        $actor.VIPBoostAttacks -eq 2) 'VIP: 20% Transfer, 2 verstärkte Angriffe, Cooldown'
+    $chaos = Invoke-WagonAbility $actor $opponent 'S'
+    Say ('    ' + $chaos.Message)
+    Assert-Demo ($chaos.Success -and $opponent.FirstClassDisruptionAttacks -eq 2) `
+        'Klassenchaos: ungültige Tickets und gegnerischer Malus'
+
+    Show-Subsection '4/7: Marktbeute und Nachfrage senken'
+    $game.Economy.Demand.First = 5
+    for ($i = 0; $i -lt 7; $i++) { [void](Roll-MarketLoot $game 100 50) }
+    $loot = Roll-MarketLoot $game 100 50
+    $used = Use-MarketCooling $game 'Einzel' 'First'
+    Assert-Demo (($loot -eq 'Nachschublieferung') -and $used -and
+        ($game.Economy.Demand.First -eq 2)) `
+        'Garantierte 8. Beute reduziert Erstklasse-Nachfrage 5 -> 2'
+
+    Show-Subsection '5/7: Lieferantenvertrag'
+    $contractGame = New-Game (Offline-Route)
+    $accepted = Start-SupplierContract $contractGame 'Ersatzteile'
+    $performance = New-PerformanceRecord $contractGame (New-Enemy $contractGame)
+    $firstResult = Update-SupplierContract $contractGame $true $performance
+    $secondResult = Update-SupplierContract $contractGame $true $performance
+    Say ('    ' + $firstResult)
+    Say ('    ' + $secondResult)
+    Assert-Demo ($accepted -and $contractGame.Economy.ActiveBenefit.RemainingPurchases -eq 3) `
+        '2 qualifizierte Siege erzeugen 3 Rabattkäufe'
+
+    Show-Subsection '6/7: Regionalboss und Freischaltung'
+    Assert-Demo (-not (Get-BossUnlocked $game)) 'Boss am Start noch gesperrt'
+    $game.Level = 2
+    $game.Wins = 3
+    Assert-Demo (Get-BossUnlocked $game) 'Boss ab Stufe 2 und 3 Siegen herausforderbar'
+
+    Show-Subsection '7/7: Speichern und Laden'
+    $game.TutorialSeen = $true
     Save-Game $game
-    Say ('Demo-Spielstand: ' + $script:SaveFile)
-    Say 'Demo-Ende (kein interaktiver Kampf); für Vollspiel ohne -Demo starten.'
+    $loaded = Load-Game
+    Assert-Demo (($null -ne $loaded) -and $loaded.TutorialSeen -and
+        ($loaded.Economy.Demand.First -eq 2) -and $loaded.Level -eq 2 -and
+        ($loaded.Wins -eq 3)) 'Save sichert Wirtschaft, Progression und Tutorialstatus'
+    Say ''
+    Say ('Demo-Spielstand: ' + (Get-SaveFile))
+    Say 'Demo bestanden. Native UI-/Klickabläufe werden durch -Demo nicht getestet.'
 }
 
 # ---------- Test runner ----------

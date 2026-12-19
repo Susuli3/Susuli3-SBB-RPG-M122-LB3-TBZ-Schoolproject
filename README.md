@@ -1,4 +1,4 @@
-# SBB JRPG v0.10 - Wirtschaft, Wagenfähigkeiten und Regionalbosszüge
+# SBB JRPG v0.11 - Einfachere CUI, Einstieg und aktualisierte Demo
 
 Rundenbasiertes Zugsystem in **Windows PowerShell 5.1**. Die CUI ist vollständig
 spielbar; eine optionale WPF-GUI und eine grafische Weltkarte bleiben spätere
@@ -21,21 +21,60 @@ Dateien sind UTF-8 mit BOM. Kein Code-Signing im Entwicklungs-ZIP;
 bereits signierte Dateien müssen nach einer Änderung neu signiert werden.
 
 **Wichtig:** Vor dem Wechsel einen eigenen Backup-Ordner mit den bisherigen
-Spielständen erstellen. Neue Zustandsfelder werden beim Laden ergänzt;
+Spielständen erstellen. Neue Zustandsfelder (inklusive TutorialSeen) werden beim Laden ergänzt;
 der JSON-Schemawert bleibt aus Kompatibilitätsgründen `Version = 1`.
 
-## Bedienung
+## Schnelleinstieg (v0.11)
 
-1. **Hauptmenü:** Spiel starten, Einstellungen, beenden.
-2. **Spielstandwahl:** Laden, neu anlegen oder löschen.
-3. **Depot:** Zug, Builder, Shop, Service, Inventar und Fahrten.
-4. **Fahrten:** Aktuellen Kampf fortsetzen, neue Route, Offline-Teststrecke,
-   Fahrplan, Regionalstatus oder optionaler Bosszug.
-5. **Kampf:** Zwischenhalt-Countdown, Angriffe, Bahnhof-Joker, Wagenfähigkeiten,
-   Billetkontrolle; mit `[9]` wird der laufende Kampf gespeichert und verlassen.
+1. `SBB-JRPG-Main.ps1` starten, Spielstand erstellen.
+2. Die dreistufige Kurzeinführung ansehen oder direkt überspringen.
+3. Im **Depot `[1]`** eine Fahrt starten. Der nächste Schritt wird angezeigt.
+4. Im Kampf zuerst **`[1]` Angriff**, **`[6]` Verteidigung** oder **`[4]` Essen** nutzen. Mit **`[A]`** öffnet sich das Untermenü für weitere Aktionen.
+5. Nach dem Kampf Depot-Service **`[4]`** für kostenlose Reparatur nutzen.
+6. Wagen im **Shop `[3]` -> Wagen `[1]`** kaufen und anschliessend im **Zug-Builder `[2]`** montieren.
 
-Ein begonnener Kampf wird **nicht** über das Netz aktualisiert. Gegner,
-Passagiere, Abfahrten, Zähler und Buffs bleiben im Spielstand erhalten.
+**`[H]` zeigt kontextbezogene Hilfe** im Hauptmenü, Depot, Shop, Builder,
+Fahrten und Kampf. `[0]` bedeutet zurück/abbrechen (im Kampf: Rückzug,
+mit klarer Beschriftung). Änderungen an Combat, XP, Geld oder
+Warenpreisen sind in dieser Version nicht beabsichtigt.
+
+### Kategorien statt unübersichtlichem Inventar
+
+| Begriff | Bedeutung | Wo? |
+| --- | --- | --- |
+| **Wagen (Ausrüstung)** | Für den Zug gekauft, zunächst im Lager | Shop -> Wagen / Zug-Builder |
+| **Verbesserungen (Upgrades)** | Dauerhaft, müssen nicht eingesetzt werden | Shop -> Zug verbessern |
+| **Wagenfähigkeiten** | Durch aktive 1.-/2.-Klasse-Wagen verfügbar, kein Kauf-Item | Kampf -> `[A]` |
+| **Marktbeute (Verbrauch)** | Verbraucht zur Reduktion der Nachfrage | Shop -> Markt |
+| **Lieferantenverträge** | Freiwillige Ziele mit zeitlich begrenztem Einkaufsbonus | Shop -> Lieferanten |
+
+Ältere Spielstände werden weiterhin geladen. Ein Tutorial wird bei
+bestehenden Spielständen nicht automatisch eingeblendet. Bei einem neuen
+Spielstand kann es übersprungen werden und wird anschliessend als
+abgeschlossen gespeichert.
+
+### Animationen und Tests
+
+**Einstellungen -> Kurze Animationen** schaltet einen einfachen
+Konsolen-Puls für Gegnerzüge ein/aus (nur in geeigneten Konsolen).
+Die Ausgabe basiert auf .NET-`Console`-Methoden; Eingabe-/Ausgabeumleitung
+und ungeeignete Hosts überspringen die Animation automatisch.
+`$env:SBB_JRPG_ANIMATIONS = '0'` deaktiviert sie auch per Umgebungsvariable.
+
+```powershell
+.\SBB-JRPG-Tests.ps1 -SelfTest   # Tests der echten PowerShell-Funktionen
+.\SBB-JRPG-Tests.ps1 -Demo       # Offline-Demonstration der v0.10/v0.11-Regeln
+```
+
+`-Demo` zeigt aktuell Grundschaden, Marktpreise/Bestand, VIP und
+Klassenchaos, Nachschub, Lieferantenverträge, Bossfreischaltung und
+JSON-Save/Load, ohne Tastaturbedienung oder Internetzugriff. **Es testet
+nicht die interaktive Menüführung, den Windows-Konsolenhost oder die WPF-GUI.**
+Für die Bewertung zusätzlich die manuellen Schritte in
+`Tests/MANUELLE-ABNAHME-v0.11.md` durchführen.
+
+Ein bereits begonnener Kampf wird beim erneuten Laden unverändert
+fortgesetzt (einschliesslich Gegner, Passagiere und Rundenstatus).
 
 ## Neuer Wagenkampf (v0.10)
 

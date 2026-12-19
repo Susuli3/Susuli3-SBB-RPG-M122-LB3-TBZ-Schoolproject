@@ -32,6 +32,7 @@ function Builder-Loop($Game) {
     while ($true) {
         Clear-ScreenSafe
         Show-Section 'DEPOT - ZUG-BUILDER'
+        Say '    Aktive Wagen kämpfen. Lagerwagen musst du erst montieren.'
         Show-DepotTrainSummary $Game.Player
         Show-OwnedWagons $Game.Player
         Show-InlineFields -Fields @(
@@ -42,6 +43,7 @@ function Builder-Loop($Game) {
         Show-MenuOption '2' 'Montierten Wagen in den Bestand abstellen'
         Show-MenuOption '3' 'Wagen umpositionieren (Reihenfolge bestimmt Trefferziel)'
         Show-MenuOption '4' 'Abgestellten Wagen zum Rücknahmepreis verkaufen'
+        Show-MenuOption 'H' 'Was ist der Zug-Builder?'
         Show-MenuOption '0' 'Zurück zum Depot'
         Say ''
         $choice = Read-Choice '  Builder'
@@ -98,6 +100,7 @@ function Builder-Loop($Game) {
                 }
                 else { Say 'Ungültige Bestandsnummer.'; Pause-Info }
             }
+            'H' { Show-GameHelp 'Builder'; continue }
             '0' { return }
             default { Say 'Ungültige Eingabe.'; Pause-Info }
         }
@@ -115,6 +118,7 @@ function Service-Loop($Game) {
     while ($true) {
         Clear-ScreenSafe
         Show-Section 'DEPOT - SERVICE (GRATIS)'
+        Say '    Nach einer Niederlage den Komplettservice [1] wählen.'
         Show-DepotTrainSummary $Game.Player
         Say ''
         Show-MenuOption '1' 'Komplettservice: Wagen, Passagiere und Energie'
@@ -142,64 +146,134 @@ function Service-Loop($Game) {
     }
 }
 
+# Kurze Einführung nur beim ersten Start. Überspringen ist möglich;
+# Details bleiben immer über [H] abrufbar.
+function Show-FirstJourneyGuide($Game) {
+    Clear-ScreenSafe
+    Show-Section 'WILLKOMMEN BEI SBB JRPG'
+    Say '    Du steuerst einen Zug gegen andere Züge.'
+    Say '    Ziel: Gewinne deine erste Fahrt. Danach kannst du deinen Zug ausbauen.'
+    Say ''
+    Show-MenuOption '1' 'Kurze Einführung (3 Schritte)'
+    Show-MenuOption '0' 'Direkt losspielen'
+    $answer = Read-Choice '  Start'
+    if ($answer -eq '1') {
+        Clear-ScreenSafe
+        Show-Section 'SCHRITT 1/3 - DEPOT'
+        Say '    Dies ist deine Basis. Hier kannst du den Zug kostenlos reparieren.'
+        Say '    Für den ersten Kampf brauchst du noch nichts zu kaufen.'
+        Pause-Info
+        Clear-ScreenSafe
+        Show-Section 'SCHRITT 2/3 - KAMPF'
+        Say '    Im Kampf sind Angriff [1] und Verteidigung [6] die Grundlagen.'
+        Say '    Essen [4] heilt, sofern verfügbar.'
+        Say '    Weitere Aktionen findest du unter [A].'
+        Pause-Info
+        Clear-ScreenSafe
+        Show-Section 'SCHRITT 3/3 - FORTSCHRITT'
+        Say '    Siege bringen Geld und XP. Shopwagen landen erst im Lager.'
+        Say '    Im Zug-Builder montierst du gekaufte Wagen.'
+        Say '    In jedem Menü gibt es [0] zurück, häufig auch [H] Hilfe.'
+        Pause-Info
+    }
+    $Game.TutorialSeen = $true
+    Save-Game $Game
+}
+
 function Depot-Loop($Game) {
+    [void](Update-SaveSchema $Game)
+    if (-not $Game.TutorialSeen) { Show-FirstJourneyGuide $Game }
     while ($true) {
         [void](Update-SaveSchema $Game)
         Clear-ScreenSafe
-        Show-Section 'DEPOT - DEINE WERKSTATT'
-        Show-DepotTrainSummary $Game.Player
-        # XP ist kumulativ. Der nächste Stufenaufstieg liegt bei
-        # Stufe * 50 XP. Fortschritt bleibt auch nach dem Neustart sichtbar.
+        Show-Section 'DEPOT - DEIN AUSGANGSPUNKT'
+        Show-QuickTrainSummary $Game.Player
         $nextLevelXP = [int]$Game.Level * 50
-        Show-InlineFields -Fields @(
-            ('Stufe {0}' -f $Game.Level)
-            ('XP {0}/{1}' -f $Game.XP, $nextLevelXP)
-            ('Siege {0}' -f $Game.Wins)
-            ('Niederlagen {0}' -f $Game.Losses)
-            ('Reputation {0}/100' -f $Game.Reputation)
-            ('Region {0}' -f $Game.Region)
-        )
-        Show-RecentLog $Game
+        Say ('    Stufe {0} | XP {1}/{2} | Siege {3}' -f
+            $Game.Level, $Game.XP, $nextLevelXP, $Game.Wins)
         Say ''
-        Show-MenuOption '1' 'Zug-Builder (Wagenbestand und Reihenfolge)'
-        Show-MenuOption '2' 'Shop (Wagen, Upgrades, Markt und Verträge)'
-        Show-MenuOption '3' 'Service (Wagen, HP, Passagiere und Energie)'
-        Show-MenuOption '4' 'Zugstatus und aktuelle Strecke'
-        Show-MenuOption '5' 'Inventar und Personal'
-        Show-MenuOption '6' 'Fahrt / Kampf auswählen'
-        Show-MenuOption 'S' 'Spielstand wechseln'
-        Show-MenuOption '0' 'Zurück zum Hauptmenü'
+        if ($Game.Player.HP -le 0) {
+            Say '    NÄCHSTER SCHRITT: [4] Service - dein Zug muss repariert werden.'
+        }
+        elseif ($Game.Wins -eq 0) {
+            Say '    NÄCHSTER SCHRITT: [1] Erste Fahrt starten.'
+        }
+        else {
+            Say '    TIPP: Fahrt starten oder Wagen im Shop kaufen und montieren.'
+        }
+        Say ''
+        Show-MenuOption '1' 'Fahrt starten / Kampf fortsetzen'
+        Show-MenuOption '2' 'Zug verwalten (Wagen montieren, abstellen)'
+        Show-MenuOption '3' 'Shop (Wagen und Verbesserungen)'
+        Show-MenuOption '4' 'Service (kostenlos reparieren)'
+        Show-MenuOption '5' 'Weitere Informationen (Status, Inventar, Spielstand)'
+        Show-MenuOption 'H' 'Hilfe / Steuerung'
+        Show-MenuOption '0' 'Zum Titelbildschirm'
         Say ''
         $choice = Read-Choice '  Depot'
         switch ($choice) {
-            '1' { Builder-Loop $Game }
-            '2' { Shop-Loop $Game }
-            '3' { Service-Loop $Game }
-            '4' {
+            '1' { return 'F' }
+            '2' { Builder-Loop $Game }
+            '3' { Shop-Loop $Game }
+            '4' { Service-Loop $Game }
+            '5' {
+                if ((Depot-InformationMenu $Game) -eq 'S') { return 'S' }
+            }
+            'H' { Show-GameHelp 'Depot' }
+            '0' { Save-Game $Game; return 'Q' }
+            default { Say 'Bitte eine angezeigte Taste eingeben.'; Pause-Info }
+        }
+    }
+}
+
+# Selten benötigte Informationen müssen nicht das Hauptmenü überladen.
+function Depot-InformationMenu($Game) {
+    while ($true) {
+        Clear-ScreenSafe
+        Show-Section 'DEPOT - WEITERE INFORMATIONEN'
+        Show-MenuOption '1' 'Zugstatus und Strecke (alle Werte)'
+        Show-MenuOption '2' 'Inventar und Personal (Erklärungen)'
+        Show-MenuOption '3' 'Fortschritt und Reputation'
+        Show-MenuOption 'S' 'Anderen Spielstand auswählen'
+        Show-MenuOption '0' 'Zurück zum Depot'
+        $choice = Read-Choice '  Informationen'
+        switch ($choice) {
+            '1' {
                 Clear-ScreenSafe
                 Show-Section 'ZUGSTATUS UND STRECKE'
                 Show-Train $Game.Player
                 Show-Stage $Game
                 Pause-Info
             }
-            '5' {
+            '2' {
                 Clear-ScreenSafe
                 Show-Section 'INVENTAR UND PERSONAL'
-                Show-DepotTrainSummary $Game.Player
-                Show-InlineFields -Fields @(
-                    ('1. Klasse: VIP-Sponsoring ab 4 Personen')
-                    ('2. Klasse: Klassenchaos ab 6 Personen')
-                    ('Billetkontrolleur: {0}' -f $Game.Player.Inspector)
-                    ('Ein Einsatz je Fahrtabschnitt')
-                    ('Marktbeute: {0} Nachschub, {1} Marktberuhigung' -f
-                        $Game.Economy.CoolingSingle, $Game.Economy.CoolingAll)
-                )
+                Say '    WAGEN: In deinem Zug oder im Lager (Builder).'
+                Say '    UPGRADES: Dauerhafte Effekte, keine verwendbaren Gegenstände.'
+                Say '    FÄHIGKEITEN: Kommen automatisch von montierten 1./2.-Klasse-Wagen.'
+                Say ('    Billetkontrolleur: {0} (ein Einsatz pro Abschnitt)' -f $Game.Player.Inspector)
+                Say ('    Markt-Nachschub: {0} | Marktberuhigung: {1}' -f
+                    $Game.Economy.CoolingSingle, $Game.Economy.CoolingAll)
+                Say '    Lieferantenverträge: unter Shop -> Lieferanten.'
                 Pause-Info
             }
-            '6' { return 'F' }
+            '3' {
+                Clear-ScreenSafe
+                Show-Section 'FORTSCHRITT'
+                Show-InlineFields -Fields @(
+                    ('Stufe {0}' -f $Game.Level)
+                    ('XP {0}/{1}' -f $Game.XP, ([int]$Game.Level * 50))
+                    ('Siege {0}' -f $Game.Wins)
+                    ('Niederlagen {0}' -f $Game.Losses)
+                    ('Reputation {0}/100' -f $Game.Reputation)
+                    ('Region {0}' -f $Game.Region)
+                )
+                Show-RecentLog $Game
+                Pause-Info
+            }
             'S' { Save-Game $Game; return 'S' }
-            '0' { Save-Game $Game; return 'Q' }
-            default { Say 'Ungültige Eingabe.'; Pause-Info }
+            '0' { return }
+            default { Say 'Bitte eine angezeigte Taste eingeben.'; Pause-Info }
         }
     }
 }

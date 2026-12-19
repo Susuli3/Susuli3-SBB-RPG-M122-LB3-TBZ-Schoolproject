@@ -13,9 +13,26 @@
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v0.10. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v0.11. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 
-## v0.10 - Ökonomie, Wagenfähigkeiten und regionale Herausforderungen (aktuell)
+## v0.11 - CUI-Einstieg, Menükategorien und Demo (aktuell)
+
+- Depot zeigt kompakte Kernwerte und eine empfohlene nächste Aktion.
+- Shop öffnet zunächst vier Kategorien statt elf gleichzeitiger Kaufoptionen;
+  bisherige Preise, Kauf-/Vertragsfunktionen und Spielregeln bleiben gleich.
+- Erste Spielrunde erhält eine überspringbare dreistufige Einführung,
+  Help mit `[H]` und gesonderte Informationsseiten. Bestehende Saves
+  erhalten keine erzwungene Einführung.
+- Kampf zeigt Grundaktionen sofort und Spezialaktionen unter `[A]`.
+  Die bisherigen Tasten bleiben intern erhalten. Konsole zeichnet
+  ASCII-HP-Balken; Gegneraktion hat einen optionalen kurzen Konsolen-Puls.
+- `SBB-JRPG-Tests.ps1 -Demo` demonstriert erstmals Marktpreise, Bestand,
+  Wagenfähigkeiten, Verträge, Marktbeute, Bossfreischaltung und JSON-Persistenz.
+- Neue, nicht-interaktive UI-/Onboarding-Regressionsprüfungen. Realer
+  Windows-PowerShell-5.1-Test und manuelle UX-Abnahme bleiben erforderlich.
+- Details: `Versions/AENDERUNGEN-v0.11.md`.
+
+## v0.10 - Ökonomie, Wagenfähigkeiten und regionale Herausforderungen
 
 - Neues Wirtschaft-Modul: Nachfrage, Lieferbestand, automatische Erholung,
   Rückverkauf, Marktnachschub und Lieferantenaufträge.
@@ -29,7 +46,7 @@ heutigen v0.10. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 - Neues Testpaket, alte Saves und Strecken-Snapshots bleiben nutzbar.
 - Details in `Versions/AENDERUNGEN-v0.10.md`.
 
-## v0.9 – Kampfbelohnungen und CUI-Qualität (aktuell)
+## v0.9 – Kampfbelohnungen und CUI-Qualität
 
 - Sichtbare Ergebnisansicht nach jedem Sieg / jeder Niederlage; kein
   automatisches Verschwinden der Belohnung durch die nächste Bildschirmreinigung.
@@ -45,7 +62,7 @@ heutigen v0.10. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 - Keine Änderungen an Schadensformeln, Wagen-HP, Gegnerbalance oder API-Antworten.
 - `Versions/AENDERUNGEN-v0.9.md` enthält die Details.
 
-## v0.8.1 – Windows-PowerShell-Kompatibilitaet und Testkorrekturen (aktuell)
+## v0.8.1 – Windows-PowerShell-Kompatibilitaet und Testkorrekturen
 
 - Fehlenden Export `Initialize-WagonHealth` in `Zug.psd1` ergaenzt.
   Die Save-Migration kann damit auch aus `Speicher.psm1` ausgefuehrt werden.

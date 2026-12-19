@@ -104,7 +104,33 @@ function Shop-ContractMenu($Game) {
     }
 }
 
+# Einstieg: Maximal vier Kategorien statt elf Kaufaktionen auf einer Seite.
 function Shop-Loop($Game) {
+    while ($true) {
+        Clear-ScreenSafe
+        Show-Section 'SHOP - WAS BRAUCHST DU?'
+        Show-QuickTrainSummary $Game.Player
+        Say ''
+        Show-MenuOption '1' 'Wagen kaufen (landen zunächst im Lager)'
+        Show-MenuOption '2' 'Zug verbessern (dauerhafte Upgrades)'
+        Show-MenuOption '3' 'Marktlager (Nachfragepreise senken)'
+        Show-MenuOption '4' 'Lieferantenverträge (freiwillige Aufträge)'
+        Show-MenuOption 'H' 'Was ist Ausrüstung, was ist ein Item?'
+        Show-MenuOption '0' 'Zurück zum Depot'
+        $choice = Read-Choice '  Shopkategorie'
+        switch ($choice) {
+            '1' { Shop-CategoryLoop $Game 'Wagen' }
+            '2' { Shop-CategoryLoop $Game 'Upgrades' }
+            '3' { Shop-MarketMenu $Game }
+            '4' { Shop-ContractMenu $Game }
+            'H' { Show-GameHelp 'Shop' }
+            '0' { return }
+            default { Say 'Bitte eine angezeigte Taste eingeben.'; Pause-Info }
+        }
+    }
+}
+
+function Shop-CategoryLoop($Game, [string]$Category) {
     while ($true) {
         [void](Update-SaveSchema $Game)
         $player = $Game.Player
@@ -114,13 +140,16 @@ function Shop-Loop($Game) {
         $maxTraction = Get-UpgradeMaximum $Game 'Traktion'
         $maxEnergy = Get-UpgradeMaximum $Game 'Energie'
         Clear-ScreenSafe
-        Show-Section 'DEPOT - SHOP'
-        Show-DepotTrainSummary $player
-        Show-InlineFields -Fields @(
-            ('Markt: {0} abgeschlossene Kämpfe' -f $Game.Economy.CompletedBattles)
-            ('Reputation {0}/100' -f $Game.Reputation)
-        )
-        Show-RecentLog $Game
+        if ($Category -eq 'Wagen') {
+            Show-Section 'SHOP - WAGEN KAUFEN'
+            Say '    Nach dem Kauf: Depot -> Zug verwalten -> Wagen montieren.'
+        }
+        else {
+            Show-Section 'SHOP - ZUG VERBESSERN'
+            Say '    Verbesserungen wirken dauerhaft; du musst sie nicht benutzen.'
+        }
+        Show-QuickTrainSummary $player
+        Say ''
 
         $wagonOptions = @(
             New-DepotOption '1' '2. Klasse' ('CHF ' + $prices.Second) ('Bestand ' + (Get-ShopStock $Game 'Second') + ' | ' + (Get-WagonDefinition 'Second').ShopDescription)
@@ -135,22 +164,29 @@ function Shop-Loop($Game) {
             New-DepotOption '8' 'Traktionsantrieb' $(if ($player.TraktionLevel -ge $maxTraction) { 'MAXIMUM' } else { 'CHF ' + $prices.Traktion }) ('+5% Angriff je Stufe. Stufe {0}/{1}. Weitere Stufen durch Evolution.' -f $player.TraktionLevel, $maxTraction)
             New-DepotOption '9' 'Energiereserve' $(if ($player.EnergieLevel -ge $maxEnergy) { 'MAXIMUM' } else { 'CHF ' + $prices.Energie }) ('+1 maximale Energie je Stufe. Stufe {0}/{1}.' -f $player.EnergieLevel, $maxEnergy)
         )
-        $otherOptions = @(
-            New-DepotOption 'M' 'Marktlager' 'BEUTE' 'Nachfrage reduzieren mit seltenen Nachschublieferungen.'
-            New-DepotOption 'K' 'Lieferanten' 'AUFTRAG' 'Aufträge erfüllen, Preise sperren oder Rabatte erhalten.'
-        )
-        $allOptions = @($wagonOptions) + @($upgradeOptions) + @($otherOptions)
-        Show-Subsection 'WAGEN KAUFEN'
-        Show-DepotOptions $wagonOptions $allOptions
-        Show-Subsection 'VERBESSERUNGEN / EVOLUTIONEN'
-        Show-DepotOptions $upgradeOptions $allOptions
-        Show-Subsection 'MARKT / LIEFERANTEN'
-        Show-DepotOptions $otherOptions $allOptions
+        if ($Category -eq 'Wagen') {
+            Show-DepotOptions $wagonOptions $wagonOptions
+            Say ''
+            Show-MenuOption 'D' 'Wagendetails (montierte Wagen)'
+        }
+        else {
+            Show-DepotOptions $upgradeOptions $upgradeOptions
+        }
         Say ''
-        Show-MenuOption 'D' 'Wagendetails anzeigen'
-        Show-MenuOption '0' 'Zurück zum Depot'
+        Show-MenuOption 'H' 'Hilfe zu Kategorien und Wirkungen'
+        Show-MenuOption '0' 'Zurück zu Shopkategorien'
         $choice = Read-Choice '  Shop'
         $message = ''
+        if ($choice -eq 'H') { Show-GameHelp 'Shop'; continue }
+        $allowedChoices = if ($Category -eq 'Wagen') {
+            @('1','2','3','D','0')
+        }
+        else { @('4','5','6','7','8','9','0') }
+        if ($choice -notin $allowedChoices) {
+            Say 'Bitte eine auf dieser Seite angezeigte Taste wählen.'
+            Pause-Info
+            continue
+        }
         switch ($choice) {
             '1' {
                 if ((Get-ShopStock $Game 'Second') -le 0) { $message = '2. Klasse ist ausverkauft.' }

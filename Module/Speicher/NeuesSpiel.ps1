@@ -27,6 +27,7 @@ function New-Game($Route) {
         EventLog = @()
         EnemyEventLog = @()
         ReturnToDepot = $false
+        TutorialSeen = $false
     }
     [void](Initialize-EconomyState $game)
     return $game

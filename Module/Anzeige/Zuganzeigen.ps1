@@ -108,8 +108,8 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
     }
 
     Say ('    DU: {0} [{1}]' -f $player.Name, $player.Category)
+    Show-HealthBar 'HP' ([int]$player.HP) ([int]$playerStats.MaxHP)
     Show-InlineFields -Fields @(
-        ('HP {0}/{1}' -f $player.HP, $playerStats.MaxHP)
         ('Angriff {0}' -f $playerStats.Attack)
         ('Passagiere {0}/{1}' -f $playerStats.Passengers, $playerStats.Capacity)
     )
@@ -120,6 +120,7 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
 
     Say ''
     Say ('    GEGNER: {0} [{1}]' -f $enemy.Name, $enemy.Category)
+    Show-HealthBar 'HP' ([int]$enemy.HP) ([int]$enemyStats.MaxHP)
 
     # Der Grundwert kommt aus der Wagenformation. Bei niedriger Spielerstufe
     # greift der Gegner schwaecher an, ohne die Formation selbst zu veraendern.
@@ -133,7 +134,6 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
     }
 
     Show-InlineFields -Fields @(
-        ('HP {0}/{1}' -f $enemy.HP, $enemyStats.MaxHP)
         $enemyAttackLabel
         ('Passagiere {0}/{1}' -f $enemyStats.Passengers, $enemyStats.Capacity)
     )
@@ -279,4 +279,16 @@ function Show-JourneyStopList($Route) {
         Say ('    {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing)
     }
     Say '    Der Fahrplan bleibt für diesen Spielstand unverändert gespeichert.'
+}
+
+
+# Show-QuickTrainSummary: Nur für die nächste Entscheidung nötige Werte.
+# Die ausführliche Formation ist weiter unter Zugstatus/Builder verfügbar.
+function Show-QuickTrainSummary($Train) {
+    $stats = Get-Stats $Train
+    Say ('    {0} | CHF {1} | Energie {2}/{3}' -f
+        $Train.Name, $Train.Money, $Train.Energy, $Train.MaxEnergy)
+    Show-HealthBar 'HP' ([int]$Train.HP) ([int]$stats.MaxHP)
+    Say ('    Angriff {0} | Passagiere {1}/{2} | Wagen {3}' -f
+        $stats.Attack, $stats.Passengers, $stats.Capacity, @($Train.Wagons).Count)
 }

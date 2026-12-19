@@ -111,25 +111,42 @@ function Battle-Loop($Game) {
             'Bahnhof-Joker (bereit)'
         }
 
-        Show-Subsection 'AKTION WÄHLEN'
-        Show-MenuOption '1' 'Angriff'
-        Show-MenuOption '2' 'Wagen entgleisen lassen (2 Energie)'
-        Show-MenuOption '3' $inspectorMenuText
-        Show-MenuOption '4' 'Essen verwenden (+20 HP)'
-        Show-MenuOption '5' $stationMenuText
+        if ($Game.Wins -eq 0 -and $Game.Battle.Turn -eq 1) {
+            Say '    TIPP FÜR EINSTEIGER: Mit [1] angreifen. [H] erklärt alle Aktionen.'
+        }
+        Show-Subsection 'DEIN ZUG - GRUNDAKTIONEN'
+        Show-MenuOption '1' 'Angreifen (keine Energie)'
         Show-MenuOption '6' 'Verteidigen (nächster Treffer halbiert)'
-        Show-MenuOption '7' 'Wagenfähigkeit aktivieren (S = Klassenchaos / V = VIP)'
-        Show-MenuOption '8' 'Details zu allen Wagen anzeigen'
-        Show-MenuOption '9' 'Kampf speichern und zum Hauptmenü'
+        Show-MenuOption '4' ('Essen (+20 HP; vorhanden: {0})' -f $player.Food)
+        Say ''
+        Show-MenuOption 'A' 'Weitere Aktionen (Wagenfähigkeiten, Kontrolle, Bahnhof)'
+        Show-MenuOption '8' 'Zug und Gegner im Detail ansehen'
+        Show-MenuOption '9' 'Kampf speichern und verlassen'
+        Show-MenuOption 'H' 'Kampf erklären (ohne Zugverbrauch)'
         Show-MenuOption '0' 'Rückzug (Kampf aufgeben)'
         Say ''
-        Show-InlineFields -Fields @(
-            ('VIP-Cooldown {0}' -f $player.VIPAbilityCooldown)
-            ('Chaos-Cooldown {0}' -f $player.ChaosAbilityCooldown)
-            ('Kontrolleur: 1 je Abschnitt')
-        )
-        Say ''
         $choice = Read-Choice '  Aktion'
+        if ($choice -eq 'H') {
+            Show-GameHelp 'Kampf'
+            continue
+        }
+        if ($choice -eq 'A') {
+            Clear-ScreenSafe
+            Show-Section 'SPEZIALAKTIONEN'
+            Say '    Gültige Aktionen verbrauchen einen Zug. Der Versuch kann misslingen.'
+            Show-MenuOption '2' 'Gegnerischen Wagen entgleisen (2 Energie)'
+            Show-MenuOption '3' $inspectorMenuText
+            Show-MenuOption '5' $stationMenuText
+            Show-MenuOption '7' 'Wagenfähigkeiten: Klassenchaos / VIP-Sponsoring'
+            Show-MenuOption '0' 'Zurück zum Kampf'
+            $choice = Read-Choice '  Spezialaktion'
+            if ($choice -eq '0') { continue }
+            if ($choice -notin @('2','3','5','7')) {
+                Say 'Ungültige Spezialaktion.'
+                Pause-Info
+                continue
+            }
+        }
         $actionUsed = $false
         switch ($choice) {
             '1' {
@@ -284,6 +301,7 @@ function Battle-Loop($Game) {
         }
         Say ''
         Show-Subsection 'GEGNERZUG'
+        Show-ConsolePulse 'Gegnerzug'
         Enemy-Turn $Game
         if ($enemy.HP -le 0 -or $player.HP -le 0) {
             Complete-BattleWithSummary $Game

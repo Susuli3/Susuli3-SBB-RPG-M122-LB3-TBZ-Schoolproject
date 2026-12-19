@@ -461,3 +461,21 @@ interaktive Eingaben und ohne Internetverbindung.
 `Turn-Start` wird vor der Statusanzeige ausgeführt, damit Essen und
 Abklingzeit zur aktuellen Runde gehören. Restaurantmeldungen stehen
 im Ereignislog statt vor einer gelöschten Bildschirmansicht.
+
+
+## v0.11 - Bedienbarkeits- und Testschicht
+
+- `Module/Anzeige/Konsole.ps1` besitzt die einheitlichen Hilfeseiten,
+  ASCII-HP-Balken und ausfallsichere, optionale Konsolenpulse.
+- `Module/Anzeige/Zuganzeigen.ps1` stellt zusätzlich kompakte Zugwerte dar.
+- `Module/Depot/DepotHub.ps1` steuert den erstmaligen Tutorialstart, Depot,
+  Zug-Builder, Service und Informationsseiten.
+- `Module/Depot/DepotMenue.ps1` trennt Shopkategorien; Kaufregeln bleiben
+  in denselben bestehenden Funktionen.
+- `Module/Kampf/Ablauf/Kampfmenue.ps1` trennt Standard- und Sonderaktionen.
+- `TutorialSeen` ist das einzige neue Spielstandfeld (bei neuen Spielen false,
+  bei alten Savefiles ohne dieses Feld true).
+- `Tests/Benutzerfreundlichkeit.ps1` enthält Offline-Tests zu HP-Bar,
+  Animations-Fallback und Tutorialmigration.
+- `SBB-JRPG-Tests.ps1 -Demo` prüft die echten Funktionen der v0.10-Wirtschaft,
+  Verträge, Wagenfähigkeiten und Persistenz ohne die Konsole zu bedienen.

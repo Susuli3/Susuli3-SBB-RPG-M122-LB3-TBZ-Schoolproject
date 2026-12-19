@@ -12,6 +12,10 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 # Auch neue Test-Spielobjekte können diese Funktion sicher aufrufen.
 function Update-SaveSchema($Game) {
     [void](Initialize-EconomyState $Game)
+    # Bestehende Saves erhalten keinen erzwungenen neuen Tutorialstart.
+    if ($null -eq $Game.PSObject.Properties['TutorialSeen']) {
+        $Game | Add-Member -NotePropertyName TutorialSeen -NotePropertyValue $true
+    }
     if ($null -eq $Game.PSObject.Properties['LastBattleSettlement']) {
         $Game | Add-Member -NotePropertyName LastBattleSettlement -NotePropertyValue $null
     }
