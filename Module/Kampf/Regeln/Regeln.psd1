@@ -29,7 +29,7 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
-        'Regeln-Manifest.psd1'
+        'Regeln.psd1'
         'Regeln.psm1'
         'BahnhofJoker.ps1'
         'Billetkontrolle.ps1'

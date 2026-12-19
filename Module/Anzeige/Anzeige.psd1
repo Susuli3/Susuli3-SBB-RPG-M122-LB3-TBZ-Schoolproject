@@ -35,7 +35,7 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
-        'Anzeige-Manifest.psd1'
+        'Anzeige.psd1'
         'Anzeige.psm1'
         'Konsole.ps1'
         'Meldungen.ps1'

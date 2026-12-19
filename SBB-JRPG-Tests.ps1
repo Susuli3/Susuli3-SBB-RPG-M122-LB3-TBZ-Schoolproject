@@ -123,16 +123,16 @@ function Run-SelfTest {
         ($probe.Player.HP -gt 1) -and ((Get-Stats $probe.Player).Passengers -gt 0)) 'Depot-Service: HP und Passagiere wiederhergestellt'
 
     # TEST 13-14: Alle sieben Module sind ueber ihre Manifeste geladen.
-    # Die expliziten -Manifest-Dateinamen aendern die Modul-Namensgebung.
-    # Darum pruefen wir ueber ModuleBase statt einen Namen hart zu codieren.
+    # Die Manifeste haben wieder die offiziellen Modulnamen (z. B. Zug.psd1).
+    # Geprueft wird trotzdem anhand des Ordners, damit auch verschachtelte Module passen.
     $manifestPfade = @(
-        'Zug\Zug-Manifest.psd1'
-        'Anzeige\Anzeige-Manifest.psd1'
-        'Speicher\Speicher-Manifest.psd1'
-        'Strecke\Strecke-Manifest.psd1'
-        'Kampf\Regeln\Regeln-Manifest.psd1'
-        'Kampf\Ablauf\Ablauf-Manifest.psd1'
-        'Depot\Depot-Manifest.psd1'
+        'Zug\Zug.psd1'
+        'Anzeige\Anzeige.psd1'
+        'Speicher\Speicher.psd1'
+        'Strecke\Strecke.psd1'
+        'Kampf\Regeln\Regeln.psd1'
+        'Kampf\Ablauf\Ablauf.psd1'
+        'Depot\Depot.psd1'
     )
 
     foreach ($relativerPfad in $manifestPfade) {

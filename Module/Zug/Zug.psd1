@@ -37,7 +37,7 @@
         'Daten\Wagentypen.psd1'
         'Daten\Zugtypen.psd1'
         'Daten\Personengruppen.psd1'
-        'Zug-Manifest.psd1'
+        'Zug.psd1'
         'Zug.psm1'
         'Passagiere.ps1'
         'Wagen.ps1'

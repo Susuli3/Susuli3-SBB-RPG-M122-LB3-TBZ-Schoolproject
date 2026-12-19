@@ -24,7 +24,7 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
-        'Speicher-Manifest.psd1'
+        'Speicher.psd1'
         'Speicher.psm1'
         'NeuesSpiel.ps1'
         'SaveSchema.ps1'

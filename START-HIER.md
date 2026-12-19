@@ -1,4 +1,4 @@
-﻿# SBB JRPG v1.3 Preview — Start hier
+﻿# SBB JRPG v1.3.1 — Start hier
 
 Diese **Testversion** basiert auf **v1.1R**. Die Spielregeln und der JSON-Spielstand
 sollen unveraendert bleiben. Teste sie zuerst in einem **separaten Ordner**.
@@ -7,7 +7,7 @@ sollen unveraendert bleiben. Teste sie zuerst in einem **separaten Ordner**.
 
 | Datei | Aufgabe | Beispiel |
 |---|---|---|
-| `*-Manifest.psd1` | Modulversion, Metadaten und erlaubte Funktionen | `Zug-Manifest.psd1` |
+| `Zug.psd1` (neben `Zug.psm1`) | **Modulmanifest**: Version, Metadaten, Exporte | `Module/Zug/Zug.psd1` |
 | `*.psm1` | Laedt die internen Skripte und Datentabellen | `Zug.psm1` |
 | `Daten/*.psd1` | **Nur Werte**: Zug-, Wagen-, Item- oder Streckenvorlagen | `Wagentypen.psd1` |
 | `*.ps1` | Regeln, Abläufe, Menüs und Tests | `Wagen.ps1` |
@@ -15,11 +15,9 @@ sollen unveraendert bleiben. Teste sie zuerst in einem **separaten Ordner**.
 Eine `*.psd1`-Datei kann entweder **Manifest** oder **Datentabelle** sein.
 Der Name und der Ordner machen den Unterschied sofort sichtbar.
 
-> Hinweis: `Zug-Manifest.psd1` ist absichtlich selbsterklaerend, aber nicht die
-> uebliche PowerShell-Benennung (`Zug.psd1`). Darum benutzt dieses Spiel
-> **explizite Import-Pfade**, und der Selbsttest prueft die Module ueber ihren
-> Ordner. Fuer eine spaetere PowerShell-Gallery-Veröffentlichung waere der
-> Standardname `Zug.psd1` vorzuziehen.
+**Konvention:** `Zug.psd1` und `Zug.psm1` tragen denselben Namen und liegen
+nebeneinander. Die **Spieldaten** liegen dagegen ausschliesslich in `Daten/`.
+So ist sofort erkennbar, ob eine `.psd1` ein Modulmanifest oder eine Datentabelle ist.
 
 ## Die sechs neuen Datentabellen
 

@@ -40,25 +40,25 @@ SBB-JRPG/
 ├── SBB-JRPG-Core-Modules-Router.ps1  Importiert die 7 .psd1-Manifeste
 ├── Module/
 │   ├── Zug/
-│   │   ├── Zug-Manifest.psd1                  Modulmanifest
+│   │   ├── Zug.psd1                  Modulmanifest
 │   │   ├── Zug.psm1                  Zug-/Passagier-Modul
 │   │   ├── Wagen.ps1
 │   │   ├── Werte.ps1
 │   │   └── Passagiere.ps1
 │   ├── Anzeige/
-│   │   ├── Anzeige-Manifest.psd1                  Modulmanifest
+│   │   ├── Anzeige.psd1                  Modulmanifest
 │   │   ├── Anzeige.psm1
 │   │   ├── Konsole.ps1
 │   │   ├── Meldungen.ps1
 │   │   └── Zuganzeigen.ps1
 │   ├── Speicher/
-│   │   ├── Speicher-Manifest.psd1                  Modulmanifest
+│   │   ├── Speicher.psd1                  Modulmanifest
 │   │   ├── Speicher.psm1
 │   │   ├── NeuesSpiel.ps1
 │   │   ├── Speicherdateien.ps1
 │   │   └── SaveSchema.ps1
 │   ├── Strecke/
-│   │   ├── Strecke-Manifest.psd1                  Modulmanifest
+│   │   ├── Strecke.psd1                  Modulmanifest
 │   │   ├── Strecke.psm1
 │   │   ├── Streckenmodelle.ps1
 │   │   ├── OfflineStrecken.ps1
@@ -66,7 +66,7 @@ SBB-JRPG/
 │   │   └── Zugformationen.ps1
 │   ├── Kampf/
 │   │   ├── Regeln/
-│   │   │   ├── Regeln-Manifest.psd1                  Modulmanifest
+│   │   │   ├── Regeln.psd1                  Modulmanifest
 │   │   │   ├── Regeln.psm1
 │   │   │   ├── SchadenUndAktionen.ps1
 │   │   │   ├── BahnhofJoker.ps1
@@ -74,12 +74,12 @@ SBB-JRPG/
 │   │   │   ├── GegnerKI.ps1
 │   │   │   └── KampfstartUndEnde.ps1
 │   │   └── Ablauf/
-│   │       ├── Ablauf-Manifest.psd1                  Modulmanifest
+│   │       ├── Ablauf.psd1                  Modulmanifest
 │   │       ├── Ablauf.psm1
 │   │       ├── Runden.ps1
 │   │       └── Kampfmenue.ps1
 │   └── Depot/
-│       ├── Depot-Manifest.psd1                  Modulmanifest
+│       ├── Depot.psd1                  Modulmanifest
 │       ├── Depot.psm1
 │       ├── DepotService.ps1
 │       └── DepotMenue.ps1
@@ -141,14 +141,16 @@ Der Router und die Modul-Abhaengigkeiten importieren jetzt die `.psd1`-Dateien. 
 Aufruf in Windows PowerShell 5.1:
 
 ```powershell
-Test-ModuleManifest .\Module\Zug\Zug-Manifest.psd1
+Test-ModuleManifest .\Module\Zug\Zug.psd1
 . .\SBB-JRPG-Core-Modules-Router.ps1
 Get-Module Zug | Select-Object Name,Version,Path
 ```
 
 **Signaturen:** Diese ZIP enthaelt Quellcode ohne deine persoenlichen Authenticode-Signaturen. Wenn du eine signierte Release-Version erstellen willst, signiere die `.ps1`, `.psm1` und neuen `.psd1` erst nach dem Bearbeiten und Testen. Signiere nicht die Entwicklungsdateien, wenn du sie laufend aenderst.
 
-## v1.3 Preview: Lesbare Datentabellen
+## v1.3.1: Konventionelle Modulmanifeste und lesbare Datentabellen
 
-Siehe `START-HIER.md` fuer eine kurze Erklaerung zu den sechs neuen Daten-
-`.psd1`, den `*-Manifest.psd1` und den unveraenderten Spielbefehlen.
+Siehe `START-HIER.md` fuer eine kurze Erklaerung zu den sechs Daten-`.psd1`
+(in `Daten/`), den gleichnamigen Modulmanifesten und den unveraenderten
+Spielbefehlen. In v1.3.1 wurden nur die Manifestnamen und Verweise auf sie
+auf die PowerShell-Konvention zurueckgestellt.

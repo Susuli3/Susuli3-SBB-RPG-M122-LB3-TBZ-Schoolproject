@@ -42,7 +42,7 @@ Im Projekt exportiert das Zugmodul ausserdem seine weiteren Funktionen.
 Game-Logik und braucht keine eigene `.psm1`-Hülle.
 
 Die Module importieren ihre benötigten Abhängigkeiten **zusätzlich selbst**.
-Damit kann man z. B. `Zug-Manifest.psd1` ohne das komplette Spiel separat nutzen.
+Damit kann man z. B. `Zug.psd1` ohne das komplette Spiel separat nutzen.
 Es gibt keine beabsichtigten zirkulären Modul-Abhängigkeiten.
 
 ## 4. Warum gab es mit `$script:SaveFile` vorher ein Problem?
@@ -137,7 +137,7 @@ Bei jedem Modul liegen ein Manifest und eine Implementierung nebeneinander:
 
 ```text
 Module/Zug/
-  Zug-Manifest.psd1          Modulmanifest und oeffentliche Funktionsliste
+  Zug.psd1          Modulmanifest und oeffentliche Funktionsliste
   Zug.psm1          Modul-Scope, interne Skripte laden, Exporte
   Wagen.ps1         Wagentypen
   Werte.ps1         Werte berechnen
@@ -160,7 +160,7 @@ Dot-Sourcing-Struktur bleibt gleich. Abhaengigkeiten werden weiterhin
 innerhalb der `.psm1` ueber `Import-Module` geladen, um keine zwei separaten
 Abhaengigkeitslisten pflegen zu muessen.
 
-**Test:** `Test-ModuleManifest .\Module\Zug\Zug-Manifest.psd1` prueft den Aufbau;
+**Test:** `Test-ModuleManifest .\Module\Zug\Zug.psd1` prueft den Aufbau;
 `-SelfTest` prueft darueber hinaus alle sieben geladenen Manifeste.
 
 **Signierung:** Diese neue Version ist absichtlich unsigniert. Nach Updates
@@ -172,5 +172,6 @@ Die Dateien im Ordner `Daten/` sind **keine** Modulmanifeste, obwohl auch
 sie die Endung `.psd1` tragen. Die Module laden sie ueber
 `Import-PowerShellDataFile`. Details und Beispiele stehen in `START-HIER.md`.
 
-Die Manifeste heissen nun `*-Manifest.psd1`. Der Router und die
-Modul-Abhaengigkeiten verwenden deshalb explizite relative Pfade.
+Die Modulmanifeste tragen jetzt wieder die **PowerShell-Standardnamen**
+(`Zug.psd1` neben `Zug.psm1`). Datendateien tragen ebenfalls die Endung
+`.psd1`, liegen zur Unterscheidung jedoch in `Daten/`.

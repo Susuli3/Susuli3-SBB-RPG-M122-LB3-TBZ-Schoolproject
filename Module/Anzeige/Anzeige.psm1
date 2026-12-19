@@ -5,7 +5,7 @@ Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.
 Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 #>
 
-Import-Module (Join-Path $PSScriptRoot '..\Zug\Zug-Manifest.psd1') -ErrorAction Stop -DisableNameChecking
+Import-Module (Join-Path $PSScriptRoot '..\Zug\Zug.psd1') -ErrorAction Stop -DisableNameChecking
 
 . (Join-Path $PSScriptRoot 'Konsole.ps1')
 . (Join-Path $PSScriptRoot 'Meldungen.ps1')

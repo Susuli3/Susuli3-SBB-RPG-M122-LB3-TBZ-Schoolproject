@@ -25,7 +25,7 @@
     FileList = @(
         'Daten\OfflineStrecken.psd1'
         'Daten\Gegnerformationen.psd1'
-        'Strecke-Manifest.psd1'
+        'Strecke.psd1'
         'Strecke.psm1'
         'FahrplanAPI.ps1'
         'OfflineStrecken.ps1'
