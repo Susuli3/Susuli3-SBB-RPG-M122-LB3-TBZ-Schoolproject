@@ -1,4 +1,4 @@
-# SBB JRPG – PowerShell-Projekt (M122)
+﻿# SBB JRPG – PowerShell-Projekt (M122)
 
 Dieses Projekt ist ein kleines, spielbares **CLI-Prototyp-Spiel in PowerShell 5.1**. Die Regeln sind in kommentierte Dateien gegliedert, damit ihr sie in der Schule nachvollziehen und erklären könnt.
 
@@ -7,12 +7,13 @@ Dieses Projekt ist ein kleines, spielbares **CLI-Prototyp-Spiel in PowerShell 5.
 ```text
 SBB-JRPG/
 ├── SBB-JRPG-Main.ps1         # Startmenü, Save-Auswahl, Startparameter
-├── SBB-JRPG-Core.ps1         # Lädt die sieben Core-Module
+├── SBB-JRPG-Core-Modules-Router.ps1 # Lädt die Core-Dateien
 ├── SBB-JRPG-Tests.ps1        # Unabhängige Tests + Demo (ohne Clear-Host)
 ├── Core/
 │   ├── 01-KonsolenUI.ps1     # Texte, Menüs, Zug- und Statusanzeigen
 │   ├── 02-ZugUndPassagiere.ps1 # Wagen, Kapazitäten, HP/Angriff
-│   ├── 03-StreckenUndAPI.ps1 # Fahrplan, Formationen, Gegner
+│   ├── 03-StreckenUndAPI.ps1 # Live-Fahrplan, Formationen, Gegner
+│   ├── 03a-OfflineStrecken.ps1 # Offline-Strecken und API-Fallback
 │   ├── 04-Spielstand.ps1     # JSON-Saves, Backups, Startspiel
 │   ├── 05-Kampfregeln.ps1    # Angriffe, Kontrollen, Joker, Sieg/Niederlage
 │   ├── 06-Kampfablauf.ps1    # Interaktive Kampfschleife
@@ -20,7 +21,7 @@ SBB-JRPG/
 └── CODE-GUIDE.md             # Lernhilfe: Funktionen und Datenfluss
 ```
 
-**Wichtig:** Die beiden Startskripte brauchen `SBB-JRPG-Core.ps1` **und** den gesamten `Core`-Ordner. Keine der Dateien in `Core/` muss direkt gestartet werden.
+**Wichtig:** Die beiden Startskripte brauchen `SBB-JRPG-Core-Modules-Router.ps1` **und** den gesamten `Core`-Ordner. Keine der Dateien in `Core/` muss direkt gestartet werden.
 
 ## Starten
 
@@ -45,12 +46,12 @@ PowerShell im Projektordner öffnen:
 
 ## Was wurde angepasst?
 
-- **Niederlage:** Beim Rücktransport ins Depot werden die HP wieder auf den *aktuellen* Maximalwert gesetzt, **bevor** das Ergebnis automatisch gespeichert wird. Andere Ressourcen werden nicht pauschal zurückgesetzt.
+- **Niederlage:** HP bleiben bei 0. Danach öffnet sich das Depot; Service `[8]` stellt den Zug wieder her. Der Zustand wird automatisch gespeichert.
 - **Wichtige Unterscheidung:** HP-Schaden verändert den Angriff nicht. Werden Passagiere entfernt, sinken HP-Obergrenze und möglicherweise Angriff.
 - **Gut lesbare Begriffe:** In der Anzeige steht ausgeschrieben **Passagiere**.
 - **Module:** Regeln, Benutzeroberfläche, API, Speichern und Depot sind getrennte Dateien.
 - **Kommentare:** Jede Funktion ist mit ihrer Aufgabe dokumentiert; komplizierte Regeln sind auch im Funktionskörper erklärt.
-- **Tests:** Ein neuer Test prüft, dass eine Niederlage volle HP erzeugt **und dass der Zustand im JSON gespeichert ist**.
+- **Tests:** Die Selbsttests prüfen Depot-Rückkehr, HP 0 nach Niederlage und Save-Kompatibilität.
 - **Keine Bildschirm-Löschung in Tests:** Die Konsole wird nur in der spielbaren CLI geleert.
 
 ## Spielregeln (der derzeitige Prototyp)
@@ -68,7 +69,7 @@ PowerShell im Projektordner öffnen:
 | Wiederanhängen | 2 erfolgreiche Joker-Nutzungen, die nicht aufeinanderfolgen dürfen |
 | Doppeldecker | Verdoppelt die Kapazität eines 1.-/2.-Klasse-Wagens |
 | Zug-Evolution | S -> IR: CHF 90; IR -> IC: CHF 140; im PoC vor allem Kategorie/Name |
-| Niederlage | CHF 10 Strafe, zurück ins Depot, alle Wagen wieder aktiv, HP voll |
+| Niederlage | CHF 10 Strafe, zurück ins Depot, HP 0 bis Service `[8]` |
 
 Wagen besitzen **noch keine einzelnen HP-Leisten**. Die Entgleisung folgt derzeit aus dem Spezialangriff und nicht aus einem individuellen „Wagen stirbt“-Ereignis.
 
@@ -93,7 +94,7 @@ Wagen besitzen **noch keine einzelnen HP-Leisten**. Die Entgleisung folgt derzei
 .\SBB-JRPG-Tests.ps1 -SelfTest
 ```
 
-Die Tests prüfen die wichtigsten Einzelregeln und die neue Niederlagen-Regeneration. Sie ersetzen **keinen vollständigen spielerischen Test**. Bei Problemen bitte die Fehlermeldung mitsamt Funktionsname angeben.
+Die Tests prüfen die wichtigsten Einzelregeln und die Depot-Rückkehr nach Niederlage. Sie ersetzen **keinen vollständigen spielerischen Test**. Bei Problemen bitte die Fehlermeldung mitsamt Funktionsname angeben.
 
 **Ausführung:** Die Dateien sind für Windows PowerShell 5.1 als UTF-8 mit BOM gespeichert. Das Refactoring wurde statisch geprüft; eine echte Ausführung ist in dieser Umgebung nicht möglich. Vor der Abgabe muss der Selbsttest auf deinem Windows-PC laufen.
 
@@ -104,3 +105,16 @@ Die Tests prüfen die wichtigsten Einzelregeln und die neue Niederlagen-Regenera
 - Nach Niederlage bleiben HP bei 0; `Main.ps1` öffnet das Depot. Service `[8]` stellt den Zug wieder her.
 - Die Selbsttests prüfen Niederlage, Persistenz, alte Saves und Gegner-Meldungen.
 - Für die Installation nur die Skripte austauschen; vorhandene `saves/` und `backups/` beibehalten.
+
+## Separate Offline-Strecken
+
+`Core/03a-OfflineStrecken.ps1` enthält jetzt die Offline-Funktion `Offline-Route`.
+Das sind **simulierte** Strecken; die vorhandene 3-Etappen-Strecke ist unverändert.
+Du kannst ihre Stationen, Verspätungen, Auslastung und Baustellen hier bearbeiten.
+Die Datei wird über `SBB-JRPG-Core-Modules-Router.ps1` geladen und nicht direkt gestartet.
+
+- `-NewGame` (ohne `-Offline`): API-Versuch zuerst; bei Fehler `Offline-Route`.
+- `-Offline -NewGame`: `Offline-Route` sofort, ohne HTTP-Anfrage.
+- Ohne `-NewGame`: ausgewählter vorhandener Spielstand wird geladen und die gespeicherte Strecke genutzt.
+
+Ein neuer Spielstand überschreibt den ausgewählten Slot. Verwende fuer Tests einen neuen Slot.

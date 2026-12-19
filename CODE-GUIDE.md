@@ -1,10 +1,10 @@
-# SBB JRPG – Code-Guide für M122
+﻿# SBB JRPG – Code-Guide für M122
 
 ## 1. Wie startet die Anwendung?
 
 1. `SBB-JRPG-Main.ps1` erhält Startparameter wie `-Offline`, `-From`, `-To` und `-SavePath`.
-2. Der Hauptcode ruft `. SBB-JRPG-Core.ps1` auf. Der Punkt und das Leerzeichen bedeuten **Dot-Sourcing**: Funktionen werden in den aktuellen PowerShell-Bereich geladen.
-3. Der Core-Loader liest sieben Dateien aus dem Unterordner `Core/`. Er beginnt selbst keinen Kampf.
+2. Der Hauptcode ruft `. SBB-JRPG-Core-Modules-Router.ps1` auf. Der Punkt und das Leerzeichen bedeuten **Dot-Sourcing**: Funktionen werden in den aktuellen PowerShell-Bereich geladen.
+3. Der Core-Loader liest acht Dateien aus dem Unterordner `Core/`. Er beginnt selbst keinen Kampf.
 4. Main zeigt bei Bedarf die Save-Auswahl und lädt einen existierenden Spielstand. Sonst erzeugt `New-Game` einen neuen.
 5. Eine Schleife zeigt das Hauptmenü. Das Depot wird mit `Depot-Loop` geöffnet, ein Kampf mit `Begin-Battle` und `Battle-Loop` gestartet.
 6. `SBB-JRPG-Tests.ps1` importiert denselben Loader, startet aber nur Prüfungen. So wird die produktive Kampfmechanik geprüft statt einer zweiten Kopie.
@@ -49,7 +49,7 @@ Der Prototyp speichert den Zustand in `PSCustomObject`-Objekten. Punktnotation l
 ### `03-StreckenUndAPI.ps1`
 
 - `Get-Route` ruft die Swiss Transport API per `Invoke-RestMethod` auf und erstellt daraus drei vereinfachte Stages.
-- `Offline-Route` ist die immer verfügbare Teststrecke.
+- `Offline-Route` liegt in `03a-OfflineStrecken.ps1` und ist die immer verfügbare Teststrecke. `Get-Route` benutzt sie bei `-Offline` oder API-Fehler.
 - `Get-FormationTypes` ist experimentell und benötigt bei Echtbetrieb ein API-Token und eine konkrete Zugnummer.
 - `New-Enemy` wählt nach Möglichkeit erkannte Wagentypen, sonst feste Muster je Zugklasse. Belegung beeinflusst teilweise die generierte Passagierzahl.
 
@@ -59,7 +59,7 @@ Der Prototyp speichert den Zustand in `PSCustomObject`-Objekten. Punktnotation l
 - `Save-Game` serialisiert das Game-Objekt mit `ConvertTo-Json` in eine `.json`-Datei.
 - `Load-Game` lädt es mittels `ConvertFrom-Json`.
 - `Write-SaveBackup` verschiebt die **vorherigen** drei Speicherstände (`backup1` ist der jüngste).
-- Nach einer Niederlage ruft `End-Battle` erst die Regeneration und dann `Save-Game` auf. Der geladene Zustand hat deshalb volle HP.
+- Nach einer Niederlage bleiben die HP auf 0; der Spielstand wird gespeichert. Die Wiederherstellung erfolgt später über den Depot-Service `[8]`.
 
 ### `05-Kampfregeln.ps1`
 
@@ -68,7 +68,7 @@ Der Prototyp speichert den Zustand in `PSCustomObject`-Objekten. Punktnotation l
 - `Action-Derail`: kostet 2 Energie; der Zielwagen entgleist derzeit mit 60% Chance.
 - `Use-Station`: führt Bahnhof-Joker aus. Der Joker darf nicht in zwei aufeinanderfolgenden **eigenen** Runden verwendet werden.
 - `Enemy-Turn`: einfacher KI-Zufallsentscheid.
-- `End-Battle`: verarbeitet Sieg/Niederlage. **Neu: Nach Niederlage `HP = MaxHP`.**
+- `End-Battle`: verarbeitet Sieg/Niederlage. **Nach Niederlage bleiben HP bei 0 und die Depot-Rückkehr wird vorgemerkt.**
 
 ### `06-Kampfablauf.ps1`
 
@@ -95,11 +95,11 @@ Geld −10 CHF, Niederlage +1, Route endet
          ↓
 Restore-Wagons: alle entgleisten Wagen wieder aktivieren
          ↓
-Spieler-HP = aktuell berechnetes MaxHP
+Spieler-HP bleibt 0 bis Depot-Service [8]
          ↓
 Battle = null, Save-Game schreibt JSON (+ Backup)
          ↓
-Hauptmenü / Depot: HP ist wieder voll
+Depot erscheint; erst Service [8] stellt Passagiere / HP wieder her
 ```
 
 Es werden **keine Passagiere neu erfunden**: Die HP werden relativ zur vorhandenen Passagierzahl restauriert. Will man Fahrgäste nachfüllen, gibt es weiterhin die Depot-Service-Funktion.
@@ -111,7 +111,7 @@ Es werden **keine Passagiere neu erfunden**: Die HP werden relativ zur vorhanden
 - Beispiel: HP-Schaden verändert Angriff nicht.
 - Beispiel: Auswurf vermindert Fahrgäste und Angriff.
 - Beispiel: Wiederanhängen erfordert zwei nicht-konsekutive Joker-Aktionen.
-- **Neuer Test:** Nach `End-Battle` im Verlustfall sind HP voll. Anschliessend wird auch der **gespeicherte** Spielstand geladen und kontrolliert.
+- **Neuer Test:** Nach `End-Battle` im Verlustfall bleiben HP bei 0, die Depot-Rückkehr ist markiert und der Zustand wird korrekt gespeichert.
 
 Ein bestandener Selbsttest beweist nur die **abgedeckten Regeln**, nicht das komplette Spiel.
 
@@ -138,3 +138,15 @@ Ein bestandener Selbsttest beweist nur die **abgedeckten Regeln**, nicht das kom
 - Umfassende Balance- und Integrationstests.
 
 **Projektziel:** Erst die Funktionen verstehen und stabilisieren, danach die grafische Oberfläche anhand des draw.io-Mockups aufbauen.
+
+## 8. Warum liegen Offline-Strecken in einer eigenen Datei?
+
+Die Streckenerzeugung besitzt zwei Datenquellen, aber eine gemeinsame Spiellogik:
+
+- **`03-StreckenUndAPI.ps1`**: ruft reale Verbindungen ab, bildet drei Stages und erzeugt Gegner.
+- **`03a-OfflineStrecken.ps1`**: definiert die Offline-Route als Ersatz ohne Internet.
+- **Core-Loader**: lädt `03` vor `03a`, damit `New-Stage` auch im Offline-Modul vorhanden ist.
+
+`Get-Route($false)` versucht die API und nimmt bei Fehlern `Offline-Route`;
+`Get-Route($true)` nimmt die Offline-Route direkt. Alle anderen Game-Funktionen
+arbeiten mit derselben Route-Objektstruktur.

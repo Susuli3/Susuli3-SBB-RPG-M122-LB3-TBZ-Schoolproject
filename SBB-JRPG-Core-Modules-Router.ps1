@@ -16,6 +16,7 @@ $moduleDateien = @(
     '01-KonsolenUI.ps1'
     '02-ZugUndPassagiere.ps1'
     '03-StreckenUndAPI.ps1'
+    '03a-OfflineStrecken.ps1'
     '04-Spielstand.ps1'
     '05-Kampfregeln.ps1'
     '06-Kampfablauf.ps1'
