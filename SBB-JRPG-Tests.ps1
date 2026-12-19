@@ -237,6 +237,46 @@ function Run-SelfTest {
         (Get-RouteSourceLabel (Offline-Route)) -eq 'OFFLINE (simuliert)'
     ) 'Alte Offline-Spielstände erhalten weiterhin eine korrekte Kennzeichnung'
 
+    # TEST 20: Gemeinsames Raster statt manuell gesetzter Leerschlaege.
+    $gridRows = @(
+        [pscustomobject]@{ Wagen = 1; Typ = '2. Klasse';  Passagiere = '20/40'; Status = 'aktiv' }
+        [pscustomobject]@{ Wagen = 3; Typ = 'Restaurant'; Passagiere = '0/0';   Status = 'ENTGLEIST' }
+    )
+    $gridColumns = @('Wagen', 'Typ', 'Passagiere', 'Status')
+    $wideGrid = @(Format-Grid -Columns $gridColumns -Rows $gridRows -MaxWidth 100)
+    Assert-True (
+        ($wideGrid.Count -eq 4) -and
+        ($wideGrid[0] -like '*Wagen*Typ*Passagiere*Status*') -and
+        ($wideGrid[3] -like '*Restaurant*0/0*ENTGLEIST*')
+    ) 'Raster: Kopfzeile und alle Wagen stehen in gemeinsamen Spalten'
+
+    # Auch in kleinen Fenstern duerfen weder Status noch Namen verloren gehen.
+    $narrowGrid = @(Format-Grid -Columns $gridColumns -Rows $gridRows -MaxWidth 42)
+    $narrowText = $narrowGrid -join "`n"
+    $tooWide = @($narrowGrid | Where-Object { $_.Length -gt 42 })
+    Assert-True (
+        ($tooWide.Count -eq 0) -and
+        ($narrowText -like '*Restaurant*') -and
+        ($narrowText -like '*ENTGLEIST*') -and
+        ($narrowText -like '*20/40*')
+    ) 'Raster: schmales Fenster ohne abgeschnittene Werte'
+
+    # Beschreibungstext darf in der letzten Spalte umbrechen.
+    $descriptionRows = @(
+        [pscustomobject]@{
+            Taste   = '[1]'
+            Artikel = 'Doppelstock'
+            Preis   = 'CHF 65'
+            Wirkung = 'Doppelte Kapazitaet fuer geeignete Wagen ohne Werteverlust.'
+        }
+    )
+    $descriptionGrid = @(Format-Grid -Columns @('Taste', 'Artikel', 'Preis', 'Wirkung') -Rows $descriptionRows -MaxWidth 67)
+    Assert-True (
+        ($descriptionGrid.Count -gt 3) -and
+        (($descriptionGrid -join ' ') -like '*ohne Werteverlust.*') -and
+        (@($descriptionGrid | Where-Object { $_.Length -gt 67 }).Count -eq 0)
+    ) 'Raster: lange Depot-Beschreibungen werden vollstaendig umgebrochen'
+
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'
     if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }

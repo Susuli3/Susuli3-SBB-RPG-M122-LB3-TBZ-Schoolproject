@@ -1,10 +1,32 @@
-﻿# SBB JRPG v1.4 – PowerShell-Module mit Manifesten (M122)
+﻿# SBB JRPG v1.5 – Einheitliche Konsolenraster (M122)
 
 Diese Version verwendet **echte PowerShell-Module (`.psm1`) mit Manifesten (`.psd1`)**. Die `.ps1`-Dateien unterhalb
 von `Module/` sind kurze, kommentierte Kapitel innerhalb ihrer jeweiligen Module.
 **Die CLI bleibt eine `.ps1`-Datei.** Das Spiel ist weiterhin für Windows PowerShell 5.1 gedacht.
 
-**Lesbarkeitsgrundlage:** Siehe [LESBARKEIT.md](LESBARKEIT.md). Die offizielle v1.4 baut auf v1.3 auf.
+**Lesbarkeitsgrundlage:** Siehe [LESBARKEIT.md](LESBARKEIT.md). Die offizielle v1.5 baut auf v1.4 auf. Die Spielregeln und Speicherdateien sind unveraendert.
+
+## Einheitliche Anzeigen (v1.5)
+
+- `Module/Anzeige/Raster.ps1` enthaelt die gemeinsame Tabellenformatierung.
+- `Format-Grid` berechnet aus Spaltennamen und Werten die passenden Breiten
+  und gibt pruefbare Textzeilen zurueck. `Show-Grid` zeigt diese Zeilen an.
+- Lange Beschreibungen werden vollstaendig umgebrochen. In engen Fenstern
+  wird eine Tabelle untereinander statt nebeneinander dargestellt.
+- Depot-Angebote, Zug-/Wagenwerte, Kampfstatus, Inventar, Streckeninformationen,
+  Save-Slots und Fortschrittsanzeige verwenden dasselbe Raster.
+- Meldungen und einfache Menueeintraege bleiben bewusst normaler Text.
+- Keine zusaetzlichen Abhaengigkeiten und keine Emoji-Zeichen im Spiel.
+
+Beispiel fuer eigene Tabellen in einem importierenden Modul:
+
+```powershell
+$rows = @(
+    [pscustomobject]@{ Wagen = 1; Typ = '2. Klasse'; Passagiere = '20/40' }
+    [pscustomobject]@{ Wagen = 2; Typ = 'Restaurant'; Passagiere = '0/0' }
+)
+Show-Grid -Columns @('Wagen', 'Typ', 'Passagiere') -Rows $rows
+```
 
 ## Schnellstart
 
@@ -49,6 +71,7 @@ SBB-JRPG/
 │   │   ├── Anzeige.psd1                  Modulmanifest
 │   │   ├── Anzeige.psm1
 │   │   ├── Konsole.ps1
+│   │   ├── Raster.ps1                Tabellenraster und Textumbruch
 │   │   ├── Meldungen.ps1
 │   │   └── Zuganzeigen.ps1
 │   ├── Speicher/

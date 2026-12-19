@@ -8,6 +8,7 @@ Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 Import-Module (Join-Path $PSScriptRoot '..\Zug\Zug.psd1') -ErrorAction Stop -DisableNameChecking
 
 . (Join-Path $PSScriptRoot 'Konsole.ps1')
+. (Join-Path $PSScriptRoot 'Raster.ps1')
 . (Join-Path $PSScriptRoot 'Meldungen.ps1')
 . (Join-Path $PSScriptRoot 'Zuganzeigen.ps1')
 
@@ -18,6 +19,8 @@ Export-ModuleMember -Function @(
     'Show-Section',
     'Show-Subsection',
     'Show-MenuOption',
+    'Format-Grid',
+    'Show-Grid',
     'Pause-Info',
     'Read-Choice',
     'Add-GameLog',
@@ -29,6 +32,7 @@ Export-ModuleMember -Function @(
     'Person-ItemDescription',
     'Show-BattleSummary',
     'Show-DepotTrainSummary',
+    'Show-WagonGrid',
     'Show-Train',
     'Show-Stage',
     'Get-RouteSourceLabel'

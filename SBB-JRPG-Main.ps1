@@ -42,13 +42,20 @@ function Select-SaveSlot {
     while ($true) {
         Clear-ScreenSafe
         Show-Section 'SAVEFILE WÄHLEN'
-        if ($files.Count -eq 0) { Say '    Noch keine Savefiles vorhanden.' }
+        if ($files.Count -eq 0) {
+            Say '    Noch keine Savefiles vorhanden.'
+        }
         else {
+            $saveRows = @()
             $slotNumber = 1
             foreach ($slotFile in $files) {
-                Say ('    [' + $slotNumber + '] ' + $slotFile.BaseName)
+                $saveRows += [pscustomobject]@{
+                    Taste    = '[' + $slotNumber + ']'
+                    Savefile = $slotFile.BaseName
+                }
                 $slotNumber++
             }
+            Show-Grid -Columns @('Taste', 'Savefile') -Rows $saveRows
         }
         Say ''
         Show-MenuOption 'N' 'Neuen Save-Slot anlegen'
@@ -133,8 +140,15 @@ try {
         Clear-ScreenSafe
         Show-Section 'HAUPTMENÜ'
         Say ('    Savefile: ' + [System.IO.Path]::GetFileName($script:SaveFile))
-        Say ('    Level {0}   |   Siege {1}   |   Niederlagen {2}' -f $game.Level,$game.Wins,$game.Losses)
-        Say ('    Guthaben: CHF {0}' -f $game.Player.Money)
+        $progressRows = @(
+            [pscustomobject]@{
+                Level       = $game.Level
+                Siege       = $game.Wins
+                Niederlagen = $game.Losses
+                Guthaben    = ('CHF {0}' -f $game.Player.Money)
+            }
+        )
+        Show-Grid -Columns @('Level', 'Siege', 'Niederlagen', 'Guthaben') -Rows $progressRows
         if ($game.Ending) { Say ('    Letztes Ende: ' + $game.Ending) }
         Show-RecentLog $game
         Say ''

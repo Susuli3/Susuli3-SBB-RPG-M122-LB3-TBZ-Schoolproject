@@ -1,4 +1,18 @@
-﻿# SBB JRPG v1.4 — Start hier
+﻿# SBB JRPG v1.5 – Gleichmaessige Tabellen
+
+**Was ist neu?** Alle strukturierten Anzeigen benutzen jetzt dieselbe
+Tabellenfunktion. Im Depot sind Tasten, Preise und Wirkungen ausgerichtet;
+Wagen, Zugwerte und Kampfstatus werden ebenfalls gleich formatiert.
+Lange Texte werden umgebrochen statt abgeschnitten.
+
+**Wo steht das?** `Module/Anzeige/Raster.ps1` (Funktionen `Format-Grid`
+und `Show-Grid`). Die Spielregeln wurden nicht absichtlich geaendert.
+
+**Schnelltest:** `.\SBB-JRPG-Tests.ps1 -SelfTest`.
+
+---
+
+# SBB JRPG v1.4 — Start hier
 
 Diese Version setzt die **offizielle v1.3** fort. Sie verbessert Menüs und die
 Anzeige der API-/Offline-Quelle; Spielregeln und JSON-Schema bleiben erhalten.

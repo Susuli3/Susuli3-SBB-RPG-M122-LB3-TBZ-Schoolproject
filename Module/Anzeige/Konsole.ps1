@@ -15,12 +15,26 @@ function Say([string]$Message) { Write-Host $Message }
 function Clear-ScreenSafe { try { Clear-Host } catch {} }
 
 
+# Get-DisplayWidth: Eine Stelle fuer die Fensterbreite aller Spielansichten.
+# Ein nicht-interaktiver Host verwendet den gut lesbaren Standard von 80 Zeichen.
+function Get-DisplayWidth {
+    try {
+        $width = [int]$Host.UI.RawUI.WindowSize.Width
+        if ($width -ge 25) { return $width }
+    }
+    catch { }
+    return 80
+}
+
+
 # Show-Section: Zeigt eine grosse Überschrift als Bereichstrennung.
 function Show-Section([string]$Title) {
     Say ''
-    Say ('=' * 72)
+    $separatorWidth = [Math]::Min(72, (Get-DisplayWidth) - 1)
+    Say ('=' * $separatorWidth)
     Say ('  ' + $Title)
-    Say ('=' * 72)
+    $separatorWidth = [Math]::Min(72, (Get-DisplayWidth) - 1)
+    Say ('=' * $separatorWidth)
 }
 
 
@@ -28,7 +42,8 @@ function Show-Section([string]$Title) {
 function Show-Subsection([string]$Title) {
     Say ''
     Say ('  ' + $Title)
-    Say ('  ' + ('-' * 58))
+    $separatorWidth = [Math]::Min(58, (Get-DisplayWidth) - 3)
+    Say ('  ' + ('-' * $separatorWidth))
 }
 
 
