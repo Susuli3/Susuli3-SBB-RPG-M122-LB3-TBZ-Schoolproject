@@ -1,6 +1,6 @@
 ﻿@{
     RootModule = 'Wirtschaft.psm1'
-    ModuleVersion     = '0.21.0'
+    ModuleVersion     = '0.22.0'
     GUID = 'b177de12-9d6a-4458-8209-0b61115a450c'
     Author = 'SBB-JRPG Team'
     Description = 'Dynamische Preise, Marktbestand, Auftraege, Ruf und Kampfabrechnung.'
@@ -12,7 +12,7 @@
         'Use-MarketCooling', 'Roll-MarketLoot', 'Get-UpgradePrice',
         'Get-UpgradeMaximum', 'Get-ContractCatalog', 'Start-SupplierContract',
         'Update-SupplierContract', 'Get-RegionCatalog', 'Test-RegionAccess', 'Select-GameRegion',
-        'Get-BossUnlocked', 'New-PerformanceRecord', 'Get-BattleSettlement',
+        'Get-EvolutionProgress', 'Format-EvolutionRequirements', 'Get-CareerRouteKey', 'Get-CareerDestination', 'Complete-CareerJourney', 'Get-BossUnlocked', 'New-PerformanceRecord', 'Get-BattleSettlement',
         'Apply-BattleSettlement', 'Get-InspectionFine'
     )
     CmdletsToExport = @()
@@ -25,6 +25,7 @@
         'Logik/Kampfabrechnung.ps1'
         'Logik/Markt.ps1'
         'Logik/Regionen.ps1'
+        'Logik/Karriere.ps1'
         'Wirtschaft.psd1'
         'Wirtschaft.psm1'
     )

@@ -33,6 +33,11 @@ function Initialize-EconomyState($Game) {
     Add-EconomyField $economy 'DefeatedBossRegions' @()
     Add-EconomyField $Game 'Reputation' 0
     Add-EconomyField $Game 'Region' 'Mittelland'
+    Add-EconomyField $Game 'UnlockedRegions' @('Mittelland')
+    Add-EconomyField $Game 'VisitedStations' @()
+    Add-EconomyField $Game 'CompletedRoutes' ([pscustomobject]@{})
+    Add-EconomyField $Game 'CurrentStation' ''
+    Add-EconomyField $Game 'RouteCompleted' $false
     Add-EconomyField $Game 'NextBattleBoss' $false
     Add-EconomyField $Game.Player 'TraktionLevel' 0
     Add-EconomyField $Game.Player 'EnergieLevel' 0
@@ -100,6 +105,7 @@ function Complete-WagonResale($Game, [int]$Index, [int]$BasePrice, [int]$DoubleD
     $stored = @($Game.Player.OwnedWagons)
     if ($Index -lt 0 -or $Index -ge $stored.Count) { return 0 }
     $wagon = $stored[$Index]
+    if ($wagon.StarterWagon -and $Game.Wins -eq 0) { return 0 }
     if ($null -eq $Game.Economy.Stock.PSObject.Properties[[string]$wagon.Kind]) { return 0 }
     $value = $BasePrice
     if ([int]$wagon.Decks -gt 1) { $value += $DoubleDeckBasePrice }

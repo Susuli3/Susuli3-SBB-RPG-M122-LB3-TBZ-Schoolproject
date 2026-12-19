@@ -29,20 +29,25 @@ function Invoke-TrainAttack {
         [Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $Victim,
         [Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $Stage,
         [int] $AttackPercentage = 100,
-        [ValidateRange(65, 95)] [int] $DamageRoll
+        [ValidateRange(65, 95)] [int] $DamageRoll,
+        [int] $BattleRound = 1
     )
     $power = (Get-Stats $Attacker).Attack
+    if ([bool]$Attacker.PreparedAttack) {
+        $power = [int][Math]::Ceiling($power * 1.80)
+        $Attacker.PreparedAttack = $false
+    }
 
     # Temporäre Wagenfähigkeiten ändern nur den Klassenanteil der Attacke.
     # Sie beeinflussen weder normale Wagen-HP noch die Passagieranzahl.
     if ([int]$Attacker.VIPBoostAttacks -gt 0) {
         $secondClassAttack = Get-ClassAttack $Attacker 'Second'
-        $power += [int][Math]::Floor($secondClassAttack * 0.30)
+        $power += [int][Math]::Ceiling($secondClassAttack * 1.00)
         $Attacker.VIPBoostAttacks = [int]$Attacker.VIPBoostAttacks - 1
     }
     if ([int]$Attacker.FirstClassDisruptionAttacks -gt 0) {
         $firstClassAttack = Get-ClassAttack $Attacker 'First'
-        $power = [Math]::Max(1, $power - [int][Math]::Ceiling($firstClassAttack * 0.30))
+        $power = [Math]::Max(1, $power - [int][Math]::Ceiling($firstClassAttack * 0.55))
         $Attacker.FirstClassDisruptionAttacks = [int]$Attacker.FirstClassDisruptionAttacks - 1
     }
 
@@ -60,7 +65,9 @@ function Invoke-TrainAttack {
     if (-not $PSBoundParameters.ContainsKey('DamageRoll')) {
         $DamageRoll = Get-GameRandomNumber 65 95
     }
-    $damage = [Math]::Max(2, [int][Math]::Floor($power * $DamageRoll / 100.0))
+    # Ab Runde 13 steigt der Schaden für beide Züge; Heilung skaliert nicht.
+    $pressure = 1 + [Math]::Min(1.5, [Math]::Max(0, $BattleRound - 12) * 0.10)
+    $damage = [Math]::Max(2, [int][Math]::Floor($power * $DamageRoll / 100.0 * $pressure))
     $dealt = Add-TrainDamage $Victim $damage 0
     return ((Get-GameText 'SchadenUndAktionen.0GreiftAn1HpSchaden') -f $Attacker.Name,$dealt)
 }
@@ -70,8 +77,10 @@ function Invoke-TrainAttack {
 # Die Prüfung auf vorhandenes Essen erfolgt auch im CLI, damit ein ungültiger
 # Versuch keinen Kampfzug kostet. Die Regel selbst prüft das ebenfalls.
 function Invoke-TrainHealing($Train) {
+    if ([int]$Train.HealingCooldown -gt 0) { return 'Restaurant bereitet die nächste Mahlzeit vor.' }
     if ([int]$Train.Food -le 0) { return (Get-GameText 'SchadenUndAktionen.KeinEssenVorhanden') }
     $Train.Food--
+    $Train | Add-Member -NotePropertyName HealingCooldown -NotePropertyValue 2 -Force
     [void](Add-WagonHealing $Train 20)
     return (Get-GameText 'SchadenUndAktionen.Essen20HpBisMaximum')
 }
@@ -81,6 +90,7 @@ function Invoke-TrainHealing($Train) {
 # Add-TrainDamage halbiert diesen Treffer und entfernt danach den Schutz.
 function Invoke-TrainDefense($Train) {
     $Train.Guard = $true
+    $Train | Add-Member -NotePropertyName PreparedAttack -NotePropertyValue $true -Force
     return (Get-GameText 'SchadenUndAktionen.DefensiveHaltungNachsterTrefferHalbiert')
 }
 

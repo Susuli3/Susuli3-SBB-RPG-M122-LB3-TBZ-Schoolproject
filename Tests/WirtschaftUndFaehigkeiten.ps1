@@ -58,14 +58,14 @@ function Run-EconomyAndAbilitiesTests {
             $vip.Success -and $vip.ConsumesTurn -and
             ([int]$player.Wagons[0].Passengers -eq ($beforeFirst - 4)) -and
             ([int]$player.Wagons[1].Passengers -eq ($beforeSecond + 4)) -and
-            ([int]$player.VIPBoostAttacks -eq 2)
-        ) 'VIP: 20% der 1.-Klasse-Passagiere wechseln und 2 Angriffe werden verstärkt'
+            ([int]$player.VIPBoostAttacks -eq 3)
+        ) 'VIP: 20% der 1.-Klasse-Passagiere wechseln und 3 Angriffe werden verstärkt'
         $chaos = Invoke-WagonAbility $player $enemy 'S'
         Assert-True (
             $chaos.Success -and $chaos.ConsumesTurn -and
             ([int]$player.Wagons[1].PersistentInvalidTickets -eq 3) -and
-            ([int]$enemy.FirstClassDisruptionAttacks -eq 2)
-        ) 'Klassenchaos: 15% ungültige Billette und 2 gegnerische Angriffsmali'
+            ([int]$enemy.FirstClassDisruptionAttacks -eq 3)
+        ) 'Klassenchaos: 15% ungültige Billette und 3 gegnerische Angriffsmali'
         Shuffle-InvalidTickets $player 0
         Assert-True (
             ([int]$player.Wagons[1].InvalidTickets -eq 3) -and

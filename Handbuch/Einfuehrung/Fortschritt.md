@@ -12,6 +12,6 @@ Ein Sieg bringt Geld und Erfahrung (XP). Dein Depot ist der Ausgangspunkt für d
 
 ## Wie du dich weiterentwickelst
 
-Die 2. Klasse bietet mehr Kapazität und HP, die 1. Klasse mehr Angriff pro Person, und Restaurantwagen unterstützen die Heilung. Upgrades und Zug-Evolution wirken dauerhaft bzw. erweitern die Möglichkeiten. Marktlieferungen und Verträge können die Preise verbessern.
+Die 2. Klasse bietet mehr Kapazität und HP, die 1. Klasse mehr Angriff pro Person, und Restaurantwagen unterstützen die Heilung. Upgrades und Zug-Evolution wirken dauerhaft bzw. erweitern die Möglichkeiten. Marktlieferungen und Verträge können die Preise verbessern. Spare auf S → RE (250 CHF), RE → IR (650 CHF) und IR → IC (1500 CHF). Stufe, Ruf, unterschiedliche Ziele und besiegte Regionalbosse sind ebenfalls nötig. Nach einem Sieg geht die nächste Fahrt vom erreichten Ziel aus. Wiederholte Pendelfahrten bringen weniger Geld; erkunde neue Ziele.
 
 Der Spielstand wird nach relevanten Änderungen automatisch gespeichert. Das Spielhandbuch bleibt dein Nachschlagewerk. Du musst nicht alle Spezialregeln kennen, bevor du deine erste Fahrt beginnst.

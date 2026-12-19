@@ -7,7 +7,7 @@ Du steuerst einen Zug, der auf Fahrten gegen andere Züge kämpft. Das Depot ist
 ## So beginnst du
 
 1. Wähle im Depot Fahrt starten. Wähle Aktuelle Strecke, um direkt loszufahren. Mit Weltkarte kannst du vorher selbst Start und Ziel festlegen.
-2. Für die erste Fahrt musst du nichts kaufen. Dein Startzug ist bereits ausgerüstet.
+2. Du startest mit CHF 0. Für die erste Fahrt musst du nichts kaufen. Dein Startzug ist bereits ausgerüstet.
 3. Ist dein Zug fahrunfähig, wähle im Depot Service und dort Komplettservice. Das ist kostenlos.
 
 ## Was die Werte bedeuten

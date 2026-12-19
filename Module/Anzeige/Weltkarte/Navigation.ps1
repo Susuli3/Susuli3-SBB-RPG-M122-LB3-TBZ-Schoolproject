@@ -35,7 +35,7 @@ function Get-NextWorldMapStation {
 
 # Liefert nur die Stations-ID. Vorschau, Hilfe und Zurück ändern nie den Spielstand.
 function Read-WorldMapStation {
-    param($Network, $Access, [string]$Focus, [string]$Start = '', [hashtable]$Plans = @{})
+    param($Network, $Access, [string]$Focus, [string]$Start = '', [hashtable]$Plans = @{}, [switch]$PickOnly)
     $keyboard = Test-KeyboardNavigation
     $ansi = $keyboard -and (Test-CuiAnsiSupport)
     $confirm = $false
@@ -113,7 +113,7 @@ function Read-WorldMapStation {
                 if ($Network.Stations[$Focus].Region -notin $Access.Open) { continue }
                 if (-not $Start) { return $Focus }
                 if (-not $Plans.ContainsKey($Focus)) { continue }
-                if ($confirm) { return $Focus }
+                if ($confirm -or $PickOnly) { return $Focus }
                 $confirm = $true
                 continue
             }

@@ -11,4 +11,5 @@ $script:EconomyRules = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/Wir
 . (Join-Path $PSScriptRoot 'Logik/Markt.ps1')
 . (Join-Path $PSScriptRoot 'Logik/Auftraege.ps1')
 . (Join-Path $PSScriptRoot 'Logik/Regionen.ps1')
+. (Join-Path $PSScriptRoot 'Logik/Karriere.ps1')
 . (Join-Path $PSScriptRoot 'Logik/Kampfabrechnung.ps1')

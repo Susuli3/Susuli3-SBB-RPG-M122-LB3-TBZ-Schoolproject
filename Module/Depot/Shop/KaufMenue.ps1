@@ -34,10 +34,10 @@ function Start-ShopLoop($Game) {
             $product
         })
         $upgradeOptions = @(
-            New-DepotOption '4' (Get-GameText 'Produkte.Doppelstock') ((Get-GameText 'DepotMenue.Chf') + $prices.Doppelstock) ([string]$script:DepotUpgrades.Doppelstock.ShopDescription)
+            New-DepotOption '4' (Get-GameText 'Produkte.Doppelstock') ((Get-GameText 'DepotMenue.Chf') + $prices.Doppelstock) $(if ($player.Category -eq 'S') { 'Gesperrt · ab RegioExpress' } else { [string]$script:DepotUpgrades.Doppelstock.ShopDescription })
             New-DepotOption '5' (Get-GameText 'Produkte.Compliance') $(if ($player.InspectorUpgrade -ge $maximumComplianceLevel) { (Get-GameText 'DepotMenue.Maximum') } else { (Get-GameText 'DepotMenue.Chf') + $prices.Compliance }) ([string]$script:DepotUpgrades.Compliance.ShopDescription)
             New-DepotOption '6' (Get-GameText 'Produkte.BahnhofJoker') $(if ($Game.StationUnlocked) { (Get-GameText 'DepotMenue.Erworben') } else { (Get-GameText 'DepotMenue.Chf') + $prices.BahnhofJoker }) ([string]$script:DepotUpgrades.BahnhofJoker.ShopDescription)
-            New-DepotOption '7' (Get-GameText 'DepotMenue.ZugEvolution') $(if ($nextEvolution.Available) { (Get-GameText 'DepotMenue.Chf') + $prices.ZugEvolution } else { (Get-GameText 'DepotMenue.Maximum') }) ([string]$nextEvolution.Description)
+            New-DepotOption '7' (Get-GameText 'DepotMenue.ZugEvolution') $(if ($nextEvolution.Available) { (Get-GameText 'DepotMenue.Chf') + $prices.ZugEvolution } else { (Get-GameText 'DepotMenue.Maximum') }) $(if ($nextEvolution.Available) { $nextEvolution.Result + ' · ' + (Format-EvolutionRequirements $Game) } else { [string]$nextEvolution.Description })
             New-DepotOption '8' (Get-GameText 'DepotMenue.Traktionsantrieb') $(if ($player.TraktionLevel -ge $maximumTractionLevel) { (Get-GameText 'DepotMenue.Maximum') } else { (Get-GameText 'DepotMenue.Chf') + $prices.Traktion }) ((Get-GameText 'DepotMenue.5AngriffJeStufeStufe01') -f $player.TraktionLevel, $maximumTractionLevel)
         )
         Show-Subsection (Get-GameText 'DepotMenue.ShopWagenKaufen')

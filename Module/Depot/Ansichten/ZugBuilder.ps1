@@ -90,10 +90,15 @@ function Start-BuilderLoop($Game) {
                 $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($Game.Player.OwnedWagons).Count
                 if ($wagonIndex -ge 0) {
                     $wagon = $Game.Player.OwnedWagons[$wagonIndex]
+                    if ($wagon.StarterWagon -and $Game.Wins -eq 0) {
+                        Write-GameMessage 'Startwagen erst nach dem ersten Sieg verkaufen.'
+                        Wait-GameConfirmation
+                        continue
+                    }
                     $definition = Get-WagonDefinition ([string]$wagon.Kind)
                     if (-not (Read-SafeConfirmation 'Diesen Wagen wirklich verkaufen?')) { continue }
                     $resale = Complete-WagonResale $Game $wagonIndex `
-                        ([int]$definition.Price) 65
+                        ([int]$definition.Price) ([int]$script:DepotUpgrades.Doppelstock.Price)
                     $message = (Get-GameText 'DepotHub.WagenVerkauft') + $resale + (Get-GameText 'DepotHub.ChfEnde')
                 }
                 else { Write-GameMessage (Get-GameText 'DepotHub.UngultigeBestandsnummer'); Wait-GameConfirmation }

@@ -76,10 +76,14 @@
         "RestaurantEffectDescription": "Produziert pro eigener Runde 1 Essen. Essen heilt im Kampf."
     },
     "DatenZugtypen": {
-        "SLabel": "S -> IR",
-        "SResult": "InterRegio",
-        "SDescription": "Bis 7 Wagen und höhere Stufen bei Traktion; regionale Karriere.",
-        "SBuyMessage": "Zug evolviert zu InterRegio!",
+        "SLabel": "S → RE",
+        "SResult": "RegioExpress",
+        "SDescription": "Bis 5 Wagen; Alpenraum nach erfüllten Voraussetzungen.",
+        "SBuyMessage": "Zug evolviert zu RegioExpress!",
+        "RELabel": "RE → IR",
+        "REResult": "InterRegio",
+        "REDescription": "Bis 7 Wagen; Ostschweiz nach erfüllten Voraussetzungen.",
+        "REBuyMessage": "Zug evolviert zu InterRegio!",
         "IRLabel": "IR -> IC",
         "IRResult": "InterCity",
         "IRDescription": "Bis 9 Wagen und zusätzliche Ausbau-Stufen.",

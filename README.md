@@ -1,4 +1,4 @@
-# SBB JRPG v0.21 – Schweizer Weltkarte
+# SBB JRPG v0.22 – Karriere und Balance
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
@@ -49,13 +49,27 @@ Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, de
 ## Auf der Weltkarte fahren
 
 1. Öffne im Depot **Fahrt starten / Kampf fortsetzen** und wähle **Weltkarte · Strecke planen**.
-2. Wähle mit Pfeiltasten oder Tab einen Startbahnhof. Enter oder Leertaste bestätigt. Wähle danach das Ziel. Die goldene Linie zeigt den schnellsten offenen Weg in Spielzügen.
-3. Prüfe Halte, Dauer und Zielregion. Erst die letzte Bestätigung ersetzt und speichert die Strecke, setzt die Etappe zurück und wählt die Zielregion. Esc geht jeweils einen Schritt zurück. H öffnet die Kartenhilfe.
+2. Wähle mit Pfeiltasten oder Tab einen Startbahnhof. Enter oder Leertaste bestätigt. Wähle danach das Ziel. Die goldene Linie zeigt den lokalen Vorschauweg. Bei bekanntem Standort beginnt die nächste Fahrt dort.
+3. Prüfe die tatsächlichen API-Halte oder die lokale Ersatzfahrt, Dauer und Zielregion. Erst die letzte Bestätigung ersetzt und speichert die Strecke, setzt die Etappe zurück und wählt die Zielregion. Esc geht jeweils einen Schritt zurück. H öffnet die Kartenhilfe.
 4. Starte im Fahrtenmenü den Kampf über **Aktuelle Strecke**. Öffne während des Kampfs mit Esc **Weltkarte · Fahrtverlauf**, um ohne Zugverbrauch den nächsten Halt zu prüfen.
 
 Acht von 15 Bahnhöfen sind anfangs offen. Wähle einen gesperrten Bahnhof an, um die Voraussetzungen zu sehen. Kleine Fenster und farblose Terminals zeigen eine Liste. Die [Kartenhilfe](Handbuch/FahrtenUndKampf/FortschrittUndBosszuege/Weltkarte.md) erklärt Freischaltungen und Halterunden.
 
-Die Karte simuliert ein vereinfachtes Schweizer Bahnnetz mit 19 Verbindungen. Fahrten auf der Karte laufen immer lokal. Die Zeitangaben sind Spielzüge und das Netz dient ausschliesslich dem Spiel.
+Die Karte nutzt 15 Bahnhöfe und 19 lokale Vorschauverbindungen. Nach der Zielwahl fragt sie die Transport API für das gewählte Bahnhofspaar ab; ein fünf Minuten gültiger Sitzungscache vermeidet Wiederholungsanfragen. Bei Offline-Modus oder Ausfall dient das XML-Netz als Ersatz. Echte Zwischenhalte sind im Fahrplan sichtbar, auch wenn sie nicht als Kartenmarkierungen vorliegen. Eine Fahrt dauert im Kampf 2–6 Runden; mehrere Halte können in eine Runde fallen. Bei früherem Sieg wird die restliche Fahrt abgeschlossen. Die geografische Ansicht bleibt schematisch (kein Kantonszoom).
+
+## Karriere und Wirtschaft
+
+Neue Spielstände starten mit CHF 0, einem vollständigen Zug und kostenlosem Depotservice. Bestehende Guthaben bleiben erhalten. Startwagen können vor dem ersten Sieg nicht verkauft werden. Die Basispreise für Wagen betragen CHF 65 (2. Klasse), 95 (1. Klasse), 110 (Restaurant); Doppelstock CHF 150 ab RE, Compliance 45, Bahnhof-Joker 100, Traktion 60. Nachfrage, Upgrade-Stufen und Verträge können den Endpreis verändern.
+
+| Evolution | CHF | Stufe | Ruf | unterschiedliche Ziele | Regionalbosse | Wagenlimit danach |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S → RE | 250 | 3 | 8 | 3 | 1 | 5 |
+| RE → IR | 650 | 6 | 18 | 6 | 2 | 7 |
+| IR → IC | 1500 | 10 | 30 | 10 | 3 | 9 |
+
+S beginnt mit maximal vier Wagen; bestehende längere Formationen bleiben erhalten. RE öffnet den Alpenraum, IR die Ostschweiz nach den jeweiligen Boss- und Rufbedingungen. Bereits befahrene freigeschaltete Regionen bleiben zugänglich. Belohnung: regionaler Grundbetrag 28/48/72 CHF, Boss 120 CHF, neues Ziel +12 CHF, Leistungsmultiplikator und Wiederholungsabschlag (beide Richtungen zählen zusammen, mindestens 45 % des Grundfaktors). Niederlagen können Geld und Ruf kosten, jedoch keinen negativen Kontostand erzeugen. Die klassische Teststrecke gehört zu den Tests, nicht zur Karriereauswahl.
+
+Verteidigung: nächster Angriff +80 %, nächster Treffer halbiert. Essen: 20 HP mit einer Runde Pause. VIP: +100 % auf den Zweitklasseanteil für drei Angriffe; Klassenchaos: −55 % auf den gegnerischen Erstklasseanteil für drei Angriffe; beide vier Runden Abklingzeit. Ab Runde 13 steigt der Angriffsschaden beider Züge pro Runde um 10 %, höchstens +150 %. Regional begrenzte Gegnerstärke verhindert, dass alte Strecken mit wachsendem Level unspielbar werden.
 
 ## Online und offline
 
@@ -85,7 +99,7 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 
 ## Qualität, Signierung und Bereitstellung
 
-Native Selbsttests verwenden die echten Spielmodule. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.21.md) beschreibt die ausgeführten PowerShell-Tests und die noch offene Prüfung unter Windows. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
+Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.22.md) beschreibt die ausgeführten PowerShell-Tests und die noch offene Prüfung unter Windows. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
 
 ## Fehlerbehebung und Grenzen
 

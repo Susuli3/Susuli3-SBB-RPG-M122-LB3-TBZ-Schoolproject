@@ -151,32 +151,46 @@ function Convert-ConnectionToJourneyRoute($Connection) {
     return $route
 }
 
-# API zuerst; bei Fehler die durchgehende OFFLINE-Snapshot-Fahrt.
+# Ein Netzaufruf pro ausgewähltem Bahnhofspaar. Kurzlebiger Cache im Speicher.
+$script:TimetableCache = @{}
+function Get-TimetableJourney {
+    param([string]$From,[string]$To)
+    $key = "$From|$To"
+    if ($script:TimetableCache.ContainsKey($key)) {
+        $entry = $script:TimetableCache[$key]
+        if ((Get-Date) -lt $entry.Expires) {
+            $copy = $entry.Route | ConvertTo-Json -Depth 24 | ConvertFrom-Json -DateKind String
+            $copy.Source = 'CACHE: Transport API (Fahrplan-Snapshot)'
+            return $copy
+        }
+        $script:TimetableCache.Remove($key)
+    }
+    $url = 'https://transport.opendata.ch/v1/connections?from=' +
+        [uri]::EscapeDataString($From) + '&to=' + [uri]::EscapeDataString($To) + '&limit=3'
+    $response = Invoke-RestMethod -Uri $url -Method Get -TimeoutSec 10 -ErrorAction Stop
+    foreach ($connection in @($response.connections)) {
+        try {
+            # Die API kann Busse und Fusswege liefern. Die Karte erlaubt Zugfahrten.
+            $legs = @($connection.sections | Where-Object { $null -ne $_ })
+            if (@($legs | Where-Object { $null -eq $_.journey -or [string]$_.journey.category -notmatch '^(S|R|RE|IR|IC|EC|ICE|TGV)' }).Count) { continue }
+            $route = Convert-ConnectionToJourneyRoute $connection
+            if ($route.JourneyStops[0].Name -ne $From -or $route.JourneyStops[-1].Name -ne $To) { continue }
+            $script:TimetableCache[$key] = @{ Expires=(Get-Date).AddMinutes(5); Route=($route | ConvertTo-Json -Depth 24 | ConvertFrom-Json -DateKind String) }
+            return $route
+        }
+        catch { continue }
+    }
+    throw (Get-GameText 'FahrplanAPI.KeinePassendeZugverbindungInDerApiAntwort')
+}
+
+# Kompatibler Einstieg für Spielstart und Kommandozeilenparameter.
 function Get-Route([bool]$ForceOffline) {
     if ($ForceOffline) {
         $route = New-OfflineJourneyRoute
         $route.Source = 'OFFLINE / SIMULIERT (manuell)'
         return $route
     }
-
-    try {
-        $url = 'https://transport.opendata.ch/v1/connections?from=' +
-            [uri]::EscapeDataString($script:From) + '&to=' +
-            [uri]::EscapeDataString($script:To) + '&limit=3'
-        $response = Invoke-RestMethod -Uri $url -Method Get -TimeoutSec 10 -ErrorAction Stop
-
-        foreach ($connection in @($response.connections)) {
-            try {
-                return (Convert-ConnectionToJourneyRoute $connection)
-            }
-            catch {
-                # Naechste angebotene Verbindung testen; nur wenn alle
-                # unbrauchbar sind, wirklich in den Offline-Modus wechseln.
-                continue
-            }
-        }
-        throw (Get-GameText 'FahrplanAPI.KeinePassendeZugverbindungInDerApiAntwort')
-    }
+    try { return (Get-TimetableJourney $script:From $script:To) }
     catch {
         Write-GameMessage ((Get-GameText 'FahrplanAPI.ApiFahrplanNichtVerfugbar') + $_.Exception.Message)
         Write-GameMessage (Get-GameText 'FahrplanAPI.ApiOfflineStreckeWirdVerwendet')

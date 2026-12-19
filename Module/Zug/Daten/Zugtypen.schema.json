@@ -1,43 +1,63 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "SBB JRPG - Zugtypen",
-  "type": "object",
-  "minProperties": 1,
-  "additionalProperties": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "SBB JRPG - Zugtypen",
     "type": "object",
-    "properties": {
-      "NextCategory": {
-        "type": "string"
-      },
-      "Cost": {
-        "type": "integer",
-        "minimum": 0
-      },
-      "Label": {
-        "type": "string"
-      },
-      "Result": {
-        "type": "string"
-      },
-      "Description": {
-        "type": "string"
-      },
-      "NewName": {
-        "type": "string"
-      },
-      "BuyMessage": {
-        "type": "string"
-      }
-    },
-    "required": [
-      "NextCategory",
-      "Cost",
-      "Label",
-      "Result",
-      "Description",
-      "NewName",
-      "BuyMessage"
-    ],
-    "additionalProperties": false
-  }
+    "minProperties": 1,
+    "additionalProperties": {
+        "type": "object",
+        "properties": {
+            "NextCategory": {
+                "type": "string"
+            },
+            "Cost": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "Label": {
+                "type": "string"
+            },
+            "Result": {
+                "type": "string"
+            },
+            "Description": {
+                "type": "string"
+            },
+            "NewName": {
+                "type": "string"
+            },
+            "BuyMessage": {
+                "type": "string"
+            },
+            "MinimumLevel": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "MinimumReputation": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "MinimumStations": {
+                "type": "integer",
+                "minimum": 0
+            },
+            "MinimumBosses": {
+                "type": "integer",
+                "minimum": 0
+            }
+        },
+        "required": [
+            "NextCategory",
+            "Cost",
+            "Label",
+            "Result",
+            "Description",
+            "NewName",
+            "BuyMessage",
+            "MinimumLevel",
+            "MinimumReputation",
+            "MinimumStations",
+            "MinimumBosses"
+        ],
+        "additionalProperties": false
+    }
 }

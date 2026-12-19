@@ -3,9 +3,9 @@
 ## Einmal von Zürich nach Bern
 
 1. Öffne im Depot Fahrt starten / Kampf fortsetzen und danach Weltkarte · Strecke planen.
-2. Wähle Zürich HB als Start. Bestätige mit Enter oder Leertaste.
-3. Markiere Bern. Der goldene Weg führt über Olten. Unter der Karte stehen die Halte und die Reisedauer.
-4. Bestätige das Ziel. Prüfe die Fahrt. Erst ein weiteres Enter oder Leertaste ersetzt die bisherige Strecke, setzt die Etappe zurück und speichert die Zielregion.
+2. Wähle Zürich HB als Start, falls du noch keinen Standort hast. Bestätige mit Enter oder Leertaste.
+3. Markiere Bern. Der goldene Vorschauweg kann über Olten führen. Unter der Karte stehen die Halte und die Reisedauer.
+4. Bestätige das Ziel. Prüfe die tatsächliche API-Verbindung oder lokale Ersatzfahrt. Bestätige bewusst mit Ja; erst dann ersetzt die bisherige Strecke, setzt die Etappe zurück und speichert die Zielregion.
 5. Wähle im Fahrtenmenü Aktuelle Strecke, um den Kampf zu beginnen.
 
 ## Orientierung
@@ -16,15 +16,15 @@ Esc geht einen Schritt zurück. So kannst du Ziele vergleichen oder die Planung 
 
 ## Wie zählen die Züge?
 
-Von Zürich HB bis Olten dauert es drei Spielzüge. In Olten bleibt dein Zug eine Runde stehen. Drei weitere Spielzüge später bist du in Bern. Die Vorschau zeigt deshalb sieben Züge und drei Halte einschliesslich Start und Ziel.
+Jede Fahrt hat ein Budget von zwei bis sechs Kampfrunden. Zwischenhalte werden proportional verteilt. Die Vorschau zeigt lokale Halte; die bestätigte API-Fahrt kann abweichen. Ein früherer Sieg schliesst die Fahrt direkt ab.
 
-Der Planer sucht die schnellste offene Strecke in Spielzügen. Die Bahnkarte simuliert die Fahrt lokal. Für eine Fahrplanabfrage wählst du im Fahrtenmenü die Option zum Neuladen der Strecke.
+Der Planer sucht lokal den kürzesten offenen Weg. Erst die Zielauswahl fragt die API ab. Offline bleibt die Vorschau die tatsächliche Fahrt.
 
 ## Weitere Bahnhöfe öffnen
 
 - Mittelland ist deine Startregion mit acht Bahnhöfen.
-- Alpenraum braucht Stufe 3, Ruf 10 und einen Sieg über den Boss des Mittellands.
-- Ostschweiz braucht Stufe 5, Ruf 25 und einen Sieg über den Boss des Alpenraums.
+- Alpenraum braucht RE, Stufe 3, Ruf 8 und einen Sieg über den Boss des Mittellands.
+- Ostschweiz braucht IR, Stufe 6, Ruf 18 und einen Sieg über den Boss des Alpenraums.
 
 Auch bei einem gesperrten Bahnhof kannst du die Voraussetzungen ansehen. Die Region des Ziels bestimmt die regionale Begegnung. Gesperrte Regionen dienen auch nicht als Abkürzung.
 

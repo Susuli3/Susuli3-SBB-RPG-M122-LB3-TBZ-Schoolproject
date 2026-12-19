@@ -157,9 +157,9 @@ function Run-SelfTest {
     $trainForEvolution = New-Train 'Testzug' 'S' @((New-Wagon 'Second'))
     $evolution = Get-NextTrainEvolution $trainForEvolution
     Assert-True (
-        $evolution.Available -and $evolution.Cost -eq 180 -and
-        $evolution.NextCategory -eq 'IR' -and
-        $evolution.NewName -eq 'InterRegio Helvetia'
+        $evolution.Available -and $evolution.Cost -eq 250 -and
+        $evolution.NextCategory -eq 'RE' -and
+        $evolution.NewName -eq 'RegioExpress Helvetia'
     ) 'Zugtypen-Tabelle enthält die neue teurere Evolution'
 
     # TEST 17: Gruppenwerte und Bildschirmbeschreibung haben eine Quelle.

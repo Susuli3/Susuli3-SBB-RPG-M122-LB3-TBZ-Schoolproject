@@ -10,6 +10,7 @@ function Get-RouteSourceLabel($Route) {
     $source = [string]$Route.Source
 
     if ($source -eq 'OFFLINE / WELTKARTE') { return (Get-GameText 'Weltkarte.Quelle') }
+    if ($source -like 'CACHE:*') { return 'CACHE · Fahrplan (bis 5 Min.)' }
     if ($source -like 'ECHT:*') {
         return (Get-GameText 'Zuganzeigen.LiveApiFahrplan')
     }
@@ -97,8 +98,7 @@ function Show-Stage($Game) {
 
 
 # Halteplan-Anzeige: vorhandene Menueoptik, keine neue Tabelle.
-# Die API-Snapshot-Zeiten sind informative Ausgangsdaten, die Spielzugzahl
-# ist die tatsaechliche Regel fuer die naechste Ankunft.
+# Echte Fahrplanzeiten und komprimierte Kampfrunden bleiben getrennt.
 function Show-JourneyStopList($Route) {
     $stops = @($Route.JourneyStops)
     if ($stops.Count -lt 2) {
@@ -107,14 +107,23 @@ function Show-JourneyStopList($Route) {
     }
 
     Show-Subsection ((Get-GameText 'Zuganzeigen.Halteplan0Halte') -f $stops.Count)
+    $schedule = @(Get-CompressedJourneySchedule $Route)
     for ($index = 0; $index -lt $stops.Count; $index++) {
         $stop = $stops[$index]
         if ($index -eq 0) {
             $timing = (Get-GameText 'Zuganzeigen.FahrplanStart')
         }
+        elseif ($schedule.Count) {
+            $timing = 'Ankunft nach Runde ' + $schedule[$index-1]
+        }
         else {
             $timing = ((Get-GameText 'Zuganzeigen.Nach0ZugenAbLetztemHalt') -f $stop.TurnsFromPrevious)
         }
+        $times = @(
+            if ([string]$stop.Arrival -match 'T(\d{2}:\d{2})') { 'An ' + $Matches[1] }
+            if ([string]$stop.Departure -match 'T(\d{2}:\d{2})') { 'Ab ' + $Matches[1] }
+        )
+        if ($times.Count) { $timing += ' · ' + ($times -join ' / ') }
         Write-GameMessage ((Format-CuiAccent '    ◆' 'Auswahl') + (' {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing))
     }
     Write-GameMessage (Get-GameText 'Zuganzeigen.DerFahrplanBleibtFurDiesenSpielstandUnverandert')

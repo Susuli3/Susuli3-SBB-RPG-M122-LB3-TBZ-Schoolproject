@@ -50,7 +50,11 @@ function Invoke-StationAction($Game, [string]$Action, [int]$WagonIndex = -1) {
     $message = ''
     switch ($Action) {
         'P' {
-            $amount = Add-Passengers $player 12 $true
+            $amount = Add-Passengers $player 12 $false
+            if ($amount -eq 0) {
+                $outcome.Message = 'Alle aktiven Personenwagen sind bereits voll.'
+                return $outcome
+            }
             $message = ((Get-GameText 'BahnhofJoker.Bahnhof') + $amount + (Get-GameText 'BahnhofJoker.PassagiereMaximal125JeWagen'))
         }
         'R' {

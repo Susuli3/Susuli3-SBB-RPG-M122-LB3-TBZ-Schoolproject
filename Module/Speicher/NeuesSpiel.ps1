@@ -10,7 +10,10 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 # New-Game: Erzeugt ein neues Spiel mit Startzug, Geld, Route, Level und leeren Kämpfen.
 function New-Game($Route) {
     $player = New-Train 'S-Bahn Helvetia' 'S' @((New-Wagon 'Second'), (New-Wagon 'First'), (New-Wagon 'Restaurant')) $true
-    $player.Money = 120
+    $player.Money = 0
+    foreach ($wagon in $player.Wagons) {
+        $wagon | Add-Member -NotePropertyName StarterWagon -NotePropertyValue $true
+    }
     $game = [pscustomobject]@{
         Version = 1
         Player = $player

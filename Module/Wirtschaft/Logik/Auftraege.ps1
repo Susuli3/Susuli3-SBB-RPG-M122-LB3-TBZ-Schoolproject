@@ -53,7 +53,7 @@ function Update-SupplierContract($Game, [bool]$Victory, $Performance) {
         'Ersatzteile' { $benefit.Product = 'Second'; $benefit.DiscountPercent = 15; $benefit.RemainingPurchases = 3 }
         'Liefergarantie' {
             $benefit.Product = 'First'
-            $benefit.FixedPrice = Get-ShopPrice $Game 'First' 55
+            $benefit.FixedPrice = Get-ShopPrice $Game 'First' ([int](Get-WagonDefinition 'First').Price)
             $benefit.RemainingPurchases = 3
             $Game.Economy.Stock.First = [Math]::Max(3, [int]$Game.Economy.Stock.First + 2)
         }

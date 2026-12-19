@@ -5,7 +5,8 @@ function Get-BattleMenu($Game, [string]$Mode) {
     $player = $Game.Player
     switch ($Mode) {
         'Basic' {
-            $foodText = if ($player.Food -gt 0) {
+            $foodText = if ($player.HealingCooldown -gt 0) { 'Restaurant · eine Runde Abklingzeit' }
+            elseif ($player.Food -gt 0) {
                 (Get-GameText 'Kampfmenue.Essen20HpVorhanden0') -f $player.Food
             } else { Get-GameText 'Visual.KeinEssen' }
             return [ordered]@{
@@ -56,7 +57,8 @@ function Read-BattleAction($Game) {
     $menuMode = 'Basic'
     while ($true) {
         Clear-ScreenSafe
-        Show-Section ((Get-GameText 'Kampfmenue.KampfRunde') + $Game.Battle.Turn)
+        $pressure = if ($Game.Battle.Turn -gt 12) { ' · Langkampf +' + [Math]::Min(150,10 * ($Game.Battle.Turn - 12)) + '%' } else { '' }
+        Show-Section ((Get-GameText 'Kampfmenue.KampfRunde') + $Game.Battle.Turn + $pressure)
         Show-Stage $Game
         Show-BattleSummary $Game (Get-RegionalEnemyAttackPercentage $Game)
         Show-BattleLogs $Game
@@ -83,7 +85,7 @@ function Read-BattleAction($Game) {
         if ($selection -eq 'ESC') {
             if ($menuMode -ne 'Basic') { $menuMode = if ($menuMode -eq 'Station') { 'Special' } else { 'Basic' }; continue }
             $pauseOptions = [ordered]@{ '0' = (Get-GameText 'Weltkarte.Fortsetzen') }
-            if ($Game.Route.Source -eq 'OFFLINE / WELTKARTE' -and $null -ne $Game.Battle.Journey) {
+            if (($Game.Route.MapJourney -or $Game.Route.Source -eq 'OFFLINE / WELTKARTE') -and $null -ne $Game.Battle.Journey) {
                 $pauseOptions['W'] = Get-GameText 'Weltkarte.Standort'
             }
             $pauseOptions['6'] = Get-GameText 'Kampfmenue.KampfSpeichernUndVerlassen'

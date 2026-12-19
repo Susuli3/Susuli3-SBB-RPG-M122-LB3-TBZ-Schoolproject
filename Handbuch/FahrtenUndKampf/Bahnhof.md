@@ -1,6 +1,6 @@
 # Bahnhof-Joker
 
-Bahnhof-Joker: Passagiere aufnehmen nimmt bis zu 12 Passagiere auf (maximal 125% je Wagen), Wiederanhängen hängt entgleiste Wagen schrittweise wieder an. Zwei getrennte Bahnhofaktionen sind normalerweise nötig; der Joker kann nicht in aufeinanderfolgenden eigenen Zügen genutzt werden.
+Bahnhof-Joker: Passagiere aufnehmen nimmt bis zu 12 Passagiere auf (maximal 100% je Wagen), Wiederanhängen hängt entgleiste Wagen schrittweise wieder an. Zwei getrennte Bahnhofaktionen sind normalerweise nötig; der Joker kann nicht in aufeinanderfolgenden eigenen Zügen genutzt werden.
 
 ## So verwendest du einen Halt
 

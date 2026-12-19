@@ -44,6 +44,7 @@ function Invoke-ShopPurchase {
             }
         }
         '4' {
+            if ($player.Category -eq 'S') { $message = 'Doppelstock benötigt die RegioExpress-Evolution.'; break }
             if ($WagonIndex -ge 0 -and $WagonIndex -lt @($player.Wagons).Count) {
                 $wagon = $player.Wagons[$WagonIndex]
                 if ($wagon.Kind -ne 'Restaurant' -and [int]$wagon.Decks -eq 1) {
@@ -82,6 +83,7 @@ function Invoke-ShopPurchase {
         }
         '7' {
             if (-not $nextEvolution.Available) { $message = (Get-GameText 'DepotMenue.HochsteZugklasseErreicht') }
+            elseif (-not (Get-EvolutionProgress $Game).Ready) { $message = Format-EvolutionRequirements $Game }
             elseif (Buy-Item $Game $prices.ZugEvolution -Quiet) {
                 $purchaseSucceeded = $true
                 $player.Category = $nextEvolution.NextCategory

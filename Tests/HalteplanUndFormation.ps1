@@ -75,11 +75,16 @@ function Run-JourneyAndFormationTests {
     ) 'Fahrplan: Alle Halte und Umstiege bleiben in einer Snapshot-Route erhalten'
 
     Assert-True (
-        ($route.JourneyStops[1].TurnsFromPrevious -eq 2) -and
-        ($route.JourneyStops[2].TurnsFromPrevious -eq 2) -and
-        ($route.JourneyStops[3].TurnsFromPrevious -eq 3)
+        ($route.JourneyStops[1].TurnsFromPrevious -eq 1) -and
+        ($route.JourneyStops[2].TurnsFromPrevious -eq 1) -and
+        ($route.JourneyStops[3].TurnsFromPrevious -eq 1) -and ($route.BattleTravelTurns -eq 5)
     ) 'Fahrplan: Spielzug-Abstaende folgen skalierten Fahrplanminuten'
 
+    # Historische Fahrt ohne Budget prüft den alten Countdown unverändert.
+    $route.PSObject.Properties.Remove('BattleTravelTurns')
+    $route.JourneyStops[1].TurnsFromPrevious = 2
+    $route.JourneyStops[2].TurnsFromPrevious = 2
+    $route.JourneyStops[3].TurnsFromPrevious = 3
     $game = New-Game $route
     $game.StationUnlocked = $true
     Start-Battle $game

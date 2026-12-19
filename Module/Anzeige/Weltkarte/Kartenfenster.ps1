@@ -9,7 +9,7 @@ function Get-WorldMapDetails {
     $title = Get-GameText "Weltkarte.$stage"
     $details = ''
     if ($station.Region -notin $Access.Open) {
-        $details = (Get-GameText 'Weltkarte.Voraussetzung') -f $region.MinimumLevel, $region.MinimumReputation, $region.RequiredBoss
+        $details = (Get-GameText 'Weltkarte.Voraussetzung') -f $region.MinimumLevel, $region.MinimumReputation, $region.RequiredBoss, $region.RequiredCategory
     }
     elseif (-not $Start) {
         $names = foreach ($id in $station.Neighbours.Keys) { $Network.Stations[$id].Name }

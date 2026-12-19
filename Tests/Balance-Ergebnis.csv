@@ -1,0 +1,1651 @@
+Group,Build,Class,Level,Region,Enemy,Boss,Policy,Opening,Seed,Win,Loss,Timeout,Rounds,CHF,FirstHalt,LastHalt,HP,Denied,Attack,Defend,Eat,Inspect,Chaos,VIP,StationRepair,StationPassengers
+S formation sweep,RSFS,S,1,Mittelland,S,False,Adaptive,,330071,1,0,0,6,44,1,0,113,2,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,False,Station,,123,1,0,0,10,77,1,1,110,7,6,0,0,0,1,0,1,2
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,True,Heal,,124,1,0,0,5,148,1,0,349,1,3,0,2,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,True,VIP,,123,0,1,0,5,0,1,0,0,1,4,0,0,0,0,1,0,0
+S formation sweep,SRFF,S,1,Mittelland,IC,False,Adaptive,,712206,1,0,0,4,42,1,0,104,0,4,0,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,True,Chaos,,124,1,0,0,10,188,1,1,149,2,8,0,0,0,2,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Attack+Chaos,224353,1,0,0,7,47,1,1,89,0,5,0,0,0,1,0,0,1
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,True,VIP,,122,1,0,0,4,170,1,0,217,1,3,0,0,0,0,1,0,0
+advanced sample,FR,RE,4,Alpenraum,S,True,Defend,,669957,0,1,0,4,0,1,0,0,0,2,2,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Defend+Inspect,111333,0,1,0,20,0,1,1,0,26,7,3,4,0,4,0,2,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,104,1,0,0,7,45,1,1,78,1,6,0,0,0,1,0,0,0
+S formation sweep,SRRF,S,1,Mittelland,IR,False,Adaptive,,710781,1,0,0,6,44,1,0,100,0,5,0,0,0,1,0,0,0
+S formation sweep,FRFS,S,1,Mittelland,IR,False,Adaptive,,205228,1,0,0,3,38,1,0,119,0,3,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,False,Adaptive,,123,0,1,0,8,0,1,1,0,5,3,1,0,0,2,0,2,0
+tactical grid,SFR,S,1,Mittelland,IC,True,Random,,122,0,1,0,6,0,1,0,0,3,4,0,1,0,0,1,0,0
+S formation sweep,SFSF,S,1,Mittelland,IC,False,Adaptive,,182746,1,0,0,3,39,1,0,163,0,3,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,True,Random,,122,0,1,0,6,0,1,0,0,2,4,0,1,0,0,1,0,0
+S formation sweep,SFSF,S,1,Mittelland,IR,False,Adaptive,,781750,1,0,0,3,36,1,0,175,0,3,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Attack+Eat,132412,0,1,0,23,0,1,1,0,29,10,1,6,0,5,0,1,0
+S formation sweep,FFRF,S,1,Mittelland,IC,False,Adaptive,,106476,1,0,0,5,44,1,0,69,0,5,0,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,True,Random,,122,1,0,0,11,216,1,1,84,5,5,2,0,1,2,1,0,0
+tactical grid,FSR,S,1,Mittelland,IR,False,Heal,,124,1,0,0,15,42,1,1,79,0,13,0,2,0,0,0,0,0
+advanced sample,SsSFsFR,IR,7,Ostschweiz,S,False,Attack,,153821,1,0,0,6,92,1,0,329,0,6,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,True,Attack,,124,1,0,0,6,163,1,0,109,0,6,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,False,Chaos,,123,0,1,0,9,0,1,1,0,1,7,0,0,0,2,0,0,0
+S formation sweep,FFSF,S,1,Mittelland,IR,False,Adaptive,,545936,1,0,0,3,37,1,0,144,0,3,0,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,True,Chaos,,124,1,0,0,4,161,1,0,402,1,3,0,0,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,False,Defend,,123,1,0,0,6,63,1,0,201,0,3,3,0,0,0,0,0,0
+S formation sweep,SRF,S,1,Mittelland,S,False,Adaptive,,387457,1,0,0,9,49,1,1,15,4,8,0,0,0,1,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,False,Attack,,122,1,0,0,3,87,1,0,360,0,3,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationPassengers+VIP,196734,0,1,0,19,0,1,1,0,23,8,0,4,0,5,1,1,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,True,Adaptive,,124,0,1,0,8,0,1,1,0,3,4,0,0,0,2,0,2,0
+S formation sweep,RSFS,S,1,Mittelland,IR,False,Adaptive,,961147,1,0,0,4,38,1,0,169,0,4,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,False,Inspect,,123,0,1,0,10,0,1,1,0,2,8,0,0,2,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,True,Adaptive,,123,1,0,0,4,164,1,0,145,0,4,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,112,1,0,0,10,49,1,1,21,5,9,0,0,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,True,Random,,124,1,0,0,12,169,1,1,112,6,8,0,1,2,0,0,0,1
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,VIP+VIP,407555,1,0,0,21,59,1,1,44,23,7,2,6,0,3,1,2,0
+advanced sample,FR,IR,7,Ostschweiz,IR,True,Random,,375310,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Attack,189478,1,0,0,6,44,1,0,65,2,5,0,0,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,True,Attack,,123,1,0,0,7,168,1,1,128,0,7,0,0,0,0,0,0,0
+S formation sweep,FSS,S,1,Mittelland,IR,False,Adaptive,,903325,1,0,0,5,39,1,0,139,0,5,0,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,False,Heal,,123,1,0,0,5,93,1,0,262,2,3,0,2,0,0,0,0,0
+S formation sweep,RSFS,S,1,Mittelland,IC,False,Adaptive,,337301,1,0,0,6,45,1,0,159,0,5,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,False,Random,,122,1,0,0,6,44,1,0,124,3,4,0,1,0,0,1,0,0
+S formation sweep,RRS,S,1,Mittelland,S,False,Adaptive,,111727,0,1,0,9,0,1,1,0,11,6,0,0,0,3,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,114,1,0,0,11,50,1,1,64,5,7,0,3,0,1,0,0,0
+advanced sample,sff,IR,7,Ostschweiz,IR,True,Random,,493635,0,1,0,4,0,1,0,0,1,2,0,1,1,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,123,1,0,0,7,50,1,1,59,2,6,0,0,0,1,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,True,Defend,,123,1,0,0,8,188,1,1,23,0,4,4,0,0,0,0,0,0
+S formation sweep,FFF,S,1,Mittelland,IC,False,Adaptive,,13974,1,0,0,4,46,1,0,42,0,4,0,0,0,0,0,0,0
+S formation sweep,SSFS,S,1,Mittelland,S,False,Adaptive,,649913,1,0,0,5,39,1,0,196,0,5,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Eat+Chaos,816996,0,1,0,13,0,1,1,0,12,4,1,3,2,2,0,0,1
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,True,Adaptive,,122,1,0,0,3,161,1,0,328,0,3,0,0,0,0,0,0,0
+S formation sweep,RFSR,S,1,Mittelland,IC,False,Adaptive,,228471,1,0,0,12,49,1,1,47,11,11,0,0,0,1,0,0,0
+S formation sweep,FFRR,S,1,Mittelland,IC,False,Adaptive,,49756,1,0,0,6,50,1,0,65,1,5,0,0,1,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,True,Attack,,123,1,0,0,4,154,1,0,282,0,4,0,0,0,0,0,0,0
+advanced sample,RsFRS,IC,11,Ostschweiz,IC,True,Chaos,,285197,0,1,0,5,0,1,0,0,1,4,0,0,0,1,0,0,0
+S formation sweep,FFFS,S,1,Mittelland,IR,False,Adaptive,,769407,1,0,0,3,37,1,0,129,0,3,0,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,True,Random,,122,1,0,0,6,186,1,0,95,1,3,0,1,0,1,1,0,0
+S formation sweep,SRSF,S,1,Mittelland,IR,False,Adaptive,,114956,1,0,0,4,38,1,0,159,0,4,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationPassengers+Defend,846075,0,1,0,17,0,1,1,0,18,6,2,3,0,5,0,1,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,False,Heal,,122,1,0,0,4,93,1,0,241,1,3,0,1,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationPassengers+StationRepair,848105,0,1,0,17,0,1,1,0,20,4,1,5,0,5,0,2,0
+advanced sample,SF,IC,11,Ostschweiz,S,True,Heal,,59148,0,1,0,3,0,1,0,0,0,3,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,False,Defend,,123,0,1,0,15,0,1,1,0,0,7,8,0,0,0,0,0,0
+S formation sweep,SFSR,S,1,Mittelland,IC,False,Adaptive,,341343,1,0,0,5,45,1,0,147,0,4,0,0,0,1,0,0,0
+advanced sample,RSSSRs,IR,7,Ostschweiz,S,True,Inspect,,256385,0,1,0,6,0,1,0,0,1,5,0,0,1,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationRepair+StationRepair,531310,1,0,0,12,53,1,1,26,8,9,0,0,0,1,0,2,0
+S formation sweep,SFFF,S,1,Mittelland,IR,False,Adaptive,,113163,1,0,0,2,37,1,0,132,0,2,0,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,True,Random,,123,1,0,0,6,162,1,0,154,2,4,1,1,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,131,1,0,0,7,51,1,1,63,3,6,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,False,Heal,,123,1,0,0,7,64,1,1,163,3,4,0,3,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Chaos,913727,0,1,0,17,0,1,1,0,18,9,0,2,0,5,0,1,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,False,Station,,123,1,0,0,3,101,1,0,430,1,2,0,0,0,0,0,0,1
+tactical grid,ssffR,IR,7,Ostschweiz,IR,True,Random,,124,1,0,0,12,188,1,1,131,4,6,1,1,1,1,0,1,1
+advanced sample,FRff,RE,4,Alpenraum,S,True,Chaos,,823076,1,0,0,5,172,1,0,28,2,5,0,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,False,Random,,124,1,0,0,7,66,1,1,225,2,2,1,2,0,1,1,0,0
+S formation sweep,SFSS,S,1,Mittelland,S,False,Adaptive,,398586,1,0,0,4,39,1,0,210,0,4,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,False,Random,,123,0,1,0,4,0,1,0,0,2,3,0,0,1,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Inspect+Defend,258260,1,0,0,13,52,1,1,65,7,6,2,3,1,0,0,0,1
+S formation sweep,SSS,S,1,Mittelland,S,False,Adaptive,,809117,1,0,0,8,45,1,1,116,1,7,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,138,1,0,0,7,50,1,1,57,3,6,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,True,Defend,,124,0,1,0,6,0,1,0,0,0,3,3,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Inspect+VIP,318341,0,1,0,8,0,1,1,0,6,2,1,0,1,1,1,2,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Eat+Chaos,444001,0,1,0,16,0,1,1,0,18,3,1,6,1,3,0,2,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,116,0,1,0,11,0,1,1,0,9,9,1,0,0,1,0,0,0
+S formation sweep,RSRS,S,1,Mittelland,IC,False,Adaptive,,15723,1,0,0,11,54,1,1,87,9,9,0,0,0,2,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,102,1,0,0,8,50,1,1,54,4,7,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Inspect+StationRepair,313958,1,0,0,19,59,1,1,69,8,6,1,7,1,2,0,0,2
+S formation sweep,SSSR,S,1,Mittelland,S,False,Adaptive,,832055,1,0,0,8,44,1,1,135,1,7,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Chaos+StationRepair,511495,1,0,0,6,45,1,0,77,1,5,0,0,0,1,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,True,Random,,123,1,0,0,6,155,1,0,136,1,3,1,1,1,0,0,0,0
+advanced sample,FS,RE,4,Alpenraum,S,False,Random,,204355,0,1,0,7,0,1,1,0,3,5,1,1,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,True,Station,,123,0,1,0,14,0,1,1,0,15,9,0,3,0,2,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,VIP+Attack,757582,1,0,0,13,57,1,1,52,6,6,1,2,0,1,1,2,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Inspect+Attack,358652,0,1,0,20,0,1,1,0,29,10,2,2,1,3,0,2,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Chaos,425294,1,0,0,6,45,1,0,79,3,5,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Chaos+Eat,914996,0,1,0,15,0,1,1,0,9,6,3,3,0,2,0,0,1
+tactical grid,SsFR,RE,4,Alpenraum,IC,True,Attack,,122,1,0,0,6,178,1,0,92,0,6,0,0,0,0,0,0,0
+S formation sweep,RF,S,1,Mittelland,IR,False,Adaptive,,989171,0,1,0,4,0,1,0,0,4,2,1,0,1,0,0,0,0
+S formation sweep,RRSS,S,1,Mittelland,S,False,Adaptive,,684698,1,0,0,14,52,1,1,37,12,12,0,0,0,2,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,True,Attack,,123,1,0,0,4,167,1,0,321,0,4,0,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,False,Chaos,,122,1,0,0,4,65,1,0,188,1,3,0,0,0,1,0,0,0
+S formation sweep,FRSS,S,1,Mittelland,IR,False,Adaptive,,484737,1,0,0,6,37,1,0,132,1,6,0,0,0,0,0,0,0
+S formation sweep,F,S,1,Mittelland,IR,False,Adaptive,,316982,0,1,0,3,0,1,0,0,3,1,1,0,1,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,False,VIP,,122,1,0,0,3,93,1,0,319,0,2,0,0,0,0,1,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Inspect+Attack,73318,1,0,0,8,42,1,1,73,0,7,0,0,1,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,True,Defend,,122,1,0,0,6,172,1,0,197,0,3,3,0,0,0,0,0,0
+advanced sample,fRS,RE,4,Alpenraum,IC,False,Random,,864371,1,0,0,22,87,1,1,7,6,10,3,4,1,3,0,1,0
+advanced sample,SR,IC,11,Ostschweiz,S,False,Random,,586402,0,1,0,2,0,1,0,0,2,2,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,False,Attack,,123,0,1,0,4,0,1,0,0,0,4,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Eat,799765,1,0,0,8,46,1,1,80,3,5,0,1,0,1,0,0,1
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,118,1,0,0,6,45,1,0,91,0,5,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Attack+VIP,972230,1,0,0,6,47,1,0,80,1,4,0,0,0,0,1,0,1
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,124,1,0,0,6,45,1,0,79,1,5,0,0,0,1,0,0,0
+advanced sample,FR,RE,4,Alpenraum,IC,True,Inspect,,26723,0,1,0,2,0,1,0,0,0,1,0,0,1,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationRepair+VIP,156632,1,0,0,23,59,1,1,60,28,10,0,5,0,5,1,2,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,True,Heal,,123,1,0,0,12,164,1,1,30,1,8,0,4,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Chaos+VIP,156868,1,0,0,8,50,1,1,87,1,5,0,0,0,1,1,0,1
+tactical grid,SFFSR,IR,7,Ostschweiz,S,False,Inspect,,123,0,1,0,5,0,1,0,0,1,4,0,0,1,0,0,0,0
+S formation sweep,SSSS,S,1,Mittelland,S,False,Adaptive,,967750,1,0,0,6,42,1,0,223,0,5,0,0,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,False,Random,,124,1,0,0,9,69,1,1,237,2,3,1,3,0,1,1,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,False,Attack,,124,1,0,0,4,91,1,0,302,0,4,0,0,0,0,0,0,0
+S formation sweep,RRFR,S,1,Mittelland,IC,False,Adaptive,,9995,0,1,0,9,0,1,1,0,12,5,1,0,3,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Eat,308368,1,0,0,7,45,1,1,76,1,5,0,1,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,False,Heal,,124,1,0,0,7,89,1,1,264,3,4,0,3,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,False,Defend,,124,0,1,0,8,0,1,1,0,0,4,4,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Defend+Eat,524161,1,0,0,7,44,1,1,79,1,4,1,1,0,0,0,0,1
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,137,0,1,0,11,0,1,1,0,12,8,1,0,1,1,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,False,Chaos,,123,1,0,0,4,93,1,0,358,1,3,0,0,0,1,0,0,0
+S formation sweep,FR,S,1,Mittelland,IC,False,Adaptive,,585194,0,1,0,2,0,1,0,0,2,1,0,0,1,0,0,0,0
+advanced sample,sSfR,RE,4,Alpenraum,S,True,Chaos,,547629,1,0,0,5,172,1,0,214,1,4,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Attack+StationRepair,636847,0,1,0,22,0,1,1,0,28,14,1,2,0,4,0,1,0
+advanced sample,SRfRSFFsR,IC,11,Ostschweiz,IC,True,Station,,544568,0,1,0,14,0,1,1,0,24,8,1,2,0,3,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Inspect+Eat,888197,1,0,0,10,51,1,1,62,3,5,0,3,1,0,0,0,1
+advanced sample,fFR,RE,4,Alpenraum,IR,False,VIP,,820168,1,0,0,5,70,1,0,56,2,5,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,False,Defend,,124,0,1,0,8,0,1,1,0,0,4,4,0,0,0,0,0,0
+S formation sweep,RRFF,S,1,Mittelland,S,False,Adaptive,,719592,1,0,0,6,50,1,0,38,2,5,0,0,1,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,False,Heal,,124,1,0,0,5,81,1,0,454,1,3,0,2,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Attack+StationPassengers,103881,1,0,0,5,45,1,0,81,2,4,0,0,0,0,0,0,1
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,False,Random,,122,1,0,0,5,100,1,0,223,1,2,1,1,0,1,0,0,0
+advanced sample,SFR,IR,7,Ostschweiz,IR,False,Heal,,977316,0,1,0,6,0,1,0,0,2,3,0,3,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,True,Attack,,122,1,0,0,6,181,1,0,101,0,6,0,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,False,Defend,,123,1,0,0,4,93,1,0,337,0,2,2,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,True,Chaos,,124,0,1,0,6,0,1,0,0,1,5,0,0,0,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,True,Chaos,,124,1,0,0,6,180,1,0,240,1,5,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,True,Chaos,,123,0,1,0,4,0,1,0,0,1,3,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,False,Defend,,122,1,0,0,4,64,1,0,161,0,2,2,0,0,0,0,0,0
+advanced sample,SSRRRF,IC,11,Ostschweiz,IR,True,Inspect,,723444,0,1,0,4,0,1,0,0,1,3,0,0,1,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationPassengers+Inspect,850269,0,1,0,15,0,1,1,0,18,4,1,4,0,4,0,2,0
+S formation sweep,FSS,S,1,Mittelland,IC,False,Adaptive,,329995,1,0,0,7,45,1,1,121,2,6,0,0,0,1,0,0,0
+S formation sweep,SSF,S,1,Mittelland,IR,False,Adaptive,,844837,1,0,0,4,39,1,0,146,0,4,0,0,0,0,0,0,0
+S formation sweep,FRRF,S,1,Mittelland,IC,False,Adaptive,,380843,1,0,0,11,46,1,1,18,11,7,1,1,2,0,0,0,0
+advanced sample,fRR,IC,11,Ostschweiz,S,True,Defend,,658525,0,1,0,4,0,1,0,0,0,2,2,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,False,Defend,,124,1,0,0,6,59,1,0,173,0,3,3,0,0,0,0,0,0
+S formation sweep,FSRF,S,1,Mittelland,IC,False,Adaptive,,854478,1,0,0,6,42,1,0,90,1,6,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,False,VIP,,122,0,1,0,3,0,1,0,0,0,2,0,0,0,0,1,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,False,Adaptive,,124,1,0,0,4,56,1,0,209,0,4,0,0,0,0,0,0,0
+advanced sample,SRRRRR,IR,7,Ostschweiz,IR,True,Defend,,893486,0,1,0,4,0,1,0,0,0,2,2,0,0,0,0,0,0
+S formation sweep,RFSF,S,1,Mittelland,S,False,Adaptive,,141992,1,0,0,5,44,1,0,90,1,4,0,0,0,1,0,0,0
+S formation sweep,FRR,S,1,Mittelland,S,False,Adaptive,,214455,0,1,0,5,0,1,0,0,7,3,0,0,2,0,0,0,0
+S formation sweep,SSS,S,1,Mittelland,IR,False,Adaptive,,344637,1,0,0,6,41,1,0,172,0,5,0,0,0,1,0,0,0
+S formation sweep,RFF,S,1,Mittelland,IR,False,Adaptive,,53263,1,0,0,4,45,1,0,63,0,4,0,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,True,Heal,,122,0,1,0,5,0,1,0,0,2,3,0,2,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,False,Adaptive,,124,1,0,0,4,89,1,0,294,0,4,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Attack+Chaos,491889,1,0,0,7,51,1,1,82,0,6,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,False,Inspect,,122,1,0,0,5,68,1,0,131,1,4,0,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,100,1,0,0,10,50,1,1,55,5,7,1,1,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,False,Inspect,,122,1,0,0,5,42,1,0,125,1,4,0,0,1,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationRepair+StationRepair,52533,1,0,0,8,48,1,1,79,4,5,0,0,0,1,0,1,1
+tactical grid,SFR,S,1,Mittelland,IR,True,Attack,,124,0,1,0,10,0,1,1,0,0,10,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,130,1,0,0,7,45,1,1,80,1,6,0,0,0,1,0,0,0
+S formation sweep,FFRR,S,1,Mittelland,IR,False,Adaptive,,698033,1,0,0,5,42,1,0,68,0,5,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,False,Adaptive,,123,0,1,0,8,0,1,1,0,5,4,0,0,0,2,0,2,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,105,1,0,0,8,50,1,1,56,4,7,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,118,1,0,0,8,50,1,1,58,3,7,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,False,Attack,,124,1,0,0,5,38,1,0,155,0,5,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,True,VIP,,123,1,0,0,7,180,1,1,93,2,6,0,0,0,0,1,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Chaos+Defend,381705,1,0,0,6,45,1,0,89,0,4,1,0,0,1,0,0,0
+S formation sweep,RSFR,S,1,Mittelland,S,False,Adaptive,,493507,1,0,0,7,48,1,1,63,6,6,0,0,0,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,True,Attack,,124,1,0,0,5,167,1,0,212,0,5,0,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,True,Chaos,,122,1,0,0,8,204,1,1,100,1,6,0,0,0,2,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,True,Inspect,,124,1,0,0,5,154,1,0,273,1,4,0,0,1,0,0,0,0
+S formation sweep,RFRR,S,1,Mittelland,IC,False,Adaptive,,627577,0,1,0,6,0,1,0,0,9,3,1,0,2,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,VIP+Eat,380081,0,1,0,12,0,1,1,0,14,2,2,3,0,2,1,2,0
+S formation sweep,SSRR,S,1,Mittelland,IR,False,Adaptive,,193212,1,0,0,10,48,1,1,122,1,8,0,0,0,2,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,False,Adaptive,,123,1,0,0,5,69,1,0,150,1,4,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,119,1,0,0,8,50,1,1,55,2,6,0,1,0,1,0,0,0
+advanced sample,sRSf,RE,4,Alpenraum,IR,False,Attack,,273838,1,0,0,4,56,1,0,242,0,4,0,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,True,Defend,,123,1,0,0,4,169,1,0,282,0,2,2,0,0,0,0,0,0
+S formation sweep,FFRS,S,1,Mittelland,S,False,Adaptive,,802922,0,1,0,23,0,1,1,0,29,11,1,5,0,6,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+VIP,752093,1,0,0,8,51,1,1,67,3,4,0,0,0,1,1,1,1
+S formation sweep,FRRR,S,1,Mittelland,IC,False,Adaptive,,692945,0,1,0,9,0,1,1,0,13,6,0,0,3,0,0,0,0
+advanced sample,SS,RE,4,Alpenraum,S,True,Inspect,,875137,0,1,0,4,0,1,0,0,1,3,0,0,1,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,False,Heal,,123,1,0,0,8,42,1,1,168,0,6,0,2,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Eat+Defend,273935,1,0,0,9,45,1,1,72,4,4,1,2,0,0,0,1,1
+tactical grid,ssffR,IR,7,Ostschweiz,S,True,Chaos,,123,1,0,0,6,176,1,0,228,1,5,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,136,1,0,0,11,50,1,1,68,5,6,1,3,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationPassengers+Eat,327419,1,0,0,14,54,1,1,35,6,6,1,4,0,2,0,0,1
+advanced sample,RSs,IR,7,Ostschweiz,IR,True,Inspect,,589816,0,1,0,3,0,1,0,0,0,2,0,0,1,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,True,Random,,124,0,1,0,4,0,1,0,0,0,2,1,0,0,0,0,1,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Defend+StationRepair,142884,1,0,0,14,52,1,1,41,9,10,1,1,0,1,0,1,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,True,Heal,,124,1,0,0,12,164,1,1,125,2,7,0,5,0,0,0,0,0
+advanced sample,fsfs,IR,7,Ostschweiz,IC,True,Inspect,,222196,0,1,0,7,0,1,1,0,2,6,0,0,1,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,False,Inspect,,123,0,1,0,5,0,1,0,0,1,4,0,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,113,1,0,0,8,51,1,1,64,3,6,0,1,0,1,0,0,0
+S formation sweep,SRFR,S,1,Mittelland,IC,False,Adaptive,,425585,1,0,0,7,50,1,1,76,2,6,0,0,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,False,Attack,,123,1,0,0,5,63,1,0,179,0,5,0,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,True,Adaptive,,124,1,0,0,7,175,1,1,133,0,6,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,139,1,0,0,6,45,1,0,75,1,5,0,0,0,1,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,False,Defend,,123,1,0,0,2,84,1,0,500,0,1,1,0,0,0,0,0,0
+advanced sample,sF,IR,7,Ostschweiz,IC,False,Heal,,2751,0,1,0,5,0,1,0,0,2,4,0,1,0,0,0,0,0
+advanced sample,SSs,RE,4,Alpenraum,IR,False,Station,,282919,1,0,0,8,71,1,1,256,5,5,0,0,0,1,0,0,2
+advanced sample,SF,RE,4,Alpenraum,IR,False,Chaos,,968640,1,0,0,11,78,1,1,15,3,10,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,True,Adaptive,,124,1,0,0,8,182,1,1,107,1,6,0,0,0,1,0,0,1
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Chaos+Chaos,811686,1,0,0,9,54,1,1,74,3,6,0,0,0,1,0,1,1
+tactical grid,FSR,S,1,Mittelland,IC,True,Attack,,122,0,1,0,6,0,1,0,0,0,6,0,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,False,Station,,122,1,0,0,4,101,1,0,242,2,3,0,0,0,0,0,0,1
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,False,Defend,,124,1,0,0,4,84,1,0,360,0,2,2,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,False,Station,,124,1,0,0,5,38,1,0,155,4,5,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,129,1,0,0,8,50,1,1,46,2,7,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,True,Inspect,,123,1,0,0,6,157,1,0,127,1,5,0,0,1,0,0,0,0
+S formation sweep,SSFF,S,1,Mittelland,IC,False,Adaptive,,894486,1,0,0,3,39,1,0,168,0,3,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Attack+Eat,480812,1,0,0,14,51,1,1,52,6,7,1,4,0,1,0,0,1
+tactical grid,SsFR,RE,4,Alpenraum,S,False,VIP,,123,1,0,0,4,68,1,0,200,1,3,0,0,0,0,1,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,VIP+Inspect,338378,1,0,0,6,47,1,0,83,3,4,0,0,0,0,1,0,1
+advanced sample,fFsRfR,IR,7,Ostschweiz,S,False,Random,,989832,0,1,0,8,0,1,1,0,4,6,1,0,1,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,False,Adaptive,,124,1,0,0,3,85,1,0,427,0,3,0,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,True,Defend,,124,1,0,0,6,167,1,0,260,0,3,3,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,False,Inspect,,122,1,0,0,3,83,1,0,407,0,2,0,0,1,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Attack+Eat,575556,0,1,0,21,0,1,1,0,24,8,1,6,0,5,0,1,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,True,Heal,,122,1,0,0,5,157,1,0,190,1,3,0,2,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,False,VIP,,122,1,0,0,4,100,1,0,237,1,3,0,0,0,0,1,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,132,1,0,0,11,49,1,1,37,5,8,1,1,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,109,1,0,0,6,45,1,0,78,1,5,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,VIP+Attack,674841,0,1,0,13,0,1,1,0,12,3,1,3,0,3,1,2,0
+S formation sweep,RRF,S,1,Mittelland,S,False,Adaptive,,999113,0,1,0,5,0,1,0,0,6,3,0,0,2,0,0,0,0
+advanced sample,SfsSRS,IC,11,Ostschweiz,S,True,Random,,518149,0,1,0,4,0,1,0,0,1,3,0,0,0,0,0,0,1
+tactical grid,SsFR,RE,4,Alpenraum,S,True,Defend,,123,1,0,0,8,167,1,1,94,0,4,4,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,True,Inspect,,123,0,1,0,5,0,1,0,0,1,4,0,0,1,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,False,Chaos,,122,0,1,0,4,0,1,0,0,1,3,0,0,0,1,0,0,0
+S formation sweep,FSRS,S,1,Mittelland,S,False,Adaptive,,9695,1,0,0,14,46,1,1,49,15,12,0,0,0,2,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Chaos+StationRepair,9500,0,1,0,17,0,1,1,0,16,8,0,2,0,5,0,2,0
+advanced sample,sRf,RE,4,Alpenraum,IR,False,Attack,,634215,1,0,0,4,59,1,0,197,0,4,0,0,0,0,0,0,0
+S formation sweep,SRFS,S,1,Mittelland,S,False,Adaptive,,105567,1,0,0,7,44,1,1,135,0,6,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,VIP+StationRepair,591849,1,0,0,14,54,1,1,62,7,7,0,4,0,1,1,0,1
+tactical grid,SSFFR,RE,4,Alpenraum,S,False,Chaos,,123,1,0,0,5,69,1,0,150,1,4,0,0,0,1,0,0,0
+S formation sweep,FFSS,S,1,Mittelland,IR,False,Adaptive,,125400,1,0,0,3,36,1,0,173,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Inspect+VIP,776241,1,0,0,7,50,1,1,96,1,4,0,0,1,0,1,0,1
+tactical grid,FSR,S,1,Mittelland,IC,False,VIP,,122,1,0,0,12,50,1,1,42,3,11,0,0,0,0,1,0,0
+tactical grid,SSFR,S,1,Mittelland,S,True,Adaptive,,123,1,0,0,6,182,1,0,111,1,5,0,0,0,1,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,True,Station,,124,1,0,0,12,202,1,1,70,8,8,0,3,0,1,0,0,0
+S formation sweep,FSSF,S,1,Mittelland,IR,False,Adaptive,,96949,1,0,0,3,36,1,0,163,0,3,0,0,0,0,0,0,0
+S formation sweep,SFSS,S,1,Mittelland,IC,False,Adaptive,,356635,1,0,0,4,40,1,0,219,0,4,0,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,True,Attack,,124,1,0,0,3,149,1,0,400,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Eat+VIP,140155,1,0,0,7,46,1,1,73,3,4,0,1,0,0,1,0,1
+tactical grid,ssffR,IR,7,Ostschweiz,IR,True,Heal,,124,1,0,0,14,161,1,1,60,3,9,0,5,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,115,1,0,0,10,50,1,1,55,4,7,0,2,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Attack+Inspect,64347,0,1,0,16,0,1,1,0,22,7,1,2,0,3,0,3,0
+advanced sample,fsssfRR,IC,11,Ostschweiz,S,True,Chaos,,800969,1,0,0,7,164,1,1,337,2,6,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,135,1,0,0,6,44,1,0,72,2,5,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Inspect+Eat,284129,0,1,0,11,0,1,1,0,11,2,2,2,1,2,0,2,0
+advanced sample,FfsFSRFf,IC,11,Ostschweiz,IC,False,Heal,,112504,1,0,0,6,86,1,0,231,1,4,0,2,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,True,Heal,,123,1,0,0,11,166,1,1,72,5,6,0,5,0,0,0,0,0
+S formation sweep,FSFF,S,1,Mittelland,IC,False,Adaptive,,774890,1,0,0,3,40,1,0,126,0,3,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,False,Chaos,,124,0,1,0,6,0,1,0,0,1,5,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,VIP+Inspect,347275,1,0,0,15,54,1,1,31,9,6,1,5,0,1,1,0,1
+S formation sweep,FFS,S,1,Mittelland,S,False,Adaptive,,75389,1,0,0,9,45,1,1,50,1,8,0,0,0,1,0,0,0
+S formation sweep,RSS,S,1,Mittelland,IR,False,Adaptive,,648844,1,0,0,10,48,1,1,114,3,8,0,0,0,2,0,0,0
+S formation sweep,SFRR,S,1,Mittelland,IC,False,Adaptive,,188468,1,0,0,7,49,1,1,73,1,6,0,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,VIP+Chaos,611841,1,0,0,8,49,1,1,73,1,5,0,0,0,1,1,1,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Defend,528497,1,0,0,8,45,1,1,88,1,6,1,0,0,1,0,0,0
+S formation sweep,SRSS,S,1,Mittelland,IR,False,Adaptive,,192604,1,0,0,6,41,1,0,190,0,5,0,0,0,1,0,0,0
+S formation sweep,SFFR,S,1,Mittelland,IC,False,Adaptive,,835393,1,0,0,5,42,1,0,108,0,5,0,0,0,0,0,0,0
+S formation sweep,RSF,S,1,Mittelland,IC,False,Adaptive,,504451,1,0,0,8,50,1,1,53,4,7,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Chaos+Chaos,226742,1,0,0,10,51,1,1,57,4,5,1,2,0,1,0,0,1
+tactical grid,SsFR,RE,4,Alpenraum,IC,False,VIP,,122,1,0,0,4,69,1,0,186,1,3,0,0,0,0,1,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,133,1,0,0,8,51,1,1,65,2,6,0,1,0,1,0,0,0
+S formation sweep,RSF,S,1,Mittelland,IR,False,Adaptive,,107718,1,0,0,6,45,1,0,79,1,5,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,103,1,0,0,7,51,1,1,73,2,6,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Chaos+StationPassengers,717899,1,0,0,10,51,1,1,37,4,6,1,1,0,1,0,0,1
+S formation sweep,SFSF,S,1,Mittelland,S,False,Adaptive,,496343,1,0,0,4,39,1,0,144,0,4,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,True,VIP,,122,0,1,0,2,0,1,0,0,0,1,0,0,0,0,1,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,True,Attack,,123,1,0,0,6,169,1,0,105,0,6,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationRepair+Eat,120416,0,1,0,22,0,1,1,0,29,6,2,6,1,5,0,2,0
+tactical grid,SFR,S,1,Mittelland,IC,True,Chaos,,122,0,1,0,6,0,1,0,0,1,5,0,0,0,1,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,True,Station,,122,0,1,0,7,0,1,1,0,11,5,0,0,1,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,False,Inspect,,124,0,1,0,4,0,1,0,0,1,3,0,0,1,0,0,0,0
+S formation sweep,SSFR,S,1,Mittelland,IR,False,Adaptive,,420096,1,0,0,4,38,1,0,162,0,4,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,False,Station,,123,0,1,0,19,0,1,1,0,33,11,2,2,0,4,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,True,Station,,123,0,1,0,7,0,1,1,0,8,2,0,0,1,1,0,2,1
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,117,1,0,0,8,44,1,1,68,2,7,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,True,Adaptive,,122,1,0,0,9,204,1,1,94,5,6,0,0,0,1,0,1,1
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationRepair+Inspect,299740,0,1,0,21,0,1,1,0,30,8,2,4,0,5,0,2,0
+tactical grid,FSR,S,1,Mittelland,IR,True,Attack,,124,0,1,0,7,0,1,1,0,0,7,0,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,False,Attack,,122,1,0,0,5,64,1,0,198,0,5,0,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,True,Station,,123,0,1,0,8,0,1,1,0,5,3,1,1,0,0,0,0,3
+S formation sweep,SSSR,S,1,Mittelland,IR,False,Adaptive,,750561,1,0,0,6,41,1,0,198,0,5,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,False,Adaptive,,122,0,1,0,4,0,1,0,0,1,1,0,0,0,1,0,1,1
+tactical grid,SFFSR,IR,7,Ostschweiz,S,False,Heal,,123,0,1,0,6,0,1,0,0,1,4,0,2,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,True,Station,,123,1,0,0,8,196,1,1,99,5,5,0,0,0,1,0,0,2
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,False,Adaptive,,124,1,0,0,3,81,1,0,438,0,3,0,0,0,0,0,0,0
+S formation sweep,SFFR,S,1,Mittelland,S,False,Adaptive,,594754,1,0,0,6,45,1,0,94,1,5,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationRepair+StationRepair,10081,1,0,0,6,45,1,0,88,2,5,0,0,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,False,VIP,,124,1,0,0,5,64,1,0,214,1,4,0,0,0,0,1,0,0
+S formation sweep,FSFF,S,1,Mittelland,S,False,Adaptive,,18164,1,0,0,4,40,1,0,113,0,4,0,0,0,0,0,0,0
+advanced sample,SFsFSSF,IC,11,Ostschweiz,IC,True,Defend,,304331,1,0,0,6,170,1,0,184,0,3,3,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,False,Defend,,124,1,0,0,8,59,1,1,204,0,4,4,0,0,0,0,0,0
+S formation sweep,SSRR,S,1,Mittelland,IC,False,Adaptive,,738436,1,0,0,11,54,1,1,110,3,9,0,0,0,2,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,False,Station,,122,1,0,0,9,74,1,1,152,5,6,0,0,0,1,0,0,2
+S formation sweep,FRSR,S,1,Mittelland,IC,False,Adaptive,,825153,1,0,0,18,54,1,1,40,20,12,0,2,0,4,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,False,Station,,123,1,0,0,5,45,1,0,148,5,4,0,0,0,1,0,0,0
+S formation sweep,SSFR,S,1,Mittelland,IC,False,Adaptive,,848364,1,0,0,5,45,1,0,149,0,4,0,0,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,True,Adaptive,,122,0,1,0,6,0,1,0,0,3,3,0,1,0,0,0,1,1
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,True,Random,,122,1,0,0,7,178,1,1,103,1,5,0,0,1,0,0,0,1
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,True,Random,,122,1,0,0,5,180,1,0,393,2,3,0,0,0,1,0,0,1
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,True,Inspect,,122,0,1,0,3,0,1,0,0,0,2,0,0,1,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,False,Inspect,,122,1,0,0,4,92,1,0,195,1,3,0,0,1,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,False,Chaos,,122,0,1,0,5,0,1,0,0,1,4,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,True,Station,,124,1,0,0,6,175,1,0,167,3,4,0,0,0,0,0,0,2
+tactical grid,sFfR,RE,4,Alpenraum,S,False,Chaos,,123,1,0,0,4,65,1,0,195,1,3,0,0,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,False,Inspect,,123,1,0,0,6,68,1,0,177,1,5,0,0,1,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,True,VIP,,124,1,0,0,5,167,1,0,163,1,4,0,0,0,0,1,0,0
+advanced sample,sSSs,IR,7,Ostschweiz,IC,False,Defend,,863108,1,0,0,6,100,1,0,280,0,3,3,0,0,0,0,0,0
+advanced sample,FfsRs,RE,4,Alpenraum,IC,True,Inspect,,333337,1,0,0,7,146,1,1,252,2,6,0,0,1,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,False,Heal,,122,1,0,0,3,83,1,0,424,1,2,0,1,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Attack+StationRepair,719900,1,0,0,11,51,1,1,32,9,9,0,0,0,1,0,1,0
+S formation sweep,RRSS,S,1,Mittelland,IC,False,Adaptive,,129053,1,0,0,11,54,1,1,75,9,9,0,0,0,2,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Attack,412062,0,1,0,19,0,1,1,0,24,7,1,4,0,5,0,2,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Defend+Chaos,915446,1,0,0,6,45,1,0,85,0,4,1,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,False,Chaos,,122,1,0,0,5,69,1,0,144,1,4,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Chaos+Attack,33093,0,1,0,20,0,1,1,0,26,8,2,3,0,5,0,2,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Chaos+Attack,323804,1,0,0,8,48,1,1,62,2,5,0,0,0,1,0,1,1
+tactical grid,FSR,S,1,Mittelland,IR,False,Inspect,,124,1,0,0,16,46,1,1,34,4,14,0,0,2,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,True,Adaptive,,124,1,0,0,4,155,1,0,166,0,4,0,0,0,0,0,0,0
+S formation sweep,RSFF,S,1,Mittelland,IC,False,Adaptive,,944801,1,0,0,4,42,1,0,106,0,4,0,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,False,Random,,122,1,0,0,3,101,1,0,420,0,2,0,0,0,0,0,0,1
+S formation sweep,SSRS,S,1,Mittelland,S,False,Adaptive,,615380,1,0,0,7,44,1,1,152,1,6,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,True,Heal,,122,1,0,0,11,179,1,1,70,4,6,0,5,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,True,Heal,,122,1,0,0,5,152,1,0,327,2,3,0,2,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Inspect+VIP,69601,1,0,0,14,57,1,1,60,6,6,0,4,1,1,1,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Inspect,7034,1,0,0,8,48,1,1,74,4,5,0,0,0,1,0,1,1
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,False,Station,,124,0,1,0,8,0,1,1,0,7,1,1,1,0,2,0,2,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationRepair+Eat,53710,0,1,0,17,0,1,1,0,20,4,1,5,0,5,0,2,0
+S formation sweep,SSS,S,1,Mittelland,IC,False,Adaptive,,293926,1,0,0,7,46,1,1,150,0,6,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Inspect,250831,1,0,0,8,45,1,1,86,2,7,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,True,Heal,,124,0,1,0,3,0,1,0,0,0,2,0,1,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Eat+StationPassengers,124373,1,0,0,8,47,1,1,74,3,4,0,1,0,0,0,1,2
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,True,Attack,,124,1,0,0,4,155,1,0,312,0,4,0,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,False,Heal,,122,1,0,0,10,65,1,1,226,3,6,0,4,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,False,Heal,,124,1,0,0,10,43,1,1,98,0,8,0,2,0,0,0,0,0
+S formation sweep,FSRS,S,1,Mittelland,IC,False,Adaptive,,728461,1,0,0,7,45,1,1,154,0,6,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Defend+StationRepair,402232,0,1,0,13,0,1,1,0,13,4,2,2,0,3,0,2,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Inspect,790891,1,0,0,19,58,1,1,22,22,8,2,4,0,3,0,2,0
+S formation sweep,RSSF,S,1,Mittelland,S,False,Adaptive,,617531,1,0,0,7,44,1,1,106,3,6,0,0,0,1,0,0,0
+advanced sample,FSRRS,IR,7,Ostschweiz,IC,True,Chaos,,266122,0,1,0,6,0,1,0,0,1,5,0,0,0,1,0,0,0
+S formation sweep,SSSF,S,1,Mittelland,IC,False,Adaptive,,263265,1,0,0,3,39,1,0,204,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Chaos+Chaos,513972,1,0,0,6,44,1,0,70,2,5,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,128,1,0,0,7,51,1,1,76,2,6,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,VIP+StationRepair,513681,0,1,0,8,0,1,1,0,8,2,1,0,0,1,1,3,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,True,Adaptive,,123,1,0,0,3,149,1,0,408,0,3,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,116,1,0,0,9,51,1,1,63,4,6,1,1,0,1,0,0,0
+advanced sample,SsSF,RE,4,Alpenraum,IC,True,Chaos,,135274,1,0,0,6,169,1,0,211,1,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,False,Attack,,122,1,0,0,4,64,1,0,158,0,4,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Inspect+Inspect,541506,0,1,0,24,0,1,1,0,30,7,2,7,1,5,0,2,0
+S formation sweep,FS,S,1,Mittelland,IC,False,Adaptive,,168057,0,1,0,14,0,1,1,0,21,7,2,1,0,4,0,0,0
+S formation sweep,FFRF,S,1,Mittelland,S,False,Adaptive,,39275,1,0,0,4,44,1,0,56,0,4,0,0,0,0,0,0,0
+S formation sweep,FRRR,S,1,Mittelland,S,False,Adaptive,,739055,0,1,0,7,0,1,1,0,9,4,1,0,2,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,False,Defend,,124,1,0,0,4,90,1,0,273,0,2,2,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,False,Heal,,122,1,0,0,11,48,1,1,82,5,6,0,5,0,0,0,0,0
+advanced sample,Sf,IC,11,Ostschweiz,IR,True,Chaos,,194935,0,1,0,4,0,1,0,0,1,3,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Eat,464338,0,1,0,18,0,1,1,0,20,7,1,4,1,4,0,1,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,False,Attack,,122,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Eat+Defend,287471,1,0,0,7,44,1,1,75,2,4,1,1,0,0,0,0,1
+tactical grid,ssffR,IR,7,Ostschweiz,IC,True,Chaos,,122,1,0,0,6,182,1,0,140,1,5,0,0,0,1,0,0,0
+S formation sweep,SSR,S,1,Mittelland,IR,False,Adaptive,,405955,1,0,0,8,46,1,1,107,1,7,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Defend,566833,1,0,0,16,56,1,1,36,13,10,1,1,0,2,0,2,0
+tactical grid,FSR,S,1,Mittelland,IC,False,Attack,,122,0,1,0,10,0,1,1,0,0,10,0,0,0,0,0,0,0
+S formation sweep,FRSF,S,1,Mittelland,IR,False,Adaptive,,24398,1,0,0,3,38,1,0,120,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationRepair+StationPassengers,650007,1,0,0,9,47,1,1,90,1,7,0,0,0,1,0,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+StationRepair,430691,1,0,0,6,45,1,0,77,2,5,0,0,0,1,0,0,0
+advanced sample,Fs,RE,4,Alpenraum,IR,False,Random,,66748,1,0,0,11,78,1,1,113,5,6,1,1,1,1,1,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Defend+Defend,668718,1,0,0,8,44,1,1,84,2,5,2,0,0,0,0,0,1
+advanced sample,SfF,RE,4,Alpenraum,IR,False,Heal,,133009,1,0,0,3,63,1,0,141,0,3,0,0,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Defend+Attack,333478,1,0,0,5,42,1,0,77,1,4,1,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Attack+VIP,84741,0,1,0,17,0,1,1,0,23,5,2,3,0,4,1,2,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Inspect+Inspect,877876,0,1,0,22,0,1,1,0,32,8,2,4,1,5,0,2,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationRepair+Inspect,583879,0,1,0,21,0,1,1,0,25,8,1,5,1,5,0,1,0
+tactical grid,FSR,S,1,Mittelland,S,True,Attack,,123,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,True,Chaos,,123,0,1,0,7,0,1,1,0,2,6,0,0,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,False,Station,,124,1,0,0,6,101,1,0,260,3,4,0,0,0,0,0,0,2
+tactical grid,SSFR,S,1,Mittelland,IR,True,Heal,,124,1,0,0,11,164,1,1,148,5,6,0,5,0,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,False,Station,,122,1,0,0,3,105,1,0,364,2,2,0,0,0,0,0,0,1
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,True,Defend,,124,0,1,0,6,0,1,0,0,0,3,3,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,False,Random,,123,1,0,0,9,80,1,1,93,2,4,1,0,1,1,1,1,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,125,1,0,0,6,44,1,0,71,1,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,True,Attack,,123,0,1,0,6,0,1,0,0,0,6,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,True,Random,,123,0,1,0,6,0,1,0,0,2,4,1,0,1,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,True,Defend,,122,1,0,0,4,151,1,0,320,0,2,2,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,False,Inspect,,123,1,0,0,5,42,1,0,128,1,4,0,0,1,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,True,Station,,124,1,0,0,8,188,1,1,92,6,5,0,0,0,1,0,0,2
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Chaos+Attack,238,0,1,0,19,0,1,1,0,23,6,3,3,0,5,0,2,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,False,Station,,124,0,1,0,5,0,1,0,0,6,1,0,0,1,1,0,1,1
+S formation sweep,FSRR,S,1,Mittelland,IC,False,Adaptive,,568015,0,1,0,20,0,1,1,0,27,12,2,2,0,4,0,0,0
+S formation sweep,FFFR,S,1,Mittelland,IR,False,Adaptive,,195236,1,0,0,3,41,1,0,96,0,3,0,0,0,0,0,0,0
+S formation sweep,SSRR,S,1,Mittelland,S,False,Adaptive,,736227,0,1,0,20,0,1,1,0,25,11,2,2,0,5,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Eat+StationRepair,432191,1,0,0,6,42,1,0,64,3,5,0,1,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Eat+Defend,931970,0,1,0,11,0,1,1,0,10,2,2,3,0,2,0,2,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,False,Random,,123,1,0,0,6,98,1,0,238,1,3,1,0,1,0,1,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,True,Heal,,123,0,1,0,4,0,1,0,0,1,3,0,1,0,0,0,0,0
+S formation sweep,RFSR,S,1,Mittelland,IR,False,Adaptive,,27319,1,0,0,6,44,1,0,95,0,5,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Attack+VIP,957558,0,1,0,15,0,1,1,0,16,8,2,1,1,0,1,1,1
+advanced sample,RfSF,IR,7,Ostschweiz,IR,False,Station,,793077,0,1,0,7,0,1,1,0,12,4,0,1,0,2,0,0,0
+S formation sweep,SRSR,S,1,Mittelland,IC,False,Adaptive,,370775,1,0,0,10,55,1,1,120,4,8,0,0,0,2,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,VIP+Chaos,464767,1,0,0,6,48,1,0,84,1,4,0,0,0,1,1,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,True,Inspect,,124,1,0,0,7,175,1,1,143,2,6,0,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,125,0,1,0,13,0,1,1,0,20,8,1,1,2,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,True,VIP,,123,1,0,0,4,164,1,0,145,2,4,0,0,0,0,0,0,0
+S formation sweep,RFRS,S,1,Mittelland,IR,False,Adaptive,,808170,1,0,0,7,44,1,1,96,1,6,0,0,0,1,0,0,0
+S formation sweep,RSRS,S,1,Mittelland,IR,False,Adaptive,,372171,1,0,0,8,45,1,1,120,2,7,0,0,0,1,0,0,0
+advanced sample,SRFff,RE,4,Alpenraum,S,False,Inspect,,731075,1,0,0,4,60,1,0,190,1,3,0,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,119,1,0,0,6,45,1,0,79,1,5,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,102,1,0,0,6,45,1,0,87,0,5,0,0,0,1,0,0,0
+advanced sample,fSsS,IR,7,Ostschweiz,IR,False,Station,,394149,0,1,0,13,0,1,1,0,17,4,1,1,0,4,0,2,1
+S formation sweep,FRFS,S,1,Mittelland,IC,False,Adaptive,,339186,1,0,0,5,42,1,0,96,0,5,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,True,Attack,,123,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Defend+Chaos,431162,1,0,0,15,52,1,1,69,7,6,2,4,1,1,0,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Defend+StationPassengers,305957,1,0,0,5,46,1,0,100,0,3,1,0,0,0,0,0,1
+S formation sweep,RSFF,S,1,Mittelland,IR,False,Adaptive,,945685,1,0,0,3,38,1,0,119,0,3,0,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,True,Attack,,123,1,0,0,6,169,1,0,85,0,6,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,True,Defend,,122,1,0,0,6,178,1,0,98,0,3,3,0,0,0,0,0,0
+S formation sweep,FSSS,S,1,Mittelland,IR,False,Adaptive,,933156,1,0,0,3,36,1,0,213,0,3,0,0,0,0,0,0,0
+advanced sample,SSf,IC,11,Ostschweiz,IC,True,Attack,,512549,0,1,0,4,0,1,0,0,0,4,0,0,0,0,0,0,0
+S formation sweep,FF,S,1,Mittelland,IR,False,Adaptive,,318120,1,0,0,4,49,1,0,34,1,4,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Chaos+Defend,285236,0,1,0,23,0,1,1,0,26,7,4,5,0,5,0,2,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,108,1,0,0,8,50,1,1,48,2,7,0,0,0,1,0,0,0
+advanced sample,FFss,IR,7,Ostschweiz,S,False,Station,,260619,0,1,0,14,0,1,1,0,22,4,2,1,0,4,0,2,1
+tactical grid,SFFSR,IR,7,Ostschweiz,S,False,VIP,,123,0,1,0,6,0,1,0,0,1,5,0,0,0,0,1,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,True,Chaos,,124,0,1,0,5,0,1,0,0,1,4,0,0,0,1,0,0,0
+S formation sweep,FSFR,S,1,Mittelland,S,False,Adaptive,,532850,1,0,0,5,45,1,0,116,0,4,0,0,0,1,0,0,0
+S formation sweep,FSRF,S,1,Mittelland,IR,False,Adaptive,,753722,1,0,0,3,39,1,0,133,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,VIP+StationPassengers,417470,1,0,0,5,48,1,0,94,1,3,0,0,0,0,1,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Inspect+StationPassengers,601037,1,0,0,7,46,1,1,77,0,5,0,0,1,0,0,0,1
+advanced sample,fFfs,IR,7,Ostschweiz,IC,False,Random,,499093,0,1,0,8,0,1,1,0,1,3,2,1,2,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Attack+VIP,811015,1,0,0,8,48,1,1,72,2,5,0,0,0,0,1,1,1
+tactical grid,FSR,S,1,Mittelland,IR,True,Station,,124,0,1,0,15,0,1,1,0,24,6,2,3,0,4,0,0,0
+S formation sweep,FFFS,S,1,Mittelland,IC,False,Adaptive,,682931,1,0,0,3,40,1,0,123,0,3,0,0,0,0,0,0,0
+S formation sweep,FRF,S,1,Mittelland,S,False,Adaptive,,383453,0,1,0,10,0,1,1,0,12,4,1,2,3,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,False,Adaptive,,122,1,0,0,6,72,1,0,154,1,4,0,0,0,1,0,0,1
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+VIP,516309,1,0,0,8,49,1,1,79,3,5,0,0,0,1,1,0,1
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,True,Adaptive,,124,1,0,0,4,155,1,0,312,1,4,0,0,0,0,0,0,0
+S formation sweep,SRRS,S,1,Mittelland,IC,False,Adaptive,,363514,1,0,0,21,56,1,1,17,16,15,1,1,0,4,0,0,0
+S formation sweep,SR,S,1,Mittelland,S,False,Adaptive,,480355,0,1,0,7,0,1,1,0,6,4,1,0,0,2,0,0,0
+S formation sweep,RSRR,S,1,Mittelland,IR,False,Adaptive,,80901,0,1,0,18,0,1,1,0,24,9,2,2,1,4,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,True,Attack,,123,1,0,0,5,160,1,0,161,0,5,0,0,0,0,0,0,0
+advanced sample,fSssffFSR,IC,11,Ostschweiz,IR,False,Adaptive,,856887,1,0,0,3,78,1,0,564,0,3,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Inspect+Chaos,659577,0,1,0,26,0,1,1,0,36,5,2,9,3,5,0,2,0
+S formation sweep,RFRS,S,1,Mittelland,IC,False,Adaptive,,101831,1,0,0,9,50,1,1,80,3,8,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,True,Inspect,,122,1,0,0,9,175,1,1,22,2,8,0,0,1,0,0,0,0
+advanced sample,SRfFFsfS,IC,11,Ostschweiz,IR,False,Defend,,237687,1,0,0,4,84,1,0,417,0,2,2,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,False,VIP,,122,1,0,0,4,45,1,0,140,1,3,0,0,0,0,1,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Chaos+Eat,678487,0,1,0,15,0,1,1,0,14,5,1,4,0,4,0,1,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,True,Adaptive,,122,1,0,0,4,164,1,0,152,1,4,0,0,0,0,0,0,0
+S formation sweep,SSFR,S,1,Mittelland,S,False,Adaptive,,988712,1,0,0,6,44,1,0,130,1,5,0,0,0,1,0,0,0
+S formation sweep,FSSR,S,1,Mittelland,IC,False,Adaptive,,236900,1,0,0,5,45,1,0,158,0,4,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Defend+VIP,376408,1,0,0,17,59,1,1,33,22,5,3,3,0,3,1,2,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,VIP+StationPassengers,443020,1,0,0,8,51,1,1,61,3,5,0,1,0,0,1,0,1
+S formation sweep,RRFF,S,1,Mittelland,IR,False,Adaptive,,844306,1,0,0,6,42,1,0,63,0,6,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,False,Heal,,124,0,1,0,6,0,1,0,0,0,4,0,2,0,0,0,0,0
+S formation sweep,RRS,S,1,Mittelland,IR,False,Adaptive,,814659,0,1,0,20,0,1,1,0,26,9,1,5,0,5,0,0,0
+advanced sample,RFRF,IR,7,Ostschweiz,S,True,Heal,,236810,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Inspect+Defend,50671,1,0,0,23,59,1,1,37,18,8,4,6,1,2,0,2,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,True,Adaptive,,123,1,0,0,8,179,1,1,96,0,5,0,1,0,1,0,0,1
+S formation sweep,FS,S,1,Mittelland,IR,False,Adaptive,,621338,1,0,0,8,46,1,1,66,2,7,0,0,0,1,0,0,0
+S formation sweep,RSSS,S,1,Mittelland,IC,False,Adaptive,,709776,1,0,0,7,46,1,1,182,2,6,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Eat+Defend,963894,0,1,0,16,0,1,1,0,22,5,3,3,0,3,0,2,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,True,Inspect,,122,1,0,0,4,160,1,0,281,1,3,0,0,1,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Defend+Eat,81720,1,0,0,14,49,1,1,43,11,8,2,3,0,0,0,1,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,False,Random,,122,0,1,0,4,0,1,0,0,2,3,0,1,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,True,Defend,,123,1,0,0,6,170,1,0,106,0,3,3,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,VIP+VIP,514973,0,1,0,11,0,1,1,0,11,3,1,2,0,2,1,2,0
+S formation sweep,RRSF,S,1,Mittelland,IC,False,Adaptive,,407726,1,0,0,7,50,1,1,78,2,6,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationPassengers+VIP,9876,0,1,0,19,0,1,1,0,21,5,1,5,0,5,1,2,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,False,Random,,122,1,0,0,5,94,1,0,356,2,3,0,1,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationRepair+VIP,489915,1,0,0,6,48,1,0,75,2,4,0,0,0,1,1,0,0
+S formation sweep,FFFF,S,1,Mittelland,IR,False,Adaptive,,55151,1,0,0,2,39,1,0,96,0,2,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,124,1,0,0,7,50,1,1,55,3,6,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,False,Adaptive,,124,1,0,0,5,59,1,0,167,0,5,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,True,Station,,122,0,1,0,3,0,1,0,0,3,1,0,0,0,1,0,1,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,120,1,0,0,8,50,1,1,53,4,7,0,0,0,1,0,0,0
+S formation sweep,SSSF,S,1,Mittelland,S,False,Adaptive,,774414,1,0,0,4,39,1,0,193,0,4,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,False,Adaptive,,124,0,1,0,9,0,1,1,0,8,3,0,1,1,2,0,2,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,True,Adaptive,,122,0,1,0,3,0,1,0,0,2,1,0,0,0,1,0,1,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Chaos+Inspect,719927,1,0,0,17,57,1,1,48,18,10,0,3,0,3,0,1,0
+S formation sweep,RSFR,S,1,Mittelland,IC,False,Adaptive,,239784,1,0,0,7,50,1,1,74,2,6,0,0,0,1,0,0,0
+S formation sweep,RSF,S,1,Mittelland,S,False,Adaptive,,483749,1,0,0,10,52,1,1,43,7,8,0,0,0,2,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,True,Defend,,122,1,0,0,6,173,1,0,160,0,3,3,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,True,Station,,122,0,1,0,13,0,1,1,0,21,4,1,4,1,3,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Eat+VIP,769087,1,0,0,21,58,1,1,18,28,8,2,4,0,4,1,2,0
+S formation sweep,SRRR,S,1,Mittelland,IC,False,Adaptive,,92536,0,1,0,12,0,1,1,0,13,8,1,0,1,2,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Inspect+Chaos,692832,0,1,0,16,0,1,1,0,24,5,2,2,2,3,0,2,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,True,VIP,,124,0,1,0,5,0,1,0,0,1,4,0,0,0,0,1,0,0
+tactical grid,FSR,S,1,Mittelland,S,False,Heal,,123,1,0,0,18,48,1,1,62,2,11,0,7,0,0,0,0,0
+S formation sweep,SSFF,S,1,Mittelland,IR,False,Adaptive,,250515,1,0,0,3,36,1,0,176,0,3,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationRepair+Defend,489274,0,1,0,9,0,1,1,0,8,5,1,0,1,1,0,1,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,True,Defend,,124,1,0,0,4,155,1,0,321,0,2,2,0,0,0,0,0,0
+S formation sweep,FSF,S,1,Mittelland,IC,False,Adaptive,,154755,1,0,0,4,43,1,0,87,0,4,0,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,True,Station,,123,1,0,0,15,212,1,1,82,13,6,1,3,0,2,0,1,2
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,True,Defend,,124,1,0,0,6,168,1,0,246,0,3,3,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Eat+Inspect,775520,1,0,0,14,48,1,1,48,7,6,2,5,0,0,0,0,1
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationRepair+StationRepair,561345,1,0,0,19,59,1,1,30,23,10,1,2,0,4,0,2,0
+tactical grid,FSR,S,1,Mittelland,IC,True,Random,,122,0,1,0,4,0,1,0,0,1,2,0,1,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,False,Adaptive,,122,0,1,0,4,0,1,0,0,2,1,0,0,0,1,0,1,1
+S formation sweep,SFRS,S,1,Mittelland,S,False,Adaptive,,889508,1,0,0,7,44,1,1,128,0,6,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,False,Random,,123,1,0,0,6,44,1,0,129,2,4,1,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,107,1,0,0,10,50,1,1,45,4,7,1,1,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationPassengers+StationRepair,966190,1,0,0,11,52,1,1,65,6,5,1,3,0,1,0,0,1
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,VIP+StationPassengers,191547,0,1,0,12,0,1,1,0,13,3,2,1,0,2,1,2,1
+S formation sweep,SFRR,S,1,Mittelland,S,False,Adaptive,,53452,1,0,0,8,48,1,1,54,2,7,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Attack+Chaos,803294,1,0,0,23,57,1,1,51,27,10,1,6,1,4,0,1,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,False,Chaos,,124,1,0,0,4,91,1,0,364,1,3,0,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Attack+Defend,574738,1,0,0,5,42,1,0,70,2,4,1,0,0,0,0,0,0
+advanced sample,FRSSFSFs,IC,11,Ostschweiz,IR,True,Chaos,,653471,0,1,0,7,0,1,1,0,1,5,0,0,0,2,0,0,0
+S formation sweep,RRSR,S,1,Mittelland,S,False,Adaptive,,987457,0,1,0,15,0,1,1,0,20,6,2,3,0,4,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationRepair+Defend,241831,1,0,0,17,57,1,1,35,18,10,1,2,0,3,0,1,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationRepair+VIP,530147,0,1,0,21,0,1,1,0,30,6,2,4,0,6,1,2,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,True,Heal,,122,1,0,0,7,164,1,1,143,3,4,0,3,0,0,0,0,0
+advanced sample,FFFSF,IC,11,Ostschweiz,S,True,VIP,,860878,0,1,0,4,0,1,0,0,1,3,0,0,0,0,1,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,False,Inspect,,122,1,0,0,4,85,1,0,262,1,3,0,0,1,0,0,0,0
+S formation sweep,FFRS,S,1,Mittelland,IR,False,Adaptive,,492246,1,0,0,3,38,1,0,118,0,3,0,0,0,0,0,0,0
+advanced sample,SRFFSFffR,IC,11,Ostschweiz,IR,True,Inspect,,923019,1,0,0,5,167,1,0,157,1,4,0,0,1,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,False,Station,,122,1,0,0,16,56,1,1,43,22,12,0,1,0,3,0,0,0
+S formation sweep,FRFF,S,1,Mittelland,S,False,Adaptive,,419437,1,0,0,4,44,1,0,53,1,4,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,114,1,0,0,8,50,1,1,55,2,7,0,0,0,1,0,0,0
+advanced sample,SSRR,IR,7,Ostschweiz,IC,True,Heal,,724860,0,1,0,3,0,1,0,0,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Defend+Attack,244829,1,0,0,6,42,1,0,94,0,5,1,0,0,0,0,0,0
+S formation sweep,SRS,S,1,Mittelland,IC,False,Adaptive,,295822,1,0,0,16,56,1,1,30,11,13,0,0,0,3,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,True,Adaptive,,122,1,0,0,13,204,1,1,104,7,6,1,3,0,1,0,1,1
+S formation sweep,S,S,1,Mittelland,IC,False,Adaptive,,625997,0,1,0,8,0,1,1,0,5,4,1,1,0,2,0,0,0
+S formation sweep,FFS,S,1,Mittelland,IR,False,Adaptive,,477821,1,0,0,4,39,1,0,95,0,4,0,0,0,0,0,0,0
+S formation sweep,FRS,S,1,Mittelland,IC,False,Adaptive,,314382,1,0,0,20,55,1,1,8,24,10,2,4,0,4,0,0,0
+advanced sample,Ssssffs,IC,11,Ostschweiz,S,False,Heal,,928304,1,0,0,4,81,1,0,617,2,3,0,1,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Inspect+Eat,755113,1,0,0,8,44,1,1,77,2,5,0,1,1,0,0,0,1
+advanced sample,fRSRSfRR,IC,11,Ostschweiz,IC,True,Defend,,703105,1,0,0,8,173,1,1,129,0,4,4,0,0,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,True,Random,,124,1,0,0,4,156,1,0,359,1,3,1,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Eat+Chaos,913968,0,1,0,8,0,1,1,0,8,2,1,1,1,1,0,2,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,True,Chaos,,123,0,1,0,4,0,1,0,0,1,3,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Defend+Defend,460700,0,1,0,17,0,1,1,0,17,4,3,5,0,4,0,1,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,126,0,1,0,10,0,1,1,0,9,8,0,0,0,2,0,0,0
+S formation sweep,SSFS,S,1,Mittelland,IR,False,Adaptive,,925560,1,0,0,3,36,1,0,208,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Eat+Eat,480730,1,0,0,7,44,1,1,87,1,5,0,1,0,0,0,0,1
+tactical grid,SsFR,RE,4,Alpenraum,IC,False,Inspect,,122,1,0,0,6,68,1,0,159,1,5,0,0,1,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,False,Heal,,124,1,0,0,5,57,1,0,226,0,4,0,1,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,100,1,0,0,8,51,1,1,74,2,7,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Attack+VIP,190504,1,0,0,10,57,1,1,61,5,6,0,0,0,1,1,2,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,False,Heal,,122,1,0,0,8,65,1,1,189,2,5,0,3,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,False,Defend,,122,1,0,0,2,84,1,0,445,0,1,1,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Chaos+StationRepair,322437,0,1,0,16,0,1,1,0,15,8,2,2,0,3,0,0,1
+tactical grid,FSR,S,1,Mittelland,S,True,Heal,,123,0,1,0,6,0,1,0,0,1,4,0,2,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Defend+Defend,901034,1,0,0,6,42,1,0,81,0,4,2,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,True,VIP,,124,1,0,0,5,175,1,0,123,1,4,0,0,0,0,1,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Eat+Defend,763767,1,0,0,13,52,1,1,63,7,4,3,4,0,1,0,0,1
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Eat+Chaos,787676,1,0,0,7,46,1,1,68,2,4,0,1,0,1,0,0,1
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,138,1,0,0,6,45,1,0,76,1,5,0,0,0,1,0,0,0
+S formation sweep,SFRF,S,1,Mittelland,IC,False,Adaptive,,900807,1,0,0,4,43,1,0,120,0,4,0,0,0,0,0,0,0
+advanced sample,FFSsS,RE,4,Alpenraum,IR,False,Station,,76020,1,0,0,4,54,1,0,320,3,4,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,VIP+VIP,459656,0,1,0,14,0,1,1,0,20,3,2,2,0,3,1,3,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Inspect,265665,1,0,0,7,44,1,1,70,2,6,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,False,VIP,,124,1,0,0,4,61,1,0,207,1,3,0,0,0,0,1,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,True,Attack,,122,1,0,0,4,175,1,0,249,0,4,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,True,Heal,,122,1,0,0,12,175,1,1,58,4,7,0,5,0,0,0,0,0
+advanced sample,sf,IR,7,Ostschweiz,IR,True,Station,,74731,0,1,0,9,0,1,1,0,11,4,1,1,1,2,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,False,Random,,123,1,0,0,2,83,1,0,466,1,1,1,0,0,0,0,0,0
+S formation sweep,SFS,S,1,Mittelland,IC,False,Adaptive,,670657,1,0,0,6,46,1,0,131,0,5,0,0,0,1,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,True,Inspect,,124,1,0,0,4,158,1,0,318,1,3,0,0,1,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,False,Inspect,,124,1,0,0,7,59,1,1,192,2,6,0,0,1,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,False,Station,,124,1,0,0,3,81,1,0,438,1,3,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Defend,930086,1,0,0,23,58,1,1,26,30,9,2,5,0,5,0,2,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,False,Defend,,122,1,0,0,4,93,1,0,236,0,2,2,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,126,1,0,0,7,44,1,1,56,2,6,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationRepair+Attack,208260,1,0,0,17,59,1,1,40,17,9,1,2,0,3,0,2,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,False,Random,,124,1,0,0,5,89,1,0,265,2,4,0,1,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,True,Adaptive,,123,1,0,0,12,204,1,1,80,6,7,0,1,0,2,0,2,0
+advanced sample,fSfFfRF,IR,7,Ostschweiz,IR,True,Inspect,,261677,1,0,0,4,174,1,0,156,1,3,0,0,1,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,False,Adaptive,,124,1,0,0,6,63,1,0,209,0,5,0,0,0,1,0,0,0
+S formation sweep,RFR,S,1,Mittelland,IR,False,Adaptive,,845061,0,1,0,8,0,1,1,0,10,4,1,1,2,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,False,Random,,123,1,0,0,6,74,1,0,160,0,2,1,0,1,1,1,0,0
+advanced sample,RsSSF,RE,4,Alpenraum,IR,False,Station,,997483,1,0,0,4,54,1,0,294,3,4,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Inspect+StationPassengers,101791,0,1,0,20,0,1,1,0,25,7,1,4,1,4,0,2,1
+advanced sample,Sf,RE,4,Alpenraum,S,False,Heal,,473668,1,0,0,7,75,1,1,77,4,6,0,1,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+StationPassengers,10477,1,0,0,7,48,1,1,73,3,4,0,0,0,1,0,1,1
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,False,Random,,124,1,0,0,3,81,1,0,452,0,2,1,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,True,VIP,,124,0,1,0,11,0,1,1,0,3,10,0,0,0,0,1,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,False,Adaptive,,124,1,0,0,4,91,1,0,302,0,4,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationRepair+StationPassengers,235017,1,0,0,18,61,1,1,29,21,10,0,2,0,3,0,2,1
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationPassengers+StationPassengers,377163,0,1,0,20,0,1,1,0,23,7,1,4,0,5,0,2,1
+S formation sweep,RFS,S,1,Mittelland,IC,False,Adaptive,,874121,1,0,0,11,50,1,1,31,7,10,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Chaos+Eat,789449,1,0,0,8,47,1,1,89,1,5,0,1,0,1,0,0,1
+S formation sweep,RRRF,S,1,Mittelland,IC,False,Adaptive,,880993,0,1,0,5,0,1,0,0,7,3,0,0,2,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,False,Chaos,,123,1,0,0,3,90,1,0,470,0,2,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Defend+StationRepair,693647,1,0,0,6,48,1,0,67,2,5,1,0,0,0,0,0,0
+S formation sweep,FRRR,S,1,Mittelland,IR,False,Adaptive,,432399,0,1,0,11,0,1,1,0,15,7,1,0,3,0,0,0,0
+S formation sweep,FFSF,S,1,Mittelland,S,False,Adaptive,,973642,1,0,0,3,41,1,0,129,0,3,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Defend+Defend,697173,1,0,0,16,53,1,1,17,11,10,2,1,0,1,0,2,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Eat+StationRepair,991247,1,0,0,7,44,1,1,82,3,4,0,2,0,0,0,0,1
+S formation sweep,FSFR,S,1,Mittelland,IR,False,Adaptive,,368267,1,0,0,3,38,1,0,127,0,3,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,True,Random,,123,0,1,0,4,0,1,0,0,2,3,0,1,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,False,Station,,123,1,0,0,4,101,1,0,256,2,3,0,0,0,0,0,0,1
+tactical grid,sSffFR,IR,7,Ostschweiz,S,False,Adaptive,,123,1,0,0,3,93,1,0,271,0,3,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationRepair+StationRepair,839154,0,1,0,15,0,1,1,0,18,4,1,4,0,4,0,2,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,False,Inspect,,123,1,0,0,4,85,1,0,314,1,3,0,0,1,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,True,Defend,,123,1,0,0,8,169,1,1,113,0,4,4,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,VIP+Chaos,853329,0,1,0,12,0,1,1,0,13,3,2,1,1,2,1,2,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,False,Attack,,124,1,0,0,6,59,1,0,209,0,6,0,0,0,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,False,Random,,124,1,0,0,4,84,1,0,345,0,2,1,1,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Eat+StationPassengers,317829,1,0,0,10,48,1,1,50,5,5,1,3,0,0,0,0,1
+advanced sample,sF,IR,7,Ostschweiz,IC,True,Random,,58294,0,1,0,2,0,1,0,0,1,1,0,0,1,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IR,False,Defend,,124,1,0,0,6,42,1,0,82,0,3,3,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,True,Station,,124,0,1,0,8,0,1,1,0,8,2,1,0,0,2,0,1,2
+tactical grid,SFR,S,1,Mittelland,IC,False,Random,,122,1,0,0,11,50,1,1,26,6,7,1,2,0,0,1,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,False,Defend,,122,1,0,0,4,42,1,0,150,0,2,2,0,0,0,0,0,0
+S formation sweep,RRS,S,1,Mittelland,IC,False,Adaptive,,385247,0,1,0,20,0,1,1,0,28,8,2,5,0,5,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Eat+Eat,223727,0,1,0,15,0,1,1,0,23,4,3,2,0,3,0,3,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,True,Inspect,,123,1,0,0,6,164,1,0,212,1,5,0,0,1,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,True,Station,,122,1,0,0,4,176,1,0,353,2,3,0,0,0,0,0,0,1
+tactical grid,FSR,S,1,Mittelland,IC,True,Heal,,122,0,1,0,9,0,1,1,0,2,6,0,3,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,False,VIP,,122,0,1,0,3,0,1,0,0,0,2,0,0,0,0,1,0,0
+tactical grid,SFR,S,1,Mittelland,S,False,Chaos,,123,1,0,0,8,54,1,1,57,1,6,0,0,0,2,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,True,Inspect,,122,1,0,0,4,175,1,0,118,1,3,0,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,123,1,0,0,6,45,1,0,76,1,5,0,0,0,1,0,0,0
+tactical grid,FSR,S,1,Mittelland,IR,False,Attack,,124,1,0,0,13,41,1,1,46,0,13,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,False,Defend,,123,1,0,0,6,64,1,0,156,0,3,3,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Attack+StationPassengers,321723,0,1,0,22,0,1,1,0,28,6,2,6,0,5,0,2,1
+tactical grid,SSFR,S,1,Mittelland,IR,True,Inspect,,124,1,0,0,8,160,1,1,81,2,7,0,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,100,1,0,0,6,45,1,0,83,1,5,0,0,0,1,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,False,Inspect,,124,1,0,0,4,80,1,0,391,1,3,0,0,1,0,0,0,0
+advanced sample,Fssf,RE,4,Alpenraum,S,True,Attack,,291852,1,0,0,4,149,1,0,267,0,4,0,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,True,Inspect,,124,1,0,0,8,174,1,1,108,2,7,0,0,1,0,0,0,0
+S formation sweep,FSF,S,1,Mittelland,IR,False,Adaptive,,458139,1,0,0,3,39,1,0,95,0,3,0,0,0,0,0,0,0
+advanced sample,sRf,RE,4,Alpenraum,IC,True,Inspect,,46302,1,0,0,7,166,1,1,82,2,6,0,0,1,0,0,0,0
+advanced sample,FF,RE,4,Alpenraum,IC,True,Attack,,985933,0,1,0,2,0,1,0,0,0,2,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Eat,319479,0,1,0,18,0,1,1,0,25,6,1,4,0,5,0,2,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,VIP+VIP,899061,1,0,0,5,45,1,0,81,2,4,0,0,0,0,1,0,0
+S formation sweep,RRFS,S,1,Mittelland,S,False,Adaptive,,183355,1,0,0,18,53,1,1,9,24,9,2,4,0,3,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,False,VIP,,124,1,0,0,3,91,1,0,372,0,2,0,0,0,0,1,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,True,Defend,,122,1,0,0,4,164,1,0,151,0,2,2,0,0,0,0,0,0
+S formation sweep,FRFS,S,1,Mittelland,S,False,Adaptive,,946608,1,0,0,8,44,1,1,69,3,7,0,0,0,1,0,0,0
+advanced sample,FfSfsR,IC,11,Ostschweiz,S,True,Chaos,,542317,0,1,0,6,0,1,0,0,1,5,0,0,0,1,0,0,0
+S formation sweep,SRF,S,1,Mittelland,IR,False,Adaptive,,977345,1,0,0,6,45,1,0,82,0,5,0,0,0,1,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,True,Adaptive,,123,1,0,0,4,154,1,0,282,0,4,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,128,0,1,0,13,0,1,1,0,11,7,0,2,1,3,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Defend+Eat,527934,1,0,0,12,54,1,1,67,5,4,2,3,0,1,0,2,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,103,0,1,0,12,0,1,1,0,10,8,1,0,1,2,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,True,Inspect,,122,1,0,0,7,188,1,1,85,2,6,0,0,1,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,False,Attack,,122,1,0,0,4,42,1,0,148,0,4,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Inspect+Inspect,501794,0,1,0,15,0,1,1,0,18,4,1,4,1,3,0,2,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,129,1,0,0,6,45,1,0,79,1,5,0,0,0,1,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,True,Random,,123,0,1,0,6,0,1,0,0,2,4,1,0,1,0,0,0,0
+advanced sample,SSFRs,RE,4,Alpenraum,IC,True,Chaos,,109769,1,0,0,8,193,1,1,239,1,6,0,0,0,2,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,True,Heal,,123,1,0,0,7,151,1,1,198,3,4,0,3,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,False,Station,,124,1,0,0,8,69,1,1,209,5,5,0,0,0,1,0,0,2
+tactical grid,ssffR,IR,7,Ostschweiz,IC,True,Attack,,122,1,0,0,4,172,1,0,181,0,4,0,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,False,Adaptive,,124,1,0,0,5,38,1,0,155,0,5,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,False,Adaptive,,123,0,1,0,19,0,1,1,0,25,11,2,2,0,4,0,0,0
+S formation sweep,S,S,1,Mittelland,IR,False,Adaptive,,223412,0,1,0,11,0,1,1,0,8,6,1,1,0,3,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,False,Defend,,123,0,1,0,8,0,1,1,0,0,4,4,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationPassengers+VIP,85495,0,1,0,9,0,1,1,0,6,2,0,1,1,2,1,1,1
+advanced sample,RFfSF,IC,11,Ostschweiz,S,True,Defend,,675500,0,1,0,5,0,1,0,0,0,2,3,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,True,Heal,,124,1,0,0,11,162,1,1,86,3,6,0,5,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,False,Chaos,,124,1,0,0,6,63,1,0,209,1,5,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,True,Defend,,122,0,1,0,3,0,1,0,0,0,1,2,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,True,Station,,123,1,0,0,9,196,1,1,116,6,5,0,0,0,1,0,0,3
+S formation sweep,RRF,S,1,Mittelland,IC,False,Adaptive,,669048,0,1,0,6,0,1,0,0,10,3,1,0,2,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Eat+Defend,292434,1,0,0,23,57,1,1,45,27,8,3,7,0,4,0,1,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,True,Adaptive,,122,0,1,0,7,0,1,1,0,4,3,1,0,0,0,0,2,1
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Eat+Inspect,570504,1,0,0,6,42,1,0,77,2,5,0,1,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,True,Inspect,,124,0,1,0,4,0,1,0,0,1,3,0,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,133,1,0,0,7,44,1,1,69,1,6,0,0,0,1,0,0,0
+advanced sample,RsF,IR,7,Ostschweiz,IC,False,Heal,,352777,0,1,0,8,0,1,1,0,4,6,0,2,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,True,Heal,,122,0,1,0,2,0,1,0,0,0,2,0,0,0,0,0,0,0
+advanced sample,SRRF,RE,4,Alpenraum,IC,True,Station,,349106,0,1,0,8,0,1,1,0,14,6,0,0,1,1,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,101,1,0,0,5,45,1,0,81,1,4,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Attack+Attack,829128,0,1,0,22,0,1,1,0,26,10,1,5,0,5,0,1,0
+S formation sweep,SSSS,S,1,Mittelland,IR,False,Adaptive,,888989,1,0,0,4,36,1,0,246,0,4,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationRepair+Inspect,604083,1,0,0,19,57,1,1,33,22,10,1,3,0,4,0,1,0
+S formation sweep,SFRF,S,1,Mittelland,IR,False,Adaptive,,179343,1,0,0,3,38,1,0,121,0,3,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,False,VIP,,122,1,0,0,6,51,1,0,80,1,5,0,0,0,0,1,0,0
+tactical grid,SFR,S,1,Mittelland,IR,True,Defend,,124,1,0,0,10,185,1,1,27,0,5,5,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationRepair+Inspect,730365,1,0,0,11,52,1,1,66,6,6,0,3,0,1,0,0,1
+tactical grid,FSR,S,1,Mittelland,IC,True,Inspect,,122,0,1,0,4,0,1,0,0,1,3,0,0,1,0,0,0,0
+S formation sweep,RFS,S,1,Mittelland,S,False,Adaptive,,726437,0,1,0,17,0,1,1,0,22,7,1,4,0,5,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,True,Inspect,,124,1,0,0,8,161,1,1,62,2,7,0,0,1,0,0,0,0
+advanced sample,fSFFsR,IR,7,Ostschweiz,IC,True,Inspect,,662336,0,1,0,6,0,1,0,0,1,5,0,0,1,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,True,Chaos,,123,1,0,0,4,169,1,0,396,1,3,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Inspect+Eat,125768,0,1,0,13,0,1,1,0,12,4,0,3,1,3,0,2,0
+tactical grid,SFR,S,1,Mittelland,IR,True,Heal,,124,0,1,0,14,0,1,1,0,3,10,0,4,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,False,Heal,,123,0,1,0,4,0,1,0,0,0,3,0,1,0,0,0,0,0
+S formation sweep,RSSS,S,1,Mittelland,S,False,Adaptive,,571137,1,0,0,8,44,1,1,137,3,7,0,0,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,False,VIP,,124,1,0,0,4,96,1,0,290,1,3,0,0,0,0,1,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Eat+Attack,446945,0,1,0,15,0,1,1,0,11,7,2,4,0,1,0,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Defend+Chaos,866960,1,0,0,8,48,1,1,77,2,4,1,0,0,1,0,1,1
+tactical grid,SFR,S,1,Mittelland,IC,False,Defend,,122,1,0,0,8,48,1,1,73,0,4,4,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,False,Random,,124,1,0,0,9,44,1,1,183,2,3,1,3,0,1,1,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Chaos+StationPassengers,75206,1,0,0,18,59,1,1,50,16,10,0,3,0,3,0,1,1
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationPassengers+StationPassengers,353432,0,1,0,15,0,1,1,0,10,8,2,1,0,2,0,0,2
+S formation sweep,SFR,S,1,Mittelland,IC,False,Adaptive,,956245,1,0,0,7,51,1,1,70,2,6,0,0,0,1,0,0,0
+advanced sample,SffF,RE,4,Alpenraum,IC,True,Chaos,,5263,1,0,0,4,174,1,0,148,1,3,0,0,0,1,0,0,0
+S formation sweep,RSFR,S,1,Mittelland,IR,False,Adaptive,,307251,1,0,0,6,44,1,0,100,0,5,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Inspect+StationPassengers,788192,0,1,0,8,0,1,1,0,6,2,1,0,1,1,0,2,1
+tactical grid,SsFR,RE,4,Alpenraum,IC,True,Station,,122,1,0,0,14,223,1,1,85,10,6,1,2,0,2,0,2,1
+tactical grid,SFR,S,1,Mittelland,S,True,Inspect,,123,0,1,0,5,0,1,0,0,1,4,0,0,1,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,False,Defend,,122,1,0,0,4,87,1,0,348,0,2,2,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Eat+Attack,121723,0,1,0,15,0,1,1,0,20,6,2,2,0,3,0,2,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Chaos+VIP,574387,0,1,0,20,0,1,1,0,27,7,2,3,0,5,1,2,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,107,1,0,0,6,45,1,0,78,1,5,0,0,0,1,0,0,0
+S formation sweep,SRFR,S,1,Mittelland,S,False,Adaptive,,844816,1,0,0,13,51,1,1,56,5,9,0,2,0,2,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationRepair+VIP,839411,1,0,0,7,48,1,1,82,1,5,0,0,0,1,1,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Eat+StationRepair,300242,0,1,0,19,0,1,1,0,30,7,3,3,0,4,0,2,0
+S formation sweep,SF,S,1,Mittelland,S,False,Adaptive,,384356,1,0,0,10,50,1,1,10,5,7,1,1,0,1,0,0,0
+advanced sample,SRFR,RE,4,Alpenraum,S,True,Attack,,762029,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Inspect+Attack,98902,1,0,0,16,55,1,1,63,6,7,0,6,1,1,0,0,1
+tactical grid,SFR,S,1,Mittelland,IC,False,Inspect,,122,1,0,0,6,50,1,0,54,1,5,0,0,1,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,False,VIP,,122,1,0,0,4,69,1,0,148,1,3,0,0,0,0,1,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Chaos+StationPassengers,300694,1,0,0,8,48,1,1,82,1,5,0,0,0,1,0,1,1
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,123,1,0,0,13,50,1,1,70,7,7,1,4,0,1,0,0,0
+S formation sweep,SRFS,S,1,Mittelland,IR,False,Adaptive,,172393,1,0,0,4,38,1,0,143,0,4,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,True,Chaos,,123,0,1,0,6,0,1,0,0,1,5,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,False,Defend,,122,1,0,0,4,60,1,0,186,0,2,2,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationRepair+StationPassengers,76126,1,0,0,10,51,1,1,56,6,6,1,1,0,1,0,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Attack+Attack,74760,1,0,0,5,42,1,0,75,1,5,0,0,0,0,0,0,0
+S formation sweep,SSSS,S,1,Mittelland,IC,False,Adaptive,,96576,1,0,0,4,40,1,0,234,0,4,0,0,0,0,0,0,0
+advanced sample,ssSF,IR,7,Ostschweiz,IC,False,Heal,,272836,1,0,0,7,96,1,1,96,5,6,0,1,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,102,1,0,0,10,50,1,1,54,4,6,1,2,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,True,Random,,123,0,1,0,10,0,1,1,0,2,4,1,0,1,1,2,1,0
+S formation sweep,FFSF,S,1,Mittelland,IC,False,Adaptive,,832791,1,0,0,3,40,1,0,125,0,3,0,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,False,Adaptive,,122,1,0,0,3,93,1,0,287,0,3,0,0,0,0,0,0,0
+advanced sample,RRSfRRSff,IC,11,Ostschweiz,S,False,Inspect,,482309,1,0,0,5,96,1,0,157,1,4,0,0,1,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,True,Heal,,122,0,1,0,7,0,1,1,0,1,5,0,2,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,False,VIP,,123,1,0,0,2,83,1,0,456,1,2,0,0,0,0,0,0,0
+S formation sweep,SFRR,S,1,Mittelland,IR,False,Adaptive,,509706,1,0,0,6,44,1,0,104,0,5,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,True,Inspect,,123,0,1,0,6,0,1,0,0,1,5,0,0,1,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Inspect+Attack,139273,0,1,0,12,0,1,1,0,12,3,1,3,1,2,0,2,0
+S formation sweep,SFFS,S,1,Mittelland,IR,False,Adaptive,,945491,1,0,0,3,36,1,0,179,0,3,0,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,False,Adaptive,,123,1,0,0,3,91,1,0,276,1,3,0,0,0,0,0,0,0
+S formation sweep,FFSS,S,1,Mittelland,S,False,Adaptive,,962855,1,0,0,4,39,1,0,148,0,4,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IR,False,Station,,124,0,1,0,20,0,1,1,0,37,13,2,0,1,4,0,0,0
+advanced sample,sRsS,IR,7,Ostschweiz,S,True,Chaos,,503867,0,1,0,6,0,1,0,0,1,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,True,Defend,,124,1,0,0,6,166,1,0,137,0,3,3,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Chaos+VIP,41202,1,0,0,12,57,1,1,62,4,5,0,3,0,2,1,0,1
+S formation sweep,RRRF,S,1,Mittelland,S,False,Adaptive,,259749,0,1,0,6,0,1,0,0,11,3,1,0,2,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,False,Heal,,124,1,0,0,8,60,1,1,194,1,5,0,3,0,0,0,0,0
+S formation sweep,FFF,S,1,Mittelland,IR,False,Adaptive,,23128,1,0,0,3,42,1,0,62,0,3,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationRepair+Attack,526366,1,0,0,16,56,1,1,34,13,10,0,2,0,2,0,2,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,False,Inspect,,124,0,1,0,4,0,1,0,0,1,3,0,0,1,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,False,VIP,,123,1,0,0,3,93,1,0,271,1,3,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,134,1,0,0,10,49,1,1,25,5,8,0,1,0,1,0,0,0
+S formation sweep,SRR,S,1,Mittelland,IC,False,Adaptive,,565859,0,1,0,9,0,1,1,0,9,6,0,0,1,2,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,False,Inspect,,123,1,0,0,7,63,1,1,128,2,6,0,0,1,0,0,0,0
+S formation sweep,RSSF,S,1,Mittelland,IR,False,Adaptive,,648660,1,0,0,4,38,1,0,154,0,4,0,0,0,0,0,0,0
+advanced sample,FsffRs,IR,7,Ostschweiz,IC,False,Chaos,,951619,1,0,0,5,95,1,0,327,1,4,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,VIP+StationRepair,647995,1,0,0,6,47,1,0,75,2,4,0,0,0,0,1,0,1
+tactical grid,ssfffR,IC,11,Ostschweiz,S,True,VIP,,123,1,0,0,4,169,1,0,384,1,3,0,0,0,0,1,0,0
+advanced sample,RRSs,RE,4,Alpenraum,IC,True,Station,,132317,0,1,0,9,0,1,1,0,10,2,0,1,0,3,0,3,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,VIP+Eat,11197,1,0,0,8,48,1,1,71,2,4,0,1,0,0,1,1,1
+advanced sample,SS,IR,7,Ostschweiz,S,True,Heal,,407355,0,1,0,2,0,1,0,0,0,1,0,1,0,0,0,0,0
+S formation sweep,RSR,S,1,Mittelland,IR,False,Adaptive,,349960,1,0,0,26,57,1,1,53,32,10,1,9,1,5,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Attack+Defend,219815,1,0,0,6,44,1,0,75,1,4,1,0,0,0,0,0,1
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,True,Station,,124,1,0,0,4,161,1,0,320,2,3,0,0,0,0,0,0,1
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,111,1,0,0,7,50,1,1,60,3,6,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Eat+Inspect,622793,0,1,0,18,0,1,1,0,23,5,2,5,0,4,0,2,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,True,VIP,,122,1,0,0,6,190,1,0,111,1,5,0,0,0,0,1,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,False,VIP,,124,1,0,0,4,91,1,0,302,2,4,0,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,True,Chaos,,122,1,0,0,4,164,1,0,346,1,3,0,0,0,1,0,0,0
+S formation sweep,FFSS,S,1,Mittelland,IC,False,Adaptive,,638402,1,0,0,3,39,1,0,166,0,3,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Inspect+StationRepair,493255,0,1,0,20,0,1,1,0,26,8,1,3,1,4,0,3,0
+tactical grid,SsFR,RE,4,Alpenraum,S,True,Inspect,,123,1,0,0,8,167,1,1,88,2,7,0,0,1,0,0,0,0
+S formation sweep,RSRR,S,1,Mittelland,S,False,Adaptive,,342122,0,1,0,12,0,1,1,0,14,7,1,1,0,3,0,0,0
+S formation sweep,FFR,S,1,Mittelland,IR,False,Adaptive,,893630,1,0,0,4,45,1,0,59,0,4,0,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,True,Heal,,122,1,0,0,12,178,1,1,93,4,7,0,5,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Inspect+Eat,78697,0,1,0,12,0,1,1,0,14,2,2,3,1,2,0,2,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,113,1,0,0,6,45,1,0,76,1,5,0,0,0,1,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,False,Station,,124,1,0,0,4,93,1,0,415,2,3,0,0,0,0,0,0,1
+advanced sample,SFs,RE,4,Alpenraum,IC,False,VIP,,854795,1,0,0,5,70,1,0,160,1,4,0,0,0,0,1,0,0
+S formation sweep,SRRR,S,1,Mittelland,IR,False,Adaptive,,549657,0,1,0,14,0,1,1,0,10,9,1,0,1,3,0,0,0
+advanced sample,fFR,IR,7,Ostschweiz,IC,False,Attack,,528572,0,1,0,2,0,1,0,0,0,2,0,0,0,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,True,Random,,122,1,0,0,4,174,1,0,259,1,3,0,0,0,0,0,0,1
+tactical grid,SFR,S,1,Mittelland,S,False,Random,,123,1,0,0,7,51,1,1,49,3,5,1,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,127,0,1,0,10,0,1,1,0,9,7,1,1,0,1,0,0,0
+advanced sample,SssSsRs,IR,7,Ostschweiz,S,True,Random,,428856,1,0,0,5,154,1,0,479,2,5,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,113,0,1,0,9,0,1,1,0,9,7,0,0,1,1,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,False,Defend,,122,1,0,0,12,48,1,1,56,0,6,6,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,True,Adaptive,,123,0,1,0,14,0,1,1,0,8,9,0,3,0,2,0,0,0
+advanced sample,RRsf,IC,11,Ostschweiz,IC,True,Defend,,668456,0,1,0,4,0,1,0,0,0,2,2,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Attack+Attack,552970,0,1,0,20,0,1,1,0,29,9,2,3,0,4,0,2,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,True,Chaos,,122,1,0,0,8,202,1,1,96,1,6,0,0,0,2,0,0,0
+S formation sweep,RRRS,S,1,Mittelland,IC,False,Adaptive,,599187,0,1,0,17,0,1,1,0,21,10,0,2,0,5,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Inspect+Inspect,590803,1,0,0,12,50,1,1,55,6,6,1,2,1,0,0,0,2
+tactical grid,SSFFR,RE,4,Alpenraum,IC,True,Inspect,,122,0,1,0,9,0,1,1,0,2,8,0,0,1,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,True,Chaos,,124,1,0,0,5,168,1,0,360,1,4,0,0,0,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,False,Station,,124,1,0,0,4,100,1,0,313,2,3,0,0,0,0,0,0,1
+advanced sample,SR,RE,4,Alpenraum,IR,True,Heal,,449003,0,1,0,7,0,1,1,0,3,4,0,3,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,False,Heal,,122,1,0,0,4,93,1,0,213,1,3,0,1,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Attack+StationRepair,311475,0,1,0,16,0,1,1,0,21,5,2,4,0,3,0,2,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,True,Attack,,123,0,1,0,6,0,1,0,0,0,6,0,0,0,0,0,0,0
+S formation sweep,RFRF,S,1,Mittelland,IC,False,Adaptive,,425219,1,0,0,11,46,1,1,12,13,7,2,1,1,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Defend+Inspect,180186,1,0,0,17,56,1,1,41,17,9,1,3,0,2,0,2,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Defend+VIP,715169,1,0,0,10,52,1,1,69,3,5,1,2,0,0,1,0,1
+tactical grid,sSffFR,IR,7,Ostschweiz,S,True,Attack,,123,1,0,0,4,164,1,0,145,0,4,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,False,Random,,122,1,0,0,7,73,1,1,121,1,4,0,1,0,1,1,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,True,VIP,,122,1,0,0,4,176,1,0,136,1,3,0,0,0,0,1,0,0
+advanced sample,fRRRs,IC,11,Ostschweiz,S,False,Heal,,167742,0,1,0,5,0,1,0,0,1,4,0,1,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,134,1,0,0,6,45,1,0,76,2,5,0,0,0,1,0,0,0
+S formation sweep,RFFS,S,1,Mittelland,IR,False,Adaptive,,133702,1,0,0,3,38,1,0,120,0,3,0,0,0,0,0,0,0
+S formation sweep,SRR,S,1,Mittelland,IR,False,Adaptive,,41182,0,1,0,18,0,1,1,0,14,9,1,3,1,4,0,0,0
+tactical grid,FSR,S,1,Mittelland,IR,False,Random,,124,1,0,0,11,48,1,1,94,4,6,0,3,0,1,1,0,0
+S formation sweep,RSSF,S,1,Mittelland,IC,False,Adaptive,,669904,1,0,0,5,45,1,0,144,1,4,0,0,0,1,0,0,0
+S formation sweep,RSR,S,1,Mittelland,IC,False,Adaptive,,632729,0,1,0,19,0,1,1,0,26,7,2,5,0,5,0,0,0
+advanced sample,RSFSSf,IR,7,Ostschweiz,IC,False,Inspect,,55461,1,0,0,8,105,1,1,87,2,7,0,0,1,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IR,True,Defend,,124,0,1,0,10,0,1,1,0,0,5,5,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,VIP+StationRepair,224523,0,1,0,11,0,1,1,0,12,3,1,2,0,2,1,2,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,False,Attack,,123,1,0,0,2,83,1,0,456,0,2,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Eat+Attack,32734,0,1,0,20,0,1,1,0,25,8,1,5,0,4,0,2,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,True,Random,,123,1,0,0,4,166,1,0,262,1,2,1,0,0,0,1,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,108,1,0,0,8,45,1,1,81,1,7,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,112,1,0,0,7,50,1,1,55,3,6,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,VIP+Eat,937613,1,0,0,8,47,1,1,87,1,5,0,1,0,0,1,0,1
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,105,1,0,0,6,44,1,0,73,1,5,0,0,0,1,0,0,0
+S formation sweep,RFSF,S,1,Mittelland,IC,False,Adaptive,,390139,1,0,0,4,42,1,0,107,0,4,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Chaos+Attack,507383,0,1,0,11,0,1,1,0,9,4,1,1,0,3,0,2,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Inspect+StationPassengers,713946,1,0,0,8,51,1,1,56,4,4,1,1,1,0,0,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Inspect+VIP,319922,1,0,0,7,51,1,1,74,2,3,0,0,1,0,1,1,1
+S formation sweep,FFSR,S,1,Mittelland,IR,False,Adaptive,,469577,1,0,0,3,38,1,0,132,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Chaos+Inspect,689382,1,0,0,7,46,1,1,80,3,5,0,0,0,1,0,0,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationRepair+Defend,308792,0,1,0,13,0,1,1,0,14,2,2,3,0,4,0,2,0
+advanced sample,ss,IR,7,Ostschweiz,IR,True,VIP,,313005,0,1,0,4,0,1,0,0,2,4,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,False,Adaptive,,124,0,1,0,6,0,1,0,0,3,2,0,0,1,1,0,2,0
+S formation sweep,FFFF,S,1,Mittelland,IC,False,Adaptive,,948986,1,0,0,2,42,1,0,91,0,2,0,0,0,0,0,0,0
+advanced sample,FSs,IR,7,Ostschweiz,IC,False,Random,,855145,0,1,0,6,0,1,0,0,4,4,0,0,0,1,1,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,True,Station,,122,1,0,0,10,178,1,1,109,4,4,1,3,0,0,0,0,2
+tactical grid,SFR,S,1,Mittelland,IR,True,Chaos,,124,1,0,0,10,197,1,1,24,3,9,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,VIP+Defend,902914,0,1,0,15,0,1,1,0,17,3,2,4,0,3,1,2,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Attack+Inspect,509384,1,0,0,5,42,1,0,89,1,5,0,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,True,VIP,,123,1,0,0,6,180,1,0,117,1,5,0,0,0,0,1,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Eat+Eat,264470,0,1,0,13,0,1,1,0,15,3,1,4,0,3,0,2,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Chaos+Defend,338047,1,0,0,11,51,1,1,55,4,6,1,2,0,1,0,0,1
+tactical grid,SSFFR,RE,4,Alpenraum,IR,True,Random,,124,1,0,0,12,185,1,1,65,6,8,0,2,1,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,True,Adaptive,,124,1,0,0,8,176,1,1,145,1,7,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Attack+Defend,175261,0,1,0,21,0,1,1,0,23,7,3,5,0,5,0,1,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,False,Random,,124,0,1,0,5,0,1,0,0,2,4,0,1,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,VIP+Defend,29741,1,0,0,12,56,1,1,60,3,5,1,2,0,1,1,0,2
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,True,Adaptive,,122,1,0,0,2,154,1,0,409,0,2,0,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,False,Adaptive,,123,1,0,0,2,83,1,0,456,0,2,0,0,0,0,0,0,0
+advanced sample,FF,RE,4,Alpenraum,S,False,Random,,923421,0,1,0,3,0,1,0,0,2,2,0,1,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Eat+StationPassengers,154606,0,1,0,12,0,1,1,0,12,3,2,2,0,2,0,2,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,VIP+Inspect,946365,1,0,0,5,45,1,0,76,2,4,0,0,0,0,1,0,0
+tactical grid,SFR,S,1,Mittelland,S,False,Attack,,123,1,0,0,6,48,1,0,56,0,6,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,121,1,0,0,12,49,1,1,22,6,8,1,2,0,1,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,True,VIP,,124,1,0,0,4,168,1,0,354,1,3,0,0,0,0,1,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,False,Adaptive,,122,1,0,0,5,45,1,0,143,0,4,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,VIP+Inspect,86758,0,1,0,13,0,1,1,0,17,2,2,2,0,3,1,3,0
+tactical grid,SFR,S,1,Mittelland,IR,False,Defend,,124,1,0,0,6,42,1,0,82,0,3,3,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,False,VIP,,122,1,0,0,4,65,1,0,176,1,3,0,0,0,0,1,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,True,Heal,,123,1,0,0,5,148,1,0,351,0,3,0,2,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,False,Adaptive,,122,1,0,0,3,93,1,0,240,0,3,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,False,Heal,,122,0,1,0,22,0,1,1,0,8,13,0,9,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,False,Station,,123,1,0,0,4,100,1,0,283,2,3,0,0,0,0,0,0,1
+tactical grid,ssffR,IR,7,Ostschweiz,IR,True,Chaos,,124,1,0,0,6,179,1,0,294,1,5,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,115,1,0,0,6,44,1,0,73,1,5,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Defend+StationPassengers,659031,1,0,0,10,51,1,1,46,3,7,1,0,0,0,0,1,1
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,False,Random,,124,0,1,0,5,0,1,0,0,2,4,0,1,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,False,Heal,,123,1,0,0,3,83,1,0,428,1,2,0,1,0,0,0,0,0
+S formation sweep,RFFS,S,1,Mittelland,IC,False,Adaptive,,302435,1,0,0,4,42,1,0,106,0,4,0,0,0,0,0,0,0
+advanced sample,Ff,RE,4,Alpenraum,S,False,Random,,237628,0,1,0,4,0,1,0,0,2,2,1,0,1,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,True,Inspect,,124,0,1,0,7,0,1,1,0,2,6,0,0,1,0,0,0,0
+S formation sweep,FSF,S,1,Mittelland,S,False,Adaptive,,415446,1,0,0,8,45,1,1,52,4,7,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,VIP+Defend,21916,1,0,0,6,47,1,0,76,2,3,1,0,0,0,1,0,1
+S formation sweep,SFR,S,1,Mittelland,IR,False,Adaptive,,624989,1,0,0,7,45,1,1,78,1,6,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,True,Random,,123,0,1,0,8,0,1,1,0,3,5,1,0,1,0,0,1,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,False,Defend,,124,1,0,0,4,56,1,0,206,0,2,2,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Defend+Attack,518042,1,0,0,9,48,1,1,49,3,7,1,0,0,0,0,0,1
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,132,1,0,0,8,50,1,1,54,3,7,0,0,0,1,0,0,0
+S formation sweep,RSS,S,1,Mittelland,S,False,Adaptive,,236372,0,1,0,17,0,1,1,0,23,6,2,4,0,5,0,0,0
+S formation sweep,FRF,S,1,Mittelland,IR,False,Adaptive,,508092,1,0,0,4,44,1,0,47,1,4,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,110,1,0,0,6,45,1,0,95,0,5,0,0,0,1,0,0,0
+S formation sweep,FSR,S,1,Mittelland,IR,False,Adaptive,,385788,1,0,0,11,44,1,1,57,5,10,0,0,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,True,Random,,122,1,0,0,9,175,1,1,97,2,6,0,1,1,0,0,0,1
+tactical grid,SSFR,S,1,Mittelland,IC,True,VIP,,122,1,0,0,5,192,1,0,90,1,4,0,0,0,0,1,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,True,Inspect,,123,0,1,0,6,0,1,0,0,1,5,0,0,1,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,True,VIP,,123,0,1,0,3,0,1,0,0,0,2,0,0,0,0,1,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,VIP+VIP,60694,1,0,0,6,47,1,0,76,2,4,0,0,0,0,1,0,1
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,False,Station,,122,1,0,0,2,84,1,0,450,1,2,0,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,True,VIP,,122,1,0,0,4,175,1,0,249,2,4,0,0,0,0,0,0,0
+S formation sweep,FRR,S,1,Mittelland,IR,False,Adaptive,,3478,0,1,0,9,0,1,1,0,10,5,1,0,3,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Attack,602829,1,0,0,9,47,1,1,89,2,7,0,0,0,1,0,0,1
+S formation sweep,FSFS,S,1,Mittelland,IR,False,Adaptive,,875874,1,0,0,3,36,1,0,171,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Attack+Eat,988754,1,0,0,7,44,1,1,92,1,5,0,1,0,0,0,0,1
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,False,Inspect,,124,1,0,0,4,84,1,0,377,1,3,0,0,1,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,VIP+StationRepair,502846,0,1,0,13,0,1,1,0,16,2,2,2,0,3,1,3,0
+S formation sweep,RFF,S,1,Mittelland,S,False,Adaptive,,258276,0,1,0,6,0,1,0,0,9,5,0,0,1,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,True,Heal,,123,0,1,0,4,0,1,0,0,0,3,0,1,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,False,Station,,123,0,1,0,8,0,1,1,0,9,2,1,0,0,2,0,2,1
+tactical grid,SSFR,S,1,Mittelland,IR,False,Defend,,124,1,0,0,6,38,1,0,145,0,3,3,0,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Defend,426144,1,0,0,8,45,1,1,85,1,6,1,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Attack+StationRepair,897307,1,0,0,5,42,1,0,80,1,5,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,134,1,0,0,8,50,1,1,62,3,6,0,1,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Chaos+StationPassengers,828077,1,0,0,8,48,1,1,83,1,5,0,0,0,1,0,0,2
+advanced sample,ffSSF,IR,7,Ostschweiz,IC,False,Attack,,200573,1,0,0,7,93,1,1,39,0,7,0,0,0,0,0,0,0
+advanced sample,SS,RE,4,Alpenraum,S,True,Attack,,874292,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+S formation sweep,SRS,S,1,Mittelland,IR,False,Adaptive,,949584,1,0,0,8,46,1,1,111,1,7,0,0,0,1,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,False,Attack,,124,1,0,0,8,42,1,1,71,0,8,0,0,0,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,False,Attack,,123,1,0,0,2,87,1,0,406,0,2,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,True,Defend,,123,0,1,0,9,0,1,1,0,0,4,5,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,True,Inspect,,124,1,0,0,5,166,1,0,141,1,4,0,0,1,0,0,0,0
+S formation sweep,SFRS,S,1,Mittelland,IR,False,Adaptive,,434927,1,0,0,4,38,1,0,155,0,4,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,True,Chaos,,122,0,1,0,3,0,1,0,0,0,2,0,0,0,1,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,True,Chaos,,122,1,0,0,4,172,1,0,261,1,3,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Eat+VIP,196026,0,1,0,8,0,1,1,0,7,2,1,1,0,1,1,2,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Defend+Defend,319367,1,0,0,12,49,1,1,68,4,5,3,3,0,0,0,0,1
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Eat+Attack,865159,1,0,0,20,57,1,1,43,23,9,1,5,0,4,0,1,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,True,Defend,,124,1,0,0,4,149,1,0,423,0,2,2,0,0,0,0,0,0
+S formation sweep,FFRS,S,1,Mittelland,IC,False,Adaptive,,736305,1,0,0,5,43,1,0,124,0,5,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,False,Defend,,123,0,1,0,7,0,1,1,0,0,3,4,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Eat+StationRepair,782303,0,1,0,21,0,1,1,0,27,5,2,7,1,4,0,2,0
+tactical grid,SSFR,S,1,Mittelland,S,False,Defend,,123,1,0,0,6,42,1,0,155,0,3,3,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,True,Heal,,123,1,0,0,10,168,1,1,76,4,6,0,4,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,117,0,1,0,15,0,1,1,0,10,10,0,2,0,3,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,True,Adaptive,,123,0,1,0,16,0,1,1,0,20,6,1,5,0,4,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Attack+Chaos,309078,0,1,0,8,0,1,1,0,6,3,0,1,1,1,0,2,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Eat+Eat,723695,0,1,0,19,0,1,1,0,23,6,2,5,0,4,0,2,0
+S formation sweep,RFSS,S,1,Mittelland,S,False,Adaptive,,276169,1,0,0,7,44,1,1,116,2,6,0,0,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,False,Chaos,,122,1,0,0,4,101,1,0,272,1,3,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Defend+Chaos,641871,0,1,0,14,0,1,1,0,16,4,3,1,2,2,0,2,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,False,Defend,,122,1,0,0,6,64,1,0,184,0,3,3,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,True,Adaptive,,123,0,1,0,8,0,1,1,0,5,4,0,0,0,2,0,2,0
+tactical grid,SFR,S,1,Mittelland,IC,False,Station,,122,1,0,0,7,51,1,1,80,6,6,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,False,Attack,,123,1,0,0,5,64,1,0,165,0,5,0,0,0,0,0,0,0
+advanced sample,sssRf,RE,4,Alpenraum,IR,True,Random,,477931,1,0,0,6,149,1,0,359,1,3,1,0,1,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,126,1,0,0,10,50,1,1,46,4,6,1,2,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,False,Station,,124,1,0,0,6,67,1,0,172,3,4,0,0,0,0,0,0,2
+S formation sweep,FSSS,S,1,Mittelland,S,False,Adaptive,,698508,1,0,0,5,39,1,0,186,0,5,0,0,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Eat+Eat,856410,1,0,0,9,45,1,1,67,5,5,0,2,0,0,0,1,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Inspect+Defend,149690,0,1,0,15,0,1,1,0,17,3,2,4,1,3,0,2,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Inspect+Chaos,235512,0,1,0,14,0,1,1,0,19,7,1,1,3,1,0,0,1
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,101,1,0,0,9,49,1,1,34,4,7,1,0,0,1,0,0,0
+S formation sweep,RRSR,S,1,Mittelland,IR,False,Adaptive,,456997,1,0,0,29,56,1,1,31,41,10,3,9,1,6,0,0,0
+S formation sweep,RRSF,S,1,Mittelland,IR,False,Adaptive,,989040,1,0,0,6,44,1,0,102,1,5,0,0,0,1,0,0,0
+advanced sample,ssRSfRRs,IC,11,Ostschweiz,S,True,Attack,,982755,1,0,0,6,163,1,0,384,0,6,0,0,0,0,0,0,0
+S formation sweep,FRRS,S,1,Mittelland,IC,False,Adaptive,,367825,1,0,0,23,54,1,1,20,23,14,1,3,0,5,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Defend+StationRepair,319880,1,0,0,6,42,1,0,86,1,5,1,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Eat+Eat,265668,0,1,0,11,0,1,1,0,13,5,2,1,1,0,0,1,1
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,True,Random,,124,1,0,0,4,148,1,0,349,1,3,1,0,0,0,0,0,0
+advanced sample,SfSfRSFFR,IC,11,Ostschweiz,IR,True,Inspect,,4398,1,0,0,8,150,1,1,93,2,7,0,0,1,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,104,1,0,0,7,50,1,1,54,3,6,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,VIP+Eat,894436,0,1,0,19,0,1,1,0,25,5,2,5,0,4,1,2,0
+S formation sweep,RFRS,S,1,Mittelland,S,False,Adaptive,,937997,0,1,0,17,0,1,1,0,18,10,0,2,0,5,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,False,Attack,,124,1,0,0,3,81,1,0,438,0,3,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Inspect+Attack,728963,1,0,0,6,42,1,0,78,1,5,0,0,1,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,False,Attack,,122,1,0,0,6,47,1,0,47,0,6,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IR,True,Random,,124,0,1,0,12,0,1,1,0,4,6,1,3,0,1,1,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Chaos+VIP,636991,1,0,0,13,55,1,1,44,7,9,0,1,0,1,1,1,0
+advanced sample,fF,IC,11,Ostschweiz,IC,False,Attack,,139282,0,1,0,2,0,1,0,0,0,2,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,101,1,0,0,7,51,1,1,71,1,6,0,0,0,1,0,0,0
+tactical grid,FSR,S,1,Mittelland,IR,True,VIP,,124,0,1,0,6,0,1,0,0,1,5,0,0,0,0,1,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Attack+Attack,298558,1,0,0,12,54,1,1,53,6,6,1,2,0,1,0,2,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,True,Adaptive,,124,1,0,0,3,149,1,0,400,0,3,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Chaos+Defend,428743,0,1,0,17,0,1,1,0,17,4,2,4,0,5,0,2,0
+S formation sweep,RFFR,S,1,Mittelland,IC,False,Adaptive,,99343,1,0,0,6,50,1,0,38,4,5,0,0,1,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,False,Attack,,122,1,0,0,3,93,1,0,240,0,3,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,False,VIP,,124,0,1,0,5,0,1,0,0,1,4,0,0,0,0,1,0,0
+advanced sample,FfSssfS,IR,7,Ostschweiz,S,False,Chaos,,814713,1,0,0,3,91,1,0,505,0,2,0,0,0,1,0,0,0
+S formation sweep,RRRS,S,1,Mittelland,IR,False,Adaptive,,417514,1,0,0,24,56,1,1,32,27,12,2,5,0,5,0,0,0
+advanced sample,fR,IR,7,Ostschweiz,S,False,Defend,,741344,0,1,0,2,0,1,0,0,0,1,1,0,0,0,0,0,0
+advanced sample,fsF,IC,11,Ostschweiz,IC,False,VIP,,904529,0,1,0,7,0,1,1,0,2,6,0,0,0,0,1,0,0
+S formation sweep,SS,S,1,Mittelland,IC,False,Adaptive,,765185,1,0,0,12,54,1,1,62,6,9,0,1,0,2,0,0,0
+S formation sweep,RRFR,S,1,Mittelland,IR,False,Adaptive,,290278,0,1,0,9,0,1,1,0,13,5,1,0,3,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,137,1,0,0,8,50,1,1,57,2,7,0,0,0,1,0,0,0
+advanced sample,ssf,RE,4,Alpenraum,S,True,Attack,,811718,1,0,0,5,151,1,0,248,0,5,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,True,Attack,,122,0,1,0,2,0,1,0,0,0,2,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Eat+Chaos,226233,0,1,0,10,0,1,1,0,11,2,1,2,1,2,0,2,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,True,VIP,,122,0,1,0,2,0,1,0,0,0,1,0,0,0,0,1,0,0
+S formation sweep,SRFS,S,1,Mittelland,IC,False,Adaptive,,45694,1,0,0,5,45,1,0,157,0,4,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,False,Adaptive,,123,1,0,0,4,60,1,0,189,0,4,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Defend+Defend,724141,0,1,0,18,0,1,1,0,19,8,4,2,1,2,0,1,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationRepair+Defend,551687,1,0,0,7,52,1,1,72,2,4,1,0,0,1,0,1,0
+tactical grid,sFfR,RE,4,Alpenraum,S,False,Attack,,123,1,0,0,4,60,1,0,189,0,4,0,0,0,0,0,0,0
+S formation sweep,FSFR,S,1,Mittelland,IC,False,Adaptive,,56621,1,0,0,3,42,1,0,117,0,3,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Attack+Defend,650114,1,0,0,14,55,1,1,42,12,9,1,1,0,2,0,1,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Attack+Chaos,395661,1,0,0,7,45,1,1,86,0,6,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,False,Random,,124,1,0,0,7,62,1,1,173,3,5,0,0,1,0,0,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Eat+Attack,167528,1,0,0,9,45,1,1,59,5,6,0,1,0,0,0,2,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Inspect+StationPassengers,667399,1,0,0,6,48,1,0,98,0,4,0,0,1,0,0,0,1
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,110,1,0,0,8,50,1,1,57,2,7,0,0,0,1,0,0,0
+S formation sweep,SRFF,S,1,Mittelland,IR,False,Adaptive,,469142,1,0,0,3,38,1,0,131,0,3,0,0,0,0,0,0,0
+S formation sweep,SSSF,S,1,Mittelland,IR,False,Adaptive,,305351,1,0,0,3,36,1,0,213,0,3,0,0,0,0,0,0,0
+S formation sweep,FSR,S,1,Mittelland,IC,False,Adaptive,,401118,1,0,0,19,55,1,1,37,23,10,1,4,0,4,0,0,0
+S formation sweep,SSRS,S,1,Mittelland,IR,False,Adaptive,,824243,1,0,0,6,41,1,0,191,0,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,False,Chaos,,123,0,1,0,8,0,1,1,0,2,7,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,True,Chaos,,122,1,0,0,6,188,1,0,87,1,5,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationPassengers+StationRepair,930660,1,0,0,19,58,1,1,15,25,11,1,2,0,3,0,2,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,True,Defend,,122,0,1,0,3,0,1,0,0,0,1,2,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,True,Inspect,,123,1,0,0,8,180,1,1,72,2,7,0,0,1,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationPassengers+Inspect,812597,0,1,0,14,0,1,1,0,13,5,2,2,1,3,0,0,1
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,False,VIP,,122,1,0,0,2,84,1,0,450,1,2,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Chaos+Eat,640205,0,1,0,21,0,1,1,0,25,7,2,4,0,6,0,2,0
+S formation sweep,FRFR,S,1,Mittelland,S,False,Adaptive,,304534,0,1,0,7,0,1,1,0,9,5,0,0,2,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationPassengers+Eat,769934,0,1,0,13,0,1,1,0,14,4,0,3,0,4,0,2,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,114,1,0,0,6,45,1,0,75,2,5,0,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Eat+VIP,746544,1,0,0,7,48,1,1,60,4,3,0,1,0,0,1,1,1
+advanced sample,RfRFSS,IC,11,Ostschweiz,S,False,VIP,,655378,0,1,0,6,0,1,0,0,1,5,0,0,0,0,1,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,False,Chaos,,123,1,0,0,6,68,1,0,186,1,5,0,0,0,1,0,0,0
+advanced sample,SfRFRfSSF,IC,11,Ostschweiz,IR,True,Adaptive,,405141,1,0,0,4,161,1,0,236,0,4,0,0,0,0,0,0,0
+S formation sweep,SRS,S,1,Mittelland,S,False,Adaptive,,517850,0,1,0,21,0,1,1,0,26,10,0,5,0,6,0,0,0
+S formation sweep,RSRF,S,1,Mittelland,IR,False,Adaptive,,895727,1,0,0,7,44,1,1,96,0,6,0,0,0,1,0,0,0
+S formation sweep,SR,S,1,Mittelland,IR,False,Adaptive,,876132,0,1,0,22,0,1,1,0,12,9,0,7,0,6,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,True,Heal,,124,1,0,0,7,156,1,1,176,3,4,0,3,0,0,0,0,0
+S formation sweep,RFSR,S,1,Mittelland,S,False,Adaptive,,736941,0,1,0,17,0,1,1,0,24,10,1,2,1,3,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,VIP+StationPassengers,261216,1,0,0,5,49,1,0,98,0,3,0,0,0,0,1,0,1
+tactical grid,FSR,S,1,Mittelland,S,False,Chaos,,123,0,1,0,14,0,1,1,0,3,12,0,0,0,2,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,True,Inspect,,122,0,1,0,4,0,1,0,0,1,3,0,0,1,0,0,0,0
+S formation sweep,SRRS,S,1,Mittelland,S,False,Adaptive,,872608,0,1,0,24,0,1,1,0,29,12,1,5,0,6,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,VIP+Eat,42690,0,1,0,21,0,1,1,0,26,5,0,8,1,4,1,2,0
+tactical grid,sFfR,RE,4,Alpenraum,S,False,VIP,,123,1,0,0,4,65,1,0,190,1,3,0,0,0,0,1,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,False,Chaos,,122,1,0,0,3,94,1,0,358,0,2,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,False,Attack,,124,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Defend+Attack,706832,1,0,0,16,55,1,1,45,14,8,2,3,0,2,0,1,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Chaos+Chaos,425816,0,1,0,20,0,1,1,0,25,7,2,5,0,5,0,1,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,True,Chaos,,123,1,0,0,8,194,1,1,117,1,6,0,0,0,2,0,0,0
+S formation sweep,SF,S,1,Mittelland,IR,False,Adaptive,,797981,1,0,0,7,46,1,1,56,2,6,0,0,0,1,0,0,0
+S formation sweep,FSSR,S,1,Mittelland,IR,False,Adaptive,,257838,1,0,0,4,38,1,0,159,0,4,0,0,0,0,0,0,0
+S formation sweep,RSSR,S,1,Mittelland,S,False,Adaptive,,869210,0,1,0,19,0,1,1,0,25,10,2,2,0,5,0,0,0
+S formation sweep,SSFF,S,1,Mittelland,S,False,Adaptive,,891505,1,0,0,3,39,1,0,154,0,3,0,0,0,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,False,Station,,123,1,0,0,3,104,1,0,380,2,2,0,0,0,0,0,0,1
+tactical grid,SsFR,RE,4,Alpenraum,IC,False,Random,,122,1,0,0,7,72,1,1,178,1,3,1,1,0,0,1,0,1
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,139,1,0,0,11,49,1,1,23,7,9,0,1,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationPassengers+StationRepair,540824,1,0,0,20,57,1,1,24,22,11,0,4,0,4,0,1,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,False,Heal,,124,1,0,0,7,59,1,1,234,1,5,0,2,0,0,0,0,0
+S formation sweep,RFRR,S,1,Mittelland,IR,False,Adaptive,,56215,0,1,0,10,0,1,1,0,16,6,1,0,3,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Eat+StationPassengers,907770,1,0,0,6,44,1,0,77,2,4,0,1,0,0,0,0,1
+tactical grid,ssffR,IR,7,Ostschweiz,S,True,Heal,,123,1,0,0,6,166,1,0,283,2,4,0,2,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,True,Inspect,,124,1,0,0,7,163,1,1,102,2,6,0,0,1,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Eat+Inspect,885052,1,0,0,9,45,1,1,67,5,5,0,2,0,0,0,1,1
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Inspect,565073,1,0,0,6,45,1,0,94,2,5,0,0,0,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,True,Adaptive,,124,1,0,0,5,167,1,0,212,1,5,0,0,0,0,0,0,0
+advanced sample,sfF,RE,4,Alpenraum,IC,True,Inspect,,873737,1,0,0,5,175,1,0,85,1,4,0,0,1,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Inspect+Chaos,592727,1,0,0,8,46,1,1,75,2,5,0,0,1,1,0,0,1
+advanced sample,FSss,RE,4,Alpenraum,IR,False,Random,,549781,1,0,0,4,58,1,0,348,1,3,0,0,0,0,1,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,True,Defend,,123,1,0,0,4,160,1,0,166,0,2,2,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,True,Attack,,124,0,1,0,3,0,1,0,0,0,3,0,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,True,Chaos,,123,1,0,0,9,192,1,1,113,1,7,0,0,0,2,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,True,VIP,,122,1,0,0,6,180,1,0,95,1,5,0,0,0,0,1,0,0
+advanced sample,Rf,IR,7,Ostschweiz,S,True,Station,,12929,0,1,0,2,0,1,0,0,2,0,0,0,1,0,0,0,1
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,False,VIP,,124,0,1,0,5,0,1,0,0,1,4,0,0,0,0,1,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,True,Inspect,,123,1,0,0,8,166,1,1,35,2,7,0,0,1,0,0,0,0
+advanced sample,RSRFS,RE,4,Alpenraum,S,False,Random,,339512,1,0,0,10,78,1,1,138,4,7,1,0,0,0,2,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,True,Defend,,123,0,1,0,7,0,1,1,0,0,3,4,0,0,0,0,0,0
+S formation sweep,SRRF,S,1,Mittelland,IC,False,Adaptive,,74490,1,0,0,7,50,1,1,76,2,6,0,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,VIP+StationRepair,282667,1,0,0,5,44,1,0,69,3,4,0,0,0,0,1,0,0
+S formation sweep,SFF,S,1,Mittelland,S,False,Adaptive,,473443,1,0,0,7,46,1,1,71,2,6,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,True,Station,,122,0,1,0,11,0,1,1,0,15,4,2,0,1,1,0,2,1
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Inspect+Defend,600309,0,1,0,18,0,1,1,0,24,7,2,2,1,4,0,2,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,False,Station,,122,1,0,0,9,78,1,1,171,6,5,0,0,0,1,0,1,2
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Eat+StationRepair,379242,0,1,0,9,0,1,1,0,8,2,1,2,0,2,0,2,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,104,1,0,0,13,52,1,1,24,6,10,0,1,0,2,0,0,0
+advanced sample,fSRsRSf,IC,11,Ostschweiz,IR,False,Attack,,859862,1,0,0,4,86,1,0,364,0,4,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,118,1,0,0,9,50,1,1,55,4,6,1,1,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Attack,911243,0,1,0,20,0,1,1,0,25,9,1,3,0,5,0,2,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,True,Inspect,,122,1,0,0,4,162,1,0,256,1,3,0,0,1,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Chaos+VIP,788400,1,0,0,9,49,1,1,78,1,6,0,0,0,1,1,1,0
+tactical grid,SsFR,RE,4,Alpenraum,S,False,Adaptive,,123,1,0,0,6,68,1,0,186,0,5,0,0,0,1,0,0,0
+S formation sweep,RRF,S,1,Mittelland,IR,False,Adaptive,,822426,0,1,0,7,0,1,1,0,9,4,1,0,2,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,True,Station,,124,1,0,0,10,197,1,1,107,8,6,0,0,0,1,0,1,2
+tactical grid,FSR,S,1,Mittelland,IR,True,Inspect,,124,0,1,0,8,0,1,1,0,2,7,0,0,1,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,False,Random,,123,0,1,0,11,0,1,1,0,5,7,1,0,2,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationRepair+Attack,804987,1,0,0,10,52,1,1,73,4,6,0,2,0,1,0,0,1
+tactical grid,SSFR,S,1,Mittelland,IC,False,Chaos,,122,1,0,0,5,45,1,0,143,1,4,0,0,0,1,0,0,0
+advanced sample,fSfssF,IR,7,Ostschweiz,IR,True,Station,,481298,1,0,0,5,157,1,0,288,5,5,0,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,True,Random,,123,1,0,0,6,167,1,0,202,2,4,2,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+StationPassengers,484678,1,0,0,8,47,1,1,94,2,6,0,0,0,1,0,0,1
+S formation sweep,FRFR,S,1,Mittelland,IC,False,Adaptive,,300228,0,1,0,10,0,1,1,0,14,6,1,0,3,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Chaos,941560,1,0,0,6,45,1,0,87,2,5,0,0,0,1,0,0,0
+advanced sample,fF,IC,11,Ostschweiz,S,True,VIP,,112495,0,1,0,2,0,1,0,0,1,2,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,138,1,0,0,12,50,1,1,50,5,7,1,3,0,1,0,0,0
+S formation sweep,FRSR,S,1,Mittelland,IR,False,Adaptive,,912029,1,0,0,11,46,1,1,81,5,9,0,0,0,2,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,True,Random,,124,1,0,0,7,166,1,1,148,3,5,0,0,1,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,False,Chaos,,124,1,0,0,5,61,1,0,205,1,4,0,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Defend+Inspect,465097,1,0,0,5,42,1,0,84,2,4,1,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,VIP+Defend,657711,1,0,0,21,58,1,1,9,27,9,3,2,0,4,1,2,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationPassengers+VIP,778705,0,1,0,20,0,1,1,0,27,6,2,4,0,5,1,2,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,120,1,0,0,10,49,1,1,27,4,8,0,1,0,1,0,0,0
+advanced sample,fsFFR,IC,11,Ostschweiz,IR,True,Station,,592987,0,1,0,8,0,1,1,0,14,5,0,1,0,2,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,111,1,0,0,11,50,1,1,43,6,7,1,2,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,True,Station,,123,1,0,0,8,181,1,1,143,4,5,0,0,0,0,0,0,3
+tactical grid,SFR,S,1,Mittelland,IC,True,Defend,,122,0,1,0,6,0,1,0,0,0,3,3,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationPassengers+Defend,58584,1,0,0,14,55,1,1,78,7,7,1,3,0,2,0,0,1
+tactical grid,SFR,S,1,Mittelland,S,False,Defend,,123,1,0,0,8,48,1,1,73,0,4,4,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,False,Inspect,,123,1,0,0,4,91,1,0,268,1,3,0,0,1,0,0,0,0
+S formation sweep,SFF,S,1,Mittelland,IC,False,Adaptive,,85853,1,0,0,4,43,1,0,85,0,4,0,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Defend+VIP,628921,1,0,0,6,47,1,0,86,1,3,1,0,0,0,1,0,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Eat+VIP,720729,0,1,0,15,0,1,1,0,16,2,2,5,0,3,1,2,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,False,Chaos,,123,1,0,0,4,101,1,0,281,1,3,0,0,0,1,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,True,VIP,,122,0,1,0,4,0,1,0,0,1,3,0,0,0,0,1,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,False,Defend,,124,1,0,0,4,90,1,0,311,0,2,2,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,False,Adaptive,,122,1,0,0,2,84,1,0,450,0,2,0,0,0,0,0,0,0
+S formation sweep,F,S,1,Mittelland,S,False,Adaptive,,914280,0,1,0,4,0,1,0,0,3,2,1,0,1,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,False,Inspect,,124,1,0,0,6,41,1,0,151,1,5,0,0,1,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Chaos+Eat,103676,0,1,0,20,0,1,1,0,23,7,1,6,0,5,0,1,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,VIP+Eat,641195,1,0,0,14,54,1,1,57,4,8,0,3,0,1,1,0,1
+tactical grid,SSFR,S,1,Mittelland,IR,False,Chaos,,124,1,0,0,6,41,1,0,156,1,5,0,0,0,1,0,0,0
+S formation sweep,RRRF,S,1,Mittelland,IR,False,Adaptive,,309813,1,0,0,8,49,1,1,21,6,7,0,0,1,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Defend,922908,1,0,0,6,45,1,0,76,2,4,1,0,0,1,0,0,0
+S formation sweep,RRFR,S,1,Mittelland,S,False,Adaptive,,960630,0,1,0,5,0,1,0,0,7,3,0,0,2,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Inspect+Chaos,635900,1,0,0,12,50,1,1,57,7,7,0,0,2,1,0,2,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationRepair+StationPassengers,352290,1,0,0,8,53,1,1,88,1,6,0,0,0,1,0,0,1
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,121,1,0,0,6,45,1,0,80,1,5,0,0,0,1,0,0,0
+advanced sample,RSFRs,IR,7,Ostschweiz,S,False,Random,,694825,0,1,0,5,0,1,0,0,1,2,0,1,1,0,0,1,0
+S formation sweep,FFR,S,1,Mittelland,S,False,Adaptive,,205357,0,1,0,6,0,1,0,0,9,4,0,0,2,0,0,0,0
+S formation sweep,FRRF,S,1,Mittelland,IR,False,Adaptive,,658198,1,0,0,4,42,1,0,70,0,4,0,0,0,0,0,0,0
+S formation sweep,SRF,S,1,Mittelland,IC,False,Adaptive,,976885,1,0,0,7,50,1,1,54,3,6,0,0,0,1,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,True,Inspect,,123,1,0,0,4,158,1,0,298,1,3,0,0,1,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,True,Attack,,124,1,0,0,5,167,1,0,260,0,5,0,0,0,0,0,0,0
+S formation sweep,SFSR,S,1,Mittelland,S,False,Adaptive,,418773,1,0,0,6,44,1,0,124,1,5,0,0,0,1,0,0,0
+S formation sweep,RSFF,S,1,Mittelland,S,False,Adaptive,,136871,1,0,0,6,45,1,0,98,0,5,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Attack+Inspect,528306,0,1,0,17,0,1,1,0,23,5,2,4,0,4,0,2,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,131,1,0,0,6,45,1,0,79,1,5,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IC,True,Station,,122,1,0,0,7,193,1,1,103,7,6,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Attack+Attack,661099,1,0,0,9,49,1,1,67,4,5,1,2,0,0,0,0,1
+S formation sweep,FRSS,S,1,Mittelland,IC,False,Adaptive,,90757,1,0,0,8,44,1,1,118,2,7,0,0,0,1,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,True,Attack,,122,1,0,0,2,154,1,0,409,0,2,0,0,0,0,0,0,0
+S formation sweep,RSR,S,1,Mittelland,S,False,Adaptive,,944698,0,1,0,16,0,1,1,0,21,7,1,4,0,4,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,False,VIP,,123,1,0,0,4,98,1,0,290,1,3,0,0,0,0,1,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,True,Random,,124,1,0,0,9,190,1,1,162,2,3,1,3,0,1,1,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Inspect+Inspect,689575,1,0,0,6,44,1,0,73,1,5,0,0,1,0,0,0,0
+S formation sweep,SRSS,S,1,Mittelland,IC,False,Adaptive,,543230,1,0,0,7,46,1,1,167,0,6,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,True,Random,,123,1,0,0,11,202,1,1,42,1,5,1,0,1,2,2,0,0
+S formation sweep,RFFS,S,1,Mittelland,S,False,Adaptive,,733767,1,0,0,8,44,1,1,66,1,7,0,0,0,1,0,0,0
+S formation sweep,FSSR,S,1,Mittelland,S,False,Adaptive,,302933,1,0,0,13,46,1,1,75,10,11,0,0,0,2,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Defend+Eat,670425,0,1,0,17,0,1,1,0,21,3,3,5,0,4,0,2,0
+tactical grid,FSR,S,1,Mittelland,IR,False,Adaptive,,124,0,1,0,20,0,1,1,0,26,13,2,0,1,4,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,False,VIP,,123,1,0,0,7,51,1,1,55,2,6,0,0,0,0,1,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,True,Heal,,122,0,1,0,6,0,1,0,0,1,5,0,1,0,0,0,0,0
+advanced sample,FFSf,IC,11,Ostschweiz,IR,False,Random,,435199,0,1,0,5,0,1,0,0,2,3,1,1,0,0,0,0,0
+S formation sweep,RFFF,S,1,Mittelland,S,False,Adaptive,,468178,1,0,0,4,44,1,0,61,0,4,0,0,0,0,0,0,0
+advanced sample,FsFS,IC,11,Ostschweiz,S,True,Adaptive,,954378,0,1,0,6,0,1,0,0,2,1,0,0,0,2,0,3,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,True,Attack,,124,0,1,0,3,0,1,0,0,0,3,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,True,Adaptive,,122,0,1,0,3,0,1,0,0,2,1,0,0,0,1,0,1,0
+S formation sweep,FFFR,S,1,Mittelland,S,False,Adaptive,,357306,1,0,0,4,44,1,0,66,0,4,0,0,0,0,0,0,0
+S formation sweep,SF,S,1,Mittelland,IC,False,Adaptive,,230901,1,0,0,8,51,1,1,42,4,6,0,1,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Chaos,53379,1,0,0,6,45,1,0,78,3,5,0,0,0,1,0,0,0
+S formation sweep,SFSR,S,1,Mittelland,IR,False,Adaptive,,797035,1,0,0,4,38,1,0,160,0,4,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationPassengers+Chaos,544840,0,1,0,9,0,1,1,0,8,5,0,0,0,3,0,1,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,True,Station,,123,0,1,0,5,0,1,0,0,6,1,0,0,1,1,0,1,1
+S formation sweep,SFFS,S,1,Mittelland,IC,False,Adaptive,,415757,1,0,0,4,39,1,0,168,0,4,0,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,False,Heal,,122,1,0,0,4,60,1,0,213,1,3,0,1,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,True,Heal,,123,1,0,0,9,162,1,1,63,4,5,0,4,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,135,1,0,0,7,50,1,1,52,3,6,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Inspect+StationRepair,828371,0,1,0,17,0,1,1,0,23,4,2,4,1,4,0,2,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,122,1,0,0,7,51,1,1,80,0,6,0,0,0,1,0,0,0
+S formation sweep,RFRR,S,1,Mittelland,S,False,Adaptive,,785680,0,1,0,6,0,1,0,0,9,4,0,0,2,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,False,Adaptive,,122,1,0,0,16,56,1,1,43,12,12,0,1,0,3,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,False,Heal,,123,1,0,0,3,86,1,0,372,1,2,0,1,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,VIP+Attack,323442,1,0,0,5,45,1,0,83,1,4,0,0,0,0,1,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,117,1,0,0,7,51,1,1,64,3,6,0,0,0,1,0,0,0
+S formation sweep,FSFS,S,1,Mittelland,IC,False,Adaptive,,966340,1,0,0,3,40,1,0,182,0,3,0,0,0,0,0,0,0
+S formation sweep,SFFS,S,1,Mittelland,S,False,Adaptive,,56369,1,0,0,4,39,1,0,153,0,4,0,0,0,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,False,Heal,,122,1,0,0,3,87,1,0,363,1,2,0,1,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,False,Inspect,,124,1,0,0,5,90,1,0,260,1,4,0,0,1,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,True,Station,,124,0,1,0,8,0,1,1,0,4,3,0,2,0,0,0,0,3
+S formation sweep,SSF,S,1,Mittelland,S,False,Adaptive,,817195,1,0,0,7,45,1,1,126,0,6,0,0,0,1,0,0,0
+S formation sweep,SR,S,1,Mittelland,IC,False,Adaptive,,701603,0,1,0,11,0,1,1,0,7,5,2,1,0,3,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Inspect+StationRepair,836338,1,0,0,7,48,1,1,71,3,4,0,0,1,0,0,0,2
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Inspect+Defend,96251,1,0,0,8,45,1,1,70,2,4,1,0,1,0,0,0,2
+S formation sweep,FSRS,S,1,Mittelland,IR,False,Adaptive,,192454,1,0,0,4,38,1,0,159,0,4,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,False,Inspect,,124,1,0,0,6,64,1,0,167,1,5,0,0,1,0,0,0,0
+advanced sample,SFsfR,RE,4,Alpenraum,IC,True,VIP,,71533,1,0,0,4,162,1,0,228,1,3,0,0,0,0,1,0,0
+S formation sweep,FRRF,S,1,Mittelland,S,False,Adaptive,,405597,0,1,0,7,0,1,1,0,9,4,1,0,2,0,0,0,0
+advanced sample,SsSR,IR,7,Ostschweiz,IC,False,Heal,,38182,0,1,0,9,0,1,1,0,3,5,0,4,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,False,Heal,,123,1,0,0,7,63,1,1,172,2,5,0,2,0,0,0,0,0
+S formation sweep,FFSR,S,1,Mittelland,S,False,Adaptive,,512555,1,0,0,10,44,1,1,46,8,9,0,0,0,1,0,0,0
+advanced sample,RSsFRSs,IR,7,Ostschweiz,IC,True,Inspect,,741180,1,0,0,9,182,1,1,186,2,8,0,0,1,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Chaos+Inspect,235869,1,0,0,12,53,1,1,59,4,6,0,3,0,1,0,0,2
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Eat+Chaos,640111,1,0,0,10,48,1,1,55,4,5,0,2,0,1,0,2,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,True,Heal,,124,1,0,0,7,155,1,1,294,2,4,0,3,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,False,Attack,,122,0,1,0,4,0,1,0,0,0,4,0,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,True,Chaos,,123,1,0,0,5,181,1,0,293,1,4,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Defend+Chaos,395739,1,0,0,12,53,1,1,51,4,8,1,0,0,1,0,2,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Inspect+Attack,50353,0,1,0,22,0,1,1,0,27,6,2,6,1,5,0,2,0
+tactical grid,FSR,S,1,Mittelland,IR,False,VIP,,124,1,0,0,12,44,1,1,50,3,11,0,0,0,0,1,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,False,Station,,123,0,1,0,12,0,1,1,0,17,6,0,0,0,3,0,2,1
+tactical grid,FSR,S,1,Mittelland,IR,True,Heal,,124,0,1,0,9,0,1,1,0,3,6,0,3,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Attack+StationPassengers,746650,1,0,0,21,60,1,1,19,27,8,2,4,0,4,0,2,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,VIP+Chaos,96341,0,1,0,16,0,1,1,0,20,3,2,4,1,3,1,2,0
+S formation sweep,FRFR,S,1,Mittelland,IR,False,Adaptive,,2119,1,0,0,6,42,1,0,64,1,6,0,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,True,Attack,,123,1,0,0,3,149,1,0,408,0,3,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,True,Chaos,,124,1,0,0,8,187,1,1,109,1,6,0,0,0,2,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,True,VIP,,122,0,1,0,4,0,1,0,0,1,3,0,0,0,0,1,0,0
+S formation sweep,RRRS,S,1,Mittelland,S,False,Adaptive,,261528,0,1,0,20,0,1,1,0,25,8,2,5,0,5,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,True,VIP,,123,0,1,0,6,0,1,0,0,1,5,0,0,0,0,1,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,False,Adaptive,,123,1,0,0,2,87,1,0,406,0,2,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,VIP+Chaos,69573,1,0,0,20,58,1,1,14,28,7,3,2,1,4,1,2,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,139,1,0,0,7,51,1,1,66,2,6,0,0,0,1,0,0,0
+S formation sweep,SSFS,S,1,Mittelland,IC,False,Adaptive,,558131,1,0,0,3,39,1,0,208,0,3,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,True,Random,,122,0,1,0,3,0,1,0,0,0,2,0,0,0,0,0,0,1
+S formation sweep,RFFF,S,1,Mittelland,IC,False,Adaptive,,364778,1,0,0,3,44,1,0,74,0,3,0,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationRepair+Eat,555151,0,1,0,18,0,1,1,0,22,5,2,4,0,5,0,2,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,False,Defend,,122,0,1,0,5,0,1,0,0,0,2,3,0,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Attack,42576,1,0,0,6,45,1,0,79,1,5,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,False,VIP,,124,1,0,0,4,41,1,0,160,1,3,0,0,0,0,1,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Chaos+StationPassengers,838780,1,0,0,20,61,1,1,35,20,10,0,4,0,3,0,2,1
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,109,1,0,0,9,49,1,1,37,3,7,0,1,0,1,0,0,0
+S formation sweep,SRRF,S,1,Mittelland,S,False,Adaptive,,890583,1,0,0,10,48,1,1,23,5,9,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,VIP+StationPassengers,120365,0,1,0,13,0,1,1,0,13,2,2,2,0,3,1,2,1
+S formation sweep,FFR,S,1,Mittelland,IC,False,Adaptive,,498073,0,1,0,6,0,1,0,0,9,3,1,0,2,0,0,0,0
+S formation sweep,SRSF,S,1,Mittelland,S,False,Adaptive,,152231,1,0,0,6,44,1,0,139,0,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,True,Station,,124,0,1,0,6,0,1,0,0,4,1,0,0,0,2,0,2,1
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Eat+Attack,462703,1,0,0,8,44,1,1,82,2,5,0,2,0,0,0,0,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Defend+VIP,607108,1,0,0,24,57,1,1,2,33,8,3,5,0,5,1,2,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationPassengers+Attack,420569,1,0,0,10,51,1,1,58,4,6,0,2,0,1,0,0,1
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Defend+Inspect,130426,1,0,0,5,42,1,0,87,1,4,1,0,0,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Attack+StationRepair,29348,1,0,0,6,44,1,0,89,2,5,0,0,0,0,0,0,1
+S formation sweep,RFFR,S,1,Mittelland,S,False,Adaptive,,464037,0,1,0,7,0,1,1,0,10,4,1,0,2,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Chaos+Attack,58827,1,0,0,11,53,1,1,68,3,6,0,2,0,1,0,0,2
+tactical grid,SSFR,S,1,Mittelland,S,True,Chaos,,123,1,0,0,6,182,1,0,111,1,5,0,0,0,1,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,True,Station,,123,1,0,0,4,163,1,0,423,2,3,0,0,0,0,0,0,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,VIP+Inspect,509323,0,1,0,13,0,1,1,0,16,4,1,2,0,3,1,2,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Inspect+StationRepair,969306,0,1,0,23,0,1,1,0,29,9,1,5,1,5,0,2,0
+tactical grid,SsFR,RE,4,Alpenraum,S,False,Station,,123,1,0,0,8,74,1,1,210,6,5,0,0,0,1,0,0,2
+tactical grid,SSFR,S,1,Mittelland,IC,False,Station,,122,1,0,0,5,45,1,0,143,4,4,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Eat+StationPassengers,399358,0,1,0,14,0,1,1,0,21,4,2,2,0,3,0,2,1
+advanced sample,FfFfsS,IC,11,Ostschweiz,IC,False,Adaptive,,168797,1,0,0,4,90,1,0,264,0,4,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,False,Station,,123,1,0,0,8,51,1,1,53,7,7,0,0,0,1,0,0,0
+S formation sweep,FS,S,1,Mittelland,S,False,Adaptive,,769503,0,1,0,7,0,1,1,0,7,3,1,1,0,2,0,0,0
+S formation sweep,FSS,S,1,Mittelland,S,False,Adaptive,,908502,1,0,0,11,47,1,1,70,10,9,0,0,0,2,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Chaos,665516,1,0,0,8,48,1,1,66,4,5,0,0,0,1,0,1,1
+S formation sweep,RFR,S,1,Mittelland,S,False,Adaptive,,661442,0,1,0,5,0,1,0,0,8,3,0,0,2,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,True,Chaos,,123,1,0,0,5,170,1,0,150,1,4,0,0,0,1,0,0,0
+S formation sweep,FRF,S,1,Mittelland,IC,False,Adaptive,,642975,1,0,0,8,48,1,1,32,2,7,0,0,1,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,True,Random,,124,1,0,0,14,226,1,1,66,3,6,1,4,0,2,1,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,True,Station,,124,1,0,0,8,186,1,1,122,4,5,0,0,0,0,0,0,3
+advanced sample,ss,RE,4,Alpenraum,S,False,Chaos,,699506,1,0,0,8,68,1,1,164,2,7,0,0,0,1,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,True,VIP,,124,1,0,0,3,149,1,0,400,1,3,0,0,0,0,0,0,0
+S formation sweep,FSR,S,1,Mittelland,S,False,Adaptive,,719425,0,1,0,13,0,1,1,0,17,5,1,3,1,3,0,0,0
+S formation sweep,RS,S,1,Mittelland,IR,False,Adaptive,,396839,0,1,0,20,0,1,1,0,28,8,2,5,0,5,0,0,0
+advanced sample,SSSR,RE,4,Alpenraum,IR,True,Inspect,,755154,0,1,0,11,0,1,1,0,2,9,0,0,2,0,0,0,0
+S formation sweep,SFS,S,1,Mittelland,S,False,Adaptive,,125290,1,0,0,6,44,1,0,101,1,5,0,0,0,1,0,0,0
+S formation sweep,RSSR,S,1,Mittelland,IC,False,Adaptive,,204051,1,0,0,12,54,1,1,72,9,10,0,0,0,2,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,False,VIP,,123,1,0,0,3,93,1,0,331,0,2,0,0,0,0,1,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Defend+StationPassengers,452203,1,0,0,6,45,1,0,98,0,4,1,0,0,0,0,0,1
+tactical grid,SSFFR,RE,4,Alpenraum,IC,True,VIP,,122,1,0,0,7,185,1,1,21,2,6,0,0,0,0,1,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,132,1,0,0,6,45,1,0,80,1,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,True,Chaos,,122,0,1,0,3,0,1,0,0,0,2,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,False,VIP,,123,1,0,0,4,45,1,0,150,1,3,0,0,0,0,1,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationRepair+StationRepair,39678,1,0,0,11,51,1,1,41,5,6,1,2,0,1,0,0,1
+tactical grid,FSR,S,1,Mittelland,S,False,VIP,,123,0,1,0,12,0,1,1,0,3,11,0,0,0,0,1,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,True,Station,,122,1,0,0,4,167,1,0,334,2,3,0,0,0,0,0,0,1
+advanced sample,ssSSffF,IR,7,Ostschweiz,IR,True,Random,,421280,1,0,0,8,182,1,1,361,0,4,0,0,1,1,1,1,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationRepair+Attack,136674,0,1,0,17,0,1,1,0,19,5,1,4,0,5,0,2,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,False,VIP,,122,1,0,0,3,93,1,0,240,1,3,0,0,0,0,0,0,0
+advanced sample,FS,IR,7,Ostschweiz,IC,True,Random,,32212,0,1,0,2,0,1,0,0,0,1,1,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,True,VIP,,123,1,0,0,5,182,1,0,104,1,4,0,0,0,0,1,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,False,Defend,,122,0,1,0,4,0,1,0,0,0,2,2,0,0,0,0,0,0
+S formation sweep,RFFR,S,1,Mittelland,IR,False,Adaptive,,251684,1,0,0,4,42,1,0,65,0,4,0,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,True,Defend,,124,1,0,0,8,162,1,1,109,0,4,4,0,0,0,0,0,0
+S formation sweep,F,S,1,Mittelland,IC,False,Adaptive,,953724,0,1,0,3,0,1,0,0,2,1,1,0,1,0,0,0,0
+S formation sweep,SFRS,S,1,Mittelland,IC,False,Adaptive,,665727,1,0,0,5,45,1,0,157,0,4,0,0,0,1,0,0,0
+S formation sweep,RFF,S,1,Mittelland,IC,False,Adaptive,,466224,1,0,0,9,47,1,1,2,11,6,1,0,2,0,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Eat,863587,1,0,0,8,47,1,1,89,2,5,0,1,0,1,0,0,1
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,True,Inspect,,122,0,1,0,2,0,1,0,0,0,1,0,0,1,0,0,0,0
+S formation sweep,RFFF,S,1,Mittelland,IR,False,Adaptive,,659914,1,0,0,3,40,1,0,74,0,3,0,0,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Attack,309869,1,0,0,6,45,1,0,88,1,5,0,0,0,1,0,0,0
+S formation sweep,SFS,S,1,Mittelland,IR,False,Adaptive,,546910,1,0,0,4,38,1,0,135,0,4,0,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,True,Chaos,,122,1,0,0,5,178,1,0,164,1,4,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,IR,True,Attack,,124,1,0,0,6,162,1,0,115,0,6,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,False,Adaptive,,124,1,0,0,8,44,1,1,72,2,7,0,0,0,1,0,0,0
+advanced sample,sSFSSS,IC,11,Ostschweiz,IC,False,VIP,,426204,1,0,0,5,109,1,0,296,1,4,0,0,0,0,1,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,True,Adaptive,,124,0,1,0,5,0,1,0,0,2,2,0,0,1,1,0,1,0
+S formation sweep,FSSF,S,1,Mittelland,IC,False,Adaptive,,471908,1,0,0,3,40,1,0,183,0,3,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,107,1,0,0,12,50,1,1,54,5,7,1,3,0,1,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,True,Adaptive,,122,0,1,0,7,0,1,1,0,6,5,0,0,1,1,0,0,0
+advanced sample,fFSsF,RE,4,Alpenraum,IR,True,Defend,,945556,1,0,0,6,140,1,0,284,0,3,3,0,0,0,0,0,0
+advanced sample,fFFf,IR,7,Ostschweiz,IC,False,Defend,,235058,1,0,0,8,109,1,1,1,0,4,4,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,False,Attack,,123,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+S formation sweep,FRS,S,1,Mittelland,IR,False,Adaptive,,827712,1,0,0,11,47,1,1,45,8,9,0,0,0,2,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,True,Attack,,122,1,0,0,4,164,1,0,152,0,4,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,False,VIP,,123,1,0,0,5,69,1,0,143,1,4,0,0,0,0,1,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,False,Random,,123,1,0,0,4,99,1,0,222,2,3,0,0,1,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,True,Chaos,,122,0,1,0,6,0,1,0,0,1,5,0,0,0,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,False,Defend,,123,1,0,0,4,93,1,0,248,0,2,2,0,0,0,0,0,0
+advanced sample,SSsfSs,IR,7,Ostschweiz,IR,False,Defend,,313051,1,0,0,4,85,1,0,486,0,2,2,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,True,Station,,123,0,1,0,16,0,1,1,0,25,6,1,5,0,4,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,S,False,Random,,123,1,0,0,10,79,1,1,120,2,4,1,0,1,1,2,1,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,True,Defend,,124,1,0,0,8,164,1,1,160,0,4,4,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,False,Inspect,,122,0,1,0,3,0,1,0,0,0,2,0,0,1,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,False,Chaos,,124,1,0,0,5,97,1,0,247,1,4,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,False,Inspect,,122,1,0,0,4,64,1,0,167,1,3,0,0,1,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,True,VIP,,123,1,0,0,3,149,1,0,408,1,3,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Eat+StationRepair,221469,1,0,0,14,51,1,1,57,8,8,0,4,0,1,0,0,1
+S formation sweep,FF,S,1,Mittelland,IC,False,Adaptive,,472009,0,1,0,7,0,1,1,0,12,3,1,1,2,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Inspect+VIP,232222,0,1,0,22,0,1,1,0,34,7,3,3,1,5,1,2,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,True,Station,,124,1,0,0,6,174,1,0,277,3,4,0,0,0,0,0,0,2
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Chaos+StationRepair,962052,0,1,0,21,0,1,1,0,27,8,1,4,1,5,0,2,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Chaos+StationPassengers,39597,0,1,0,21,0,1,1,0,27,6,2,5,0,5,0,2,1
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+StationRepair,199698,1,0,0,6,45,1,0,90,2,5,0,0,0,1,0,0,0
+advanced sample,sFs,IR,7,Ostschweiz,IR,False,Attack,,285974,0,1,0,8,0,1,1,0,0,8,0,0,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,VIP+Attack,927703,1,0,0,8,46,1,1,80,2,6,0,0,0,0,1,1,0
+tactical grid,SFR,S,1,Mittelland,IR,False,Station,,124,1,0,0,8,44,1,1,72,7,7,0,0,0,1,0,0,0
+S formation sweep,RF,S,1,Mittelland,IC,False,Adaptive,,149037,0,1,0,5,0,1,0,0,8,1,1,1,2,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Defend+VIP,181685,1,0,0,5,45,1,0,107,0,3,1,0,0,0,1,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,VIP+VIP,464980,1,0,0,8,52,1,1,63,4,5,0,1,0,0,1,0,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Defend+Chaos,88248,0,1,0,9,0,1,1,0,6,4,1,0,1,2,0,1,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Chaos+Defend,58117,1,0,0,6,45,1,0,83,1,4,1,0,0,1,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,False,Defend,,123,1,0,0,4,85,1,0,331,0,2,2,0,0,0,0,0,0
+S formation sweep,FFRR,S,1,Mittelland,S,False,Adaptive,,668917,1,0,0,9,50,1,1,41,4,8,0,0,1,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Inspect+Defend,629620,1,0,0,9,45,1,1,60,4,5,1,0,1,0,0,1,1
+tactical grid,sFfR,RE,4,Alpenraum,S,False,Station,,123,1,0,0,4,67,1,0,212,2,3,0,0,0,0,0,0,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationPassengers+StationPassengers,850505,0,1,0,22,0,1,1,0,30,6,2,5,0,6,0,2,1
+S formation sweep,SSRS,S,1,Mittelland,IC,False,Adaptive,,634699,1,0,0,7,46,1,1,165,0,6,0,0,0,1,0,0,0
+S formation sweep,RSRS,S,1,Mittelland,S,False,Adaptive,,316799,1,0,0,19,55,1,1,46,18,12,1,3,0,3,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Attack+Eat,95834,1,0,0,8,42,1,1,69,0,7,0,1,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,False,Chaos,,122,1,0,0,4,101,1,0,232,1,3,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Attack+StationPassengers,45521,1,0,0,5,46,1,0,108,0,4,0,0,0,0,0,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Defend+Eat,62421,1,0,0,7,43,1,1,69,1,4,1,1,0,0,0,1,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,124,1,0,0,12,50,1,1,52,5,7,1,3,0,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,True,Random,,124,1,0,0,6,167,1,0,223,2,4,1,0,1,0,0,0,0
+S formation sweep,SSF,S,1,Mittelland,IC,False,Adaptive,,494163,1,0,0,6,45,1,0,118,0,5,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Inspect+Inspect,677158,1,0,0,6,44,1,0,89,2,4,0,0,1,0,0,0,1
+tactical grid,SFFSR,IR,7,Ostschweiz,S,True,Random,,123,0,1,0,4,0,1,0,0,2,3,0,1,0,0,0,0,0
+S formation sweep,FRRS,S,1,Mittelland,IR,False,Adaptive,,697481,1,0,0,12,46,1,1,65,6,10,0,0,0,2,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Defend+StationRepair,326857,1,0,0,8,49,1,1,68,2,6,1,0,0,0,0,0,1
+tactical grid,ssffR,IR,7,Ostschweiz,IR,False,Inspect,,124,1,0,0,5,88,1,0,221,1,4,0,0,1,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,True,Defend,,124,1,0,0,4,156,1,0,195,0,2,2,0,0,0,0,0,0
+S formation sweep,SSSR,S,1,Mittelland,IC,False,Adaptive,,946412,1,0,0,7,46,1,1,167,0,6,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,108,1,0,0,11,52,1,1,38,4,8,0,1,0,2,0,0,0
+S formation sweep,SFRF,S,1,Mittelland,S,False,Adaptive,,767785,1,0,0,5,45,1,0,102,0,4,0,0,0,1,0,0,0
+S formation sweep,SSR,S,1,Mittelland,S,False,Adaptive,,77728,0,1,0,19,0,1,1,0,23,9,2,3,0,5,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,127,1,0,0,9,50,1,1,60,4,7,0,1,0,1,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,False,Chaos,,124,1,0,0,3,88,1,0,462,0,2,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationPassengers+StationPassengers,601478,1,0,0,19,60,1,1,25,24,9,1,3,0,3,0,2,1
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,VIP+Attack,987382,1,0,0,6,51,1,0,87,0,5,0,0,0,0,1,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,False,Heal,,124,1,0,0,4,85,1,0,422,1,3,0,1,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,False,Attack,,124,1,0,0,4,89,1,0,294,0,4,0,0,0,0,0,0,0
+S formation sweep,FSRR,S,1,Mittelland,IR,False,Adaptive,,854580,1,0,0,11,46,1,1,77,5,9,0,0,0,2,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,True,Chaos,,123,1,0,0,5,161,1,0,382,1,4,0,0,0,1,0,0,0
+S formation sweep,RSSR,S,1,Mittelland,IR,False,Adaptive,,745932,1,0,0,8,45,1,1,116,2,7,0,0,0,1,0,0,0
+S formation sweep,SS,S,1,Mittelland,S,False,Adaptive,,975208,0,1,0,17,0,1,1,0,23,9,2,1,0,5,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Attack+StationPassengers,855352,1,0,0,22,60,1,1,23,26,8,3,5,0,3,0,2,1
+tactical grid,ssfffR,IC,11,Ostschweiz,IR,False,Attack,,124,1,0,0,3,85,1,0,427,0,3,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Eat+StationPassengers,304610,0,1,0,11,0,1,1,0,11,3,1,2,0,2,0,2,1
+S formation sweep,FFRF,S,1,Mittelland,IR,False,Adaptive,,219582,1,0,0,3,41,1,0,96,0,3,0,0,0,0,0,0,0
+advanced sample,SR,IR,7,Ostschweiz,IC,False,Station,,456823,0,1,0,4,0,1,0,0,5,2,1,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Chaos+Eat,124186,1,0,0,11,48,1,1,58,6,6,0,2,0,1,0,2,0
+S formation sweep,RSRF,S,1,Mittelland,S,False,Adaptive,,591682,1,0,0,12,51,1,1,75,10,9,0,1,0,2,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Attack+Inspect,183738,1,0,0,5,42,1,0,90,1,5,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,False,Adaptive,,123,1,0,0,8,51,1,1,53,4,7,0,0,0,1,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,False,Adaptive,,123,1,0,0,5,45,1,0,148,0,4,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Attack+Attack,658439,1,0,0,6,44,1,0,90,1,5,0,0,0,0,0,0,1
+tactical grid,ssfffR,IC,11,Ostschweiz,S,True,Defend,,123,1,0,0,4,157,1,0,422,0,2,2,0,0,0,0,0,0
+advanced sample,RSffS,IR,7,Ostschweiz,S,True,Station,,658335,0,1,0,6,0,1,0,0,5,1,0,0,0,2,0,3,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,112,1,0,0,6,45,1,0,78,1,5,0,0,0,1,0,0,0
+S formation sweep,RFSS,S,1,Mittelland,IC,False,Adaptive,,797173,1,0,0,6,45,1,0,142,1,5,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,False,Random,,122,1,0,0,7,71,1,1,200,1,3,1,0,0,1,0,0,2
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Inspect+Eat,722036,1,0,0,7,45,1,1,75,0,5,0,1,1,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,True,Inspect,,124,0,1,0,4,0,1,0,0,1,3,0,0,1,0,0,0,0
+advanced sample,RSSRRF,IC,11,Ostschweiz,IR,True,VIP,,688501,0,1,0,3,0,1,0,0,0,2,0,0,0,0,1,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,True,Attack,,124,1,0,0,7,163,1,1,132,0,7,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationPassengers+Attack,870858,0,1,0,13,0,1,1,0,15,3,1,3,0,4,0,2,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Chaos+Inspect,819843,1,0,0,15,56,1,1,39,10,10,0,1,0,2,0,2,0
+S formation sweep,RRFS,S,1,Mittelland,IR,False,Adaptive,,766001,1,0,0,6,44,1,0,98,0,5,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,False,Station,,122,0,1,0,4,0,1,0,0,3,1,0,0,0,1,0,1,1
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Eat+Inspect,641077,0,1,0,20,0,1,1,0,25,5,3,6,0,4,0,2,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,VIP+StationPassengers,960341,0,1,0,13,0,1,1,0,16,2,2,2,0,3,1,2,1
+tactical grid,SSFR,S,1,Mittelland,S,False,Attack,,123,1,0,0,4,42,1,0,145,0,4,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Defend+StationPassengers,991504,0,1,0,21,0,1,1,0,24,6,2,5,0,5,0,2,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationPassengers+Eat,115573,1,0,0,7,45,1,1,75,1,5,0,1,0,1,0,0,0
+S formation sweep,RRFF,S,1,Mittelland,IC,False,Adaptive,,450969,1,0,0,9,46,1,1,8,8,7,1,0,1,0,0,0,0
+S formation sweep,FSRF,S,1,Mittelland,S,False,Adaptive,,294994,1,0,0,7,44,1,1,89,0,6,0,0,0,1,0,0,0
+advanced sample,FfR,IC,11,Ostschweiz,IR,True,Adaptive,,67469,0,1,0,1,0,0,0,0,1,0,0,0,1,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,S,False,Attack,,123,0,1,0,11,0,1,1,0,0,11,0,0,0,0,0,0,0
+S formation sweep,SSRF,S,1,Mittelland,IR,False,Adaptive,,214313,1,0,0,3,38,1,0,157,0,3,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,127,1,0,0,6,45,1,0,75,1,5,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,True,Attack,,124,1,0,0,4,155,1,0,166,0,4,0,0,0,0,0,0,0
+S formation sweep,FRSS,S,1,Mittelland,S,False,Adaptive,,953164,1,0,0,8,44,1,1,130,1,7,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,True,Heal,,122,0,1,0,2,0,1,0,0,0,2,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,False,Heal,,123,1,0,0,10,49,1,1,101,1,6,0,4,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,True,Adaptive,,124,1,0,0,12,202,1,1,70,5,8,0,3,0,1,0,0,0
+S formation sweep,RRSS,S,1,Mittelland,IR,False,Adaptive,,7266,1,0,0,8,45,1,1,110,3,7,0,0,0,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,True,Station,,122,0,1,0,7,0,1,1,0,7,3,1,0,0,0,0,2,1
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,121,1,0,0,7,51,1,1,69,2,6,0,0,0,1,0,0,0
+S formation sweep,FFS,S,1,Mittelland,IC,False,Adaptive,,86866,1,0,0,5,43,1,0,78,0,5,0,0,0,0,0,0,0
+S formation sweep,RF,S,1,Mittelland,S,False,Adaptive,,658845,0,1,0,5,0,1,0,0,6,3,0,0,2,0,0,0,0
+advanced sample,sSRsFfs,IC,11,Ostschweiz,S,False,Adaptive,,803856,1,0,0,4,84,1,0,474,0,4,0,0,0,0,0,0,0
+S formation sweep,SSRF,S,1,Mittelland,S,False,Adaptive,,254547,1,0,0,7,44,1,1,138,0,6,0,0,0,1,0,0,0
+S formation sweep,FSFS,S,1,Mittelland,S,False,Adaptive,,592531,1,0,0,4,39,1,0,145,0,4,0,0,0,0,0,0,0
+S formation sweep,RSRF,S,1,Mittelland,IC,False,Adaptive,,172069,1,0,0,7,49,1,1,67,4,6,0,0,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,True,Inspect,,122,1,0,0,5,184,1,0,180,1,4,0,0,1,0,0,0,0
+S formation sweep,RFSF,S,1,Mittelland,IR,False,Adaptive,,368194,1,0,0,3,38,1,0,127,0,3,0,0,0,0,0,0,0
+S formation sweep,FRSF,S,1,Mittelland,S,False,Adaptive,,126325,1,0,0,8,44,1,1,80,3,7,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Inspect+StationPassengers,466967,0,1,0,17,0,1,1,0,20,4,1,4,1,4,0,2,1
+tactical grid,sFfR,RE,4,Alpenraum,S,False,Defend,,123,1,0,0,4,61,1,0,211,0,2,2,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,122,1,0,0,6,45,1,0,78,1,5,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Chaos+Defend,520231,1,0,0,17,56,1,1,44,15,9,1,3,0,2,0,2,0
+S formation sweep,SS,S,1,Mittelland,IR,False,Adaptive,,74432,1,0,0,8,46,1,1,77,3,7,0,0,0,1,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,S,True,Station,,123,1,0,0,7,172,1,1,101,3,4,0,0,0,0,0,0,3
+S formation sweep,FRRS,S,1,Mittelland,S,False,Adaptive,,111947,0,1,0,19,0,1,1,0,22,8,2,4,0,5,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationRepair+VIP,868315,1,0,0,14,58,1,1,81,6,5,1,4,0,2,1,0,1
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationRepair+Defend,110636,1,0,0,6,45,1,0,98,1,4,1,0,0,1,0,0,0
+advanced sample,RSfSs,IR,7,Ostschweiz,S,False,Heal,,395343,1,0,0,10,96,1,1,46,5,8,0,2,0,0,0,0,0
+S formation sweep,SRFR,S,1,Mittelland,IR,False,Adaptive,,636983,1,0,0,7,44,1,1,99,0,6,0,0,0,1,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,True,Attack,,122,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Attack+Chaos,645915,1,0,0,11,52,1,1,64,5,5,1,3,0,1,0,0,1
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Chaos,630173,0,1,0,23,0,1,1,0,29,10,1,5,0,6,0,1,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,VIP+Attack,482162,1,0,0,13,52,1,1,78,6,6,1,4,0,0,1,0,1
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Defend+VIP,903762,0,1,0,18,0,1,1,0,22,5,2,4,0,4,1,2,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,136,1,0,0,6,45,1,0,79,1,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,False,Heal,,122,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,False,Random,,123,0,1,0,4,0,1,0,0,2,3,0,0,1,0,0,0,0
+S formation sweep,FF,S,1,Mittelland,S,False,Adaptive,,111157,0,1,0,4,0,1,0,0,5,2,1,0,1,0,0,0,0
+S formation sweep,RFR,S,1,Mittelland,IC,False,Adaptive,,846359,0,1,0,5,0,1,0,0,9,3,0,0,2,0,0,0,0
+advanced sample,fRf,IC,11,Ostschweiz,IR,True,Chaos,,891107,0,1,0,3,0,1,0,0,1,3,0,0,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Defend+Attack,342331,1,0,0,20,52,1,1,3,27,10,3,4,0,1,0,2,0
+S formation sweep,SFSS,S,1,Mittelland,IR,False,Adaptive,,382439,1,0,0,3,36,1,0,224,0,3,0,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,False,Adaptive,,122,1,0,0,4,60,1,0,208,0,4,0,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,True,Inspect,,122,1,0,0,5,172,1,0,133,1,4,0,0,1,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,True,Attack,,122,1,0,0,3,161,1,0,328,0,3,0,0,0,0,0,0,0
+advanced sample,RfffSRs,IR,7,Ostschweiz,IC,True,Attack,,137708,1,0,0,4,158,1,0,290,0,4,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,False,Chaos,,122,1,0,0,15,56,1,1,41,2,12,0,0,0,3,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,False,Inspect,,123,1,0,0,5,91,1,0,169,1,4,0,0,1,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Chaos+VIP,805376,0,1,0,11,0,1,1,0,11,2,1,2,0,3,1,2,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Defend+StationPassengers,672631,0,1,0,20,0,1,1,0,25,8,2,3,0,4,0,2,1
+tactical grid,sFfR,RE,4,Alpenraum,IC,False,Station,,122,1,0,0,5,72,1,0,214,2,3,0,0,0,0,0,0,2
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationRepair+StationPassengers,429741,0,1,0,19,0,1,1,0,24,6,1,4,0,5,0,2,1
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,131,1,0,0,10,49,1,1,32,3,8,0,1,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Inspect+VIP,155840,0,1,0,13,0,1,1,0,14,2,1,3,1,3,1,2,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,106,0,1,0,13,0,1,1,0,15,9,1,0,1,2,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,VIP+Chaos,655247,1,0,0,10,57,1,1,61,4,5,0,1,1,1,1,0,1
+tactical grid,SSFR,S,1,Mittelland,IC,False,Heal,,122,1,0,0,6,42,1,0,162,2,4,0,2,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,False,Random,,122,0,1,0,13,0,1,1,0,6,8,1,1,1,1,1,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,True,Station,,122,0,1,0,6,0,1,0,0,5,3,0,1,0,0,0,1,1
+S formation sweep,RFSS,S,1,Mittelland,IR,False,Adaptive,,233969,1,0,0,4,38,1,0,154,0,4,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,False,VIP,,124,1,0,0,7,45,1,1,76,2,6,0,0,0,0,1,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,False,Inspect,,122,0,1,0,3,0,1,0,0,0,2,0,0,1,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,False,Random,,124,1,0,0,11,48,1,1,94,4,6,0,3,0,1,1,0,0
+S formation sweep,RSRR,S,1,Mittelland,IC,False,Adaptive,,849217,0,1,0,20,0,1,1,0,27,11,0,4,0,5,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,True,VIP,,124,1,0,0,5,167,1,0,212,2,5,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Attack+StationPassengers,177060,1,0,0,8,51,1,1,77,1,6,0,0,0,0,0,0,2
+advanced sample,SsRF,RE,4,Alpenraum,IC,True,Defend,,902778,1,0,0,8,180,1,1,104,0,4,4,0,0,0,0,0,0
+S formation sweep,FRR,S,1,Mittelland,IC,False,Adaptive,,698906,0,1,0,5,0,1,0,0,8,3,0,0,2,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Attack+StationRepair,985884,1,0,0,7,49,1,1,67,4,6,0,0,0,0,0,0,1
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Attack+Eat,336970,0,1,0,17,0,1,1,0,20,7,1,4,0,3,0,2,0
+S formation sweep,FRSR,S,1,Mittelland,S,False,Adaptive,,349850,0,1,0,11,0,1,1,0,12,7,0,1,0,3,0,0,0
+advanced sample,FR,RE,4,Alpenraum,S,True,Inspect,,845363,0,1,0,2,0,1,0,0,0,1,0,0,1,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,False,Chaos,,124,1,0,0,9,47,1,1,70,1,7,0,0,0,2,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,False,Adaptive,,122,1,0,0,7,51,1,1,80,0,6,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,True,Heal,,124,0,1,0,3,0,1,0,0,0,2,0,1,0,0,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationRepair+Chaos,255804,0,1,0,13,0,1,1,0,15,4,1,2,0,4,0,2,0
+S formation sweep,RFS,S,1,Mittelland,IR,False,Adaptive,,106177,1,0,0,6,45,1,0,81,0,5,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,True,VIP,,123,1,0,0,4,170,1,0,147,1,3,0,0,0,0,1,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,137,1,0,0,6,45,1,0,78,1,5,0,0,0,1,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,False,Heal,,123,1,0,0,5,61,1,0,220,1,3,0,2,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,VIP+Defend,584810,0,1,0,25,0,1,1,0,34,7,3,6,1,5,1,2,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationRepair+Eat,156453,1,0,0,12,54,1,1,31,6,7,0,2,0,2,0,0,1
+tactical grid,SSFR,S,1,Mittelland,IR,True,Chaos,,124,1,0,0,8,187,1,1,131,1,6,0,0,0,2,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationPassengers+Chaos,637892,1,0,0,12,54,1,1,30,6,8,0,1,0,2,0,0,1
+tactical grid,SSFR,S,1,Mittelland,IC,True,Adaptive,,122,1,0,0,7,193,1,1,103,1,6,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,False,Chaos,,124,0,1,0,7,0,1,1,0,2,6,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,False,Station,,122,0,1,0,4,0,1,0,0,3,1,0,0,0,1,0,1,1
+tactical grid,sFfR,RE,4,Alpenraum,IR,False,Inspect,,124,1,0,0,5,56,1,0,192,1,4,0,0,1,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,VIP+Inspect,97634,1,0,0,17,59,1,1,58,19,7,1,4,0,2,1,2,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,False,VIP,,124,1,0,0,3,81,1,0,438,1,3,0,0,0,0,0,0,0
+advanced sample,RsfRS,RE,4,Alpenraum,S,False,Random,,613654,1,0,0,8,65,1,1,263,2,5,0,1,0,0,0,0,2
+tactical grid,SSFR,S,1,Mittelland,IR,False,Heal,,124,1,0,0,6,38,1,0,169,0,5,0,1,0,0,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationRepair+Chaos,11272,1,0,0,17,57,1,1,51,18,10,0,3,0,3,0,1,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,True,Random,,122,0,1,0,10,0,1,1,0,3,6,0,1,1,1,1,0,0
+S formation sweep,FFFS,S,1,Mittelland,S,False,Adaptive,,840200,1,0,0,3,40,1,0,114,0,3,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,True,Defend,,122,0,1,0,6,0,1,0,0,0,3,3,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,109,1,0,0,8,50,1,1,55,3,7,0,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,StationRepair+StationPassengers,623401,1,0,0,7,48,1,1,87,2,4,0,0,0,1,0,1,1
+S formation sweep,FFSR,S,1,Mittelland,IC,False,Adaptive,,584831,1,0,0,4,42,1,0,109,0,4,0,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,False,VIP,,124,1,0,0,5,64,1,0,172,1,4,0,0,0,0,1,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Attack+VIP,47559,1,0,0,18,58,1,1,26,18,10,0,2,0,3,1,2,0
+S formation sweep,RS,S,1,Mittelland,S,False,Adaptive,,417121,0,1,0,11,0,1,1,0,14,4,1,3,0,3,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,True,Defend,,123,1,0,0,4,150,1,0,468,0,2,2,0,0,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IR,True,VIP,,124,1,0,0,8,187,1,1,133,1,6,0,0,0,0,2,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,True,Random,,123,1,0,0,7,193,1,1,106,1,3,1,0,1,1,1,0,0
+tactical grid,FSR,S,1,Mittelland,IC,True,Adaptive,,122,0,1,0,13,0,1,1,0,17,4,1,4,1,3,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,False,Heal,,123,1,0,0,6,90,1,0,244,2,4,0,2,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,True,Heal,,123,1,0,0,7,160,1,1,158,3,4,0,3,0,0,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Inspect+StationRepair,16889,1,0,0,9,45,1,1,53,5,4,1,1,1,0,0,1,1
+tactical grid,SSFR,S,1,Mittelland,IR,True,Station,,124,1,0,0,7,175,1,1,133,6,6,0,0,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,False,Attack,,123,1,0,0,3,91,1,0,276,0,3,0,0,0,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,False,Heal,,122,0,1,0,4,0,1,0,0,0,4,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,129,1,0,0,10,50,1,1,63,4,6,1,2,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,False,Chaos,,122,1,0,0,6,69,1,0,192,1,5,0,0,0,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,False,Heal,,124,1,0,0,6,90,1,0,279,2,4,0,2,0,0,0,0,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,True,Defend,,122,1,0,0,4,160,1,0,275,0,2,2,0,0,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,S,True,Adaptive,,123,1,0,0,7,182,1,1,117,1,6,0,0,0,1,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,False,Attack,,123,1,0,0,3,93,1,0,271,0,3,0,0,0,0,0,0,0
+advanced sample,sS,IR,7,Ostschweiz,IR,True,Heal,,558431,0,1,0,2,0,1,0,0,0,1,0,1,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,120,1,0,0,6,45,1,0,77,1,5,0,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Chaos+StationRepair,829507,1,0,0,7,45,1,1,85,2,6,0,0,0,1,0,0,0
+tactical grid,SFR,S,1,Mittelland,IC,False,Chaos,,122,1,0,0,8,54,1,1,78,1,6,0,0,0,2,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,VIP+Defend,400557,1,0,0,5,45,1,0,77,0,3,1,0,0,0,1,0,0
+advanced sample,FfF,RE,4,Alpenraum,IC,True,Defend,,423777,0,1,0,4,0,1,0,0,0,2,2,0,0,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Chaos+StationRepair,208869,1,0,0,14,54,1,1,19,10,11,0,0,0,2,0,1,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,False,Chaos,,124,1,0,0,5,96,1,0,286,1,4,0,0,0,1,0,0,0
+advanced sample,fsfS,RE,4,Alpenraum,S,True,Adaptive,,7923,1,0,0,5,149,1,0,266,0,5,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,111,1,0,0,6,45,1,0,79,1,5,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,130,1,0,0,9,51,1,1,73,3,7,0,1,0,1,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,122,1,0,0,12,50,1,1,53,6,8,1,2,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,False,Attack,,122,1,0,0,3,93,1,0,287,0,3,0,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,True,VIP,,124,0,1,0,5,0,1,0,0,1,4,0,0,0,0,1,0,0
+S formation sweep,SRR,S,1,Mittelland,S,False,Adaptive,,653020,0,1,0,8,0,1,1,0,7,6,0,0,0,2,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Inspect+Chaos,654710,0,1,0,11,0,1,1,0,11,2,1,2,2,2,0,2,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Eat+VIP,252607,0,1,0,15,0,1,1,0,20,7,1,2,1,1,1,1,1
+S formation sweep,SRSR,S,1,Mittelland,IR,False,Adaptive,,93029,1,0,0,7,45,1,1,126,2,6,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Attack+Inspect,99238,1,0,0,17,57,1,1,55,18,10,0,3,0,2,0,2,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,False,Chaos,,122,1,0,0,3,90,1,0,404,0,2,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Defend+StationPassengers,368758,1,0,0,7,49,1,1,79,2,5,1,0,0,0,0,0,1
+tactical grid,ssffR,IR,7,Ostschweiz,IR,True,Adaptive,,124,1,0,0,7,172,1,1,210,0,6,0,0,0,0,0,0,1
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,135,1,0,0,14,52,1,1,21,6,10,0,2,0,2,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,116,1,0,0,6,45,1,0,75,1,5,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,136,1,0,0,8,51,1,1,80,0,7,0,0,0,1,0,0,0
+tactical grid,SFR,S,1,Mittelland,IR,False,Inspect,,124,1,0,0,8,44,1,1,71,2,7,0,0,1,0,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,False,Adaptive,,122,1,0,0,6,69,1,0,192,0,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,True,VIP,,123,0,1,0,3,0,1,0,0,0,2,0,0,0,0,1,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,Chaos+Chaos,228470,1,0,0,21,59,1,1,33,25,11,0,3,0,5,0,2,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,133,0,1,0,12,0,1,1,0,13,7,1,1,1,2,0,0,0
+S formation sweep,SRRR,S,1,Mittelland,S,False,Adaptive,,316500,0,1,0,11,0,1,1,0,10,8,0,0,1,2,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,S,True,Inspect,,123,1,0,0,8,173,1,1,52,2,7,0,0,1,0,0,0,0
+advanced sample,sF,IR,7,Ostschweiz,S,True,Random,,587153,0,1,0,2,0,1,0,0,0,0,0,1,0,0,1,0,0
+S formation sweep,FRFF,S,1,Mittelland,IC,False,Adaptive,,281647,1,0,0,3,44,1,0,75,0,3,0,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,False,Random,,123,1,0,0,6,97,1,0,207,2,4,1,0,1,0,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Defend+Attack,446195,1,0,0,19,59,1,1,30,21,10,2,2,0,3,0,2,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,False,Heal,,124,0,1,0,5,0,1,0,0,0,4,0,1,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,False,Defend,,122,1,0,0,4,94,1,0,306,0,2,2,0,0,0,0,0,0
+S formation sweep,SRSF,S,1,Mittelland,IC,False,Adaptive,,643558,1,0,0,6,45,1,0,137,0,5,0,0,0,1,0,0,0
+advanced sample,fRfS,IC,11,Ostschweiz,IC,False,Chaos,,731011,0,1,0,6,0,1,0,0,1,5,0,0,0,1,0,0,0
+advanced sample,sfRRSss,IC,11,Ostschweiz,IC,True,Station,,420030,1,0,0,9,173,1,1,154,8,5,1,0,0,0,0,2,1
+S formation sweep,SFFF,S,1,Mittelland,S,False,Adaptive,,918664,1,0,0,3,40,1,0,119,0,3,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Defend+Inspect,498472,1,0,0,10,49,1,1,62,4,7,1,1,0,0,0,0,1
+tactical grid,sFfR,RE,4,Alpenraum,IR,True,Chaos,,124,1,0,0,6,167,1,0,164,1,5,0,0,0,1,0,0,0
+S formation sweep,FFFF,S,1,Mittelland,S,False,Adaptive,,306765,1,0,0,3,43,1,0,77,0,3,0,0,0,0,0,0,0
+S formation sweep,FSRR,S,1,Mittelland,S,False,Adaptive,,387723,0,1,0,12,0,1,1,0,15,7,0,2,0,3,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,False,Attack,,124,1,0,0,5,59,1,0,167,0,5,0,0,0,0,0,0,0
+S formation sweep,SRSR,S,1,Mittelland,S,False,Adaptive,,529762,1,0,0,19,55,1,1,36,17,13,1,1,0,4,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,105,1,0,0,9,49,1,1,38,3,7,0,1,0,1,0,0,0
+tactical grid,FSR,S,1,Mittelland,IC,False,Inspect,,122,0,1,0,11,0,1,1,0,2,9,0,0,2,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IC,False,Random,,122,1,0,0,7,106,1,1,143,1,4,0,1,0,1,1,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IC,False,Attack,,122,1,0,0,4,60,1,0,208,0,4,0,0,0,0,0,0,0
+tactical grid,FSR,S,1,Mittelland,IR,True,Adaptive,,124,0,1,0,15,0,1,1,0,20,6,2,3,0,4,0,0,0
+tactical grid,FSR,S,1,Mittelland,IR,False,Chaos,,124,1,0,0,15,47,1,1,46,3,13,0,0,0,2,0,0,0
+S formation sweep,FR,S,1,Mittelland,S,False,Adaptive,,751230,0,1,0,4,0,1,0,0,4,2,0,1,1,0,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IC,True,Attack,,122,1,0,0,5,178,1,0,106,0,5,0,0,0,0,0,0,0
+advanced sample,RSRRs,IC,11,Ostschweiz,IC,True,Chaos,,426256,0,1,0,5,0,1,0,0,1,4,0,0,0,1,0,0,0
+S formation sweep,FRS,S,1,Mittelland,S,False,Adaptive,,434428,0,1,0,11,0,1,1,0,11,5,1,2,0,3,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,True,Defend,,123,0,1,0,7,0,1,1,0,0,3,4,0,0,0,0,0,0
+S formation sweep,FRSF,S,1,Mittelland,IC,False,Adaptive,,974697,1,0,0,4,43,1,0,126,0,4,0,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,False,Attack,,122,1,0,0,2,84,1,0,450,0,2,0,0,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Attack+Defend,888485,1,0,0,11,48,1,1,44,3,7,2,1,0,0,0,0,1
+tactical grid,SSFR,S,1,Mittelland,IC,True,Defend,,122,1,0,0,8,180,1,1,88,0,4,4,0,0,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,True,Attack,,122,0,1,0,2,0,1,0,0,0,2,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,103,1,0,0,8,45,1,1,78,0,7,0,0,0,1,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,True,VIP,,123,1,0,0,5,175,1,0,193,1,4,0,0,0,0,1,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,119,1,0,0,10,50,1,1,51,4,7,0,2,0,1,0,0,0
+advanced sample,FfFfRSRsS,IC,11,Ostschweiz,S,False,Defend,,711444,1,0,0,4,88,1,0,365,0,2,2,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,False,Attack,,124,1,0,0,4,56,1,0,209,0,4,0,0,0,0,0,0,0
+S formation sweep,RSS,S,1,Mittelland,IC,False,Adaptive,,378148,1,0,0,11,54,1,1,60,8,9,0,0,0,2,0,0,0
+advanced sample,RFFsf,IC,11,Ostschweiz,IR,False,Defend,,297205,1,0,0,6,101,1,0,146,0,3,3,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,110,1,0,0,7,51,1,1,68,2,6,0,0,0,1,0,0,0
+S formation sweep,SRSS,S,1,Mittelland,S,False,Adaptive,,432392,1,0,0,8,44,1,1,145,0,7,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,125,1,0,0,7,50,1,1,56,2,6,0,0,0,1,0,0,0
+S formation sweep,FSSF,S,1,Mittelland,S,False,Adaptive,,566678,1,0,0,5,39,1,0,150,0,5,0,0,0,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,False,Station,,122,1,0,0,4,101,1,0,216,2,3,0,0,0,0,0,0,1
+S formation sweep,FFF,S,1,Mittelland,S,False,Adaptive,,637831,1,0,0,4,47,1,0,53,0,4,0,0,0,0,0,0,0
+advanced sample,RRSS,IR,7,Ostschweiz,IR,True,Station,,507909,0,1,0,6,0,1,0,0,10,3,0,1,0,2,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,IR,False,Station,,124,1,0,0,6,65,1,0,228,2,4,0,0,0,0,0,0,2
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Defend+Inspect,842038,0,1,0,23,0,1,1,0,32,7,4,5,0,5,0,2,0
+S formation sweep,SRFF,S,1,Mittelland,S,False,Adaptive,,711418,1,0,0,7,44,1,1,87,1,6,0,0,0,1,0,0,0
+S formation sweep,FR,S,1,Mittelland,IR,False,Adaptive,,253417,0,1,0,4,0,1,0,0,4,3,0,0,1,0,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,True,Random,,122,0,1,0,2,0,1,0,0,0,1,0,0,0,0,0,0,1
+tactical grid,SsFR,RE,4,Alpenraum,IR,True,Heal,,124,1,0,0,14,164,1,1,157,5,8,0,6,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IR,False,Defend,,124,1,0,0,2,81,1,0,470,0,1,1,0,0,0,0,0,0
+S formation sweep,RFRF,S,1,Mittelland,S,False,Adaptive,,253777,0,1,0,9,0,1,1,0,14,4,2,1,2,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,IC,True,VIP,,122,1,0,0,2,154,1,0,409,1,2,0,0,0,0,0,0,0
+S formation sweep,SFF,S,1,Mittelland,IR,False,Adaptive,,649287,1,0,0,4,39,1,0,102,0,4,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,True,Heal,,123,0,1,0,9,0,1,1,0,3,6,0,3,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,False,Chaos,,123,1,0,0,5,45,1,0,148,1,4,0,0,0,1,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IC,True,Station,,122,0,1,0,3,0,1,0,0,3,1,0,0,0,1,0,1,0
+advanced sample,RFFff,RE,4,Alpenraum,S,True,Chaos,,428932,1,0,0,3,168,1,0,131,1,3,0,0,0,0,0,0,0
+tactical grid,ssfffFFR,IC,11,Ostschweiz,S,False,Inspect,,123,1,0,0,4,90,1,0,394,1,3,0,0,1,0,0,0,0
+tactical grid,SFFSR,IR,7,Ostschweiz,S,True,Adaptive,,123,0,1,0,4,0,1,0,0,1,2,0,0,0,1,0,1,0
+advanced sample,FRRF,IR,7,Ostschweiz,IC,True,VIP,,428983,0,1,0,1,0,0,0,0,1,1,0,0,0,0,0,0,0
+S formation sweep,FSFF,S,1,Mittelland,IR,False,Adaptive,,61172,1,0,0,2,37,1,0,133,0,2,0,0,0,0,0,0,0
+tactical grid,sFfR,RE,4,Alpenraum,S,True,Adaptive,,123,1,0,0,5,160,1,0,161,0,5,0,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,True,Inspect,,123,1,0,0,5,166,1,0,284,1,4,0,0,1,0,0,0,0
+S formation sweep,RS,S,1,Mittelland,IC,False,Adaptive,,761742,0,1,0,13,0,1,1,0,17,5,1,3,0,4,0,0,0
+starter,SFR,S,1,Mittelland,S,False,Adaptive,,130,1,0,0,14,52,1,1,30,4,9,0,3,0,2,0,0,0
+S formation sweep,SFR,S,1,Mittelland,S,False,Adaptive,,548883,0,1,0,10,0,1,1,0,9,8,0,0,1,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,115,1,0,0,9,53,1,1,61,2,7,0,0,0,2,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,StationRepair+Chaos,865237,1,0,0,13,55,1,1,63,7,6,1,3,0,2,0,0,1
+tactical grid,SSFFR,IC,11,Ostschweiz,IC,False,Random,,122,0,1,0,4,0,1,0,0,2,3,0,1,0,0,0,0,0
+S formation sweep,FFFR,S,1,Mittelland,IC,False,Adaptive,,752318,1,0,0,4,44,1,0,61,0,4,0,0,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,True,Defend,,123,1,0,0,4,166,1,0,279,0,2,2,0,0,0,0,0,0
+S formation sweep,SSRF,S,1,Mittelland,IC,False,Adaptive,,177836,1,0,0,6,44,1,0,135,0,5,0,0,0,1,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Defend+StationRepair,15702,1,0,0,6,42,1,0,85,1,5,1,0,0,0,0,0,0
+tactical grid,SSFR,S,1,Mittelland,S,True,Station,,123,1,0,0,6,182,1,0,111,5,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,IC,11,Ostschweiz,S,False,VIP,,123,0,1,0,6,0,1,0,0,1,5,0,0,0,0,1,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,128,1,0,0,7,44,1,1,71,2,6,0,0,0,1,0,0,0
+starter,SFR,S,1,Mittelland,IC,False,Adaptive,,106,1,0,0,8,51,1,1,64,3,6,0,1,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,False,Chaos,,124,1,0,0,6,64,1,0,169,1,5,0,0,0,1,0,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,StationRepair+Chaos,83414,0,1,0,21,0,1,1,0,29,7,1,5,0,6,0,2,0
+tactical grid,ssffR,IR,7,Ostschweiz,S,False,Chaos,,123,1,0,0,5,98,1,0,294,1,4,0,0,0,1,0,0,0
+opening pairs,FSR,S,1,Mittelland,IC,False,Adaptive,StationPassengers+Inspect,644681,0,1,0,23,0,1,1,0,30,9,3,4,0,5,0,2,0
+S formation sweep,SSR,S,1,Mittelland,IC,False,Adaptive,,846828,1,0,0,21,56,1,1,34,22,14,0,2,0,5,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Chaos+Inspect,755346,1,0,0,7,45,1,1,87,1,6,0,0,0,1,0,0,0
+advanced sample,fFFfF,RE,4,Alpenraum,S,True,Inspect,,487309,1,0,0,4,172,1,0,125,1,3,0,0,1,0,0,0,0
+S formation sweep,FRFF,S,1,Mittelland,IR,False,Adaptive,,287705,1,0,0,3,40,1,0,85,0,3,0,0,0,0,0,0,0
+S formation sweep,RRFS,S,1,Mittelland,IC,False,Adaptive,,988637,1,0,0,7,50,1,1,75,2,6,0,0,0,1,0,0,0
+tactical grid,SsFR,RE,4,Alpenraum,IC,True,Defend,,122,1,0,0,8,178,1,1,111,0,4,4,0,0,0,0,0,0
+advanced sample,FfSf,IR,7,Ostschweiz,S,True,Random,,452089,0,1,0,5,0,1,0,0,2,2,0,1,1,0,0,0,1
+tactical grid,sFfR,RE,4,Alpenraum,S,False,Inspect,,123,1,0,0,5,65,1,0,180,1,4,0,0,1,0,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,True,Chaos,,122,1,0,0,5,184,1,0,147,1,4,0,0,0,1,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Attack+Inspect,326081,1,0,0,11,49,1,1,65,6,6,1,3,0,0,0,0,1
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Eat+Inspect,290952,0,1,0,17,0,1,1,0,22,6,1,4,0,4,0,2,0
+tactical grid,SSFFR,IC,11,Ostschweiz,IR,True,Random,,124,0,1,0,4,0,1,0,0,0,2,1,0,0,0,0,1,0
+tactical grid,ssfffR,IC,11,Ostschweiz,IC,False,Adaptive,,122,1,0,0,3,87,1,0,360,0,3,0,0,0,0,0,0,0
+S formation sweep,SFFR,S,1,Mittelland,IR,False,Adaptive,,704318,1,0,0,3,38,1,0,119,0,3,0,0,0,0,0,0,0
+S formation sweep,RFRF,S,1,Mittelland,IR,False,Adaptive,,989840,1,0,0,4,42,1,0,56,0,4,0,0,0,0,0,0,0
+starter,SFR,S,1,Mittelland,IR,False,Adaptive,,106,1,0,0,8,44,1,1,63,2,7,0,0,0,1,0,0,0
+opening pairs,RSF,S,1,Mittelland,IR,False,Adaptive,Chaos+Chaos,972208,1,0,0,7,45,1,1,79,1,6,0,0,0,1,0,0,0
+S formation sweep,SRRS,S,1,Mittelland,IR,False,Adaptive,,797558,1,0,0,8,45,1,1,134,0,7,0,0,0,1,0,0,0
+S formation sweep,RSSS,S,1,Mittelland,IR,False,Adaptive,,947771,1,0,0,6,41,1,0,191,0,5,0,0,0,1,0,0,0
+tactical grid,SSFFR,RE,4,Alpenraum,IR,True,VIP,,124,1,0,0,6,175,1,0,99,1,5,0,0,0,0,1,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IC,False,Inspect,,122,1,0,0,5,91,1,0,124,1,4,0,0,1,0,0,0,0
+S formation sweep,RRSF,S,1,Mittelland,S,False,Adaptive,,797348,1,0,0,8,48,1,1,52,4,7,0,0,0,1,0,0,0
+advanced sample,fRFRF,RE,4,Alpenraum,S,True,Heal,,229014,0,1,0,11,0,1,1,0,0,8,0,3,0,0,0,0,0
+tactical grid,ssffR,IR,7,Ostschweiz,IR,True,VIP,,124,1,0,0,5,179,1,0,291,1,4,0,0,0,0,1,0,0
+opening pairs,RFS,S,1,Mittelland,IC,False,Adaptive,Attack+Defend,748518,1,0,0,13,51,1,1,54,8,9,1,1,0,0,0,1,1
+tactical grid,FSR,S,1,Mittelland,IR,True,Chaos,,124,0,1,0,9,0,1,1,0,1,7,0,0,0,2,0,0,0
+opening pairs,SRF,S,1,Mittelland,IR,False,Adaptive,Chaos+Attack,650739,1,0,0,6,45,1,0,77,1,5,0,0,0,1,0,0,0
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,Chaos+Inspect,53522,0,1,0,9,0,1,1,0,9,4,0,0,0,3,0,2,0
+tactical grid,SFFSR,IR,7,Ostschweiz,IR,False,Attack,,124,0,1,0,5,0,1,0,0,0,5,0,0,0,0,0,0,0
+S formation sweep,S,S,1,Mittelland,S,False,Adaptive,,534793,0,1,0,8,0,1,1,0,7,4,1,1,0,2,0,0,0
+tactical grid,sSffFR,IR,7,Ostschweiz,IR,False,Random,,124,1,0,0,5,90,1,0,238,1,3,1,1,0,0,0,0,0
+opening pairs,SFR,S,1,Mittelland,S,False,Adaptive,Defend+Eat,883965,1,0,0,15,52,1,1,79,7,6,2,5,0,1,0,0,1
+opening pairs,FRS,S,1,Mittelland,S,False,Adaptive,StationRepair+VIP,542270,0,1,0,21,0,1,1,0,28,6,1,5,0,6,1,2,0
+S formation sweep,RRSR,S,1,Mittelland,IC,False,Adaptive,,732528,0,1,0,18,0,1,1,0,24,10,0,3,0,5,0,0,0
+S formation sweep,FSSS,S,1,Mittelland,IC,False,Adaptive,,672462,1,0,0,4,39,1,0,203,0,4,0,0,0,0,0,0,0
+tactical grid,SFR,S,1,Mittelland,S,False,Inspect,,123,1,0,0,7,51,1,1,54,2,6,0,0,1,0,0,0,0
+S formation sweep,SFFF,S,1,Mittelland,IC,False,Adaptive,,525934,1,0,0,3,40,1,0,125,0,3,0,0,0,0,0,0,0

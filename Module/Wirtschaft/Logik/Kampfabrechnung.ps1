@@ -6,7 +6,7 @@ Die Gegnerstärke wird zu Kampfbeginn eingefroren, nicht nachträglich gewürfel
 #>
 function New-PerformanceRecord($Game, $Enemy, [bool]$IsBoss = $false) {
     $enemyLevel = [Math]::Max(1, [int]$Game.Level + $(if ($IsBoss) { 2 } elseif ($Game.Region -eq 'Ostschweiz') { 1 } else { 0 }))
-    $playerHealth = [Math]::Max(1, [int]$Game.Player.HP)
+    $playerHealth = [Math]::Max(1, (Get-Stats $Game.Player).MaxHP)
     $enemyHealth = [Math]::Max(1, [int]$Enemy.HP)
     $enemyAttack = [Math]::Max(1, [int]((Get-Stats $Enemy).Attack))
     $playerAttack = [Math]::Max(1, [int]((Get-Stats $Game.Player).Attack))
@@ -44,8 +44,8 @@ function Get-BattleSettlement($Game, [bool]$Victory) {
         [int]$script:EconomyRules.MaxLevelBonusPercent,
         $levelDifference * [int]$script:EconomyRules.RewardLevelBonusPercent
     ))
-    $strengthBonus = [Math]::Max(-10, [Math]::Min(20,
-        [int][Math]::Round((([double]$performance.EnemyStrengthRatio - 1.0) * 25.0))
+    $strengthBonus = [Math]::Max(-45, [Math]::Min(25,
+        [int][Math]::Round((([double]$performance.EnemyStrengthRatio - 1.0) * 50.0))
     ))
     $remainingHealth = [Math]::Max(0.0, [Math]::Min(1.0,
         [int]$player.HP / [double][Math]::Max(1, [int]$performance.PlayerStartingHP)
@@ -55,12 +55,12 @@ function Get-BattleSettlement($Game, [bool]$Victory) {
     ))
     $healthBonus = [int][Math]::Round($remainingHealth * [int]$script:EconomyRules.MaxHealthBonusPercent)
     $abilityBonus = [Math]::Min([int]$script:EconomyRules.MaxAbilityBonusPercent,
-        [Math]::Max(0, [int]$performance.EffectiveAbilityUses) * 5)
+        [Math]::Max(0, [int]$performance.EffectiveAbilityUses) * 10)
     $stationBonus = 0
     if ([int]$performance.StationOpportunities -gt 0) {
         $unused = [Math]::Max(0, [int]$performance.StationOpportunities - [int]$performance.StationActionsUsed)
         $stationBonus = [int][Math]::Round(
-            [int]$script:EconomyRules.MaxStationBonusPercent * $unused / [double]$performance.StationOpportunities
+            [int]$script:EconomyRules.MaxStationBonusPercent * ([int]$performance.StationActionsUsed) / [double]$performance.StationOpportunities
         )
     }
     if ($Victory) {
@@ -70,8 +70,15 @@ function Get-BattleSettlement($Game, [bool]$Victory) {
                 100 + $difficulty + $strengthBonus + $healthBonus + $abilityBonus + $stationBonus
             )
         )
-        $money = [Math]::Max(1, [int][Math]::Round([int]$script:EconomyRules.BaseVictoryCHF * $multiplier / 100.0))
-        $experiencePoints = [Math]::Max(1, [int][Math]::Round([int]$script:EconomyRules.BaseVictoryXP * $multiplier / 100.0))
+        $base = switch ($Game.Region) { 'Alpenraum' { 48 }; 'Ostschweiz' { 72 }; default { [int]$script:EconomyRules.BaseVictoryCHF } }
+        $key = Get-CareerRouteKey $Game
+        $repetitions = [int]$Game.CompletedRoutes.PSObject.Properties[$key].Value
+        $routeFactor = [Math]::Max([int]$script:EconomyRules.RepeatRouteMinimumPercent,100-$repetitions*[int]$script:EconomyRules.RepeatRouteStepPercent)
+        $newDestination = Get-CareerDestination $Game
+        $discovery = if ($newDestination -and $newDestination -notin @($Game.VisitedStations)) { [int]$script:EconomyRules.NewDestinationBonusCHF } else { 0 }
+        if ($performance.IsBoss) { $base = [int]$script:EconomyRules.BossVictoryCHF; $routeFactor = 100 }
+        $money = [Math]::Max(1,[int][Math]::Round($base * $multiplier * $routeFactor / 10000.0) + $discovery)
+        $experiencePoints = [Math]::Max(1, [int][Math]::Round([int]$script:EconomyRules.BaseVictoryXP * $multiplier * [Math]::Max(65,$routeFactor) / 10000.0))
     }
     else {
         # Hoher Gegnerlevel und knappe Niederlage senken die Strafe.

@@ -133,7 +133,7 @@ function Run-HandbookTests {
         }
     }
     Assert-True ((Get-WagonDefinition 'Second').Name -eq (Get-GameText 'DatenWagentypen.SecondName')) 'Wagentext aus zentraler Ressource'
-    Assert-True ((Get-WagonDefinition 'Second').Price -eq 45) 'Lokalisierung verändert keine Preise'
+    Assert-True ((Get-WagonDefinition 'Second').Price -eq 65) 'Lokalisierung verändert keine Preise'
     $markdownHtmlSample = ConvertFrom-Markdown -InputObject '**Spielhandbuch**' -ErrorAction Stop
     $markdownTerminalSample = ConvertFrom-Markdown -InputObject '**Spielhandbuch**' -AsVT100EncodedString -ErrorAction Stop
     Assert-True ($markdownHtmlSample.Html -match '<strong>Spielhandbuch</strong>') 'PowerShell-Markdown erzeugt HTML'

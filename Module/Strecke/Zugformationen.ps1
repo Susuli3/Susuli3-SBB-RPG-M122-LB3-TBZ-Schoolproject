@@ -139,7 +139,13 @@ function New-Enemy($Game) {
         }
         $wagons += $wagon
     }
+    # Die Region bestimmt das Ausbauprofil. Ein Rückweg ins Mittelland bleibt leichter.
+    if (@($Game.Route.Formation).Count -eq 0) {
+        if ($Game.Region -eq 'Alpenraum') { $wagons += New-Wagon 'Second' }
+        if ($Game.Region -eq 'Ostschweiz') { $wagons += New-Wagon 'Second' 2; $wagons += New-Wagon 'First' 2 }
+    }
     $enemy = New-Train ('Gegner-' + $category) $category $wagons $true
+    $enemy | Add-Member -NotePropertyName TraktionLevel -NotePropertyValue $(switch ($Game.Region) { 'Alpenraum' { 2 }; 'Ostschweiz' { 4 }; default { 0 } }) -Force
     $enemy.Money = 60
     return $enemy
 }

@@ -2,9 +2,9 @@
 <#
 Wagenfaehigkeiten (kein Kauf-Item):
 VIP: 20% der Passagiere der 1. Klasse wechseln in die 2. Klasse;
-     zwei spaetere Angriffe erhalten +30% auf den Anteil der 2. Klasse.
+     drei spaetere Angriffe erhalten +100% auf den Anteil der 2. Klasse.
 Klassenchaos: 15% der Passagiere 2. Klasse verlieren dauerhaft ihr Billet;
-             zwei gegnerische Angriffe verlieren 30% ihres 1.-Klasse-Anteils.
+             drei gegnerische Angriffe verlieren 55% ihres 1.-Klasse-Anteils.
 Beide benoetigen aktive Wagen, Mindestbelegung, eine Aktion und Cooldown.
 #>
 # Die einheitliche Struktur trennt eine tatsächlich ausgeführte Fähigkeit von einem abgelehnten Versuch.
@@ -28,8 +28,8 @@ function Invoke-WagonAbility($Actor, $Opponent, [string]$Ability) {
             if ($free -lt $payment) { return (New-AbilityResult $false (Get-GameText 'Wagenfaehigkeiten.ZuWenigFreiePlatzeInDer2')) }
             $moved = Move-VIPPassengers $Actor $payment
             if ($moved -ne $payment) { throw (Get-GameText 'Wagenfaehigkeiten.VipTransferNichtVollstandigDieAktionWurde') }
-            $Actor.VIPBoostAttacks = 2
-            $Actor.VIPAbilityCooldown = 3
+            $Actor.VIPBoostAttacks = 3
+            $Actor.VIPAbilityCooldown = 4
             return (New-AbilityResult $true ((Get-GameText 'Wagenfaehigkeiten.VipSponsoring0PersonenUmklassiert30Angriff') -f $moved))
         }
         'S' {
@@ -43,8 +43,8 @@ function Invoke-WagonAbility($Actor, $Opponent, [string]$Ability) {
             $payment = [Math]::Max(1, [int][Math]::Ceiling($passengers * 0.15))
             $madeIllegal = Invalidate-ClassTickets $Actor 'Second' $payment
             if ($madeIllegal -ne $payment) { return (New-AbilityResult $false (Get-GameText 'Wagenfaehigkeiten.ZuWenigeFahrgasteMitGultigenTickets')) }
-            $Opponent.FirstClassDisruptionAttacks = 2
-            $Actor.ChaosAbilityCooldown = 3
+            $Opponent.FirstClassDisruptionAttacks = 3
+            $Actor.ChaosAbilityCooldown = 4
             return (New-AbilityResult $true ((Get-GameText 'Wagenfaehigkeiten.Klassenchaos0TicketsUngultigGegnerischer1Klasse') -f $madeIllegal))
         }
         default { return (New-AbilityResult $false (Get-GameText 'Wagenfaehigkeiten.UnbekannteWagenfahigkeit')) }

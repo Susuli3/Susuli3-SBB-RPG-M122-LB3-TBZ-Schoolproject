@@ -36,18 +36,18 @@ function Convert-StopTime([string]$Value) {
     return $null
 }
 
-# Etwa vier Fahrplanminuten entsprechen einem Spielzug; pro Halt mindestens
-# ein und hoechstens acht Zuege. Bei fehlenden Zeiten gelten drei Zuege.
+# 24 Fahrplanminuten pro Spielzug; pro Abschnitt ein bis zwei Runden.
+# Bei fehlenden Zeiten gilt eine Runde.
 # Diese Skalierung ist GAMEPLAY und kein Echtzeit-Taktgeber.
 function Get-StopTurnInterval([string]$PreviousDeparture, [string]$NextArrival) {
     $fromTime = Convert-StopTime $PreviousDeparture
     $toTime = Convert-StopTime $NextArrival
 
-    if ($null -eq $fromTime -or $null -eq $toTime) { return 3 }
+    if ($null -eq $fromTime -or $null -eq $toTime) { return 1 }
     $minutes = ($toTime - $fromTime).TotalMinutes
-    if ($minutes -le 0) { return 3 }
+    if ($minutes -le 0) { return 1 }
 
-    return [int][Math]::Max(1, [Math]::Min(8, [Math]::Ceiling($minutes / 4.0)))
+    return [int][Math]::Max(1, [Math]::Min(2, [Math]::Ceiling($minutes / 24.0)))
 }
 
 # Ein durchgehender Kampf entlang einer Fahrplan-Snapshot-Route.
@@ -64,6 +64,9 @@ function New-JourneyRoute(
         throw (Get-GameText 'Halteplan.EineFahrtBenotigtMindestensStartUndZiel')
     }
 
+    # Haltezeiten bleiben im Snapshot; das Kampftempo erhält ein eigenes Budget.
+    $totalTurns = ($Stops | Measure-Object TurnsFromPrevious -Sum).Sum + $Stops.Count - 2
+    $battleTurns = [Math]::Max(2,[Math]::Min(6,[int]$totalTurns))
     $departure = [string]$Stops[0].Name
     $destination = [string]$Stops[$Stops.Count - 1].Name
     return [pscustomobject]@{
@@ -72,6 +75,7 @@ function New-JourneyRoute(
         Formation       = @()
         FormationSource = 'SIMULIERT'
         JourneyStops    = @($Stops)
+        BattleTravelTurns = $battleTurns
         SnapshotTakenAt = (Get-Date).ToString('o')
         OperationDate   = ''
         # Die drei bisherigen Kampfbedingungen werden weiter angewendet.

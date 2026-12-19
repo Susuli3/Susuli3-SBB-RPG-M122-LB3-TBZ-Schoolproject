@@ -22,6 +22,7 @@ function Initialize-BattleTurn {
     # Eine neue Runde aktualisiert nur den zufaelligen Schwarzfahreranteil;
     # permanente Tickets aus Klassenchaos bleiben bestehen. Im Save bleibt
     # das Ergebnis dieser Runde eingefroren (TurnStarted-Schutz).
+    if ($Game.Battle.Turn -eq 13) { Add-GameLog $Game "Langkampf: Angriffsschaden steigt ab jetzt für beide Züge." }
     Shuffle-InvalidTickets $player
     if ($null -ne $Game.Battle -and $null -ne $Game.Battle.Enemy) {
         Shuffle-InvalidTickets $Game.Battle.Enemy
@@ -29,6 +30,7 @@ function Initialize-BattleTurn {
     if ($player.VIPAbilityCooldown -gt 0) { $player.VIPAbilityCooldown-- }
     if ($player.ChaosAbilityCooldown -gt 0) { $player.ChaosAbilityCooldown-- }
     if ($player.InspectorCooldown -gt 0) { $player.InspectorCooldown-- }
+    if ([int]$player.HealingCooldown -gt 0) { $player.HealingCooldown-- }
     if ($player.FineTurns -gt 0) { $player.FineTurns-- }
 }
 
@@ -44,9 +46,13 @@ function Get-EnemyAttackPercentage([int]$PlayerLevel) {
 
 # Invoke-EnemyTurn: Einfache Gegner-KI wählt zwischen Kontrolle, Wagenfähigkeiten, Essen und Angriff.
 function Get-RegionalEnemyAttackPercentage($Game) {
-    $value = Get-EnemyAttackPercentage ([int]$Game.Level)
-    if ($Game.Region -eq 'Alpenraum') { $value += 10 }
-    if ($Game.Region -eq 'Ostschweiz') { $value += 20 }
+    # Regionale Obergrenzen: Ein hoher Spielerlevel macht alte Strecken
+    # nicht immer schwieriger. Der Bosszuschlag bleibt separat.
+    $value = switch ($Game.Region) {
+        'Alpenraum' { [Math]::Min(72, 62 + 3 * [Math]::Max(0, $Game.Level - 3)) }
+        'Ostschweiz' { [Math]::Min(85, 73 + 2 * [Math]::Max(0, $Game.Level - 6)) }
+        default { [Math]::Min(65, (Get-EnemyAttackPercentage ([int]$Game.Level))) }
+    }
     if ($null -ne $Game.Battle -and $null -ne $Game.Battle.Performance -and
         $Game.Battle.Performance.IsBoss) { $value += 10 }
     return [Math]::Min(100, $value)
@@ -81,7 +87,7 @@ function Invoke-EnemyTurn {
             if ($result.Success) { $message = $result.Message }
             else {
                 $action = 'Attack'
-                $message = Invoke-TrainAttack $enemy $player $Game.Route.Stages[$Game.StageIndex] (Get-RegionalEnemyAttackPercentage $Game)
+                $message = Invoke-TrainAttack $enemy $player $Game.Route.Stages[$Game.StageIndex] (Get-RegionalEnemyAttackPercentage $Game) -BattleRound $Game.Battle.Turn
             }
         }
         'Chaos' {
@@ -89,7 +95,7 @@ function Invoke-EnemyTurn {
             if ($result.Success) { $message = $result.Message }
             else {
                 $action = 'Attack'
-                $message = Invoke-TrainAttack $enemy $player $Game.Route.Stages[$Game.StageIndex] (Get-RegionalEnemyAttackPercentage $Game)
+                $message = Invoke-TrainAttack $enemy $player $Game.Route.Stages[$Game.StageIndex] (Get-RegionalEnemyAttackPercentage $Game) -BattleRound $Game.Battle.Turn
             }
         }
         'Heal' {
@@ -107,7 +113,7 @@ function Invoke-EnemyTurn {
             $attackPercentage = Get-RegionalEnemyAttackPercentage $Game
 
             $message = Invoke-TrainAttack $enemy $player `
-                $Game.Route.Stages[$Game.StageIndex] $attackPercentage
+                $Game.Route.Stages[$Game.StageIndex] $attackPercentage -BattleRound $Game.Battle.Turn
         }
     }
     if (@($player.Wagons | Where-Object { $_.Derailed }).Count -gt 0) {

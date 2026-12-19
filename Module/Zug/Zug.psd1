@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Zug.psm1'
-    ModuleVersion     = '0.21.0'
+    ModuleVersion     = '0.22.0'
     GUID              = '381f6475-bb96-56cb-8a44-5d208c3be130'
     Author            = 'SBB-JRPG Team'
     Description       = 'Zuege, Wagen, Passagiere, Werte und Entgleisung.'

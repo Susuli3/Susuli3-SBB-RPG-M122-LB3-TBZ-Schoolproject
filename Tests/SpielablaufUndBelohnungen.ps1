@@ -48,7 +48,7 @@ function Run-GameplayQualityTests {
         }
         [void](Update-SaveSchema $victoryGame)
         $expectedVictory = Get-BattleSettlement $victoryGame $true
-        $expectedMoney = 120 + [int]$expectedVictory.Money
+        $expectedMoney = [int]$victoryGame.Player.Money + [int]$expectedVictory.Money
         $expectedXP = [int]$expectedVictory.XP
         Set-TrainHealth $enemy 0
         Complete-Battle $victoryGame

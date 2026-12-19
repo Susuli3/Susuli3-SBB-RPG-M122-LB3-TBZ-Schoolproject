@@ -19,13 +19,13 @@ function Invoke-PlayerBattleAction {
     $message = ''
 
     switch ($Action) {
-        'Attack' { $message = Invoke-TrainAttack $playerTrain $enemyTrain $routeStage }
+        'Attack' { $message = Invoke-TrainAttack $playerTrain $enemyTrain $routeStage -BattleRound $GameState.Battle.Turn }
         'Defend' { $message = Invoke-TrainDefense $playerTrain }
         'Eat' {
-            if ($playerTrain.Food -gt 0) {
+            if ($playerTrain.Food -gt 0 -and [int]$playerTrain.HealingCooldown -eq 0) {
                 $message = Invoke-TrainHealing $playerTrain
             } else {
-                $message = Get-GameText 'Kampfmenue.KeinEssenVorhanden'
+                $message = if ($playerTrain.HealingCooldown -gt 0) { 'Restaurant bereitet die nächste Mahlzeit vor.' } else { Get-GameText 'Kampfmenue.KeinEssenVorhanden' }
                 $success = $false
                 $consumesTurn = $false
             }

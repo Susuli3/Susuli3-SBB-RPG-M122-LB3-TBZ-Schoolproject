@@ -42,8 +42,8 @@ function Invoke-TicketInspection($Source, $Target, $Game = $null) {
     if ((Get-GameRandomNumber 1 100) -gt $chance) {
         return (Get-GameText 'Billetkontrolle.BilletkontrolleKeineVerstosseEntdeckt')
     }
-    $maximumFound = [Math]::Min($invalid, 7)
-    $numberCaught = Get-GameRandomNumber 1 $maximumFound
+    $maximumFound = [Math]::Min($invalid, 10)
+    $numberCaught = Get-GameRandomNumber ([Math]::Min(3,$maximumFound)) $maximumFound
     $ejected = Eject-Passengers $Target $numberCaught
     $fine = Get-InspectionFine $ejected ([int]$Target.Money)
     $Target.Money = [Math]::Max(0, [int]$Target.Money - $fine)

@@ -3,9 +3,9 @@
 
 function Get-RegionCatalog {
     return @(
-        [pscustomobject]@{ Id = 'Mittelland'; Name = 'Mittelland'; MinimumLevel = 1; MinimumReputation = 0; RequiredBoss = '' }
-        [pscustomobject]@{ Id = 'Alpenraum'; Name = 'Alpenraum'; MinimumLevel = 3; MinimumReputation = 10; RequiredBoss = 'Mittelland' }
-        [pscustomobject]@{ Id = 'Ostschweiz'; Name = 'Ostschweiz'; MinimumLevel = 5; MinimumReputation = 25; RequiredBoss = 'Alpenraum' }
+        [pscustomobject]@{ Id = 'Mittelland'; Name = 'Mittelland'; MinimumLevel = 1; MinimumReputation = 0; RequiredBoss = ''; RequiredCategory = 'S' }
+        [pscustomobject]@{ Id = 'Alpenraum'; Name = 'Alpenraum'; MinimumLevel = 3; MinimumReputation = 8; RequiredBoss = 'Mittelland'; RequiredCategory = 'RE' }
+        [pscustomobject]@{ Id = 'Ostschweiz'; Name = 'Ostschweiz'; MinimumLevel = 6; MinimumReputation = 18; RequiredBoss = 'Alpenraum'; RequiredCategory = 'IR' }
     )
 }
 
@@ -13,8 +13,10 @@ function Get-RegionCatalog {
 function Test-RegionAccess($Game, [string]$Id) {
     $region = Get-RegionCatalog | Where-Object Id -eq $Id | Select-Object -First 1
     if ($null -eq $region) { return $false }
+    $categories = @('S','RE','IR','IC')
+    if ([array]::IndexOf($categories,[string]$Game.Player.Category) -lt [array]::IndexOf($categories,$region.RequiredCategory)) { return $false }
     return ([int]$Game.Level -ge $region.MinimumLevel -and
-        [int]$Game.Reputation -ge $region.MinimumReputation -and
+        ([int]$Game.Reputation -ge $region.MinimumReputation -or $Id -in @($Game.UnlockedRegions)) -and
         (-not $region.RequiredBoss -or $region.RequiredBoss -in @($Game.Economy.DefeatedBossRegions)))
 }
 

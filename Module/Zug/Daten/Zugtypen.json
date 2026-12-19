@@ -1,20 +1,41 @@
 {
-  "S": {
-    "NextCategory": "IR",
-    "Cost": 180,
-    "Label": "@Text:DatenZugtypen.SLabel",
-    "Result": "@Text:DatenZugtypen.SResult",
-    "Description": "@Text:DatenZugtypen.SDescription",
-    "NewName": "InterRegio Helvetia",
-    "BuyMessage": "@Text:DatenZugtypen.SBuyMessage"
-  },
-  "IR": {
-    "NextCategory": "IC",
-    "Cost": 360,
-    "Label": "@Text:DatenZugtypen.IRLabel",
-    "Result": "@Text:DatenZugtypen.IRResult",
-    "Description": "@Text:DatenZugtypen.IRDescription",
-    "NewName": "InterCity Helvetia",
-    "BuyMessage": "@Text:DatenZugtypen.IRBuyMessage"
-  }
+    "S": {
+        "NextCategory": "RE",
+        "Cost": 250,
+        "Label": "S → RE",
+        "Result": "RegioExpress",
+        "Description": "RegioExpress · Stufe 3, Ruf 8, 3 Ziele, 1 Boss.",
+        "NewName": "RegioExpress Helvetia",
+        "BuyMessage": "Zug evolviert zu RegioExpress!",
+        "MinimumLevel": 3,
+        "MinimumReputation": 8,
+        "MinimumStations": 3,
+        "MinimumBosses": 1
+    },
+    "IR": {
+        "NextCategory": "IC",
+        "Cost": 1500,
+        "Label": "IR → IC",
+        "Result": "InterCity",
+        "Description": "InterCity · Stufe 10, Ruf 30, 10 Ziele, 3 Boss.",
+        "NewName": "InterCity Helvetia",
+        "BuyMessage": "Zug evolviert zu InterCity!",
+        "MinimumLevel": 10,
+        "MinimumReputation": 30,
+        "MinimumStations": 10,
+        "MinimumBosses": 3
+    },
+    "RE": {
+        "NextCategory": "IR",
+        "Cost": 650,
+        "Label": "RE → IR",
+        "Result": "InterRegio",
+        "Description": "InterRegio · Stufe 6, Ruf 18, 6 Ziele, 2 Boss.",
+        "NewName": "InterRegio Helvetia",
+        "BuyMessage": "Zug evolviert zu InterRegio!",
+        "MinimumLevel": 6,
+        "MinimumReputation": 18,
+        "MinimumStations": 6,
+        "MinimumBosses": 2
+    }
 }

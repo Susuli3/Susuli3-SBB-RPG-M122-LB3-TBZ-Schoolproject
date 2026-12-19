@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.21)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.22)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
@@ -14,6 +14,9 @@ Module/ muss ebenfalls im Projektordner liegen.
 [CmdletBinding()]
 param(
     [switch]$Demo,
+    [switch]$Balance, # Reproduzierbare Kampfsimulationen, keine echten Spielstände.
+    [switch]$Career,  # Durchgehende Laufbahnen ab CHF 0.
+    [string]$SimulationOutput = '',
     [switch]$Archive, # Direkter Zugang zur technischen Bibliothek.
     [switch]$VisualDemo, # Native CUI-Vorschau ohne Spielstand.
     [switch]$SelfTest, # Preserved explicit test flag; tests also run by default.
@@ -40,6 +43,25 @@ $script:TestProjectRoot = $PSScriptRoot
 # Gemeinsame Initialisierung: UTF-8 und Spielmodule.
 . (Join-Path $PSScriptRoot 'Module/System/Initialisierung.ps1')
 if ($Archive) { Show-DeveloperArchive; return }
+if ($Balance -or $Career) {
+    # Kein normales Save wird in Simulationen gelesen oder geschrieben.
+    if ($Balance -and $Career) { throw 'Bitte -Balance und -Career getrennt ausführen.' }
+    . (Join-Path $PSScriptRoot 'Tests/Balance.ps1')
+    if (-not $SimulationOutput) {
+        $name = if ($Career) { 'SBB-JRPG-Karriere-lokal.csv' } else { 'SBB-JRPG-Balance-lokal.csv' }
+        $SimulationOutput = Join-Path ([System.IO.Path]::GetTempPath()) $name
+    }
+    if ($Career) {
+        . (Join-Path $PSScriptRoot 'Tests/KarriereSimulation.ps1')
+        Disable-SimulationSaves
+        @(foreach ($seed in 11..16) { Invoke-CareerSimulation $seed }) |
+            Export-Csv -LiteralPath $SimulationOutput -NoTypeInformation
+    } else {
+        Run-BalanceWorker (Join-Path $PSScriptRoot 'Tests/BalanceFaelle.json') $SimulationOutput
+    }
+    Write-Host ('Simulation abgeschlossen: ' + $SimulationOutput)
+    return
+}
 if ($VisualDemo) {
     . (Join-Path $PSScriptRoot 'Tests/VisualDemo.ps1')
     Run-VisualDemo

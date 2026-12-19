@@ -7,6 +7,7 @@ Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 
 Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -DisableNameChecking
 
+. (Join-Path $PSScriptRoot '../Gemeinsam/FahrtZeit.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/MarkdownDaten.ps1')

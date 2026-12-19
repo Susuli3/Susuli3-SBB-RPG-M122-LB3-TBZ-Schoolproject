@@ -10,15 +10,15 @@
     "UpgradeGrowthPercent": 30,
     "FinePerEjectedPassenger": 4,
     "FineMaximumPercentOfMoney": 20,
-    "BaseVictoryCHF": 35,
+    "BaseVictoryCHF": 28,
     "BaseVictoryXP": 25,
     "BaseDefeatCHF": 15,
     "RewardLevelBonusPercent": 10,
     "MaxLevelBonusPercent": 40,
-    "MaxHealthBonusPercent": 20,
-    "MaxAbilityBonusPercent": 15,
-    "MaxStationBonusPercent": 20,
-    "MaximumRewardMultiplierPercent": 190,
+    "MaxHealthBonusPercent": 10,
+    "MaxAbilityBonusPercent": 30,
+    "MaxStationBonusPercent": 25,
+    "MaximumRewardMultiplierPercent": 185,
     "MinimumRewardMultiplierPercent": 60,
     "MarketDropPercent": 12,
     "DropGuaranteeAfterMisses": 7,
@@ -27,12 +27,13 @@
     "ResalePercent": 50,
     "Upgrades": {
         "Traktion": {
-            "BasePrice": 40,
+            "BasePrice": 60,
             "BonusPercent": 5,
             "MaxByCategory": {
-                "S": 3,
+                "S": 2,
                 "IR": 4,
-                "IC": 5
+                "IC": 5,
+                "RE": 3
             }
         },
         "Energie": {
@@ -41,8 +42,13 @@
             "MaxByCategory": {
                 "S": 2,
                 "IR": 3,
-                "IC": 4
+                "IC": 4,
+                "RE": 2
             }
         }
-    }
+    },
+    "NewDestinationBonusCHF": 12,
+    "RepeatRouteMinimumPercent": 45,
+    "RepeatRouteStepPercent": 12,
+    "BossVictoryCHF": 120
 }

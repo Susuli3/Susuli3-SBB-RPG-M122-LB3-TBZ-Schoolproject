@@ -45,7 +45,7 @@ function Run-PowerShell76Tests {
     }
     Assert-True $invalidWasRejected 'Schema lehnt ungueltigen Datentyp ab'
 
-    Assert-True ((Get-WagonDefinition 'Second').Price -eq 45) '2.-Klasse-Preis unveraendert'
+    Assert-True ((Get-WagonDefinition 'Second').Price -eq 65) '2.-Klasse-Preis v0.22'
     Assert-True ((Get-WagonDefinition 'First').CapacityPerDeck -eq 24) '1.-Klasse-Kapazitaet unveraendert'
     Assert-True ((Get-PassengerItemDefinition 'V').Passengers -eq 4) 'Alte VIP-Saves bleiben lesbar'
 

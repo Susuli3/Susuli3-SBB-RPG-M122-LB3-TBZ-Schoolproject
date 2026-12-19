@@ -15,14 +15,16 @@ function Start-Battle($Game) {
     if ($isBoss) {
         $enemy.Name = 'Sonderzug - Boss'
         Attach-Wagon $enemy (New-Wagon 'First')
-        Attach-Wagon $enemy (New-Wagon 'Second')
+        if ($Game.Region -eq 'Ostschweiz') { Attach-Wagon $enemy (New-Wagon 'Second') }
         [void](Sync-TrainHealth $enemy)
     }
     $Game.NextBattleBoss = $false
     $Game.Player.InspectorUsedSegment = -1
     $enemy.InspectorUsedSegment = -1
     $Game.Player.LastStationTurn = -99
+    $Game.Player | Add-Member -NotePropertyName HealingCooldown -NotePropertyValue 0 -Force
     $Game.Player.Guard = $false
+    $Game.Player | Add-Member -NotePropertyName PreparedAttack -NotePropertyValue $false -Force
     $Game.Battle = [pscustomobject]@{
         Enemy = $enemy
         Turn = 1
@@ -98,7 +100,9 @@ function Complete-Battle {
         Restore-Wagons $player
         $Game.StageIndex = [int]$Game.StageIndex + 1
         if ($Game.StageIndex -ge @($Game.Route.Stages).Count) {
+            Complete-CareerJourney $Game
             $Game.Ending = 'SIEG: Strecke abgeschlossen!'
+            if ($Game.CurrentStation) { $presentationMessages += ('Ankunft · ' + $Game.CurrentStation) }
             $Game.InRun = $false
             $Game.StageIndex = 0
             $presentationMessages += $Game.Ending

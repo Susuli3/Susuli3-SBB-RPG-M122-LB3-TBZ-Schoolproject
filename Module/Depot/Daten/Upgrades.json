@@ -1,18 +1,18 @@
 {
-  "Doppelstock": {
-    "Price": 65,
-    "ShopDescription": "@Text:DatenUpgrades.DoppelstockShopDescription"
-  },
-  "Compliance": {
-    "Price": 35,
-    "MaxLevel": 3,
-    "ShopDescription": "@Text:DatenUpgrades.ComplianceShopDescription"
-  },
-  "BahnhofJoker": {
-    "Price": 50,
-    "ShopDescription": "@Text:DatenUpgrades.BahnhofJokerShopDescription"
-  },
-  "Service": {
-    "ShopDescription": "@Text:DatenUpgrades.ServiceShopDescription"
-  }
+    "Doppelstock": {
+        "Price": 150,
+        "ShopDescription": "@Text:DatenUpgrades.DoppelstockShopDescription"
+    },
+    "Compliance": {
+        "Price": 45,
+        "MaxLevel": 3,
+        "ShopDescription": "@Text:DatenUpgrades.ComplianceShopDescription"
+    },
+    "BahnhofJoker": {
+        "Price": 100,
+        "ShopDescription": "@Text:DatenUpgrades.BahnhofJokerShopDescription"
+    },
+    "Service": {
+        "ShopDescription": "@Text:DatenUpgrades.ServiceShopDescription"
+    }
 }

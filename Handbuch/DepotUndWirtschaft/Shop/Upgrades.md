@@ -2,7 +2,7 @@
 
 ## Was wird verbessert?
 
-- Doppelstock: Verdoppelt die Kapazität eines einstöckigen Personenwagens. Wähle nach der Kaufentscheidung einen montierten Wagen. Restaurantwagen können nicht aufgestockt werden. Es werden dadurch nicht sofort zusätzliche Fahrgäste erzeugt.
+- Doppelstock (ab RE): Verdoppelt die Kapazität eines einstöckigen Personenwagens. Wähle nach der Kaufentscheidung einen montierten Wagen. Restaurantwagen können nicht aufgestockt werden. Es werden dadurch nicht sofort zusätzliche Fahrgäste erzeugt.
 - Compliance: Verbessert die Billetgültigkeit. Weniger ungültige Billette helfen gegen Kontrolle; maximal drei Stufen.
 - Bahnhof-Joker: Einmalige Freischaltung der Bahnhofaktionen. Die Aktionen sind nur in geeigneten Haltefenstern verfügbar.
 - Zug-Evolution: Wechselt in die nächste Zugklasse, soweit verfügbar. Die Produktkarte erklärt die aktuelle Evolution.

@@ -1,6 +1,15 @@
 # SBB JRPG – Änderungsverlauf
 
-Aktuelle Entwicklungsversion: **v0.21**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+Aktuelle Entwicklungsversion: **v0.22**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+
+## v0.22 – Karriere und Balance
+
+- Start bei CHF 0, überarbeitete Preise und Aufstieg S → RE → IR → IC mit Stufe, Ruf, besuchten Zielen und Regionalbossen. Standort und abgeschlossene Fahrten werden gespeichert.
+- Kartenwahl verwendet die Transport API (Sitzungscache, lokaler XML-Fallback); bestätigte Fahrplan-Snapshots bleiben offline spielbar.
+- Fahrten komprimieren die Halte auf 2–6 Kampfrunden; früherer Sieg schliesst die Reise ab. Keine verpflichtende zusätzliche Wartezeit.
+- Regionale Gegnergrenzen, Schutz und Vorbereitung, stärkere Klassenfähigkeiten, Heilungsabklingzeit, Langkampfdruck, angepasste Belohnungen und Wiederholungsabschlag.
+- Native Balance-Simulation mit 1650 festen Fällen und sechs Karriere-Läufen. Vollständige CSV und Grenzen im Teststatus.
+- Klassische Teststrecken bleiben im Testprogramm; keine zusätzliche Karriere-Abkürzung.
 
 ## v0.21 – Schweizer Weltkarte
 

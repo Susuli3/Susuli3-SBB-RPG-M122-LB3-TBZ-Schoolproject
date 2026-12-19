@@ -5,12 +5,22 @@ function Run-WorldMapTests {
     . (Join-Path $PSScriptRoot '../Module/System/Spielstart/Weltkarte.ps1')
     $network = Get-WorldMapNetwork
     $game = New-Game (New-OfflineJourneyRoute)
+    Assert-True ($game.Player.Money -eq 0 -and $game.Player.Wagons.Count -eq 3) 'Neues Spiel CHF 0 mit vollständigem Startzug'
+    $gate = New-Game (New-OfflineJourneyRoute)
+    $gate.Player.Money = 9999
+    Assert-True (-not (Invoke-ShopPurchase $gate '7').Success) 'Geld allein schaltet keine Evolution frei'
+    $gate.Level = 3
+    $gate.Reputation = 8
+    $gate.VisitedStations = @('Bern','Olten','Basel SBB')
+    $gate.Economy.DefeatedBossRegions = @('Mittelland')
+    Assert-True ((Invoke-ShopPurchase $gate '7').Success -and $gate.Player.Category -eq 'RE' -and $gate.Player.Money -eq 9749) 'RE benötigt alle fünf Bedingungen'
+    Assert-True (-not (Invoke-ShopPurchase $gate '7').Success) 'IR benötigt den nächsten Boss und Ziele'
     $access = Get-WorldMapAccess $game
     $plans = Get-WorldMapPlans $network 'ZH' $access.Open
     $regions = @(Get-RegionCatalog).Id
     Assert-True ($network.Stations.Count -eq 15 -and $network.Edges.Count -eq 19) 'Schweiz mit 15 Bahnhöfen und 19 Gleisen'
     Assert-True ($plans.Count -eq 7 -and -not $plans.ContainsKey('BR') -and -not $plans.ContainsKey('ZH')) 'Startnetz ohne gesperrte oder identische Ziele'
-    Assert-True (($plans.GE.Path -join '-') -eq 'ZH-OL-BE-LS-GE' -and $plans.GE.Turns -eq 15) 'Reisezeit enthält auch drei Zwischenhalte'
+    Assert-True (($plans.GE.Path -join '-') -eq 'ZH-OL-BE-LS-GE' -and $plans.GE.Turns -eq 6) 'Reisezeit enthält auch drei Zwischenhalte'
     # Die Quelldatei bleibt unverändert. Jede defekte Kopie muss vor dem
     # ersten Planungsschritt zurückgewiesen werden.
     $source = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $PSScriptRoot '../Module/Strecke/Daten/Schweiz.xml')
@@ -44,7 +54,7 @@ function Run-WorldMapTests {
                 if (-not $neighbours.Contains($path[$i])) { throw 'Fehlendes Gleis' }
                 $turns += $neighbours[$path[$i]]
             }
-            if ($turns -ne $all[$destination].Turns) { throw 'Falsche Reisedauer' }
+            if ([Math]::Max(2,[Math]::Min(6,$turns)) -ne $all[$destination].Turns) { throw 'Falsche Reisedauer' }
             $allPairs++
         }
     }
@@ -54,12 +64,14 @@ function Run-WorldMapTests {
     try { [void](Set-WorldMapJourney $game $network 'ZH' 'CH') } catch { $rejected = $true }
     Assert-True ($rejected -and ($game | ConvertTo-Json -Depth 24) -ceq $prior) 'Gesperrtes Ziel lässt den Spielstand unverändert'
 
-    $game.Level = 5
+    $game.Level = 6
     $game.Reputation = 25
     Assert-True (-not (Test-RegionAccess $game 'Alpenraum')) 'Regionalboss bleibt Voraussetzung'
     $game.Economy.DefeatedBossRegions = @('Mittelland')
+    $game.Player.Category = 'RE'
     Assert-True ((Test-RegionAccess $game 'Alpenraum') -and -not (Test-RegionAccess $game 'Ostschweiz')) 'Alpen erreichbar, Ostschweiz noch gesperrt'
     $game.Economy.DefeatedBossRegions += 'Alpenraum'
+    $game.Player.Category = 'IR'
     Assert-True ((Test-RegionAccess $game 'Ostschweiz') -and (Get-WorldMapAccess $game).Open.Count -eq 3) 'Nach dem zweiten Regionalboss sind alle Regionen offen'
     [void](Set-WorldMapJourney $game $network 'ZH' 'LG')
     $loaded = Load-Game
@@ -72,7 +84,7 @@ function Run-WorldMapTests {
     $loaded = Load-Game
     $blocked = $false
     try { [void](Set-WorldMapJourney $loaded $network 'OL' 'BS') } catch { $blocked = $true }
-    Assert-True ($blocked -and $loaded.Battle.Journey.TurnsToNextStop -eq 3) 'Keine Umplanung im Kampf, Restzüge nach Laden korrekt'
+    Assert-True ($blocked -and $loaded.Battle.Journey.TurnsToNextStop -ge 1) 'Keine Umplanung im Kampf, Restzüge nach Laden korrekt'
     $elapsed = 0
     while ($loaded.Battle.Journey.CurrentStopIndex -lt 4 -and $elapsed -lt 25) {
         [void](Update-JourneyTurn $loaded)

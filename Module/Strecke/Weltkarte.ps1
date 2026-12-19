@@ -55,8 +55,8 @@ function Get-WorldMapNetwork {
         if ($a.Id -eq $b.Id -or $a.Neighbours.Contains($b.Id)) {
             throw "Ungültige oder doppelte Verbindung: $($a.Name) – $($b.Name)"
         }
-        $a.Neighbours[$b.Id] = [int]$edge.zuege
-        $b.Neighbours[$a.Id] = [int]$edge.zuege
+        $a.Neighbours[$b.Id] = [Math]::Max(1,[int][Math]::Ceiling([int]$edge.zuege / 3.0))
+        $b.Neighbours[$a.Id] = [Math]::Max(1,[int][Math]::Ceiling([int]$edge.zuege / 3.0))
         [pscustomobject]@{ From = $a.Id; To = $b.Id }
     }
     [pscustomobject]@{ Stations = $stations; Edges = @($edges) }
@@ -105,7 +105,7 @@ function Get-WorldMapPlans {
         while ($path[0] -ne $Start) {
             $path = @($previous[$path[0]]) + $path
         }
-        $plans[$id] = [pscustomobject]@{ Path = $path; Turns = $cost[$id] }
+        $plans[$id] = [pscustomobject]@{ Path = $path; Turns = [Math]::Max(2,[Math]::Min(6,$cost[$id])) }
     }
     return $plans
 }
@@ -124,6 +124,10 @@ function New-WorldMapJourney {
         New-JourneyStop $station.Name '' '' $turns
         $previousStation = $station
     }
-    # Ein simuliertes IR-Szenario ohne zufällige Fahrplanstörungen.
-    New-JourneyRoute 'OFFLINE / WELTKARTE' 'IR' $stops 0 2 $false
+    # Das Ersatzangebot orientiert sich an der Zielregion. Live-Fahrten
+    # behalten die echte Zugkategorie aus der API.
+    $category = switch ($Network.Stations[$Destination].Region) {
+        'Alpenraum' { 'IR' }; 'Ostschweiz' { 'IC' }; default { 'S' }
+    }
+    New-JourneyRoute 'OFFLINE / WELTKARTE' $category $stops 0 2 $false
 }

@@ -54,6 +54,10 @@ function Get-NextTrainEvolution($Train) {
     return [pscustomobject]@{
         Available = $true
         Cost = [int]$definition.Cost
+        MinimumLevel = [int]$definition.MinimumLevel
+        MinimumReputation = [int]$definition.MinimumReputation
+        MinimumStations = [int]$definition.MinimumStations
+        MinimumBosses = [int]$definition.MinimumBosses
         Label = [string]$definition.Label
         Result = [string]$definition.Result
         Description = [string]$definition.Description
@@ -153,7 +157,8 @@ function Get-TrainWagonLimit($Train) {
     switch ([string]$Train.Category) {
         'IC' { return 9 }
         'IR' { return 7 }
-        default { return 5 }
+        'RE' { return 5 }
+        default { return 4 }
     }
 }
 

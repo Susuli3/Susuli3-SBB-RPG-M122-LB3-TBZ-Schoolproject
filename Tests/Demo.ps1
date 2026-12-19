@@ -2,7 +2,7 @@
 # Deterministische Offline-Demonstration der Spielmechaniken.
 
 function Run-Demo {
-    Show-Section 'SBB JRPG v0.16 - SPIELREGEL-DEMO (OFFLINE)'
+    Show-Section 'SBB JRPG v0.22 - SPIELREGEL-DEMO (OFFLINE)'
     Write-GameMessage '    Keine Spielereingaben, keine Internetverbindung.'
     Write-GameMessage '    Das Demo prüft neue Wirtschaft und Wagenfähigkeiten, keine echten UI-Klicks.'
     $game = New-Game (Get-OfflineRoute)
@@ -15,10 +15,10 @@ function Run-Demo {
         '10 HP Schaden verändern den Angriff nicht'
 
     Show-Subsection '2/8: Einkaufen und Warenbestand'
-    $basePrice = Get-ShopPrice $game 'Second' 45
+    $basePrice = Get-ShopPrice $game 'Second' (Get-WagonDefinition 'Second').Price
     $stockBefore = Get-ShopStock $game 'Second'
     Complete-MarketPurchase $game 'Second'
-    $currentPrice = Get-ShopPrice $game 'Second' 45
+    $currentPrice = Get-ShopPrice $game 'Second' (Get-WagonDefinition 'Second').Price
     Write-GameMessage ('    2. Klasse: CHF {0} -> CHF {1}' -f $basePrice, $currentPrice)
     Write-GameMessage ('    Warenbestand: {0} -> {1}' -f $stockBefore, (Get-ShopStock $game 'Second'))
     Assert-Demo (($currentPrice -gt $basePrice) -and
@@ -34,11 +34,11 @@ function Run-Demo {
     ) $true
     $vipResult = Invoke-WagonAbility $actor $opponent 'V'
     Write-GameMessage ('    ' + $vipResult.Message)
-    Assert-Demo ($vipResult.Success -and $actor.VIPAbilityCooldown -eq 3 -and
-        $actor.VIPBoostAttacks -eq 2) 'VIP: 20% Transfer, 2 verstärkte Angriffe, Cooldown'
+    Assert-Demo ($vipResult.Success -and $actor.VIPAbilityCooldown -eq 4 -and
+        $actor.VIPBoostAttacks -eq 3) 'VIP: 20% Transfer, 3 verstärkte Angriffe, Cooldown'
     $chaosResult = Invoke-WagonAbility $actor $opponent 'S'
     Write-GameMessage ('    ' + $chaosResult.Message)
-    Assert-Demo ($chaosResult.Success -and $opponent.FirstClassDisruptionAttacks -eq 2) `
+    Assert-Demo ($chaosResult.Success -and $opponent.FirstClassDisruptionAttacks -eq 3) `
         'Klassenchaos: ungültige Tickets und gegnerischer Malus'
 
     Show-Subsection '4/8: Marktbeute und Nachfrage senken'

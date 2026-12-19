@@ -12,7 +12,6 @@ function Start-JourneyLoop($Game) {
             '1' = (Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen')
             'W' = (Get-GameText 'Weltkarte.Menue')
             '2' = (Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline')
-            '3' = (Get-GameText 'Hauptmenue.OfflineTeststreckeLaden')
             '4' = (Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen')
             '5' = ((Get-GameText 'Hauptmenue.RegionalerFortschritt') + $Game.Region)
             '6' = (Get-GameText 'Hauptmenue.BosszugAufAktuellerStreckeHerausfordern')
@@ -23,6 +22,7 @@ function Start-JourneyLoop($Game) {
         $choice = Read-Choice (Get-GameText 'Hauptmenue.Fahrt')
         switch ($choice) {
             '1' {
+                if ($Game.RouteCompleted) { Show-WorldMapPlanner $Game; continue }
                 if ($Game.Player.HP -le 0 -or
                     @($Game.Player.Wagons | Where-Object { -not $_.Derailed -and
                         $_.Kind -in @('First', 'Second') }).Count -eq 0) {
@@ -44,27 +44,7 @@ function Start-JourneyLoop($Game) {
                 return
             }
             'W' { Show-WorldMapPlanner $Game }
-            '2' {
-                $Game.Route = Add-ConfiguredFormation (Get-Route ([bool]$script:OfflineMode))
-                $Game.StageIndex = 0
-                $Game.InRun = $false
-                $Game.Ending = ''
-                $message = (Get-GameText 'Hauptmenue.RouteNeuGeladenQuelle') + (Get-RouteSourceLabel $Game.Route) + '.'
-                Add-GameLog $Game $message
-                Save-Game $Game
-                Write-GameMessage $message
-                Wait-GameConfirmation
-            }
-            '3' {
-                $Game.Route = Get-OfflineRoute
-                $Game.StageIndex = 0
-                $Game.InRun = $false
-                $Game.Ending = ''
-                Add-GameLog $Game (Get-GameText 'Hauptmenue.OfflineTeststreckeGeladen')
-                Save-Game $Game
-                Write-GameMessage (Get-GameText 'Hauptmenue.OfflineTeststreckeGeladen')
-                Wait-GameConfirmation
-            }
+            '2' { Show-WorldMapPlanner $Game -Random }
             '4' {
                 Clear-ScreenSafe
                 Show-Section (Get-GameText 'Hauptmenue.Fahrplan')
@@ -84,7 +64,7 @@ function Start-JourneyLoop($Game) {
                         )
                     }
                     Write-GameMessage (Get-GameText 'Hauptmenue.NeueRegionenBenotigenStufeReputationUndDen')
-                    Write-GameMessage (Get-GameText 'Hauptmenue.DieAuswahlVerandertZunachstNurRegionaleBegegnungen')
+                    Write-GameMessage 'Die Zielregion wird durch die nächste Fahrt bestimmt.'
                     Write-GameMessage (Get-GameText 'Hauptmenue.WeltkarteHinweis')
                     Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
                     Show-MenuOption '0' 'Zurück'
@@ -94,14 +74,14 @@ function Start-JourneyLoop($Game) {
                 if ($answer -eq '0') { continue }
                 $index = ConvertTo-SelectionIndex -Text $answer -Count $regions.Count
                 if ($index -ge 0 -and $index -lt $regions.Count -and
-                    (Select-GameRegion $Game $regions[$index].Id)) {
-                    Write-GameMessage ((Get-GameText 'Hauptmenue.RegionFreigeschaltet') + $Game.Region)
-                    Save-Game $Game
+                    (Test-RegionAccess $Game $regions[$index].Id)) {
+                    Write-GameMessage ('Freigeschaltet · ' + $regions[$index].Name + ' · Ziel auf Weltkarte wählen.')
                 }
                 else { Write-GameMessage (Get-GameText 'Hauptmenue.RegionNochGesperrtOderUngultigeEingabe') }
                 Wait-GameConfirmation
             }
             '6' {
+                if ($Game.RouteCompleted) { Show-WorldMapPlanner $Game; continue }
                 if (-not (Get-BossUnlocked $Game)) {
                     Write-GameMessage (Get-GameText 'Hauptmenue.BosszugErstAbStufe2UndMindestens')
                     Wait-GameConfirmation
@@ -111,6 +91,11 @@ function Start-JourneyLoop($Game) {
                     Write-GameMessage (Get-GameText 'Hauptmenue.LaufendenKampfZuerstAbschliessen')
                     Wait-GameConfirmation
                     continue
+                }
+                if ($Game.Player.HP -le 0 -or -not @($Game.Player.Wagons | Where-Object { -not $_.Derailed -and $_.Kind -in @('First','Second') }).Count) {
+                    Write-GameMessage (Get-GameText 'Hauptmenue.DerZugIstFahrunfahigZuerstDenDepot')
+                    Wait-GameConfirmation
+                    return
                 }
                 $Game.NextBattleBoss = $true
                 if (-not $Game.InRun) {

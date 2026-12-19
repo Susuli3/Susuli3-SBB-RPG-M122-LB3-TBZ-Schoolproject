@@ -24,7 +24,11 @@
         "SingleCoolingPoints",
         "GlobalCoolingPoints",
         "ResalePercent",
-        "Upgrades"
+        "Upgrades",
+        "NewDestinationBonusCHF",
+        "RepeatRouteMinimumPercent",
+        "RepeatRouteStepPercent",
+        "BossVictoryCHF"
     ],
     "properties": {
         "DemandGrowthPercent": {
@@ -162,7 +166,8 @@
                             "required": [
                                 "S",
                                 "IR",
-                                "IC"
+                                "IC",
+                                "RE"
                             ],
                             "properties": {
                                 "S": {
@@ -174,6 +179,10 @@
                                     "minimum": 0
                                 },
                                 "IC": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                },
+                                "RE": {
                                     "type": "integer",
                                     "minimum": 0
                                 }
@@ -204,7 +213,8 @@
                             "required": [
                                 "S",
                                 "IR",
-                                "IC"
+                                "IC",
+                                "RE"
                             ],
                             "properties": {
                                 "S": {
@@ -218,6 +228,10 @@
                                 "IC": {
                                     "type": "integer",
                                     "minimum": 0
+                                },
+                                "RE": {
+                                    "type": "integer",
+                                    "minimum": 0
                                 }
                             },
                             "additionalProperties": false
@@ -227,6 +241,22 @@
                 }
             },
             "additionalProperties": false
+        },
+        "NewDestinationBonusCHF": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "RepeatRouteMinimumPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "RepeatRouteStepPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "BossVictoryCHF": {
+            "type": "integer",
+            "minimum": 0
         }
     },
     "additionalProperties": false

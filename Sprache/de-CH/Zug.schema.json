@@ -393,7 +393,11 @@
                 "IRLabel",
                 "IRResult",
                 "IRDescription",
-                "IRBuyMessage"
+                "IRBuyMessage",
+                "RELabel",
+                "REResult",
+                "REDescription",
+                "REBuyMessage"
             ],
             "properties": {
                 "SLabel": {
@@ -425,6 +429,22 @@
                     "minLength": 1
                 },
                 "IRBuyMessage": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RELabel": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "REResult": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "REDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "REBuyMessage": {
                     "type": "string",
                     "minLength": 1
                 }
