@@ -67,7 +67,10 @@
                 "Fehler",
                 "Ort",
                 "AnimationAus",
-                "AnimationHostNichtGeeignet"
+                "AnimationHostNichtGeeignet",
+                "BeendenWarnung",
+                "BeendenAbbrechen",
+                "BeendenBestaetigen"
             ],
             "properties": {
                 "SpielstandWahlen": {
@@ -307,6 +310,18 @@
                     "minLength": 1
                 },
                 "AnimationHostNichtGeeignet": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BeendenWarnung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BeendenAbbrechen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BeendenBestaetigen": {
                     "type": "string",
                     "minLength": 1
                 }

@@ -59,6 +59,9 @@
         "Fehler": "FEHLER: ",
         "Ort": "Ort: ",
         "AnimationAus": "aus",
-        "AnimationHostNichtGeeignet": "ein (dieser Host unterstützt keine Animation)"
+        "AnimationHostNichtGeeignet": "ein (dieser Host unterstützt keine Animation)",
+        "BeendenWarnung": "Möchtest du SBB JRPG wirklich beenden?",
+        "BeendenAbbrechen": "Nein – zurück zum Hauptmenü",
+        "BeendenBestaetigen": "Ja – Spiel beenden"
     }
 }

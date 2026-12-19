@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v0.19.1 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
+SBB JRPG v0.19.2 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -86,7 +86,21 @@ try {
             }
             '2' { Show-Settings }
             'H' { Show-GameHelp 'Start' }
-            '0' { return }
+            '0' {
+                # Escape und die Menüoption Beenden verwenden dieselbe sichere Abfrage.
+                # Nur eine ausdrücklich bestätigte Auswahl darf das Spiel schliessen.
+                Clear-ScreenSafe
+                Show-Section (Get-GameText 'Hauptmenue.SpielBeenden')
+                $exitOptions = [ordered]@{
+                    '0' = (Get-GameText 'Hauptmenue.BeendenAbbrechen')
+                    'JA' = (Get-GameText 'Hauptmenue.BeendenBestaetigen')
+                }
+                $exitChoice = Read-MenuSelection -Options $exitOptions `
+                    -Prompt (Get-GameText 'Hauptmenue.BeendenWarnung') `
+                    -CancelKey '0' -InitialIndex 0
+                if ($exitChoice -eq 'JA') { return }
+                # Abbrechen, Escape und ungültige Eingaben führen zurück zum Titel.
+            }
             default { Write-GameMessage (Get-GameText 'Hauptmenue.UngultigeEingabe'); Wait-GameConfirmation }
         }
     }

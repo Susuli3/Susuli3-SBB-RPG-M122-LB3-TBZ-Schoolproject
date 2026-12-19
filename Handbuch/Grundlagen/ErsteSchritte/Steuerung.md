@@ -7,7 +7,7 @@ Das Spiel ist eine farbige Terminal-Oberfläche (CUI). Die Pfeiltasten bewegen d
 ## Wiederkehrende Aktionen
 
 - Spielhandbuch: öffnet das passende Kapitel zum aktuellen Menü.
-- Esc: eine Ebene zurück. Im Kampf-Grundmenü öffnet Esc die Pause; Rückzug ist eine separate Entscheidung mit Ja-Bestätigung.
+- Esc: eine Ebene zurück. Im Hauptmenü erscheint eine Sicherheitsabfrage zum Beenden; Nein ist vorausgewählt, und erneutes Esc bricht ab. Im Kampf-Grundmenü öffnet Esc die Pause; Rückzug ist eine separate Entscheidung mit Ja-Bestätigung.
 - Handbuch schliessen: kehrt direkt zur Spielansicht zurück.
 - Zugdetails, Speichern und verlassen: kosten im Kampf keine Runde.
 - Bild auf / Bild ab: blättert im Handbuch.

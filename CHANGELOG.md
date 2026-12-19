@@ -1,3 +1,8 @@
+# v0.19.2 – Sicherheitsabfrage beim Beenden
+
+- Esc und Spiel beenden im Hauptmenü verlangen eine ausdrückliche Bestätigung.
+- Nein vorausgewählt; Esc bricht ab. Keine Änderungen an Spielregeln oder Spielständen.
+
 # v0.19.1 – Interaktive Pixel-CUI
 
 - Native Pfeiltastensteuerung und sichere Escape-Navigation.

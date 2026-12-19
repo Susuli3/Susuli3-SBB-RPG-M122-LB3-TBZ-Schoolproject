@@ -1,4 +1,4 @@
-# SBB JRPG v0.19 – Code-Professionalisierung
+# SBB JRPG v0.19.2 – Sicherheitsabfrage beim Beenden
 
 Ein rundenbasiertes Eisenbahn-JRPG mit farbiger Pixel-CUI. Die Spiellogik und die Darstellung bleiben vollständig in PowerShell 7.6 LTS.
 
@@ -16,7 +16,7 @@ Bei Start aus Windows PowerShell 5.1 wechseln die beiden Einstiegsskripte automa
 
 ## Spielen
 
-Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, den Zug zusammenstellen und bei Bedarf den kostenlosen Service verwenden. Anschliessend eine Fahrt beginnen. Im Kampf: 1 Angriff, 2 Verteidigung, 3 Essen, 4 Spezialaktionen, 5 Details, 6 Speichern und verlassen, H Hilfe, 0 Rückzug (mit Bestätigung). Für weitere Informationen: `Handbuch/` bzw. H im Spiel. Der Shop zeigt das gesamte Sortiment; gekaufte Wagen müssen im Builder montiert werden.
+Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, den Zug zusammenstellen und bei Bedarf den kostenlosen Service verwenden. Anschliessend eine Fahrt beginnen. Im Kampf mit den Pfeiltasten Aktionen auswählen und mit Enter oder Leertaste bestätigen. Esc öffnet die Pause oder führt zurück. Rückzug erfordert eine Bestätigung. Für weitere Informationen: `Handbuch/` oder die Menüoption Spielhandbuch. Der Shop zeigt das gesamte Sortiment; gekaufte Wagen müssen im Builder montiert werden.
 
 ## Technische Orientierung
 
@@ -44,3 +44,7 @@ Historische README-Version: `Versions/README-v0.18.1.md`.
 ## v0.19.1 – Tastatursteuerung
 
 Pfeiltasten, Enter/Leertaste, Esc. Die Fokuszeile zeigt die gewählte Aktion auch bei gescrollten Ansichten. Grosse Züge werden bevorzugt umgebrochen statt verkleinert. Bei umgeleiteten Konsolen bleibt die Texteingabe erhalten.
+
+## v0.19.2 – Beenden
+
+Esc im Hauptmenü und Spiel beenden öffnen dieselbe Sicherheitsabfrage. Nein ist vorausgewählt. Nur Ja beendet das Spiel; Esc bricht die Abfrage ab.
