@@ -18,6 +18,7 @@ function Begin-Battle($Game) {
         Turn = 1
         TurnStarted = 0
         BattleLog = @()
+        Journey = (New-BattleJourney $Game.Route)
     }
     # Gegner-Meldungen gelten nur für den aktuellen Kampf.
     $Game.EnemyEventLog = @()

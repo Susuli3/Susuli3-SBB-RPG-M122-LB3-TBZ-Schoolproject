@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Anzeige.psm1'
-    ModuleVersion     = '1.2.0'
+    ModuleVersion     = '1.8.0'
     GUID              = '13bfec30-79bf-5152-9578-059e35918969'
     Author            = 'SBB-JRPG Team'
     Description       = 'Konsolenausgabe, Zugansichten und getrennte Kampfmeldungen.'
@@ -35,6 +35,7 @@
         'Show-WagonGrid'
         'Show-Train'
         'Show-Stage'
+        'Show-JourneyStopList'
         'Get-RouteSourceLabel'
     )
     CmdletsToExport   = @()

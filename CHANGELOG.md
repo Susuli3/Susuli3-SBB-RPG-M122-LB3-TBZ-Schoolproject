@@ -1,11 +1,28 @@
-# SBB JRPG – Änderungsverlauf
+﻿# SBB JRPG – Änderungsverlauf
 
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v1.7. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v1.8. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 
-## v1.7 – Depot-Hub, Zug-Builder und segmentierte Wagen-HP (aktuell)
+## v1.8 – Halteplan, Countdown und Formationsdaten (aktuell)
+
+- Neue Live-Strecken bewahren die erkennbaren Zwischenhalte und Zugabschnitte
+  statt sie in drei generische Etappen umzuwandeln.
+- Neue Offline-Fahrten besitzen ebenfalls einen gespeicherten Halte-Countdown;
+  die klassische dreiteilige Teststrecke bleibt als gesonderte Option erhalten.
+- Bahnhof-Joker wird auf der Ankunftsrunde freigegeben; Station-Nutzung und
+  nicht-aufeinanderfolgende Wiederanhaenge-Aktionen bleiben unveraendert.
+- Countdown, Bahnhofzustand und Fahrplandaten bleiben beim Speichern/Laden
+  konstant. Kein API-Refresh eines gestarteten Kampfs.
+- Formation-v2-Parser verwendet Sitzplatzfelder und reale Wagenpositionen,
+  ignoriert nicht erkennbare Fahrzeugtypen und behaelt die Fallback-Formation.
+- Neue Offline-Regressionstests fuer Umstiege, Countdown, Station, Saves,
+  Formation und klassische Altstrecken.
+- Kein WPF und keine Weltkarte. Weitere Angaben in
+  `Versions/AENDERUNGEN-v1.8.md`.
+
+## v1.7 – Depot-Hub, Zug-Builder und segmentierte Wagen-HP
 
 **Grundlage:** v1.6.2, vollständiger Projektstand.
 

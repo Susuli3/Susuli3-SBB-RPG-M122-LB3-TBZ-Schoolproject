@@ -17,6 +17,7 @@ $script:OfflineTrackDefinition = Import-PowerShellDataFile -Path (Join-Path $PSS
 $script:EnemyFormations = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot 'Daten\Gegnerformationen.psd1') -ErrorAction Stop
 
 . (Join-Path $PSScriptRoot 'Streckenmodelle.ps1')
+. (Join-Path $PSScriptRoot 'Halteplan.ps1')
 . (Join-Path $PSScriptRoot 'OfflineStrecken.ps1')
 . (Join-Path $PSScriptRoot 'FahrplanAPI.ps1')
 . (Join-Path $PSScriptRoot 'Zugformationen.ps1')

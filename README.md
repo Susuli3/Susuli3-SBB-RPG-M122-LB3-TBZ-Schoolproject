@@ -1,4 +1,4 @@
-# SBB JRPG v1.7 – Depot, Zug-Builder und Wagen-HP
+﻿# SBB JRPG v1.8 – Halteplan und Bahnhofs-Countdown
 
 Rundenbasiertes Zug-JRPG für **Windows PowerShell 5.1**. Die CLI bleibt die
 vollständige Benutzeroberfläche; WPF und Weltkarte sind **noch nicht eingebaut**.
@@ -38,7 +38,8 @@ Bestätigung gelöscht. Nach dem Laden befindet sich der Spieler **im Depot**.
 - **Zugstatus und Inventar:** Separate Depot-Untermenüs, ohne Shopzwang.
 - **Fahrten und Kämpfe:** Aktuelle Route spielen, eine neue Fahrt via
   API-first/Offline-Fallback laden oder die Offline-Teststrecke wählen.
-  Eine grafische Weltkarte folgt in einer späteren Version.
+  Mit [4] lassen sich die gespeicherten Halte ansehen. Eine grafische
+  Weltkarte folgt in einer späteren Version.
 
 In allen Depot-Unterseiten bleibt eine Übersicht des aktiven Zuges sichtbar.
 Die Ausgangsmenüs führen ins Depot zurück. Zum Titelbildschirm gelangt man
@@ -75,9 +76,11 @@ bleiben montiert; ihre damalige HP-Proportion wird auf die neue Gesamt-HP
 übertragen. Bestehende Backups werden nicht absichtlich überschrieben.
 Die drei rotierenden Backups und die atomare Save-Ersetzung bleiben.
 
-Die Routen-API, Offline-Fallback, Baustellenstufen und Gegnerformationen sind
-unverändert. Die bestehende Ableitung von Auslastung aus `capacity2nd` ist
-weiterhin unbestätigt. WPF und Weltkarte werden später entwickelt.
+Der Fahrplan-Adapter speichert jetzt alle erkennbaren Zwischenhalte in einem
+Snapshot. Die neue Fahrt ist ein durchgehender Kampf mit Stations-Countdown.
+Die klassische Offline-Teststrecke bleibt mit drei Etappen vorhanden. Die bestehende Auslastungsstufe `capacity2nd` beschreibt eine grobe
+Belegungsprognose, nicht die Zahl der Sitzplaetze. Der Spielwert bleibt eine
+Abstraktion. WPF und Weltkarte werden später entwickelt.
 
 ## Verzeichnisaufbau
 
@@ -91,9 +94,10 @@ SBB-JRPG/
 │   ├── Depot/            DepotHub.ps1, DepotMenue.ps1, DepotService.ps1
 │   ├── Anzeige/          Raster, Zuganzeigen, Meldungen
 │   ├── Speicher/         JSON-Saves, Migration, Backups
-│   ├── Strecke/          API, Offline-Daten und Zugformationen
-│   └── Kampf/            Regeln/ und Ablauf/
-├── Tests/                Regression.ps1, BuilderUndGesundheit.ps1
+│   ├── Strecke/          FahrplanAPI.ps1, Halteplan.ps1, Zugformationen.ps1
+│   └── Kampf/            Regeln/HaltEreignisse.ps1 und Ablauf/
+├── Tests/                Regression.ps1, BuilderUndGesundheit.ps1,
+│                         HalteplanUndFormation.ps1
 ├── README.md
 ├── CODE-GUIDE.md
 ├── CHANGELOG.md
@@ -105,10 +109,48 @@ Alle sieben Module verwenden weiterhin gleichnamige `.psd1`-Manifeste und
 
 ## Sicherheit und Tests
 
-Teste v1.7 zunächst in einem separaten Verzeichnis und **kopiere deine
+Teste v1.8 zunächst in einem separaten Verzeichnis und **kopiere deine
 `/saves` und `/saves/backups` erst nach einem erfolgreichen Selbsttest**.
 Die Tests benötigen keinen Netzwerkzugriff. Das ZIP ist nicht signiert.
 
 **Wichtig:** Die Generierung dieser Version erfolgte ohne Ausführung unter
 Windows PowerShell 5.1. Die Selbsttests und ein manueller Durchlauf auf dem
-Zielrechner sind notwendig. Bei Problemen die bisherige v1.6.2-Kopie behalten.
+Zielrechner sind notwendig. Bei Problemen die bisherige v1.7-Kopie behalten.
+
+## Fahrplan, Ankunft und Gegnerformation
+
+- Bei **neuen** Fahrten versucht das Spiel zuerst die Transport-API, liest die
+  Halte einer gewaehlten Zugverbindung und speichert sie als unveraenderliche
+  Momentaufnahme im Spielstand. Bei fehlendem Internet wird die entsprechende
+  Offline-Snapshot-Fahrt verwendet.
+- Jeder Halt hat einen Spielzug-Abstand. Vier Fahrplanminuten ergeben ungefaehr
+  einen Spielzug (Minimum 1, Maximum 8; bei fehlenden Zeiten 3 Zuege). Das
+  ist absichtlich **keine echte Echtzeitsimulation**.
+- Der Kampf beginnt beim Start der Fahrt. Nach jeder vollstaendigen
+  Spieler-/Gegnerrunde sinkt der Countdown zum naechsten Halt.
+- Eine Ankunft erlaubt den Bahnhof-Joker **nur in der folgenden Spielerrunde**,
+  sofern er freigeschaltet wurde. Eine Nutzung verbraucht weiter einen Zug;
+  das Wiederanhaengen braucht unveraendert zwei nicht aufeinanderfolgende
+  Nutzungen und damit ueblicherweise zwei Halte.
+- Nach dem letzten Halt kann ein begonnener Kampf weitergehen, bis ein Zug
+  gewinnt oder verliert. Er endet nicht allein wegen der Uhrzeit.
+- Pause und Neustart laden **dieselben Halte, denselben Gegner und denselben
+  Rundencountdown** aus JSON. Keine automatische Live-Aktualisierung.
+- Die vorherige klassische dreiteilige Offline-Teststrecke ist weiterhin im
+  Fahrtenmenue verfuegbar. Bereits vorhandene alte Save-Strecken bleiben gueltig.
+
+## Zugformationen
+
+Bei vorhandener Formation-API-Berechtigung kann der Launcher mit
+`-FormationKey` und einer **echten** `-FormationTrainNumber` den Wagenaufbau
+abfragen. Die Wagen werden anhand der dokumentierten Felder
+`number1class`, `number2class`, `numberRestaurantSpace` klassifiziert und nach
+`position` sortiert (max. 5 Wagen). Unbekannte Wagen werden uebersprungen.
+Gemischte Wagen werden vereinfachend nur einer Klasse zugeordnet. Fehlende
+oder nicht nutzbare Formationen fuehren zur bisherigen simulierten Formation.
+
+Die Fahrplan-Liniennummer ist nicht automatisch eine Fahrzeug-Zugnummer:
+Es wird **keine unzuverlaessige Zugnummer geraten**. Ein API-Schluessel wird
+niemals im Spielstand abgelegt. Die echte Formation ist deshalb weiterhin
+optional, aber der Parser ist nun an der offiziellen v2-Struktur orientiert.
+

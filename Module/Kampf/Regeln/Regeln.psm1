@@ -11,6 +11,7 @@ Import-Module (Join-Path $PSScriptRoot '..\..\Speicher\Speicher.psd1') -ErrorAct
 Import-Module (Join-Path $PSScriptRoot '..\..\Strecke\Strecke.psd1') -ErrorAction Stop -DisableNameChecking
 
 . (Join-Path $PSScriptRoot 'SchadenUndAktionen.ps1')
+. (Join-Path $PSScriptRoot 'HaltEreignisse.ps1')
 . (Join-Path $PSScriptRoot 'BahnhofJoker.ps1')
 . (Join-Path $PSScriptRoot 'Billetkontrolle.ps1')
 . (Join-Path $PSScriptRoot 'GegnerKI.ps1')

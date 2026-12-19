@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v1.7 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
+SBB JRPG v1.8 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -108,27 +108,32 @@ function Select-SaveSlot {
     }
 }
 
-function New-ConfiguredGame {
-    $route = Get-Route ([bool]$script:OfflineMode)
-
-    # Vorhandene Test- und Formationsoptionen des Launchers bleiben erhalten.
+# Alle neuen Verbindungen (auch beim Wechsel) verwenden denselben Adapter.
+# Nur die abstrahierte Wagenliste wird gespeichert, niemals ein API-Schluessel.
+function Add-ConfiguredFormation($Route) {
     if ($EnemyFormation) {
         $types = @($EnemyFormation.Split(',') |
             ForEach-Object { $_.Trim() } |
             Where-Object { $_ -in @('First', 'Second', 'Restaurant') } |
             Select-Object -First 5)
         if ($types.Count -gt 0) {
-            $route.Formation = $types
-            $route.FormationSource = 'BENUTZER-TESTFORMATION (simuliert)'
+            $Route.Formation = $types
+            $Route.FormationSource = 'BENUTZER-TESTFORMATION (simuliert)'
         }
     }
     elseif (-not $script:OfflineMode -and $FormationKey -and $FormationTrainNumber) {
-        $route.Formation = @(Get-FormationTypes $FormationKey $FormationTrainNumber $FormationEVU)
-        if (@($route.Formation).Count -gt 0) {
-            $route.FormationSource = 'API (erkennbare Fahrzeugklassen, teilweise)'
+        $types = @(Get-FormationTypes $FormationKey $FormationTrainNumber `
+            $FormationEVU ([string]$Route.OperationDate))
+        if ($types.Count -gt 0) {
+            $Route.Formation = $types
+            $Route.FormationSource = 'API (Wagenklassen und Reihenfolge; abstrahiert)'
         }
     }
+    return $Route
+}
 
+function New-ConfiguredGame {
+    $route = Add-ConfiguredFormation (Get-Route ([bool]$script:OfflineMode))
     $newGame = New-Game $route
     Add-GameLog $newGame ('Route geladen. Quelle: ' + (Get-RouteSourceLabel $route) + '.')
     Save-Game $newGame
@@ -173,6 +178,7 @@ function Journey-Loop($Game) {
         Show-MenuOption '1' 'Aktuelle Strecke: nächsten Kampf beginnen / fortsetzen'
         Show-MenuOption '2' 'Zufallsfahrt: Strecke neu laden (API zuerst / Offline-Fallback)'
         Show-MenuOption '3' 'Offline-Teststrecke laden'
+        Show-MenuOption '4' 'Fahrplan mit allen Halten anzeigen'
         Show-MenuOption '0' 'Zurück zum Depot'
         Say ''
         $choice = Read-Choice '  Fahrt'
@@ -195,7 +201,7 @@ function Journey-Loop($Game) {
                 return
             }
             '2' {
-                $Game.Route = Get-Route ([bool]$script:OfflineMode)
+                $Game.Route = Add-ConfiguredFormation (Get-Route ([bool]$script:OfflineMode))
                 $Game.StageIndex = 0
                 $Game.InRun = $false
                 $Game.Ending = ''
@@ -213,6 +219,12 @@ function Journey-Loop($Game) {
                 Add-GameLog $Game 'Offline-Teststrecke geladen.'
                 Save-Game $Game
                 Say 'Offline-Teststrecke geladen.'
+                Pause-Info
+            }
+            '4' {
+                Clear-ScreenSafe
+                Show-Section 'FAHRPLAN'
+                Show-JourneyStopList $Game.Route
                 Pause-Info
             }
             '0' { return }

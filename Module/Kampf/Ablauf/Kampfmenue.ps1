@@ -187,6 +187,13 @@ function Battle-Loop($Game) {
             End-Battle $Game
             break
         }
+        # Ankunft und Haltefenster erst nach beiden Aktionen fortschreiben.
+        # Invalides Menueverhalten laesst diesen Countdown unveraendert.
+        $arrivalMessage = Advance-JourneyTurn $Game
+        if ($arrivalMessage) {
+            Say $arrivalMessage
+            Add-GameLog $Game $arrivalMessage
+        }
         $Game.Battle.Turn++
         Save-Game $Game
     }

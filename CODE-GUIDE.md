@@ -1,10 +1,10 @@
-# SBB JRPG – Code-Guide
+﻿# SBB JRPG – Code-Guide
 
-Dieser Guide erklärt die **vorhandene Architektur von v1.7**, ohne die
+Dieser Guide erklärt die **vorhandene Architektur von v1.8**, ohne die
 Spiellogik zu ändern. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
 
-## Neu in v1.7: So haengen Depot, Builder und Wagen-HP zusammen
+## Seit v1.7: So haengen Depot, Builder und Wagen-HP zusammen
 
 1. **`SBB-JRPG-Main.ps1`**: Titelbildschirm, Save-Auswahl und Fahrtenmenü.
    Die Spielschleife startet nach der Save-Wahl im Depot.
@@ -16,7 +16,7 @@ Kampf und Konsolenanzeige.
    `Move-Wagon`. Reihenfolge ist die Schadensreihenfolge.
 5. **`Module/Zug/Gesundheit.ps1`**: Wagen-HP, normaler Schaden,
    Heilung und Synchronisation des gesamten Zug-HP-Werts.
-6. **`Module/Speicher/SaveSchema.ps1`**: ergänzt fehlende v1.7-Felder.
+6. **`Module/Speicher/SaveSchema.ps1`**: ergänzt fehlende Felder aus älteren Versionen.
    Alte Zug-HP-Werte werden proportional übertragen.
 7. **`Tests/BuilderUndGesundheit.ps1`**: testet diese neuen Regeln ohne Menüs.
 
@@ -141,7 +141,7 @@ Für komplexe Fähigkeiten bleibt die Logik in `.ps1`, nicht in Tabellen.
 - Wagen-Namen, Shop-Beschreibungen und Wagen-Effekttexte lesen gemeinsam
   die jeweiligen `.psd1`-Definitionen; der Depot-Text wird nicht dupliziert.
 - Der maximale Compliance-Level steht in `Depot/Daten/Upgrades.psd1`.
-- Bahnhof-Reparatur nutzt ab v1.7 `Get-WagonMaximumHP` und stellt
+- Bahnhof-Reparatur nutzt seit v1.7 `Get-WagonMaximumHP` und stellt
   einen Wagen nach zwei getrennten Aktionen mit halben HP wieder her.
 
 ## 4. Modulspezifischer Zustand statt globaler Variablen
@@ -341,3 +341,27 @@ Get-ChildItem -Recurse -File |
 
 Danach `-SelfTest`, `-Demo` und den Depot/Kampfablauf manuell prüfen.
 Die statischen Checks ersetzen keinen Laufzeittest unter Windows PowerShell 5.1.
+
+
+## Halteplan-Snapshot (v1.8)
+
+`Strecke/FahrplanAPI.ps1` liest die Verbindung und laesst die reine Funktion
+`Convert-ConnectionToJourneyRoute` einen Fahrplan-Snapshot erstellen.
+`Strecke/Halteplan.ps1` besitzt die Daten- und Zeit-Konvertierung. Nur
+`Get-Route` greift auf HTTP zu. `Get-Route $true` erzeugt einen Offline-
+Snapshot; `Offline-Route` bleibt die klassische Teststrecke.
+
+`Regeln/HaltEreignisse.ps1` fuehrt den Rundencountdown. Der unveraenderliche
+Fahrplan liegt in `Game.Route.JourneyStops`, der veraenderliche
+Fortschritt in `Game.Battle.Journey`. Nach dem Gegnerzug ruft
+`Kampfmenue.ps1` einmal `Advance-JourneyTurn` auf. Die Station ist nur
+in der durch `StationWindowTurn` bezeichneten Spielerrunde verwendbar.
+
+`Strecke/Zugformationen.ps1` kennt die Formation-v2-Felder, ohne freie
+JSON-Texte zu durchsuchen. Wenn keine sicheren Klasseninformationen oder
+kein gueltiger API-Zugriff vorliegen, benutzt `New-Enemy` weiterhin die
+simulierte Formation aus `Daten/Gegnerformationen.psd1`.
+
+**Kompatibilitaet:** Alten `Route.Stages` und `Battle`-Objekten fehlt
+`JourneyStops` bzw. `Journey`: Sie werden deshalb weiterhin nach den alten
+Stage-/Stationsregeln behandelt. Die gespeicherte JSON-Version bleibt 1.

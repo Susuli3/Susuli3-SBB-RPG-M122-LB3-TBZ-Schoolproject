@@ -193,6 +193,10 @@ function Show-Stage($Game) {
     Show-Subsection ('STRECKE {0}/{1}: {2}' -f ($Game.StageIndex + 1), @($Game.Route.Stages).Count, $stage.Name)
 
     $stationLabel = if ($stage.Station) { 'Ja' } else { 'Nein' }
+    if ($null -ne $Game.Battle -and $null -ne $Game.Battle.Journey) {
+        $stationLabel = if ([int]$Game.Battle.Journey.StationWindowTurn -eq
+            [int]$Game.Battle.Turn) { 'Ja (Ankunft)' } else { 'Nein (unterwegs)' }
+    }
     $constructionLabel = if ($stage.Construction) { 'Ja' } else { 'Nein' }
 
     # Die gewohnten Paare bleiben erhalten und werden bei Bedarf umgebrochen.
@@ -206,4 +210,55 @@ function Show-Stage($Game) {
     )
     Show-InlineFields -Fields @(('Quelle: {0}' -f (Get-RouteSourceLabel $Game.Route)))
     Show-InlineFields -Fields @(('Zugformation: {0}' -f $Game.Route.FormationSource))
+
+    # Der Fahrplan ist eine gespeicherte Momentaufnahme; der Zaehler
+    # gehoert ausschliesslich zum aktuellen Kampf und wird mitgesichert.
+    $stops = @($Game.Route.JourneyStops)
+    if ($stops.Count -ge 2) {
+        if ($null -eq $Game.Battle -or $null -eq $Game.Battle.Journey) {
+            Say ('    Halteplan: {0} -> {1} ({2} Halte, Snapshot)' -f
+                $stops[0].Name, $stops[$stops.Count - 1].Name, $stops.Count)
+        }
+        else {
+            $journey = $Game.Battle.Journey
+            if ([int]$journey.StationWindowTurn -eq [int]$Game.Battle.Turn) {
+                Say ('    Am Bahnhof: {0} | Bahnhof-Joker diese Runde' -f
+                    $stops[[int]$journey.CurrentStopIndex].Name)
+            }
+            elseif ($journey.Finished -or [int]$journey.NextStopIndex -ge $stops.Count) {
+                Say ('    Endbahnhof erreicht: {0} | Kampf wird fortgesetzt' -f
+                    $stops[$stops.Count - 1].Name)
+            }
+            else {
+                Say ('    Nächster Halt: {0} | in {1} Zügen' -f
+                    $stops[[int]$journey.NextStopIndex].Name,
+                    $journey.TurnsToNextStop)
+            }
+        }
+    }
+}
+
+
+# Halteplan-Anzeige: vorhandene Menueoptik, keine neue Tabelle.
+# Die API-Snapshot-Zeiten sind informative Ausgangsdaten, die Spielzugzahl
+# ist die tatsaechliche Regel fuer die naechste Ankunft.
+function Show-JourneyStopList($Route) {
+    $stops = @($Route.JourneyStops)
+    if ($stops.Count -lt 2) {
+        Say '    Klassische Strecke: Stationsangaben stehen in den Etappen.'
+        return
+    }
+
+    Show-Subsection ('HALTEPLAN: {0} HALTE' -f $stops.Count)
+    for ($index = 0; $index -lt $stops.Count; $index++) {
+        $stop = $stops[$index]
+        if ($index -eq 0) {
+            $timing = 'Start'
+        }
+        else {
+            $timing = ('nach {0} Zügen ab letztem Halt' -f $stop.TurnsFromPrevious)
+        }
+        Say ('    {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing)
+    }
+    Say '    Der Fahrplan bleibt während dieses Spielstands ein Snapshot.'
 }

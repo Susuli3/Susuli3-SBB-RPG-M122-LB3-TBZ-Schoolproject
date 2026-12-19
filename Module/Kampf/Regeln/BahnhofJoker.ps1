@@ -12,7 +12,14 @@ function Can-Use-Station($Game) {
     if (-not $Game.StationUnlocked) {
         return 'Station-Joker noch nicht freigeschaltet.'
     }
-    if (-not $Game.Route.Stages[$Game.StageIndex].Station) {
+    # Neue Fahrten haben ein zeitlich begrenztes Haltefenster.
+    # Alte Saves ohne Journey benutzen weiterhin die alten Stage-Flags.
+    if ($null -ne $Game.Battle -and $null -ne $Game.Battle.Journey) {
+        if ([int]$Game.Battle.Journey.StationWindowTurn -ne [int]$Game.Battle.Turn) {
+            return 'Noch kein Bahnhof erreicht. Nächsten Halt abwarten.'
+        }
+    }
+    elseif (-not $Game.Route.Stages[$Game.StageIndex].Station) {
         return 'Keine Station in diesem Streckenabschnitt.'
     }
     if ([int]$Game.Battle.Turn -le ([int]$Game.Player.LastStationTurn + 1)) {

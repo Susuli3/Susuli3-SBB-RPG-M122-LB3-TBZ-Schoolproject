@@ -8,47 +8,105 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
 # Get-FormationTypes: Experimenteller Adapter für reale Zugformationen mit Token; erkennt nur explizite Klassenangaben.
-function Get-FormationTypes([string]$Key, [string]$TrainNumber, [string]$Evu) {
-    # Die Formation API erwartet eine echte ZUGnummer, keine Liniennummer.
-    # Unbekannte Fahrzeugklassen werden ignoriert, nicht geraten.
+# Die v2-API liefert die Reihenfolge unter formationVehicles[].position
+# und Klassensitzplaetze unter vehicleProperties.number1class/number2class.
+# Einzelne Fahrzeugtypen ohne solche Angaben duerfen NICHT geraten werden.
+function Convert-FormationResponseToTypes($Response) {
+    $vehicles = @()
+    $sourceOrder = 0
+    foreach ($formation in @($Response.formations)) {
+        foreach ($vehicle in @($formation.formationVehicles)) {
+            if ($null -eq $vehicle -or $null -eq $vehicle.vehicleProperties) {
+                continue
+            }
+            $position = if ($null -ne $vehicle.position) { [int]$vehicle.position } else { 99999 }
+            $identity = [string]$vehicle.vehicleIdentifier.evn
+            if ([string]::IsNullOrWhiteSpace($identity)) {
+                # Kein deduplizierbarer Wagen: innerhalb einer Formation
+                # die Originalposition nutzen, sonst die Eingangsreihenfolge.
+                $identity = 'position-' + $position + '-index-' + $sourceOrder
+            }
+
+            $vehicles += [pscustomobject]@{
+                Position   = $position
+                Order      = $sourceOrder
+                Identity   = $identity
+                Properties = $vehicle.vehicleProperties
+            }
+            $sourceOrder++
+        }
+        # Formationen koennen entlang derselben Linie wechseln. Nicht
+        # Fahrzeuge verschiedener Formations-Zustaende zusammenmischen.
+        if ($vehicles.Count -gt 0) { break }
+    }
+
+    $seen = @{}
+    $kinds = @()
+    foreach ($vehicle in @($vehicles | Sort-Object Position, Order)) {
+        if ($seen.ContainsKey($vehicle.Identity)) { continue }
+        $seen[$vehicle.Identity] = $true
+
+        $properties = $vehicle.Properties
+        $restaurantPlaces = [int]$properties.numberRestaurantSpace
+        $firstSeats = [int]$properties.number1class
+        $secondSeats = [int]$properties.number2class
+
+        # Diese drei Felder sind in der offiziellen v2-Struktur dokumentiert.
+        # Ein gemischter Wagen wird auf die ueberwiegende Klasse abgebildet.
+        $kind = ''
+        if ($restaurantPlaces -gt 0) {
+            $kind = 'Restaurant'
+        }
+        elseif ($firstSeats -gt 0 -and $firstSeats -ge $secondSeats) {
+            $kind = 'First'
+        }
+        elseif ($secondSeats -gt 0) {
+            $kind = 'Second'
+        }
+
+        if ($kind) { $kinds += $kind }
+        # Die maximale Gegnergroesse aus v1.7 bleibt bestehen.
+        if ($kinds.Count -ge 5) { break }
+    }
+    # Ein Gegner ohne Personenwagen waere nicht kaempfbar. Fuer diesen Fall
+    # lieber die bewaehrte, simulierte Zugvorlage verwenden.
+    if (@($kinds | Where-Object { $_ -in @('First', 'Second') }).Count -eq 0) {
+        return @()
+    }
+    return @($kinds)
+}
+
+function Get-FormationTypes(
+    [string]$Key,
+    [string]$TrainNumber,
+    [string]$Evu,
+    [string]$OperationDate = ''
+) {
+    # Die Liniennummer des Fahrplans ist NICHT sicher die echte Zugnummer.
+    # Darum nur eine explizit mitgeteilte Zugnummer akzeptieren.
     if ([string]::IsNullOrWhiteSpace($Key) -or $TrainNumber -notmatch '^\d{3,6}$') {
         return @()
     }
+    if ([string]::IsNullOrWhiteSpace($OperationDate)) {
+        $OperationDate = Get-Date -Format 'yyyy-MM-dd'
+    }
     try {
-        $today = Get-Date -Format 'yyyy-MM-dd'
         $url = 'https://api.opentransportdata.swiss/formation/v2/formations_vehicle_based?evu=' +
-            [uri]::EscapeDataString($Evu) + '&operationDate=' + $today +
-            '&trainNumber=' + $TrainNumber
-        $json = Invoke-RestMethod -Uri $url -Headers @{
+            [uri]::EscapeDataString($Evu) + '&operationDate=' +
+            [uri]::EscapeDataString($OperationDate) + '&trainNumber=' +
+            [uri]::EscapeDataString($TrainNumber)
+
+        $response = Invoke-RestMethod -Uri $url -Headers @{
             Authorization = ('Bearer ' + $Key)
-        } -TimeoutSec 10 -Method Get
-        $types = @()
-        foreach ($formation in @($json.formations)) {
-            foreach ($vehicle in @($formation.formationVehicles)) {
-                if ($null -eq $vehicle) { continue }
-                $properties = $vehicle.vehicleProperties
-                if ($null -eq $properties) { continue }
-                # Nur klar benannte Wagenklassen erkennen; Modellcodes reichen nicht.
-                $raw = ($properties | ConvertTo-Json -Depth 8 -Compress)
-                if ($raw -match '(?i)restaurant|speisewagen|"WR"') {
-                    $types += 'Restaurant'
-                }
-                elseif ($raw -match '(?i)first.?class|1\.klasse|"class"\s*:\s*"1"') {
-                    $types += 'First'
-                }
-                elseif ($raw -match '(?i)second.?class|2\.klasse|"class"\s*:\s*"2"') {
-                    $types += 'Second'
-                }
-            }
-        }
-        return @($types | Select-Object -First 5)
+        } -TimeoutSec 10 -Method Get -ErrorAction Stop
+
+        return @(Convert-FormationResponseToTypes $response)
     }
     catch {
         Say ('[Formation API] Keine nutzbare Formation: ' + $_.Exception.Message)
         return @()
     }
 }
-
 
 # New-Enemy: Baut Gegnerwagen aus echten erkannten Formationsdaten oder aus Klassenvorlagen zusammen.
 function New-Enemy($Game) {

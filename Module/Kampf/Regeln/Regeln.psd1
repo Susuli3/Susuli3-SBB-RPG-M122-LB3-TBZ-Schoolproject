@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Regeln.psm1'
-    ModuleVersion     = '1.2.0'
+    ModuleVersion     = '1.8.0'
     GUID              = 'ed931541-5df1-5a87-9e03-c88b1963023f'
     Author            = 'SBB-JRPG Team'
     Description       = 'Kampfregeln, Schaden, Spezialaktionen und Kampfergebnis.'
@@ -16,6 +16,8 @@
         'Action-Eat'
         'Action-Defend'
         'Action-Retreat'
+        'New-BattleJourney'
+        'Advance-JourneyTurn'
         'Can-Use-Station'
         'Invoke-StationAction'
         'Use-Station'
@@ -33,6 +35,7 @@
         'Regeln.psd1'
         'Regeln.psm1'
         'BahnhofJoker.ps1'
+        'HaltEreignisse.ps1'
         'Billetkontrolle.ps1'
         'GegnerKI.ps1'
         'KampfstartUndEnde.ps1'
