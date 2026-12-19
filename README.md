@@ -2,6 +2,41 @@
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
+## Hinweis zur Versionshistorie
+
+Die Entwicklung dieses Projekts begann vor der Einführung der
+Versionsverwaltung mit Git und GitHub. Während dieser Entwicklungsphase
+wurden die jeweiligen Projektstände regelmässig als eigenständige
+ZIP-Archive gesichert.
+
+Um die bisherige Entwicklung nachvollziehbar und transparent abzubilden,
+wurden die vorhandenen 78 Projektstände nachträglich in chronologischer
+Reihenfolge in das Git-Repository importiert.
+
+Dabei wurden die ursprünglichen Versionsbezeichnungen, die jeweiligen
+Quellstände sowie die funktionalen und strukturellen Änderungen erhalten.
+Ergänzend wurden individuelle Commit-Beschreibungen erstellt und
+17 bedeutende Entwicklungsmeilensteine durch Git-Tags gekennzeichnet.
+
+### Zeitliche Einordnung
+
+Die Zeitstempel der nachträglich importierten Commits entsprechen dem
+Zeitpunkt des Imports. Die historischen Archivdaten sind in den jeweiligen
+Commit-Beschreibungen dokumentiert.
+
+Die rekonstruierte Versionshistorie ermöglicht es, die Entwicklung vom
+ursprünglichen Proof of Concept (PoC) bis zur Version v0.24 zu verfolgen,
+einzelne Entwicklungsstände miteinander zu vergleichen und frühere
+Architektur- und Implementierungsentscheidungen nachzuvollziehen.
+
+### Weiterführende Entwicklung
+
+Seit Abschluss der historischen Migration erfolgt die weitere
+Versionsverwaltung direkt über Git und GitHub. Neue Commits werden
+fortlaufend im Rahmen der regulären Projektentwicklung erstellt.
+
+Die finale Veröffentlichung des Spiels ist mit Version v1.0 vorgesehen.
+
 ## Wechsel von einer früheren Ausgabe
 
 Entpacke das ZIP in einen leeren Ordner. Übernimm bei Bedarf deinen bisherigen Ordner `saves`. Eigene railML-Dateien aus dem früheren Importordner gehören nach `Module/Strecke/Daten/Import`. Das persönliche Einstellungsprofil bleibt am bisherigen Speicherort. Beim Entpacken über eine alte Installation bleiben überzählige Ordner stehen.
