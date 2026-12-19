@@ -8,11 +8,13 @@ function Shop-Loop($Game) {
         Show-Section (Get-GameText 'DepotMenue.ShopWasBrauchstDu')
         Show-QuickTrainSummary $Game.Player
         Say ''
+        $categoryOptions = [ordered]@{}
         foreach ($categoryKey in ($script:ShopDefinition.Kategorien.Keys | Sort-Object)) {
-            Show-MenuOption $categoryKey (Get-GameText $script:ShopDefinition.Kategorien[$categoryKey])
+            $categoryOptions[$categoryKey] = Get-GameText $script:ShopDefinition.Kategorien[$categoryKey]
         }
-        Show-MenuOption 'H' (Get-GameText 'DepotMenue.SpielhandbuchShop')
-        Show-MenuOption '0' (Get-GameText 'DepotMenue.ZuruckZumDepot')
+        $categoryOptions['H'] = Get-GameText 'DepotMenue.SpielhandbuchShop'
+        $categoryOptions['0'] = Get-GameText 'DepotMenue.ZuruckZumDepot'
+        Show-MenuGrid $categoryOptions
         $choice = Read-Choice (Get-GameText 'DepotMenue.Shopkategorie')
         switch ($choice) {
             '1' { Shop-CategoryLoop $Game 'Wagen' }

@@ -28,11 +28,20 @@ function Get-DisplayWidth {
 }
 
 
+# Fensterhöhe bestimmt die Dichte der Zugdarstellung, nicht die Schriftgrösse.
+function Get-DisplayHeight {
+    try {
+        $height = [int]$Host.UI.RawUI.WindowSize.Height
+        if ($height -ge 8) { return $height }
+    }
+    catch { }
+    return 30
+}
+
 # Show-Section: Zeigt eine grosse Überschrift als Bereichstrennung.
 function Show-Section([string]$Title) {
     Say ''
-    $separatorWidth = [Math]::Min(72, (Get-DisplayWidth) - 1)
-    Say ('=' * $separatorWidth)
+    $separatorWidth = [Math]::Min(180, (Get-DisplayWidth) - 1)
     Say (Format-CuiAccent ('  ' + $Title))
     Say ('=' * $separatorWidth)
 }
@@ -42,7 +51,7 @@ function Show-Section([string]$Title) {
 function Show-Subsection([string]$Title) {
     Say ''
     Say (Format-CuiAccent ('  ' + $Title) 'Subheading')
-    $separatorWidth = [Math]::Min(58, (Get-DisplayWidth) - 3)
+    $separatorWidth = [Math]::Min(100, (Get-DisplayWidth) - 3)
     Say ('  ' + ('-' * $separatorWidth))
 }
 

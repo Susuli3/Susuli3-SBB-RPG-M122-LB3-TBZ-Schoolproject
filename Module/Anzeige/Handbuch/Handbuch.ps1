@@ -18,9 +18,11 @@ function Show-GameHelp([string]$Topic = 'Start') {
             Show-Subsection $currentNode.Titel
         }
         Show-JrpgMarkdownText -Markdown $currentNode.Markdown
+        $chapterOptions = [ordered]@{}
         for ($childIndex = 0; $childIndex -lt @($currentNode.Kinder).Count; $childIndex++) {
-            Show-MenuOption ([string]($childIndex + 1)) $guideNodes[$currentNode.Kinder[$childIndex]].Titel
+            $chapterOptions[[string]($childIndex + 1)] = $guideNodes[$currentNode.Kinder[$childIndex]].Titel
         }
+        if ($chapterOptions.Count -gt 0) { Show-MenuGrid $chapterOptions }
         Say ''
         if ($path -ne 'Bibliothek') {
             Show-MenuOption '0' (Get-GameGuideText 'Zurueck')

@@ -16,6 +16,8 @@ Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -Dis
 . (Join-Path $PSScriptRoot 'Konsole/Gesundheitsanzeige.ps1')
 . (Join-Path $PSScriptRoot 'Konsole/Animationen.ps1')
 . (Join-Path $PSScriptRoot 'Raster.ps1')
+. (Join-Path $PSScriptRoot 'Konsole/BildschirmLayout.ps1')
+. (Join-Path $PSScriptRoot 'Konsole/ZugArt.ps1')
 . (Join-Path $PSScriptRoot 'WagenRaster.ps1')
 . (Join-Path $PSScriptRoot 'Meldungen.ps1')
 . (Join-Path $PSScriptRoot 'Zuganzeigen.ps1')

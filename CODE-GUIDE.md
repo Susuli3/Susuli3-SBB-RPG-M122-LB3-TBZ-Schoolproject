@@ -545,3 +545,7 @@ im Ereignislog statt vor einer gelöschten Bildschirmansicht.
   Animations-Fallback und Tutorialmigration.
 - `SBB-JRPG-Tests.ps1 -Demo` prüft die echten Funktionen der v0.10-Wirtschaft,
   Verträge, Wagenfähigkeiten und Persistenz ohne die Konsole zu bedienen.
+
+
+## CUI ab v0.16
+`Konsole/BildschirmLayout.ps1` berechnet zwei Spalten aus der sichtbaren Breite. `Konsole/ZugArt.ps1` rendert die tatsächliche Wagenreihenfolge ohne Zustandsänderungen. Die Höhe entscheidet über Voll- oder Kurzform. `Konsole/Animationen.ps1` enthält optionale Rückmeldungen nach gültigen Aktionen. `Module/System/VollbildStart.ps1` versucht einen separaten Windows-Terminal-Vollbildstart und hat einen Fallback. Die Spielregeln bleiben in ihren bisherigen Modulen.

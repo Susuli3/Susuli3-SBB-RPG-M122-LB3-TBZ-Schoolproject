@@ -32,18 +32,14 @@ function Show-BattleLogs($Game) {
     if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
         $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
     }
-    if (@($Game.EventLog).Count -gt 0) {
-        Show-Subsection (Get-GameText 'Meldungen.LetzteMeldungenDeinZug')
-        foreach ($entry in @($Game.EventLog | Select-Object -First 2)) {
-            Show-WrappedMessage -Message ([string]$entry)
-        }
-    }
-    if (@($Game.EnemyEventLog).Count -gt 0) {
-        Show-Subsection (Get-GameText 'Meldungen.LetzteMeldungenGegner')
-        foreach ($entry in @($Game.EnemyEventLog | Select-Object -First 2)) {
-            Show-WrappedMessage -Message ([string]$entry)
-        }
-    }
+    $playerEntries = @($Game.EventLog | Select-Object -First 2)
+    $enemyEntries = @($Game.EnemyEventLog | Select-Object -First 2)
+    if ($playerEntries.Count -eq 0 -and $enemyEntries.Count -eq 0) { return }
+    $leftLines = @( (Get-GameText 'Meldungen.LetzteMeldungenDeinZug'); foreach ($entry in $playerEntries) { '- ' + [string]$entry } )
+    $rightLines = @( (Get-GameText 'Meldungen.LetzteMeldungenGegner'); foreach ($entry in $enemyEntries) { '- ' + [string]$entry } )
+    Say ''
+    foreach ($line in @(Format-CuiColumns -Left $leftLines -Right $rightLines)) { Say $line }
+
 }
 
 

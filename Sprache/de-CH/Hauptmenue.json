@@ -19,10 +19,10 @@
         "OfflineErzwingen": "Offline erzwingen",
         "ApiZuerstOfflineFallback": "API zuerst / Offline-Fallback",
         "Streckenquelle": "    Streckenquelle: ",
-        "DarstellungNativeKonsoleWpfNochNichtEingebaut": "    Darstellung: native Konsole (WPF noch nicht eingebaut)",
+        "DarstellungNativeKonsoleWpfNochNichtEingebaut": "    Darstellung: native Konsole, Layout passt sich der Fensterbreite an.",
         "StreckenquelleUmschaltenGiltFurNeuGeladeneRouten": "Streckenquelle umschalten (gilt für neu geladene Routen)",
-        "EinFallsKonsoleGeeignet": "ein (falls Konsole geeignet)",
-        "KurzeAnimationen": "Kurze Animationen: ",
+        "EinFallsKonsoleGeeignet": "ein",
+        "KurzeAnimationen": "Animationen: ",
         "Hilfe": "Spielhandbuch",
         "Einstellungen2": "  Einstellungen",
         "UngultigeEingabe": "Ungültige Eingabe.",
@@ -58,6 +58,7 @@
         "Hauptmenu": "  Hauptmenü",
         "Fehler": "FEHLER: ",
         "Ort": "Ort: ",
-        "AnimationAus": "aus"
+        "AnimationAus": "aus",
+        "AnimationHostNichtGeeignet": "ein (dieser Host unterstützt keine Animation)"
     }
 }

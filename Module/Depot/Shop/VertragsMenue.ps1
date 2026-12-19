@@ -5,6 +5,7 @@ function Shop-ContractMenu($Game) {
     while ($true) {
         Clear-ScreenSafe
         Show-Section (Get-GameText 'DepotMenue.Lieferantenauftrage')
+        Show-QuickTrainSummary $Game.Player
         Show-InlineFields -Fields @(((Get-GameText 'DepotMenue.Reputation0100') -f $Game.Reputation))
         if ($null -ne $Game.Economy.ActiveContract) {
             $active = $Game.Economy.ActiveContract

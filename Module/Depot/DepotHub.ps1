@@ -33,13 +33,15 @@ function Depot-Loop($Game) {
             Say (Get-GameText 'DepotHub.TippFahrtStartenOderWagenImShop')
         }
         Say ''
-        Show-MenuOption '1' (Get-GameText 'DepotHub.FahrtStartenKampfFortsetzen')
-        Show-MenuOption '2' (Get-GameText 'DepotHub.ZugVerwaltenWagenMontierenAbstellen')
-        Show-MenuOption '3' (Get-GameText 'DepotHub.ShopWagenUndVerbesserungen')
-        Show-MenuOption '4' (Get-GameText 'DepotHub.ServiceKostenlosReparieren')
-        Show-MenuOption '5' (Get-GameText 'DepotHub.WeitereInformationenStatusInventarSpielstand')
-        Show-MenuOption 'H' (Get-GameText 'DepotHub.SpielhandbuchDepot')
-        Show-MenuOption '0' (Get-GameText 'DepotHub.ZumTitelbildschirm')
+        Show-MenuGrid ([ordered]@{
+            '1' = (Get-GameText 'DepotHub.FahrtStartenKampfFortsetzen')
+            '2' = (Get-GameText 'DepotHub.ZugVerwaltenWagenMontierenAbstellen')
+            '3' = (Get-GameText 'DepotHub.ShopWagenUndVerbesserungen')
+            '4' = (Get-GameText 'DepotHub.ServiceKostenlosReparieren')
+            '5' = (Get-GameText 'DepotHub.WeitereInformationenStatusInventarSpielstand')
+            'H' = (Get-GameText 'DepotHub.SpielhandbuchDepot')
+            '0' = (Get-GameText 'DepotHub.ZumTitelbildschirm')
+        })
         Say ''
         $choice = Read-Choice (Get-GameText 'DepotHub.Depot')
         switch ($choice) {

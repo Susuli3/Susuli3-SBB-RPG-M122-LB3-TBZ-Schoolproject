@@ -22,6 +22,8 @@
     },
     "Konsole": {
         "WeiterMitEnter": "Weiter mit ENTER",
-        "Aktion": "Aktion"
+        "Aktion": "Aktion",
+        "DeinHp": "Dein HP",
+        "GegnerHp": "Gegner HP"
     }
 }

@@ -45,13 +45,11 @@ function Show-Stage($Game) {
     Show-InlineFields -Fields @(
         ((Get-GameText 'Zuganzeigen.Bahnhof0') -f $stationLabel)
         ((Get-GameText 'Zuganzeigen.Verspatung0Min') -f $stage.Delay)
-    )
-    Show-InlineFields -Fields @(
         ((Get-GameText 'Zuganzeigen.Auslastungsstufe0') -f $stage.Occupancy)
         ((Get-GameText 'Zuganzeigen.Baustelle0') -f $constructionLabel)
+        ((Get-GameText 'Zuganzeigen.Quelle0') -f (Get-RouteSourceLabel $Game.Route))
+        ((Get-GameText 'Zuganzeigen.Zugformation0') -f $Game.Route.FormationSource)
     )
-    Show-InlineFields -Fields @(((Get-GameText 'Zuganzeigen.Quelle0') -f (Get-RouteSourceLabel $Game.Route)))
-    Show-InlineFields -Fields @(((Get-GameText 'Zuganzeigen.Zugformation0') -f $Game.Route.FormationSource))
 
     # Der Fahrplan ist eine gespeicherte Momentaufnahme; der Zaehler
     # gehoert ausschliesslich zum aktuellen Kampf und wird mitgesichert.

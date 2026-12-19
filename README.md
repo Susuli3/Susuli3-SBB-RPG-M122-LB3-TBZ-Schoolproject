@@ -1,4 +1,5 @@
-# SBB JRPG v0.15 - Handbuch und Datenorganisation
+# SBB JRPG v0.16 – CUI-Layout und visuelle Rückmeldung
+
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
 Diese Ausgabe enthaelt den gesamten spielbaren CUI-Stand aus v0.11 sowie die
@@ -239,3 +240,7 @@ und Beschreibungen. Spielwerte, IDs, gespeicherte Namen, alte Protokolle,
 Datenquellenkennungen und frühe Start-/Diagnosetexte bleiben unverändert.
 Testausgaben sind bewusst keine Spielsprache. Die Sprachdatei ist keine
 vollständige Mehrsprachigkeits-Engine.
+
+
+## Darstellung v0.16
+Unter Windows startet der normale interaktive Spieleinstieg nach Möglichkeit in einem eigenen Windows-Terminal-Vollbild. `-Windowed` behält die aktuelle Konsole. Direkte Aufrufe mit SavePath/API-Parametern bleiben unverändert. Das Layout nutzt die aktuelle Zeichenbreite beim nächsten Neuaufbau; Schriftgrösse und DPI steuert der Terminal-Host. Animationen sind optional.

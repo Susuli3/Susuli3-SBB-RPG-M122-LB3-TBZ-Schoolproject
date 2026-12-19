@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v0.15 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
+SBB JRPG v0.16 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -18,6 +18,7 @@ Beispiele:
 [CmdletBinding()]
 param(
     [switch]$Offline,
+    [switch]$Windowed,
     [switch]$NewGame,
     [string]$From = 'Zürich HB',
     [string]$To = 'Bern',
@@ -36,6 +37,9 @@ if ($version.Major -lt 7 -or ($version.Major -eq 7 -and $version.Minor -lt 6)) {
         -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters
     exit $LASTEXITCODE
 }
+
+. (Join-Path $PSScriptRoot 'Module/System/VollbildStart.ps1')
+if (Start-GameFullscreen -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters) { return }
 
 $ErrorActionPreference = 'Stop'
 $script:OfflineMode = [bool]$Offline

@@ -111,7 +111,9 @@
             "type": "object",
             "required": [
                 "WeiterMitEnter",
-                "Aktion"
+                "Aktion",
+                "DeinHp",
+                "GegnerHp"
             ],
             "properties": {
                 "WeiterMitEnter": {
@@ -119,6 +121,14 @@
                     "minLength": 1
                 },
                 "Aktion": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DeinHp": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "GegnerHp": {
                     "type": "string",
                     "minLength": 1
                 }

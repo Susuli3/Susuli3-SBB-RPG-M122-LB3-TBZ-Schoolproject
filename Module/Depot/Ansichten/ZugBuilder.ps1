@@ -29,12 +29,14 @@ function Builder-Loop($Game) {
             ((Get-GameText 'DepotHub.AktiveWagen01') -f @($Game.Player.Wagons).Count, (Get-TrainWagonLimit $Game.Player))
         )
         Say ''
-        Show-MenuOption '1' (Get-GameText 'DepotHub.WagenAusDemBestandMontieren')
-        Show-MenuOption '2' (Get-GameText 'DepotHub.MontiertenWagenInDenBestandAbstellen')
-        Show-MenuOption '3' (Get-GameText 'DepotHub.WagenUmpositionierenReihenfolgeBestimmtTrefferziel')
-        Show-MenuOption '4' (Get-GameText 'DepotHub.AbgestelltenWagenZumRucknahmepreisVerkaufen')
-        Show-MenuOption 'H' (Get-GameText 'DepotHub.WasIstDerZugBuilder')
-        Show-MenuOption '0' (Get-GameText 'DepotHub.ZuruckZumDepot')
+        Show-MenuGrid ([ordered]@{
+            '1' = (Get-GameText 'DepotHub.WagenAusDemBestandMontieren')
+            '2' = (Get-GameText 'DepotHub.MontiertenWagenInDenBestandAbstellen')
+            '3' = (Get-GameText 'DepotHub.WagenUmpositionierenReihenfolgeBestimmtTrefferziel')
+            '4' = (Get-GameText 'DepotHub.AbgestelltenWagenZumRucknahmepreisVerkaufen')
+            'H' = (Get-GameText 'DepotHub.WasIstDerZugBuilder')
+            '0' = (Get-GameText 'DepotHub.ZuruckZumDepot')
+        })
         Say ''
         $choice = Read-Choice (Get-GameText 'DepotHub.Builder')
         $message = ''

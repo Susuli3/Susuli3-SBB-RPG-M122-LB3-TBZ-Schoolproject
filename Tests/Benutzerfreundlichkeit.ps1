@@ -34,6 +34,18 @@ function Run-UsabilityTests {
     [void](Update-SaveSchema $old)
     Assert-True $old.TutorialSeen 'Tutorial: Alte Saves erhalten keinen erzwungenen Erststart'
 
+    # Breite und schmale Layouts; keine Inhalte verschwinden.
+    foreach ($screenWidth in @(40, 80, 120, 180)) {
+        $columns = @(Format-CuiColumns -Left @('Spieler', 'HP 100/100') -Right @('Gegner', 'HP 80/100') -MaxWidth $screenWidth)
+        Assert-True ((@($columns | Where-Object { $_.Length -gt $screenWidth }).Count -eq 0) -and (($columns -join ' ') -match 'Spieler') -and (($columns -join ' ') -match 'Gegner')) ('CUI: Spalten bei Breite ' + $screenWidth)
+        $trainArt = @(Format-TrainArt -Train $fresh.Player -MaxWidth $screenWidth)
+        $compactArt = @(Format-TrainArt -Train $fresh.Player -MaxWidth $screenWidth -Compact)
+        Assert-True ((@($compactArt | Where-Object { $_.Length -gt $screenWidth }).Count -eq 0) -and (($compactArt -join ' ') -match 'LOK')) ('CUI: kompakte Zugzeichnung bei Breite ' + $screenWidth)
+        Assert-True (($trainArt.Count -ge 3) -and (@($trainArt | Where-Object { $_.Length -gt $screenWidth }).Count -eq 0)) ('CUI: Zugzeichnung bei Breite ' + $screenWidth)
+    }
+    $wideColumns = @(Format-CuiColumns -Left @('Spieler') -Right @('Gegner') -MaxWidth 120)
+    Assert-True ($wideColumns.Count -eq 1) 'CUI: Breiter Bildschirm nutzt beide Seiten'
+
     # Reale Backendpreise statt Duplikate in der Benutzeroberfläche.
     $game = New-Game (Offline-Route)
     $second = Get-ShopPrice $game 'Second' 45

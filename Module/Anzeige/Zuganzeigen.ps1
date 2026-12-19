@@ -107,40 +107,37 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
         Say ((Get-GameText 'Zuganzeigen.KlassenchaosWirktAufDeine1KlasseNoch') -f $player.FirstClassDisruptionAttacks)
     }
 
-    Say ((Get-GameText 'Zuganzeigen.Du01') -f $player.Name, $player.Category)
-    Show-HealthBar 'HP' ([int]$player.HP) ([int]$playerStats.MaxHP)
-    Show-InlineFields -Fields @(
-        ((Get-GameText 'Zuganzeigen.Angriff0') -f $playerStats.Attack)
-        ((Get-GameText 'Zuganzeigen.Passagiere01') -f $playerStats.Passengers, $playerStats.Capacity)
-    )
-    Show-InlineFields -Fields @(
-        ((Get-GameText 'Zuganzeigen.Energie01') -f $player.Energy, $player.MaxEnergy)
-        ((Get-GameText 'Zuganzeigen.Essen0') -f $player.Food)
-    )
-
-    Say ''
-    Say ((Get-GameText 'Zuganzeigen.Gegner01') -f $enemy.Name, $enemy.Category)
-    Show-HealthBar 'HP' ([int]$enemy.HP) ([int]$enemyStats.MaxHP)
-
-    # Der Grundwert kommt aus der Wagenformation. Bei niedriger Spielerstufe
-    # greift der Gegner schwaecher an, ohne die Formation selbst zu veraendern.
-    $enemyAttackLabel = ((Get-GameText 'Zuganzeigen.Angriff0') -f $enemyStats.Attack)
+    $enemyAttackLabel = (Get-GameText 'Zuganzeigen.Angriff0') -f $enemyStats.Attack
     if ($EnemyAttackPercentage -lt 100) {
-        $effectiveAttack = [Math]::Max(
-            1, [int][Math]::Floor($enemyStats.Attack * $EnemyAttackPercentage / 100.0)
-        )
-        $enemyAttackLabel = ((Get-GameText 'Zuganzeigen.Angriff01Von2') -f
-            $effectiveAttack, $EnemyAttackPercentage, $enemyStats.Attack)
+        $effectiveAttack = [Math]::Max(1, [int][Math]::Floor($enemyStats.Attack * $EnemyAttackPercentage / 100.0))
+        $enemyAttackLabel = (Get-GameText 'Zuganzeigen.Angriff01Von2') -f $effectiveAttack, $EnemyAttackPercentage, $enemyStats.Attack
     }
+    $width = Get-DisplayWidth
+    $columnWidth = if ($width -ge 89) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
+    $playerLines = @(
+        ((Get-GameText 'Zuganzeigen.Du01') -f $player.Name, $player.Category)
+        (Format-HealthBar 'HP' ([int]$player.HP) ([int]$playerStats.MaxHP))
+        (Format-InlineFields -MaxWidth $columnWidth -Indent 2 -Fields @(
+            ((Get-GameText 'Zuganzeigen.Angriff0') -f $playerStats.Attack)
+            ((Get-GameText 'Zuganzeigen.Passagiere01') -f $playerStats.Passengers, $playerStats.Capacity)
+            ((Get-GameText 'Zuganzeigen.Energie01') -f $player.Energy, $player.MaxEnergy)
+            ((Get-GameText 'Zuganzeigen.Essen0') -f $player.Food)
+        ))
+        (Format-TrainArt -Train $player -MaxWidth $columnWidth -Compact:((Get-DisplayHeight) -lt 34))
+    )
+    $enemyLines = @(
+        ((Get-GameText 'Zuganzeigen.Gegner01') -f $enemy.Name, $enemy.Category)
+        (Format-HealthBar 'HP' ([int]$enemy.HP) ([int]$enemyStats.MaxHP))
+        (Format-InlineFields -MaxWidth $columnWidth -Indent 2 -Fields @(
+            $enemyAttackLabel
+            ((Get-GameText 'Zuganzeigen.Passagiere01') -f $enemyStats.Passengers, $enemyStats.Capacity)
+            ((Get-GameText 'Zuganzeigen.Energie01') -f $enemy.Energy, $enemy.MaxEnergy)
+            ((Get-GameText 'Zuganzeigen.Essen0') -f $enemy.Food)
+        ))
+        (Format-TrainArt -Train $enemy -MaxWidth $columnWidth -Compact:((Get-DisplayHeight) -lt 34))
+    )
+    foreach ($line in @(Format-CuiColumns -Left $playerLines -Right $enemyLines -MaxWidth $width -MinimumColumnWidth 40)) { Say $line }
 
-    Show-InlineFields -Fields @(
-        $enemyAttackLabel
-        ((Get-GameText 'Zuganzeigen.Passagiere01') -f $enemyStats.Passengers, $enemyStats.Capacity)
-    )
-    Show-InlineFields -Fields @(
-        ((Get-GameText 'Zuganzeigen.Energie01') -f $enemy.Energy, $enemy.MaxEnergy)
-        ((Get-GameText 'Zuganzeigen.Essen0') -f $enemy.Food)
-    )
 }
 
 
@@ -151,7 +148,7 @@ function Show-DepotTrainSummary($Train) {
     Show-Subsection (Get-GameText 'Zuganzeigen.DeinZug')
     Say ('    {0} [{1}]' -f $Train.Name, $Train.Category)
     Show-TrainValuesGrid $Train $stats
-    Say ''
+    Show-TrainArt $Train
     Show-WagonGrid $Train
 
     if ($stats.Overcrowded -gt 0) {
@@ -182,9 +179,13 @@ function Show-Train($Train) {
 # Die ausführliche Formation ist weiter unter Zugstatus/Builder verfügbar.
 function Show-QuickTrainSummary($Train) {
     $stats = Get-Stats $Train
-    Say ((Get-GameText 'Zuganzeigen.0Chf1Energie23') -f
-        $Train.Name, $Train.Money, $Train.Energy, $Train.MaxEnergy)
-    Show-HealthBar 'HP' ([int]$Train.HP) ([int]$stats.MaxHP)
-    Say ((Get-GameText 'Zuganzeigen.Angriff0Passagiere12Wagen3') -f
-        $stats.Attack, $stats.Passengers, $stats.Capacity, @($Train.Wagons).Count)
+    $width = Get-DisplayWidth
+    $columnWidth = if ($width -ge 89) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
+    $statusLines = @(
+        ((Get-GameText 'Zuganzeigen.0Chf1Energie23') -f $Train.Name, $Train.Money, $Train.Energy, $Train.MaxEnergy)
+        (Format-HealthBar 'HP' ([int]$Train.HP) ([int]$stats.MaxHP))
+        ((Get-GameText 'Zuganzeigen.Angriff0Passagiere12Wagen3') -f $stats.Attack, $stats.Passengers, $stats.Capacity, @($Train.Wagons).Count)
+    )
+    $trainLines = @(Format-TrainArt -Train $Train -MaxWidth $columnWidth -Compact:((Get-DisplayHeight) -lt 30))
+    foreach ($line in @(Format-CuiColumns -Left $statusLines -Right $trainLines -MaxWidth $width -MinimumColumnWidth 40)) { Say $line }
 }

@@ -10,7 +10,7 @@ function Show-Settings {
         Say (Get-GameText 'Hauptmenue.DarstellungNativeKonsoleWpfNochNichtEingebaut')
         Say ''
         Show-MenuOption '1' (Get-GameText 'Hauptmenue.StreckenquelleUmschaltenGiltFurNeuGeladeneRouten')
-        $animationStatus = if ($env:SBB_JRPG_ANIMATIONS -eq '0') { (Get-GameText 'Hauptmenue.AnimationAus') } else { (Get-GameText 'Hauptmenue.EinFallsKonsoleGeeignet') }
+        $animationStatus = if ($env:SBB_JRPG_ANIMATIONS -eq '0') { (Get-GameText 'Hauptmenue.AnimationAus') } elseif (Test-ConsoleAnimation) { (Get-GameText 'Hauptmenue.EinFallsKonsoleGeeignet') } else { (Get-GameText 'Hauptmenue.AnimationHostNichtGeeignet') }
         Show-MenuOption '2' ((Get-GameText 'Hauptmenue.KurzeAnimationen') + $animationStatus)
         Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Hilfe')
         Show-MenuOption '0' (Get-GameText 'Hauptmenue.ZuruckZumHauptmenu')

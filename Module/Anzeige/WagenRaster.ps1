@@ -47,7 +47,12 @@ function Format-WagonRows {
         if ($wideLayout) {
             $wagonCell = ((Get-GameText 'Raster.Wagen01') -f $number, $name.PadRight($nameWidth))
             $passengerCell = ((Get-GameText 'Raster.PassagierePraefix') + $passengers.PadRight($passengerWidth))
-            $lines += $padding + $wagonCell + $separator + $passengerCell + $separator + $status
+            $rowText = $padding + $wagonCell + $separator + $passengerCell + $separator + $status
+            if (-not [string]::IsNullOrWhiteSpace($repair) -and ($rowText.Length + $separator.Length + $repair.Length) -le $MaxWidth) {
+                $rowText += $separator + $repair
+                $repair = ''
+            }
+            $lines += $rowText
         }
         else {
             # Alle Wagen benutzen dieselbe schmale Form (kein Spaltenspringen).

@@ -64,15 +64,16 @@ function Battle-Loop($Game) {
             Say (Get-GameText 'Kampfmenue.TippMit1AngreifenHOffnetDas')
         }
         Show-Subsection (Get-GameText 'Kampfmenue.DeinZugGrundaktionen')
-        Show-MenuOption '1' (Get-GameText 'Kampfmenue.AngreifenKeineEnergie')
-        Show-MenuOption '6' (Get-GameText 'Kampfmenue.VerteidigenNachsterTrefferHalbiert')
-        Show-MenuOption '4' ((Get-GameText 'Kampfmenue.Essen20HpVorhanden0') -f $player.Food)
-        Say ''
-        Show-MenuOption 'A' (Get-GameText 'Kampfmenue.WeitereAktionenWagenfahigkeitenKontrolleBahnhof')
-        Show-MenuOption '8' (Get-GameText 'Kampfmenue.ZugUndGegnerImDetailAnsehen')
-        Show-MenuOption '9' (Get-GameText 'Kampfmenue.KampfSpeichernUndVerlassen')
-        Show-MenuOption 'H' (Get-GameText 'Kampfmenue.SpielhandbuchKampfOhneZugverbrauch')
-        Show-MenuOption '0' (Get-GameText 'Kampfmenue.RuckzugKampfAufgeben')
+        Show-MenuGrid ([ordered]@{
+            '1' = (Get-GameText 'Kampfmenue.AngreifenKeineEnergie')
+            '6' = (Get-GameText 'Kampfmenue.VerteidigenNachsterTrefferHalbiert')
+            '4' = ((Get-GameText 'Kampfmenue.Essen20HpVorhanden0') -f $player.Food)
+            'A' = (Get-GameText 'Kampfmenue.WeitereAktionenWagenfahigkeitenKontrolleBahnhof')
+            '8' = (Get-GameText 'Kampfmenue.ZugUndGegnerImDetailAnsehen')
+            '9' = (Get-GameText 'Kampfmenue.KampfSpeichernUndVerlassen')
+            'H' = (Get-GameText 'Kampfmenue.SpielhandbuchKampfOhneZugverbrauch')
+            '0' = (Get-GameText 'Kampfmenue.RuckzugKampfAufgeben')
+        })
         Say ''
         $choice = Read-Choice (Get-GameText 'Kampfmenue.Aktion')
         if ($choice -eq 'H') {
@@ -100,6 +101,8 @@ function Battle-Loop($Game) {
                 continue
             }
         }
+        $previousPlayerHealth = [int]$player.HP
+        $previousEnemyHealth = [int]$enemy.HP
         $actionUsed = $false
         switch ($choice) {
             '1' {
@@ -256,6 +259,9 @@ function Battle-Loop($Game) {
             $Game.Battle.Performance.PlayerDerailOccurred = $true
         }
         Save-Game $Game
+        Show-TrainActionAnimation $player
+        Show-HealthTransition (Get-GameText 'Konsole.DeinHp') $previousPlayerHealth ([int]$player.HP) ([int](Get-Stats $player).MaxHP)
+        Show-HealthTransition (Get-GameText 'Konsole.GegnerHp') $previousEnemyHealth ([int]$enemy.HP) ([int](Get-Stats $enemy).MaxHP)
         if ($enemy.HP -le 0 -or $player.HP -le 0) {
             Complete-BattleWithSummary $Game
             break
@@ -263,7 +269,11 @@ function Battle-Loop($Game) {
         Say ''
         Show-Subsection (Get-GameText 'Kampfmenue.Gegnerzug')
         Show-ConsolePulse (Get-GameText 'Kampfmenue.Gegnerzug2')
+        $previousPlayerHealth = [int]$player.HP
+        $previousEnemyHealth = [int]$enemy.HP
         Enemy-Turn $Game
+        Show-HealthTransition (Get-GameText 'Konsole.DeinHp') $previousPlayerHealth ([int]$player.HP) ([int](Get-Stats $player).MaxHP)
+        Show-HealthTransition (Get-GameText 'Konsole.GegnerHp') $previousEnemyHealth ([int]$enemy.HP) ([int](Get-Stats $enemy).MaxHP)
         if ($enemy.HP -le 0 -or $player.HP -le 0) {
             Complete-BattleWithSummary $Game
             break

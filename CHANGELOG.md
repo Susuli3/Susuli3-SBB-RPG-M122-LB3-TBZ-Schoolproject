@@ -1,3 +1,10 @@
+## v0.16 – CUI-Layout und visuelle Rückmeldung
+
+- Responsive zweispaltige Kampf-, Meldungs- und Menübereiche.
+- ASCII-Zugformationen aus den tatsächlichen Wagen; sichtbare HP-Übergänge.
+- Vollbildstart unter Windows Terminal mit Fallback und `-Windowed`.
+- Keine absichtlichen Änderungen an Kampfregeln, Preisen oder Save-Schema.
+
 ## v0.15 - Handbuch und Datenorganisation
 
 - 50 Markdown-Knoten in einer physischen Bibliothek; 14 einleitende Abschnitte ergänzt.
