@@ -30,9 +30,12 @@ $script:SaveFile = $SavePath
 # ---------- Assertions and automated checks ----------
 function Assert-True([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw ('SELFTEST FAILED: ' + $Message) }
-    Say ('[OK] ' + $Message)
+    Say ('    [OK] ' + $Message)
 }
 function Run-SelfTest {
+    Show-Section 'SBB JRPG - SELBSTTEST'
+    Say '    Prüft Kernmechaniken automatisch.'
+    Say ''
     $route = Offline-Route
     $g = New-Game $route
     $oldAtk = (Get-Stats $g.Player).Attack
@@ -62,30 +65,30 @@ function Run-SelfTest {
     Save-Game $g
     $h = Load-Game
     Assert-True (($null -ne $h) -and $h.StationUnlocked) 'JSON save/load roundtrip'
-    Say 'ALL SELFTESTS PASSED'
+    Say ''; Say '    ALLE SELBSTTESTS BESTANDEN'
     if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }
 }
 
 # ---------- Noninteractive mechanic demonstration ----------
 function Run-Demo {
+    Show-Section 'SBB JRPG - DEMO'
     $g = New-Game (Offline-Route)
-    Say '===== SBB JRPG: AUTOMATISCHER SHOWCASE ====='
     Show-Train $g.Player
-    Say '--- Normale HP-Schaden lassen ATK unverändert ---'
+    Show-Subsection 'Normale HP-Schäden lassen ATK unverändert'
     $before = (Get-Stats $g.Player).Attack
     Say ('15 Schaden: ' + (Deal-Damage $g.Player 15))
     Say ('ATK vorher/nachher: ' + $before + '/' + (Get-Stats $g.Player).Attack)
-    Say '--- Ticket-Kontrolle (Zufall), Personenentfernung ---'
+    Show-Subsection 'Ticket-Kontrolle / Personenentfernung'
     $e = New-Enemy $g
     Say (Inspector-Check $g.Player $e)
     Say ('Eject 5: ' + (Eject-Passengers $e 5) + ' | Feind-ATK: ' + (Get-Stats $e).Attack)
-    Say '--- Personen-Items: Schüler und VIP ---'
+    Show-Subsection 'Personen-Items: Schüler und VIP'
     $g.Player.SchoolGroups = 1
     Say (Use-PassengerItem $g.Player 'S')
-    Say '--- Wagons entgleisen; Restaurant-Effekte aus ---'
+    Show-Subsection 'Wagen entgleisen; Restaurant-Effekte aus'
     [void](Derail-Wagon $g.Player 2)
     Say ('Restaurant aktiv? ' + (Has-Restaurant $g.Player))
-    Say '--- Depot: Joker gekauft, Doppelstock-Wagen ---'
+    Show-Subsection 'Depot: Joker gekauft, Doppelstock-Wagen'
     $g.StationUnlocked = $true
     $g.Player.Wagons[0].Decks = 2
     $g.Player.Wagons[0].Capacity *= 2
@@ -97,10 +100,10 @@ function Run-Demo {
     $g.Battle.Turn = 3
     Say (Use-Station $g 'R' 2)
     Say ('Restaurant aktiv nach Reparatur? ' + (Has-Restaurant $g.Player))
-    Say '--- Bahnhof: Passagiere aufstocken / Überfüllung ---'
+    Show-Subsection 'Bahnhof: Passagiere aufstocken / Überfüllung'
     $g.Battle.Turn = 5
     Say (Use-Station $g 'P')
-    Say '--- Stage 2: kein Bahnhof ---'
+    Show-Subsection 'Stage 2: kein Bahnhof'
     $g.StageIndex = 1; $g.Battle.Turn = 7
     Say (Can-Use-Station $g)
     $g.StageIndex = 0

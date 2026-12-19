@@ -26,15 +26,51 @@ param(
 $ErrorActionPreference = 'Stop'
 $script:From = $From
 $script:To = $To
-if ([string]::IsNullOrWhiteSpace($SavePath)) {
-    $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-save.json'
-}
-$script:SaveFile = $SavePath
-
 # Dot-sourcing makes the game functions available without starting a second game.
 . (Join-Path $PSScriptRoot 'SBB-JRPG-Core.ps1')
 
+function Select-SaveSlot {
+    $saveDir = Join-Path $PSScriptRoot 'saves'
+    if (-not (Test-Path $saveDir)) { New-Item -ItemType Directory -Path $saveDir -Force | Out-Null }
+    $files = @(Get-ChildItem -Path $saveDir -Filter '*.json' -File | Sort-Object Name)
+    while ($true) {
+        Clear-ScreenSafe
+        Show-Section 'SAVEFILE WÄHLEN'
+        if ($files.Count -eq 0) { Say '    Noch keine Savefiles vorhanden.' }
+        else {
+            $i = 1
+            foreach ($f in $files) { Say ('    [' + $i + '] ' + $f.BaseName); $i++ }
+        }
+        Say ''
+        Show-MenuOption 'N' 'Neuen Save-Slot anlegen'
+        Show-MenuOption 'Q' 'Beenden'
+        Say ''
+        $pick = Read-Choice 'Auswahl'
+        if ($pick -eq 'Q') { return $null }
+        if ($pick -eq 'N') {
+            $name = Read-Host 'Name des neuen Save-Slots'
+            if (-not [string]::IsNullOrWhiteSpace($name)) {
+                $safe = ($name -replace '[^a-zA-Z0-9äöüÄÖÜ _\-]', '').Trim()
+                if ([string]::IsNullOrWhiteSpace($safe)) { $safe = 'save' }
+                return (Join-Path $saveDir ($safe + '.json'))
+            }
+            continue
+        }
+        if ($pick -match '^\d+$') {
+            $index = [int]$pick - 1
+            if ($index -ge 0 -and $index -lt $files.Count) { return $files[$index].FullName }
+        }
+    }
+}
+if ([string]::IsNullOrWhiteSpace($SavePath)) {
+    $selected = Select-SaveSlot
+    if ($null -eq $selected) { return }
+    $SavePath = $selected
+}
+$script:SaveFile = $SavePath
+
 try {
+    Clear-ScreenSafe
     Show-Section 'SBB JRPG - M122 (CLI-Prototyp)'
     $game = $null
     if (-not $NewGame) { $game = Load-Game }
@@ -54,15 +90,18 @@ try {
     Say ('Spielstand: ' + $script:SaveFile)
     while ($true) {
         if ($null -ne $game.Battle) { Battle-Loop $game; continue }
+        Clear-ScreenSafe
         Show-Section 'HAUPTMENÜ'
+        Say ('    Savefile: ' + [System.IO.Path]::GetFileName($script:SaveFile))
         Say ('    Level {0}   |   Siege {1}   |   Niederlagen {2}' -f $game.Level,$game.Wins,$game.Losses)
         Say ('    Guthaben: CHF {0}' -f $game.Player.Money)
         if ($game.Ending) { Say ('    Letztes Ende: ' + $game.Ending) }
+        Show-RecentLog $game
         Say ''
         Show-MenuOption '1' 'Nächster Kampf / Fahrt'
         Show-MenuOption '2' 'Depot / Shop'
         Show-MenuOption '3' 'Zugstatus und Strecke'
-        Show-MenuOption '4' 'Speichern'
+        Show-MenuOption '4' 'Savefile wechseln'
         Show-MenuOption '5' 'Neue Route (API / Offline)'
         Say ''
         Show-MenuOption '0' 'Spiel beenden'
@@ -74,9 +113,23 @@ try {
                 Begin-Battle $game; Battle-Loop $game
             }
             '2' { Depot-Loop $game }
-            '3' { Show-Train $game.Player; Show-Stage $game }
-            '4' { Save-Game $game; Say 'Gespeichert.' }
-            '5' { $game.Route = Get-Route ([bool]$Offline); $game.StageIndex = 0; $game.InRun = $false; $game.Ending = ''; Save-Game $game; Say 'Route neu geladen.' }
+            '3' { Clear-ScreenSafe; Show-Section 'ZUGSTATUS UND STRECKE'; Show-Train $game.Player; Show-Stage $game; Pause-Info }
+            '4' {
+                Save-Game $game
+                $selected = Select-SaveSlot
+                if ($selected) {
+                    $script:SaveFile = $selected
+                    $loaded = Load-Game
+                    if ($loaded) { $game = $loaded; Say 'Savefile geladen.' }
+                    else {
+                        $route = Get-Route ([bool]$Offline)
+                        $game = New-Game $route
+                        Save-Game $game
+                        Say 'Neues Savefile erstellt.'
+                    }
+                }
+            }
+            '5' { $game.Route = Get-Route ([bool]$Offline); $game.StageIndex = 0; $game.InRun = $false; $game.Ending = ''; Add-GameLog $game 'Route neu geladen.'; Save-Game $game; Say 'Route neu geladen.' }
             '0' { Save-Game $game; Say 'Spiel beendet.'; return }
             default { Say 'Ungültige Auswahl.' }
         }

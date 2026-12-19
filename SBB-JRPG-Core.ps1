@@ -10,19 +10,31 @@ Run tests with SBB-JRPG-Tests.ps1.
 
 # Console presentation helpers. These do not alter the game's rules.
 function Say([string]$Message) { Write-Host $Message }
+function Clear-ScreenSafe { try { Clear-Host } catch {} }
 function Show-Section([string]$Title) {
     Say ''
-    Say ('=' * 62)
+    Say ('=' * 72)
     Say ('  ' + $Title)
-    Say ('=' * 62)
+    Say ('=' * 72)
 }
 function Show-Subsection([string]$Title) {
     Say ''
     Say ('  ' + $Title)
-    Say ('  ' + ('-' * 48))
+    Say ('  ' + ('-' * 58))
 }
 function Show-MenuOption([string]$Key, [string]$Description) {
     Say ('    [{0}] {1}' -f $Key, $Description)
+}
+function Pause-Info([string]$Message = 'Weiter mit ENTER') { Read-Host $Message | Out-Null }
+function Add-GameLog($Game, [string]$Message) {
+    if ($null -eq $Game) { return }
+    if ($null -eq $Game.EventLog) { $Game | Add-Member -NotePropertyName EventLog -NotePropertyValue @() -Force }
+    $Game.EventLog = @($Message) + @($Game.EventLog | Select-Object -First 9)
+}
+function Show-RecentLog($Game) {
+    if ($null -eq $Game -or $null -eq $Game.EventLog -or @($Game.EventLog).Count -eq 0) { return }
+    Show-Subsection 'LETZTE MELDUNGEN'
+    foreach ($entry in @($Game.EventLog | Select-Object -First 4)) { Say ('    - ' + $entry) }
 }
 function Random-Number([int]$Min, [int]$Max) { Get-Random -Minimum $Min -Maximum ($Max + 1) }
 function Limit([int]$Value, [int]$Min, [int]$Max) { [Math]::Min($Max, [Math]::Max($Min, $Value)) }
@@ -46,6 +58,35 @@ function Wagon-Label($Wagon) {
     $name = switch ($Wagon.Kind) { 'Second' { '2. Klasse' } 'First' { '1. Klasse' } 'Restaurant' { 'Restaurant' } default { $Wagon.Kind } }
     if ([int]$Wagon.Decks -gt 1) { $name += ' (Doppelstock)' }
     return $name
+}
+
+function Wagon-EffectText($Wagon) {
+    switch ($Wagon.Kind) {
+        'Second' {
+            if ([int]$Wagon.Decks -gt 1) { return 'Viele Plätze, viel HP, wenig Schaden. Doppelstock = extra Kapazität.' }
+            return 'Viele Plätze, viel HP, wenig Schaden.'
+        }
+        'First' {
+            if ([int]$Wagon.Decks -gt 1) { return 'Weniger Plätze, dafür hoher Schaden. Doppelstock = mehr Komfort-Plätze.' }
+            return 'Weniger Plätze, dafür hoher Schaden.'
+        }
+        'Restaurant' { return 'Produziert pro eigener Runde 1 Essen. Essen heilt im Kampf.' }
+        default { return 'Spezialwagen.' }
+    }
+}
+function Person-ItemDescription([string]$Code) {
+    switch ($Code) {
+        'S' { return 'Schülergruppe: füllt einen aktiven 2.-Klasse-Wagen mit bis zu 6 Passagieren.' }
+        'V' { return 'VIP-Gruppe: füllt einen aktiven 1.-Klasse-Wagen mit bis zu 4 Passagieren.' }
+        default { return 'Unbekannter Personentyp.' }
+    }
+}
+function Get-NextTrainEvolution($Train) {
+    switch ([string]$Train.Category) {
+        'S'  { return [pscustomobject]@{ Available = $true; Cost = 90; Label = 'S -> IR'; Result = 'InterRegio'; Description = 'Mehr Prestige; bessere Zugklasse.' } }
+        'IR' { return [pscustomobject]@{ Available = $true; Cost = 140; Label = 'IR -> IC'; Result = 'InterCity'; Description = 'Höhere Zugklasse; letztes Haupt-Upgrade.' } }
+        default { return [pscustomobject]@{ Available = $false; Cost = 0; Label = 'Maximal'; Result = 'Max'; Description = 'Höchste Klasse bereits erreicht.' } }
+    }
 }
 function New-Train([string]$Name, [string]$Category, [object[]]$Wagons, [bool]$Inspector = $false) {
     $train = [pscustomobject]@{
@@ -318,9 +359,25 @@ function New-Game($Route) {
         Ending = ''; EventLog = @()
     }
 }
+function Write-SaveBackup([string]$Path) {
+    if (-not (Test-Path $Path)) { return }
+    $backupDir = Join-Path (Split-Path -Parent $Path) 'backups'
+    if (-not (Test-Path $backupDir)) { New-Item -ItemType Directory -Path $backupDir -Force | Out-Null }
+    $base = [System.IO.Path]::GetFileNameWithoutExtension($Path)
+    $ext = [System.IO.Path]::GetExtension($Path)
+    for ($i = 3; $i -ge 1; $i--) {
+        $src = Join-Path $backupDir ($base + '.backup' + $i + $ext)
+        if (Test-Path $src) {
+            if ($i -eq 3) { Remove-Item $src -Force }
+            else { Copy-Item $src (Join-Path $backupDir ($base + '.backup' + ($i + 1) + $ext)) -Force }
+        }
+    }
+    Copy-Item $Path (Join-Path $backupDir ($base + '.backup1' + $ext)) -Force
+}
 function Save-Game($Game) {
     $folder = Split-Path -Parent $script:SaveFile
     if ($folder -and -not (Test-Path $folder)) { New-Item -ItemType Directory -Path $folder -Force | Out-Null }
+    if (Test-Path $script:SaveFile) { Write-SaveBackup $script:SaveFile }
     $content = ConvertTo-Json -InputObject $Game -Depth 24
     [System.IO.File]::WriteAllText($script:SaveFile, $content, (New-Object System.Text.UTF8Encoding($false)))
 }
@@ -333,7 +390,31 @@ function Load-Game {
     }
     catch { Say ('Savefile konnte nicht gelesen werden: ' + $_.Exception.Message); return $null }
 }
+function Show-BattleSummary($Game) {
+    $pStats = Get-Stats $Game.Player
+    $eStats = if ($null -ne $Game.Battle) { Get-Stats $Game.Battle.Enemy } else { $null }
+    Show-Subsection 'KURZSTATUS'
+    if ($null -ne $eStats) {
+        Say ('    DU: {0,-18} HP {1,4}/{2,-4}  ATK {3,3}  Pax {4,3}/{5,-3}  EN {6}/{7}  Food {8}' -f $Game.Player.Name,$Game.Player.HP,$pStats.MaxHP,$pStats.Attack,$pStats.Passengers,$pStats.Capacity,$Game.Player.Energy,$Game.Player.MaxEnergy,$Game.Player.Food)
+        Say ('    GEGNER: {0,-14} HP {1,4}/{2,-4}  ATK {3,3}  Pax {4,3}/{5,-3}  EN {6}/{7}  Food {8}' -f $Game.Battle.Enemy.Name,$Game.Battle.Enemy.HP,$eStats.MaxHP,$eStats.Attack,$eStats.Passengers,$eStats.Capacity,$Game.Battle.Enemy.Energy,$Game.Battle.Enemy.MaxEnergy,$Game.Battle.Enemy.Food)
+    }
+}
+function Show-DepotTrainSummary($Train) {
+    $stats = Get-Stats $Train
+    Show-Subsection 'DEIN ZUG'
+    Say ('    {0} [{1}]   CHF {2}   HP {3}/{4}   ATK {5}   Pax {6}/{7}   EN {8}/{9}   Food {10}' -f $Train.Name,$Train.Category,$Train.Money,$Train.HP,$stats.MaxHP,$stats.Attack,$stats.Passengers,$stats.Capacity,$Train.Energy,$Train.MaxEnergy,$Train.Food)
+    $labels = @()
+    $i = 1
+    foreach ($w in @($Train.Wagons)) {
+        $status = if ($w.Derailed) { 'ENTGLEIST' } else { 'ok' }
+        $labels += ('{0}:{1} {2}/{3} {4}' -f $i,(Wagon-Label $w),$w.Passengers,$w.Capacity,$status)
+        $i++
+    }
+    if ($labels.Count -gt 0) { Say ('    Wagen: ' + ($labels -join '  |  ')) }
+    if ($stats.Overcrowded -gt 0) { Say ('    Überfüllung: +' + $stats.Overcrowded + ' Passagiere -> Angriffs-/Abwehrmalus') }
+}
 function Show-Train($Train) {
+
     $stats = Get-Stats $Train
     Say ('    {0}  [{1}]' -f $Train.Name, $Train.Category)
     Say ('      HP         {0,4} / {1,-4}    Angriff    {2}' -f $Train.HP,$stats.MaxHP,$stats.Attack)
@@ -370,6 +451,7 @@ function Begin-Battle($Game) {
     $Game.Player.LastStationTurn = -99
     $Game.Player.Guard = $false
     $Game.Battle = [pscustomobject]@{ Enemy = $enemy; Turn = 1; TurnStarted = 0; BattleLog = @() }
+    Add-GameLog $Game ('Neuer Kampf gegen ' + $enemy.Name + ' gestartet.')
     Save-Game $Game
 }
 function Can-Use-Station($Game) {
@@ -535,12 +617,11 @@ function Battle-Loop($Game) {
     while ($null -ne $Game.Battle) {
         $p = $Game.Player; $e = $Game.Battle.Enemy
         $stage = $Game.Route.Stages[$Game.StageIndex]
+        Clear-ScreenSafe
         Show-Section ('KAMPF - RUNDE ' + $Game.Battle.Turn)
         Show-Stage $Game
-        Show-Subsection 'DEIN ZUG'
-        Show-Train $p
-        Show-Subsection 'GEGNER'
-        Show-Train $e
+        Show-BattleSummary $Game
+        Show-RecentLog $Game
         if ($Game.Battle.TurnStarted -ne $Game.Battle.Turn) {
             Turn-Start $Game
             $Game.Battle.TurnStarted = $Game.Battle.Turn
@@ -552,78 +633,84 @@ function Battle-Loop($Game) {
         Show-MenuOption '3' 'Billetkontrolleur einsetzen'
         Show-MenuOption '4' 'Essen verwenden (+20 HP)'
         Show-MenuOption '5' 'Bahnhof-Joker'
-        Show-MenuOption '6' 'Verteidigen'
-        Show-MenuOption '7' 'Spiel speichern (kein Zugverbrauch)'
-        Show-MenuOption '8' 'Status erneut anzeigen (kein Zugverbrauch)'
-        Show-MenuOption '9' 'Personengruppe einsetzen (S / V)'
+        Show-MenuOption '6' 'Verteidigen (nächster Treffer halbiert)'
+        Show-MenuOption '7' 'Personengruppe einsetzen (S / V)'
+        Show-MenuOption '8' 'Details zu allen Wagen anzeigen'
         Show-MenuOption '0' 'Rückzug'
         Say ''
-        Say ('    Inventar: Schülergruppen {0} | VIP-Gruppen {1}' -f $p.SchoolGroups,$p.VIPGroups)
+        Say ('    Inventar: Schülergruppen {0} | VIP-Gruppen {1} | Kontrolleur-CD {2}' -f $p.SchoolGroups,$p.VIPGroups,$p.InspectorCooldown)
         Say ''
         $choice = Read-Choice '  Aktion'
         $used = $false
         switch ($choice) {
-            '1' { Say (Action-Attack $p $e $stage); $used = $true }
+            '1' { $msg = Action-Attack $p $e $stage; Say $msg; Add-GameLog $Game $msg; $used = $true }
             '2' {
                 $target = Read-Choice 'Gegner-Wagennummer'
                 if ($target -match '^\d+$') {
                     $index = [int]$target - 1
-                    if ($p.Energy -ge 2 -and $index -ge 0 -and $index -lt @($e.Wagons).Count -and -not $e.Wagons[$index].Derailed) { Say (Action-Derail $p $e $index); $used = $true }
-                    else { Say 'Nicht genug Energie oder ungültiger/entgleister Wagen.' }
+                    if ($p.Energy -ge 2 -and $index -ge 0 -and $index -lt @($e.Wagons).Count -and -not $e.Wagons[$index].Derailed) { $msg = Action-Derail $p $e $index; Say $msg; Add-GameLog $Game $msg; $used = $true }
+                    else { Say 'Nicht genug Energie oder ungültiger/entgleister Wagen.'; Pause-Info }
                 }
             }
             '3' {
-                if ($p.Inspector -and $p.InspectorCooldown -eq 0) { Say (Inspector-Check $p $e); $used = $true }
-                else { Say 'Kontrolleur nicht bereit.' }
+                if ($p.Inspector -and $p.InspectorCooldown -eq 0) { $msg = Inspector-Check $p $e; Say $msg; Add-GameLog $Game $msg; $used = $true }
+                else { Say 'Kontrolleur nicht bereit.'; Pause-Info }
             }
             '4' {
-                if ($p.Food -gt 0) { $p.Food--; $p.HP = Limit ([int]$p.HP + 20) 0 (Get-Stats $p).MaxHP; Say 'Essen: +20 HP (bis Maximum).'; $used = $true }
-                else { Say 'Kein Essen vorhanden.' }
+                if ($p.Food -gt 0) { $p.Food--; $p.HP = Limit ([int]$p.HP + 20) 0 (Get-Stats $p).MaxHP; $msg = 'Essen: +20 HP (bis Maximum).'; Say $msg; Add-GameLog $Game $msg; $used = $true }
+                else { Say 'Kein Essen vorhanden.'; Pause-Info }
             }
             '5' {
                 $reason = Can-Use-Station $Game
-                if ($reason) { Say $reason }
+                if ($reason) { Say $reason; Pause-Info }
                 else {
-                    Show-Subsection 'BAHNHOF-JOKER'
-                    Show-MenuOption 'P' '12 Passagiere aufnehmen'
-                    Show-MenuOption 'E' 'Energie auffüllen'
-                    Show-MenuOption 'R' 'Entgleisten Wagen wieder anhängen'
+                    Clear-ScreenSafe
+                    Show-Section 'BAHNHOF-JOKER'
+                    Show-Stage $Game
+                    Show-MenuOption 'P' 'Passagiere aufnehmen (+12, bis 125% pro Wagen)'
+                    Show-MenuOption 'E' 'Energie vollständig auffüllen'
+                    Show-MenuOption 'R' 'Entgleisten Wagen schrittweise wieder anhängen'
                     Say ''
                     $option = Read-Choice '  Bahnhofaktion'
                     $index = -1
                     if ($option -eq 'R') {
+                        Show-Train $p
                         $answer = Read-Choice 'Eigene Wagennummer'
                         if ($answer -match '^\d+$') { $index = [int]$answer - 1 }
                     }
                     $result = Use-Station $Game $option $index
                     Say $result
-                    if ($result -like 'Bahnhof:*') { $used = $true }
+                    if ($result -like 'Bahnhof:*') { Add-GameLog $Game $result; $used = $true } else { Pause-Info }
                 }
             }
-            '6' { $p.Guard = $true; Say 'Defensive Haltung: nächster Treffer halbiert.'; $used = $true }
-            '7' { Save-Game $Game; Say 'Gespeichert. Zug bleibt.' }
-            '8' { Say 'Status angezeigt. Zug bleibt.' }
-            '9' {
-                Show-Subsection 'PERSONENGRUPPE'
-                Show-MenuOption 'S' 'Schülergruppe'
-                Show-MenuOption 'V' 'VIP-Gruppe'
+            '6' { $p.Guard = $true; $msg = 'Defensive Haltung: nächster Treffer halbiert.'; Say $msg; Add-GameLog $Game $msg; $used = $true }
+            '7' {
+                Clear-ScreenSafe
+                Show-Section 'PERSONENGRUPPEN'
+                Say ('    [S] Schülergruppe   - ' + (Person-ItemDescription 'S'))
+                Say ('    [V] VIP-Gruppe      - ' + (Person-ItemDescription 'V'))
+                Say ''
                 $type = Read-Choice '  Personengruppe'
                 $result = Use-PassengerItem $p $type
                 Say $result
-                if ($result -like 'Personen-Item:*') { $used = $true }
+                if ($result -like 'Personen-Item:*') { Add-GameLog $Game $result; $used = $true } else { Pause-Info }
             }
+            '8' { Clear-ScreenSafe; Show-Section 'DETAILS'; Show-Subsection 'DEIN ZUG'; Show-Train $p; Show-Subsection 'GEGNER'; Show-Train $e; Pause-Info }
             '0' {
-                Say 'Rückzug: Kampf ohne Belohnung abgebrochen.'
+                $msg = 'Rückzug: Kampf ohne Belohnung abgebrochen.'
+                Say $msg
+                Add-GameLog $Game $msg
                 Restore-Wagons $p
                 $Game.Battle = $null
                 $Game.InRun = $false
                 $Game.StageIndex = 0
                 Save-Game $Game
             }
-            default { Say 'Ungültige Eingabe; kein Zug verbraucht.' }
+            default { Say 'Ungültige Eingabe; kein Zug verbraucht.'; Pause-Info }
         }
         if ($null -eq $Game.Battle) { break }
         if (-not $used) { continue }
+        Save-Game $Game
         if ($e.HP -le 0 -or $p.HP -le 0) { End-Battle $Game; break }
         Say ''
         Show-Subsection 'GEGNERZUG'
@@ -640,73 +727,101 @@ function Buy-Item($Game, [int]$Cost) {
 }
 function Depot-Loop($Game) {
     while ($true) {
-        Show-Section 'DEPOT / SHOP'
-        Show-Subsection 'DEIN ZUG'
-        Show-Train $Game.Player
+        $evo = Get-NextTrainEvolution $Game.Player
         $stationStatus = if ($Game.StationUnlocked) { 'Freigeschaltet' } else { 'Gesperrt' }
-        Say ''
-        Say ('    Bahnhof-Joker: {0}' -f $stationStatus)
+        Clear-ScreenSafe
+        Show-Section 'DEPOT / SHOP'
+        Show-DepotTrainSummary $Game.Player
+        Say ('    Bahnhof-Joker: ' + $stationStatus + '   |   Billet-Compliance-Stufe: ' + $Game.Player.InspectorUpgrade)
+        Show-RecentLog $Game
+
         Show-Subsection 'WAGEN KAUFEN'
-        Show-MenuOption '1' '2. Klasse                         CHF 45'
-        Show-MenuOption '2' '1. Klasse                         CHF 55'
-        Show-MenuOption '3' 'Restaurant                        CHF 75'
-        Show-Subsection 'UPGRADES UND EVOLUTIONEN'
-        Show-MenuOption '4' 'Doppelstock-Evolution             CHF 65'
-        Show-MenuOption '5' 'Billet-Compliance-Upgrade         CHF 35'
-        Show-MenuOption '6' 'Bahnhof-Joker freischalten        CHF 50'
-        Show-MenuOption '7' 'Zug-Evolution                     CHF 90 / 140'
-        Show-Subsection 'VERSORGUNG UND PERSONEN'
-        Show-MenuOption '8' 'Instandsetzen / Passagiere auffüllen (gratis)'
-        Show-MenuOption '9' 'Schülergruppen-Item               CHF 12'
-        Show-MenuOption 'A' 'VIP-Gruppen-Item                 CHF 15'
+        Say '    [1] 2. Klasse     CHF 45   Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.'
+        Say '    [2] 1. Klasse     CHF 55   Komfortwagen: weniger Plätze, dafür hoher Schaden pro Passagier.'
+        Say '    [3] Restaurant    CHF 75   Supportwagen: produziert 1 Essen pro Runde im Kampf.'
+
+        Show-Subsection 'UPGRADES / EVOS'
+        Say '    [4] Doppelstock   CHF 65   1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.'
+        Say '    [5] Compliance    CHF 35   Weniger ungültige Tickets; Kontrollen werden sicherer.'
+        Say ('    [6] Bahnhof-Joker ' + $(if ($Game.StationUnlocked) { '--- bereits frei' } else { 'CHF 50   Erlaubt Stationsaktionen in Bahnhof-Stages.' }))
+        if ($evo.Available) {
+            Say ('    [7] Zug-Evolution CHF ' + $evo.Cost + '   ' + $evo.Label + '   - ' + $evo.Description)
+        } else {
+            Say '    [7] Zug-Evolution ---      Maximalstufe bereits erreicht.'
+        }
+
+        Show-Subsection 'VERSORGUNG / PERSONEN'
+        Say '    [8] Service gratis         Stellt HP, Energie, Wagons und Standard-Passagiere wieder her.'
+        Say '    [9] Schülergruppe CHF 12   Einsetzbares Personen-Item für 2.-Klasse-Wagen.'
+        Say '    [A] VIP-Gruppe     CHF 15   Einsetzbares Personen-Item für 1.-Klasse-Wagen.'
+
         Say ''
+        Show-MenuOption 'D' 'Wagendetails anzeigen'
         Show-MenuOption '0' 'Zurück zum Hauptmenü'
         Say ''
         $choice = Read-Choice '  Depot'
         switch ($choice) {
-            '1' { if (Buy-Item $Game 45) { Attach-Wagon $Game.Player (New-Wagon 'Second'); Say '2. Klasse gekauft.' } }
-            '2' { if (Buy-Item $Game 55) { Attach-Wagon $Game.Player (New-Wagon 'First'); Say '1. Klasse gekauft.' } }
-            '3' { if (Buy-Item $Game 75) { Attach-Wagon $Game.Player (New-Wagon 'Restaurant'); Say 'Restaurantwagen gekauft.' } }
+            '1' { if (Buy-Item $Game 45) { Attach-Wagon $Game.Player (New-Wagon 'Second'); $msg = '2.-Klasse-Wagen gekauft.'; Say $msg; Add-GameLog $Game $msg } }
+            '2' { if (Buy-Item $Game 55) { Attach-Wagon $Game.Player (New-Wagon 'First'); $msg = '1.-Klasse-Wagen gekauft.'; Say $msg; Add-GameLog $Game $msg } }
+            '3' { if (Buy-Item $Game 75) { Attach-Wagon $Game.Player (New-Wagon 'Restaurant'); $msg = 'Restaurantwagen gekauft.'; Say $msg; Add-GameLog $Game $msg } }
             '4' {
+                Show-Train $Game.Player
                 $pick = Read-Choice 'Wagenindex (nur 1./2. Klasse, ein Stock)'
                 if ($pick -match '^\d+$') {
                     $index = [int]$pick - 1
                     if ($index -ge 0 -and $index -lt @($Game.Player.Wagons).Count) {
                         $w = $Game.Player.Wagons[$index]
                         if ($w.Kind -ne 'Restaurant' -and $w.Decks -eq 1) {
-                            if (Buy-Item $Game 65) { $w.Decks = 2; $w.Capacity *= 2; Say 'Evolution! Doppelstock mit mehr Kapazität.' }
-                        } else { Say 'Wagen kann nicht evolvieren.' }
+                            if (Buy-Item $Game 65) { $w.Decks = 2; $w.Capacity *= 2; $msg = 'Evolution! Doppelstock mit mehr Kapazität.'; Say $msg; Add-GameLog $Game $msg }
+                        } else { Say 'Wagen kann nicht evolvieren.'; Pause-Info }
                     }
                 }
             }
             '5' {
-                if ($Game.Player.InspectorUpgrade -lt 3) { if (Buy-Item $Game 35) { $Game.Player.InspectorUpgrade++; foreach ($w in @($Game.Player.Wagons)) { $w.InvalidTickets = [int][Math]::Floor($w.InvalidTickets * 0.75) }; Say 'Ticket-Compliance verbessert: weniger Schwarzfahrer und Strafrisiko.' } }
-                else { Say 'Upgrade schon maximal.' }
+                if ($Game.Player.InspectorUpgrade -lt 3) {
+                    if (Buy-Item $Game 35) { $Game.Player.InspectorUpgrade++; foreach ($w in @($Game.Player.Wagons)) { $w.InvalidTickets = [int][Math]::Floor($w.InvalidTickets * 0.75) }; $msg = 'Ticket-Compliance verbessert: weniger Schwarzfahrer und Strafrisiko.'; Say $msg; Add-GameLog $Game $msg }
+                }
+                else { Say 'Upgrade schon maximal.'; Pause-Info }
             }
             '6' {
-                if ($Game.StationUnlocked) { Say 'Schon freigeschaltet.' }
-                elseif (Buy-Item $Game 50) { $Game.StationUnlocked = $true; Say 'Bahnhof-Joker freigeschaltet!' }
+                if ($Game.StationUnlocked) { Say 'Schon freigeschaltet.'; Pause-Info }
+                elseif (Buy-Item $Game 50) { $Game.StationUnlocked = $true; $msg = 'Bahnhof-Joker freigeschaltet!'; Say $msg; Add-GameLog $Game $msg }
             }
             '7' {
                 if ($Game.Player.Category -eq 'S') {
-                    if (Buy-Item $Game 90) { $Game.Player.Category = 'IR'; $Game.Player.Name = 'InterRegio Helvetia'; Say 'Zug evolviert zu InterRegio!' }
+                    if (Buy-Item $Game 90) { $Game.Player.Category = 'IR'; $Game.Player.Name = 'InterRegio Helvetia'; $msg = 'Zug evolviert zu InterRegio!'; Say $msg; Add-GameLog $Game $msg }
                 }
                 elseif ($Game.Player.Category -eq 'IR') {
-                    if (Buy-Item $Game 140) { $Game.Player.Category = 'IC'; $Game.Player.Name = 'InterCity Helvetia'; Say 'Zug evolviert zu InterCity!' }
+                    if (Buy-Item $Game 140) { $Game.Player.Category = 'IC'; $Game.Player.Name = 'InterCity Helvetia'; $msg = 'Zug evolviert zu InterCity!'; Say $msg; Add-GameLog $Game $msg }
                 }
-                else { Say 'Höchste Klasse erreicht.' }
+                else { Say 'Höchste Klasse erreicht.'; Pause-Info }
             }
             '8' {
                 Restore-Wagons $Game.Player
                 foreach ($w in @($Game.Player.Wagons)) { $w.Passengers = [int][Math]::Floor($w.Capacity * 0.85); $w.InvalidTickets = [int][Math]::Floor($w.Passengers * 0.10) }
                 $Game.Player.HP = (Get-Stats $Game.Player).MaxHP
                 $Game.Player.Energy = $Game.Player.MaxEnergy
-                Say 'Zug instandgesetzt und Passagiere neu aufgenommen.'
+                $msg = 'Zug instandgesetzt und Passagiere neu aufgenommen.'
+                Say $msg
+                Add-GameLog $Game $msg
             }
-            '9' { if (Buy-Item $Game 12) { $Game.Player.SchoolGroups++; Say 'Schülergruppe ins Inventar gelegt.' } }
-            'A' { if (Buy-Item $Game 15) { $Game.Player.VIPGroups++; Say 'VIP-Gruppe ins Inventar gelegt.' } }
+            '9' { if (Buy-Item $Game 12) { $Game.Player.SchoolGroups++; $msg = 'Schülergruppe ins Inventar gelegt.'; Say $msg; Add-GameLog $Game $msg } }
+            'A' { if (Buy-Item $Game 15) { $Game.Player.VIPGroups++; $msg = 'VIP-Gruppe ins Inventar gelegt.'; Say $msg; Add-GameLog $Game $msg } }
+            'D' {
+                Clear-ScreenSafe
+                Show-Section 'WAGENDETAILS'
+                $i = 1
+                foreach ($w in @($Game.Player.Wagons)) {
+                    Say ('    [' + $i + '] ' + (Wagon-Label $w))
+                    Say ('        Status: ' + $(if ($w.Derailed) { 'ENTGLEIST' } else { 'aktiv' }) + '   Passagiere: ' + $w.Passengers + '/' + $w.Capacity)
+                    Say ('        Effekt: ' + (Wagon-EffectText $w))
+                    Say ''
+                    $i++
+                }
+                Pause-Info
+            }
             '0' { Save-Game $Game; return }
-            default { Say 'Ungültige Eingabe.' }
+            default { Say 'Ungültige Eingabe.'; Pause-Info }
         }
         Save-Game $Game
     }

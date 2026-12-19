@@ -111,3 +111,13 @@ The self-test switch is supported by the separate test script: run `SBB-JRPG-Tes
 - Deutsche Bildschirmausgaben verwenden **ä, ö, ü** statt `ae`, `oe`, `ue` (Schweizer Schreibweise ohne `ß`). Technische Bezeichner und Spielstand-Feldnamen bleiben unverändert.
 - Alle `.ps1`-Dateien sind **UTF-8 mit BOM**, damit die Umlaute auch in **Windows PowerShell 5.1** korrekt interpretiert werden. Die Konsole sollte eine Schriftart mit Umlaut-Unterstützung verwenden.
 - Diese Überarbeitung ändert die Darstellung und Formulierungen, **nicht** die Kampfregeln, Testbedingungen oder die CLI-Parameter (`-SelfTest`, `-Demo`, `-Offline` usw.).
+
+
+## UX-Update
+
+- Autosave nach Änderungen und Kämpfen, mit rotierenden Backups im Ordner `backups`.
+- Savefile-Auswahl beim Start (wenn kein `-SavePath` übergeben wird).
+- Bahnhof/Depot/Battle-Ansichten räumen den Bildschirm beim Wechsel auf.
+- `SBB-JRPG-Tests.ps1 -SelfTest` bleibt gültig.
+
+- Die Tests und die Demo löschen **nicht** die Konsole. Bildschirmwechsel werden ausschliesslich in der spielbaren CLI verwendet.
