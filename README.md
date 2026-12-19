@@ -10,7 +10,7 @@
 
 **Keep all three `.ps1` files in the same folder.** The game does not run without `SBB-JRPG-Core.ps1`. Your partner's draw.io mockup can later define its GUI.
 
-## Run it on Windows
+## Unter Windows starten
 
 Open **PowerShell** in the folder containing all three scripts:
 
@@ -45,7 +45,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\SBB-JRPG-Main.ps1 -Off
 
 Do not use `-NewGame` if you wish to retain an existing save at the same `-SavePath`.
 
-## Test checklist
+## Test-Checkliste
 
 1. Open the **Depot**. Start with CHF 120. Purchase `[6]` Station-Joker for CHF 50. Optionally buy `[5]` compliance upgrade or `[9]`/`[A]` passenger-group items.
 2. Start a battle from the main menu. Normal attacks `[1]` reduce HP without reducing the passenger-derived ATK statistic.
@@ -83,7 +83,7 @@ Optional formation service parameters (requires a legitimate train number and ac
 
 The token is **not saved in the game JSON**. Avoid sharing tokens or embedding them in source control; environment variable `$env:ODP_API_KEY` is also supported. The formation endpoint accepts current operating dates; it may have no data for a specific number, or fields needed to identify classes may be unavailable.
 
-## Known PoC limitations
+## Bekannte Grenzen des Prototyps
 
 - No GUI yet; no live multiplayer (enemy AI only). No pathfinding, full timetable simulation, or animations.
 - Timetable stops are simplified into **three** stages for a short demo. Intermediate geography is not simulated.
@@ -92,11 +92,11 @@ The token is **not saved in the game JSON**. Avoid sharing tokens or embedding t
 - Starting inspector is already equipped to allow quick testing. On another version, personnel can be purchased or assigned explicitly.
 - The original monolithic script passed its built-in self-test on the user's Windows PC. This split version has been statically inspected, but the refactored files have not been run in a PowerShell interpreter here. **Run `SBB-JRPG-Tests.ps1 -SelfTest` on Windows to verify the split.**
 
-## Suggested next step with your partner
+## Nächster Schritt im Team
 
 Use the draw.io mockup to define the major screens (main menu, Depot, battle, wagon selection, station submenu), then keep the underlying train/battle state separate from the future GUI. The game functions are already extracted into `SBB-JRPG-Core.ps1`, ready to reuse for a future GUI.
 
-## Why separate files?
+## Warum drei getrennte Dateien?
 
 - **Read gameplay entry:** open `SBB-JRPG-Main.ps1` for launch and menus; the functions live in `SBB-JRPG-Core.ps1`.
 - **Read tests:** open `SBB-JRPG-Tests.ps1` for `Assert-True`, `Run-SelfTest`, and `Run-Demo`.
@@ -104,3 +104,10 @@ Use the draw.io mockup to define the major screens (main menu, Depot, battle, wa
 - **Test save isolation:** automated checks use `SBB-JRPG-selftest.json` and delete it after success. Demo uses `SBB-JRPG-demo.json`. Neither uses `SBB-JRPG-save.json` unless you deliberately override `-SavePath`.
 
 The self-test switch is supported by the separate test script: run `SBB-JRPG-Tests.ps1 -SelfTest` (or simply `SBB-JRPG-Tests.ps1`). Run `SBB-JRPG-Tests.ps1 -Demo` for the demonstration. The game launcher is dedicated to gameplay.
+
+## Konsolendarstellung und Zeichencodierung
+
+- Hauptmenü, Depot, Kampfaktionen und Bahnhof-Joker sind jetzt als **getrennte, untereinander stehende Menüpunkte** dargestellt; Zugwerte und Wagen stehen in eigenen Abschnitten.
+- Deutsche Bildschirmausgaben verwenden **ä, ö, ü** statt `ae`, `oe`, `ue` (Schweizer Schreibweise ohne `ß`). Technische Bezeichner und Spielstand-Feldnamen bleiben unverändert.
+- Alle `.ps1`-Dateien sind **UTF-8 mit BOM**, damit die Umlaute auch in **Windows PowerShell 5.1** korrekt interpretiert werden. Die Konsole sollte eine Schriftart mit Umlaut-Unterstützung verwenden.
+- Diese Überarbeitung ändert die Darstellung und Formulierungen, **nicht** die Kampfregeln, Testbedingungen oder die CLI-Parameter (`-SelfTest`, `-Demo`, `-Offline` usw.).

@@ -71,7 +71,7 @@ function Run-Demo {
     $g = New-Game (Offline-Route)
     Say '===== SBB JRPG: AUTOMATISCHER SHOWCASE ====='
     Show-Train $g.Player
-    Say '--- Normale HP-Schaden lassen ATK unveraendert ---'
+    Say '--- Normale HP-Schaden lassen ATK unverändert ---'
     $before = (Get-Stats $g.Player).Attack
     Say ('15 Schaden: ' + (Deal-Damage $g.Player 15))
     Say ('ATK vorher/nachher: ' + $before + '/' + (Get-Stats $g.Player).Attack)
@@ -79,7 +79,7 @@ function Run-Demo {
     $e = New-Enemy $g
     Say (Inspector-Check $g.Player $e)
     Say ('Eject 5: ' + (Eject-Passengers $e 5) + ' | Feind-ATK: ' + (Get-Stats $e).Attack)
-    Say '--- Personen-Items: Schueler und VIP ---'
+    Say '--- Personen-Items: Schüler und VIP ---'
     $g.Player.SchoolGroups = 1
     Say (Use-PassengerItem $g.Player 'S')
     Say '--- Wagons entgleisen; Restaurant-Effekte aus ---'
@@ -89,7 +89,7 @@ function Run-Demo {
     $g.StationUnlocked = $true
     $g.Player.Wagons[0].Decks = 2
     $g.Player.Wagons[0].Capacity *= 2
-    Say ('Wagenkapazitaet nach Evolution: ' + $g.Player.Wagons[0].Capacity)
+    Say ('Wagenkapazität nach Evolution: ' + $g.Player.Wagons[0].Capacity)
     $g.Battle = [pscustomobject]@{ Enemy = $e; Turn = 1; BattleLog = @() }
     Say (Use-Station $g 'R' 2)
     $g.Battle.Turn = 2
@@ -97,7 +97,7 @@ function Run-Demo {
     $g.Battle.Turn = 3
     Say (Use-Station $g 'R' 2)
     Say ('Restaurant aktiv nach Reparatur? ' + (Has-Restaurant $g.Player))
-    Say '--- Bahnhof: Passagiere aufstocken / Ueberfuellung ---'
+    Say '--- Bahnhof: Passagiere aufstocken / Überfüllung ---'
     $g.Battle.Turn = 5
     Say (Use-Station $g 'P')
     Say '--- Stage 2: kein Bahnhof ---'
@@ -106,7 +106,7 @@ function Run-Demo {
     $g.StageIndex = 0
     Save-Game $g
     Say ('Demo-Save: ' + $script:SaveFile)
-    Say 'Demo-Ende (kein interaktiver Kampf); fuer Vollspiel ohne -Demo starten.'
+    Say 'Demo-Ende (kein interaktiver Kampf); für Vollspiel ohne -Demo starten.'
 }
 
 # ---------- Test runner ----------

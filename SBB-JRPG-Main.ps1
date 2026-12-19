@@ -14,7 +14,7 @@ Examples:
 param(
     [switch]$Offline,
     [switch]$NewGame,
-    [string]$From = 'Zuerich HB',
+    [string]$From = 'Zürich HB',
     [string]$To = 'Bern',
     [string]$SavePath = '',
     [string]$FormationKey = $env:ODP_API_KEY,
@@ -35,7 +35,7 @@ $script:SaveFile = $SavePath
 . (Join-Path $PSScriptRoot 'SBB-JRPG-Core.ps1')
 
 try {
-    Say '=== SBB JRPG - M122 PoC (CLI) ==='
+    Show-Section 'SBB JRPG - M122 (CLI-Prototyp)'
     $game = $null
     if (-not $NewGame) { $game = Load-Game }
     if ($null -eq $game) {
@@ -54,10 +54,19 @@ try {
     Say ('Spielstand: ' + $script:SaveFile)
     while ($true) {
         if ($null -ne $game.Battle) { Battle-Loop $game; continue }
-        Say ''; Say '===== HAUPTMENUE ====='
-        Say ('Stufe ' + $game.Level + ' | Siege: ' + $game.Wins + ' | Niederlagen: ' + $game.Losses + ' | CHF ' + $game.Player.Money)
-        if ($game.Ending) { Say ('Letztes Ende: ' + $game.Ending) }
-        Say '[1] Naechster Kampf / Fahrt  [2] Depot  [3] Zugstatus  [4] Speichern  [5] Neue Route (API)  [0] Ende'
+        Show-Section 'HAUPTMENÜ'
+        Say ('    Level {0}   |   Siege {1}   |   Niederlagen {2}' -f $game.Level,$game.Wins,$game.Losses)
+        Say ('    Guthaben: CHF {0}' -f $game.Player.Money)
+        if ($game.Ending) { Say ('    Letztes Ende: ' + $game.Ending) }
+        Say ''
+        Show-MenuOption '1' 'Nächster Kampf / Fahrt'
+        Show-MenuOption '2' 'Depot / Shop'
+        Show-MenuOption '3' 'Zugstatus und Strecke'
+        Show-MenuOption '4' 'Speichern'
+        Show-MenuOption '5' 'Neue Route (API / Offline)'
+        Say ''
+        Show-MenuOption '0' 'Spiel beenden'
+        Say ''
         $choice = Read-Choice 'Auswahl'
         switch ($choice) {
             '1' {
@@ -69,7 +78,7 @@ try {
             '4' { Save-Game $game; Say 'Gespeichert.' }
             '5' { $game.Route = Get-Route ([bool]$Offline); $game.StageIndex = 0; $game.InRun = $false; $game.Ending = ''; Save-Game $game; Say 'Route neu geladen.' }
             '0' { Save-Game $game; Say 'Spiel beendet.'; return }
-            default { Say 'Ungueltige Auswahl.' }
+            default { Say 'Ungültige Auswahl.' }
         }
     }
 }

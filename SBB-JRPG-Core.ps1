@@ -8,7 +8,22 @@ Run the game with SBB-JRPG-Main.ps1.
 Run tests with SBB-JRPG-Tests.ps1.
 #>
 
+# Console presentation helpers. These do not alter the game's rules.
 function Say([string]$Message) { Write-Host $Message }
+function Show-Section([string]$Title) {
+    Say ''
+    Say ('=' * 62)
+    Say ('  ' + $Title)
+    Say ('=' * 62)
+}
+function Show-Subsection([string]$Title) {
+    Say ''
+    Say ('  ' + $Title)
+    Say ('  ' + ('-' * 48))
+}
+function Show-MenuOption([string]$Key, [string]$Description) {
+    Say ('    [{0}] {1}' -f $Key, $Description)
+}
 function Random-Number([int]$Min, [int]$Max) { Get-Random -Minimum $Min -Maximum ($Max + 1) }
 function Limit([int]$Value, [int]$Min, [int]$Max) { [Math]::Min($Max, [Math]::Max($Min, $Value)) }
 function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {
@@ -184,7 +199,7 @@ function Offline-Route {
     [pscustomobject]@{
         Source = 'OFFLINE / SIMULIERT'; Category = 'IR'; Formation = @(); FormationSource = 'SIMULIERT'
         Stages = @(
-            (New-Stage 'Zuerich HB (Bahnhof)' $true 2 2 $false),
+            (New-Stage 'Zürich HB (Bahnhof)' $true 2 2 $false),
             (New-Stage 'Freie Strecke (Baustelle)' $false 5 3 $true),
             (New-Stage 'Olten (Bahnhof)' $true 0 1 $false)
         )
@@ -228,10 +243,10 @@ function Get-Route([bool]$ForceOffline) {
             (New-Stage ('Freie Strecke: ' + $first + ' - ' + $middle) $false $d $occupancy $false),
             (New-Stage ($last + ' (Bahnhof)') $true $d $occupancy $false)
         )
-        return [pscustomobject]@{ Source = 'ECHT: Transport API (Stops, Verspaetung, Auslastungsstufe)'; Category = $category; Formation = @(); FormationSource = 'SIMULIERT'; Stages = $stages }
+        return [pscustomobject]@{ Source = 'ECHT: Transport API (Stops, Verspätung, Auslastungsstufe)'; Category = $category; Formation = @(); FormationSource = 'SIMULIERT'; Stages = $stages }
     }
     catch {
-        Say ('[API] Fahrplan nicht verfuegbar: ' + $_.Exception.Message)
+        Say ('[API] Fahrplan nicht verfügbar: ' + $_.Exception.Message)
         Say '[API] Offline-Strecke wird verwendet.'
         return (Offline-Route)
     }
@@ -319,21 +334,36 @@ function Load-Game {
     catch { Say ('Savefile konnte nicht gelesen werden: ' + $_.Exception.Message); return $null }
 }
 function Show-Train($Train) {
-    $s = Get-Stats $Train
-    Say ('{0} [{1}] HP {2}/{3} | ATK {4} | Pax {5}/{6} | Energie {7}/{8} | Food {9} | CHF {10}' -f $Train.Name,$Train.Category,$Train.HP,$s.MaxHP,$s.Attack,$s.Passengers,$s.Capacity,$Train.Energy,$Train.MaxEnergy,$Train.Food,$Train.Money)
-    if ($s.Overcrowded -gt 0) { Say ('  UEBERFUELLT: +' + $s.Overcrowded + ' Personen, Malus auf Angriff/Abwehr!') }
+    $stats = Get-Stats $Train
+    Say ('    {0}  [{1}]' -f $Train.Name, $Train.Category)
+    Say ('      HP         {0,4} / {1,-4}    Angriff    {2}' -f $Train.HP,$stats.MaxHP,$stats.Attack)
+    Say ('      Passagiere {0,4} / {1,-4}    Energie    {2}/{3}' -f $stats.Passengers,$stats.Capacity,$Train.Energy,$Train.MaxEnergy)
+    Say ('      Essen      {0,4}           Geld       CHF {1}' -f $Train.Food,$Train.Money)
+    if ($stats.Overcrowded -gt 0) {
+        Say ('      ! ÜBERFÜLLT: +{0} Passagiere; Angriffs-/Abwehrmalus' -f $stats.Overcrowded)
+    }
+    Say ''
+    Say '      WAGEN'
     $idx = 0
     foreach ($w in @($Train.Wagons)) {
-        $status = if ($w.Derailed) { 'ENTGLEIST, Reparatur ' + $w.RepairProgress + '/' + $w.RepairNeeded } else { 'aktiv' }
-        Say ('  [{0}] {1}, Passagiere {2}/{3}, {4}' -f ($idx+1),(Wagon-Label $w),$w.Passengers,$w.Capacity,$status)
+        $status = if ($w.Derailed) { 'ENTGLEIST' } else { 'aktiv' }
+        Say ('        [{0}] {1} - {2}' -f ($idx + 1),(Wagon-Label $w),$status)
+        Say ('            Passagiere: {0}/{1}' -f $w.Passengers,$w.Capacity)
+        if ($w.Derailed) {
+            Say ('            Wiederanhängen: {0}/{1} Aktionen' -f $w.RepairProgress,$w.RepairNeeded)
+        }
         $idx++
     }
 }
 function Show-Stage($Game) {
     $stage = $Game.Route.Stages[$Game.StageIndex]
-    Say ('--- Stage {0}/{1}: {2} ---' -f ($Game.StageIndex+1),@($Game.Route.Stages).Count,$stage.Name)
-    Say ('Quelle: ' + $Game.Route.Source + '; Formation: ' + $Game.Route.FormationSource)
-    Say ('Bahnhof: {0} | Verzoegerung: {1} Min | Auslastungsstufe: {2} | Baustelle: {3}' -f $stage.Station,$stage.Delay,$stage.Occupancy,$stage.Construction)
+    Show-Subsection ('STRECKE {0}/{1}: {2}' -f ($Game.StageIndex+1),@($Game.Route.Stages).Count,$stage.Name)
+    $stationLabel = if ($stage.Station) { 'Ja' } else { 'Nein' }
+    $constructionLabel = if ($stage.Construction) { 'Ja' } else { 'Nein' }
+    Say ('    Bahnhof: {0}   |   Verspätung: {1} Min.' -f $stationLabel,$stage.Delay)
+    Say ('    Auslastungsstufe: {0}   |   Baustelle: {1}' -f $stage.Occupancy,$constructionLabel)
+    Say ('    Quelle: {0}' -f $Game.Route.Source)
+    Say ('    Zugformation: {0}' -f $Game.Route.FormationSource)
 }
 function Begin-Battle($Game) {
     $enemy = New-Enemy $Game
@@ -345,7 +375,7 @@ function Begin-Battle($Game) {
 function Can-Use-Station($Game) {
     if (-not $Game.StationUnlocked) { return 'Station-Joker noch nicht freigeschaltet.' }
     if (-not $Game.Route.Stages[$Game.StageIndex].Station) { return 'Keine Station in diesem Streckenabschnitt.' }
-    if ([int]$Game.Battle.Turn -le ([int]$Game.Player.LastStationTurn + 1)) { return 'Station-Joker darf nicht in aufeinanderfolgenden eigenen Zuegen genutzt werden.' }
+    if ([int]$Game.Battle.Turn -le ([int]$Game.Player.LastStationTurn + 1)) { return 'Station-Joker darf nicht in aufeinanderfolgenden eigenen Zügen genutzt werden.' }
     return ''
 }
 function Use-Station($Game, [string]$Action, [int]$WagonIndex = -1) {
@@ -360,10 +390,10 @@ function Use-Station($Game, [string]$Action, [int]$WagonIndex = -1) {
         }
         'E' {
             $player.Energy = [int]$player.MaxEnergy
-            $message = 'Bahnhof: Energie vollstaendig aufgefuellt.'
+            $message = 'Bahnhof: Energie vollständig aufgefüllt.'
         }
         'R' {
-            if ($WagonIndex -lt 0 -or $WagonIndex -ge @($player.Wagons).Count -or -not $player.Wagons[$WagonIndex].Derailed) { return 'Ungueltiger/aktiver Wagen.' }
+            if ($WagonIndex -lt 0 -or $WagonIndex -ge @($player.Wagons).Count -or -not $player.Wagons[$WagonIndex].Derailed) { return 'Ungültiger/aktiver Wagen.' }
             $w = $player.Wagons[$WagonIndex]
             $w.RepairProgress = [int]$w.RepairProgress + 1
             if ($w.RepairProgress -ge $w.RepairNeeded) {
@@ -374,9 +404,9 @@ function Use-Station($Game, [string]$Action, [int]$WagonIndex = -1) {
                 $hpPerPassenger = if ($w.Kind -eq 'Second') { 2.0 } elseif ($w.Kind -eq 'First') { 1.3 } else { 0.0 }
                 $player.HP = [int]$player.HP + [int][Math]::Ceiling($w.Passengers * $hpPerPassenger)
                 Clamp-HP $player
-                $message = 'Bahnhof: Wagen wieder angehaengt! Alle Effekte sind zurueck.'
+                $message = 'Bahnhof: Wagen wieder angehängt! Alle Effekte sind zurück.'
             }
-            else { $message = ('Bahnhof: Wiederanhaengen ' + $w.RepairProgress + '/' + $w.RepairNeeded + '. Noch keine Waggoneffekte.') }
+            else { $message = ('Bahnhof: Wiederanhängen ' + $w.RepairProgress + '/' + $w.RepairNeeded + '. Noch keine Waggoneffekte.') }
         }
         default { return 'Unbekannte Bahnhofaktion.' }
     }
@@ -392,20 +422,20 @@ function Inspector-Check($Source, $Target) {
     foreach ($w in @($Target.Wagons)) {
         if (-not $w.Derailed) { $invalid += [int]$w.InvalidTickets }
     }
-    if ($invalid -le 0) { return 'Billetkontrolle: Alle Tickets gueltig / keine Verstoesse.' }
+    if ($invalid -le 0) { return 'Billetkontrolle: Alle Tickets gültig / keine Verstösse.' }
     $pax = [Math]::Max(1, (Get-Stats $Target).Passengers)
     $chance = Limit (40 + [int][Math]::Floor(100.0 * $invalid / $pax) - ([int]$Target.InspectorUpgrade * 12)) 10 85
-    if ((Random-Number 1 100) -gt $chance) { return 'Billetkontrolle: Keine Verstoesse entdeckt.' }
+    if ((Random-Number 1 100) -gt $chance) { return 'Billetkontrolle: Keine Verstösse entdeckt.' }
     $roll = Random-Number 1 100
     if ($roll -le 45) {
         $fine = Random-Number 5 12
         $Target.Money = [Math]::Max(0, [int]$Target.Money - $fine)
         $Target.FineTurns = 2
-        return ('Billetkontrolle: CHF ' + $fine + ' Busse und 2 Zuege -15% Angriff.')
+        return ('Billetkontrolle: CHF ' + $fine + ' Busse und 2 Züge -15% Angriff.')
     }
     elseif ($roll -le 85) {
         $n = Eject-Passengers $Target ([Math]::Min($invalid, (Random-Number 3 7)))
-        return ('Billetkontrolle: ' + $n + ' Personen hinausgeworfen. HP UND Schaden koennen sinken.')
+        return ('Billetkontrolle: ' + $n + ' Personen hinausgeworfen. HP UND Schaden können sinken.')
     }
     else {
         $n = Eject-Passengers $Target ([Math]::Min($invalid, (Random-Number 2 4)))
@@ -424,14 +454,14 @@ function Action-Attack($Attacker, $Victim, $Stage) {
 }
 function Action-Derail($Attacker, $Victim, [int]$Index) {
     if ($Attacker.Energy -lt 2) { return 'Nicht genug Energie (2 erforderlich).' }
-    if ($Index -lt 0 -or $Index -ge @($Victim.Wagons).Count -or $Victim.Wagons[$Index].Derailed) { return 'Ungueltiges Ziel.' }
+    if ($Index -lt 0 -or $Index -ge @($Victim.Wagons).Count -or $Victim.Wagons[$Index].Derailed) { return 'Ungültiges Ziel.' }
     $Attacker.Energy = [int]$Attacker.Energy - 2
     $small = Deal-Damage $Victim 4
     if ((Random-Number 1 100) -le 60) {
         [void](Derail-Wagon $Victim $Index)
-        return ('Rangiermanoeuver: ' + (Wagon-Label $Victim.Wagons[$Index]) + ' entgleist! Alle Effekte aus. (+' + $small + ' HP-Schaden)')
+        return ('Rangiermanöver: ' + (Wagon-Label $Victim.Wagons[$Index]) + ' entgleist! Alle Effekte aus. (+' + $small + ' HP-Schaden)')
     }
-    return ('Rangiermanoeuver gescheitert. Nur ' + $small + ' HP Schaden.')
+    return ('Rangiermanöver gescheitert. Nur ' + $small + ' HP Schaden.')
 }
 function Turn-Start($Game) {
     $p = $Game.Player
@@ -486,7 +516,7 @@ function End-Battle($Game) {
         }
     }
     else {
-        Say 'NIEDERLAGE! Zurueck zum Depot, -10 CHF.'
+        Say 'NIEDERLAGE! Zurück zum Depot, -10 CHF.'
         $p.Money = [Math]::Max(0, [int]$p.Money - 10)
         $Game.Losses++
         $Game.InRun = $false
@@ -505,19 +535,32 @@ function Battle-Loop($Game) {
     while ($null -ne $Game.Battle) {
         $p = $Game.Player; $e = $Game.Battle.Enemy
         $stage = $Game.Route.Stages[$Game.StageIndex]
-        Say ''; Show-Stage $Game
-        Say ('----- RUNDE ' + $Game.Battle.Turn + ' -----')
+        Show-Section ('KAMPF - RUNDE ' + $Game.Battle.Turn)
+        Show-Stage $Game
+        Show-Subsection 'DEIN ZUG'
         Show-Train $p
-        Say 'GEGNER:'; Show-Train $e
+        Show-Subsection 'GEGNER'
+        Show-Train $e
         if ($Game.Battle.TurnStarted -ne $Game.Battle.Turn) {
             Turn-Start $Game
             $Game.Battle.TurnStarted = $Game.Battle.Turn
             Save-Game $Game
         }
-        Say '[1] Angriff  [2] Entgleisen (2 Energie)  [3] Kontrolleur  [4] Essen (+20 HP)'
-        Say ('[5] Bahnhof-Joker  [6] Verteidigen  [7] Speichern  [8] Status  [9] Personen-Item (S/V) [0] Rueckzug')
-        Say ('Inventar: Schulklassen=' + $p.SchoolGroups + ' / VIP-Gruppen=' + $p.VIPGroups)
-        $choice = Read-Choice 'Aktion'
+        Show-Subsection 'AKTION WÄHLEN'
+        Show-MenuOption '1' 'Angriff'
+        Show-MenuOption '2' 'Wagen entgleisen lassen (2 Energie)'
+        Show-MenuOption '3' 'Billetkontrolleur einsetzen'
+        Show-MenuOption '4' 'Essen verwenden (+20 HP)'
+        Show-MenuOption '5' 'Bahnhof-Joker'
+        Show-MenuOption '6' 'Verteidigen'
+        Show-MenuOption '7' 'Spiel speichern (kein Zugverbrauch)'
+        Show-MenuOption '8' 'Status erneut anzeigen (kein Zugverbrauch)'
+        Show-MenuOption '9' 'Personengruppe einsetzen (S / V)'
+        Show-MenuOption '0' 'Rückzug'
+        Say ''
+        Say ('    Inventar: Schülergruppen {0} | VIP-Gruppen {1}' -f $p.SchoolGroups,$p.VIPGroups)
+        Say ''
+        $choice = Read-Choice '  Aktion'
         $used = $false
         switch ($choice) {
             '1' { Say (Action-Attack $p $e $stage); $used = $true }
@@ -526,7 +569,7 @@ function Battle-Loop($Game) {
                 if ($target -match '^\d+$') {
                     $index = [int]$target - 1
                     if ($p.Energy -ge 2 -and $index -ge 0 -and $index -lt @($e.Wagons).Count -and -not $e.Wagons[$index].Derailed) { Say (Action-Derail $p $e $index); $used = $true }
-                    else { Say 'Nicht genug Energie oder ungueltiger/entgleister Wagen.' }
+                    else { Say 'Nicht genug Energie oder ungültiger/entgleister Wagen.' }
                 }
             }
             '3' {
@@ -541,7 +584,12 @@ function Battle-Loop($Game) {
                 $reason = Can-Use-Station $Game
                 if ($reason) { Say $reason }
                 else {
-                    $option = Read-Choice 'Bahnhof: [P] Passagiere +12 [E] Energie [R] Wagen anhaengen'
+                    Show-Subsection 'BAHNHOF-JOKER'
+                    Show-MenuOption 'P' '12 Passagiere aufnehmen'
+                    Show-MenuOption 'E' 'Energie auffüllen'
+                    Show-MenuOption 'R' 'Entgleisten Wagen wieder anhängen'
+                    Say ''
+                    $option = Read-Choice '  Bahnhofaktion'
                     $index = -1
                     if ($option -eq 'R') {
                         $answer = Read-Choice 'Eigene Wagennummer'
@@ -552,28 +600,33 @@ function Battle-Loop($Game) {
                     if ($result -like 'Bahnhof:*') { $used = $true }
                 }
             }
-            '6' { $p.Guard = $true; Say 'Defensive Haltung: naechster Treffer halbiert.'; $used = $true }
-            '7' { Save-Game $Game; Say 'Gespeichert. Turn bleibt.' }
-            '8' { Say 'Status angezeigt. Turn bleibt.' }
+            '6' { $p.Guard = $true; Say 'Defensive Haltung: nächster Treffer halbiert.'; $used = $true }
+            '7' { Save-Game $Game; Say 'Gespeichert. Zug bleibt.' }
+            '8' { Say 'Status angezeigt. Zug bleibt.' }
             '9' {
-                $type = Read-Choice 'Personen-Item: [S] Schuelergruppe [V] VIP-Gruppe'
+                Show-Subsection 'PERSONENGRUPPE'
+                Show-MenuOption 'S' 'Schülergruppe'
+                Show-MenuOption 'V' 'VIP-Gruppe'
+                $type = Read-Choice '  Personengruppe'
                 $result = Use-PassengerItem $p $type
                 Say $result
                 if ($result -like 'Personen-Item:*') { $used = $true }
             }
             '0' {
-                Say 'Rueckzug: Kampf ohne Belohnung abgebrochen.'
+                Say 'Rückzug: Kampf ohne Belohnung abgebrochen.'
                 Restore-Wagons $p
                 $Game.Battle = $null
                 $Game.InRun = $false
                 $Game.StageIndex = 0
                 Save-Game $Game
             }
-            default { Say 'Ungueltige Eingabe; kein Zug verbraucht.' }
+            default { Say 'Ungültige Eingabe; kein Zug verbraucht.' }
         }
         if ($null -eq $Game.Battle) { break }
         if (-not $used) { continue }
         if ($e.HP -le 0 -or $p.HP -le 0) { End-Battle $Game; break }
+        Say ''
+        Show-Subsection 'GEGNERZUG'
         Enemy-Turn $Game
         if ($e.HP -le 0 -or $p.HP -le 0) { End-Battle $Game; break }
         $Game.Battle.Turn++
@@ -587,27 +640,41 @@ function Buy-Item($Game, [int]$Cost) {
 }
 function Depot-Loop($Game) {
     while ($true) {
-        Say ''; Say '===== DEPOT / SHOP ====='
+        Show-Section 'DEPOT / SHOP'
+        Show-Subsection 'DEIN ZUG'
         Show-Train $Game.Player
-        Say ('Station-Joker: ' + $(if ($Game.StationUnlocked) { 'freigeschaltet' } else { 'GESPERRT' }))
-        Say '[1] Wagen 2. Klasse CHF 45  [2] Wagen 1. Klasse CHF 55  [3] Restaurant CHF 75'
-        Say '[4] Doppelstock-Evolution CHF 65  [5] Billet-Compliance-Upgrade CHF 35'
-        Say '[6] Bahnhof-Joker freischalten CHF 50  [7] Zug-Evolution CHF 90/140'
-        Say '[8] Instandsetzen / Passagiere nachfuellen (gratis, nur Depot)'
-        Say '[9] Schuelergruppe-Item CHF 12  [A] VIP-Gruppe-Item CHF 15  [0] Zurueck'
-        $choice = Read-Choice 'Depot'
+        $stationStatus = if ($Game.StationUnlocked) { 'Freigeschaltet' } else { 'Gesperrt' }
+        Say ''
+        Say ('    Bahnhof-Joker: {0}' -f $stationStatus)
+        Show-Subsection 'WAGEN KAUFEN'
+        Show-MenuOption '1' '2. Klasse                         CHF 45'
+        Show-MenuOption '2' '1. Klasse                         CHF 55'
+        Show-MenuOption '3' 'Restaurant                        CHF 75'
+        Show-Subsection 'UPGRADES UND EVOLUTIONEN'
+        Show-MenuOption '4' 'Doppelstock-Evolution             CHF 65'
+        Show-MenuOption '5' 'Billet-Compliance-Upgrade         CHF 35'
+        Show-MenuOption '6' 'Bahnhof-Joker freischalten        CHF 50'
+        Show-MenuOption '7' 'Zug-Evolution                     CHF 90 / 140'
+        Show-Subsection 'VERSORGUNG UND PERSONEN'
+        Show-MenuOption '8' 'Instandsetzen / Passagiere auffüllen (gratis)'
+        Show-MenuOption '9' 'Schülergruppen-Item               CHF 12'
+        Show-MenuOption 'A' 'VIP-Gruppen-Item                 CHF 15'
+        Say ''
+        Show-MenuOption '0' 'Zurück zum Hauptmenü'
+        Say ''
+        $choice = Read-Choice '  Depot'
         switch ($choice) {
             '1' { if (Buy-Item $Game 45) { Attach-Wagon $Game.Player (New-Wagon 'Second'); Say '2. Klasse gekauft.' } }
             '2' { if (Buy-Item $Game 55) { Attach-Wagon $Game.Player (New-Wagon 'First'); Say '1. Klasse gekauft.' } }
             '3' { if (Buy-Item $Game 75) { Attach-Wagon $Game.Player (New-Wagon 'Restaurant'); Say 'Restaurantwagen gekauft.' } }
             '4' {
-                $pick = Read-Choice 'Wagenindex (nur 1/2. Klasse, ein Stock)'
+                $pick = Read-Choice 'Wagenindex (nur 1./2. Klasse, ein Stock)'
                 if ($pick -match '^\d+$') {
                     $index = [int]$pick - 1
                     if ($index -ge 0 -and $index -lt @($Game.Player.Wagons).Count) {
                         $w = $Game.Player.Wagons[$index]
                         if ($w.Kind -ne 'Restaurant' -and $w.Decks -eq 1) {
-                            if (Buy-Item $Game 65) { $w.Decks = 2; $w.Capacity *= 2; Say 'Evolution! Doppelstock mit mehr Kapazitaet.' }
+                            if (Buy-Item $Game 65) { $w.Decks = 2; $w.Capacity *= 2; Say 'Evolution! Doppelstock mit mehr Kapazität.' }
                         } else { Say 'Wagen kann nicht evolvieren.' }
                     }
                 }
@@ -627,7 +694,7 @@ function Depot-Loop($Game) {
                 elseif ($Game.Player.Category -eq 'IR') {
                     if (Buy-Item $Game 140) { $Game.Player.Category = 'IC'; $Game.Player.Name = 'InterCity Helvetia'; Say 'Zug evolviert zu InterCity!' }
                 }
-                else { Say 'Hoechste Klasse erreicht.' }
+                else { Say 'Höchste Klasse erreicht.' }
             }
             '8' {
                 Restore-Wagons $Game.Player
@@ -636,10 +703,10 @@ function Depot-Loop($Game) {
                 $Game.Player.Energy = $Game.Player.MaxEnergy
                 Say 'Zug instandgesetzt und Passagiere neu aufgenommen.'
             }
-            '9' { if (Buy-Item $Game 12) { $Game.Player.SchoolGroups++; Say 'Schuelergruppe ins Inventar gelegt.' } }
+            '9' { if (Buy-Item $Game 12) { $Game.Player.SchoolGroups++; Say 'Schülergruppe ins Inventar gelegt.' } }
             'A' { if (Buy-Item $Game 15) { $Game.Player.VIPGroups++; Say 'VIP-Gruppe ins Inventar gelegt.' } }
             '0' { Save-Game $Game; return }
-            default { Say 'Ungueltige Eingabe.' }
+            default { Say 'Ungültige Eingabe.' }
         }
         Save-Game $Game
     }
