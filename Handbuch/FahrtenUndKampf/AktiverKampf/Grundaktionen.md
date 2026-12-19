@@ -1,6 +1,6 @@
 # Grundaktionen
 
-[1] Angriff verbraucht eine Aktion. Schaden hängt unter anderem von Angriffskraft, Baustellen und Verspätungen ab. [2] Verteidigen halbiert den nächsten Treffer. [3] Essen verbraucht eine Portion und heilt bis zu 20 HP.
+Angriff verbraucht eine Aktion. Schaden hängt unter anderem von Angriffskraft, Baustellen und Verspätungen ab. Verteidigen halbiert den nächsten Treffer. Essen verbraucht eine Portion und heilt bis zu 20 HP.
 
 **Wann verbrauche ich eine Runde?** Ein gültiger Angriff, Verteidigen oder Essen beendet deine Aktion. Danach handelt der Gegner. Ungültige Eingaben, Details und das Handbuch verbrauchen keinen Zug. Ein gültiger Versuch einer Spezialaktion kann auch bei Misserfolg einen Zug verbrauchen.
 

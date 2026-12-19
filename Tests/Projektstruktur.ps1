@@ -15,6 +15,7 @@ function Run-ProjectStructureTests {
         'Module/Anzeige/Handbuch/HandbuchNavigation.ps1'
         'Module/Anzeige/Handbuch/Handbuch.ps1'
         'Module/Anzeige/Konsole/BildschirmLayout.ps1'
+        'Module/Anzeige/Navigation/Tastatur.ps1'
         'Module/Anzeige/Konsole/ZugArt.ps1'
         'Module/Anzeige/Konsole/VisualDaten.ps1'
         'Module/Anzeige/Konsole/Produktansicht.ps1'

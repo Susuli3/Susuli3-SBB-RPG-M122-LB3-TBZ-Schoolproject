@@ -6,9 +6,9 @@ Du steuerst einen Zug, der auf Fahrten gegen andere Züge kämpft. Das Depot ist
 
 ## So beginnst du
 
-1. Wähle im Depot [1] Fahrt starten. Im Fahrtmenü startet [1] den nächsten Kampf der aktuellen Strecke.
+1. Wähle im Depot Fahrt starten. Im Fahrtmenü wählst du den nächsten Kampf der aktuellen Strecke.
 2. Für die erste Fahrt musst du nichts kaufen. Dein Startzug ist bereits ausgerüstet.
-3. Ist dein Zug fahrunfähig, wähle im Depot [4] Service und dort [1] Komplettservice. Das ist kostenlos.
+3. Ist dein Zug fahrunfähig, wähle im Depot Service und dort Komplettservice. Das ist kostenlos.
 
 ## Was die Werte bedeuten
 
@@ -17,4 +17,4 @@ Du steuerst einen Zug, der auf Fahrten gegen andere Züge kämpft. Das Depot ist
 - Passagiere: bestimmen Gesundheit und Angriff der Personenwagen. Wagen im Lager kämpfen nicht mit.
 - Essen: Portionen, mit denen du im Kampf heilen kannst.
 
-Mit [H] öffnest du in vielen Menüs das passende Kapitel. [0] führt normalerweise zurück. Im Kampf bedeutet [0] dagegen Rückzug.
+Wähle Spielhandbuch für das passende Kapitel. Esc führt zurück; im Kampf öffnet Esc die Pause. Pfeiltasten bewegen die Auswahl, Enter oder Leertaste bestätigt.

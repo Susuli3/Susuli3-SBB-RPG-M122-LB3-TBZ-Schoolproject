@@ -62,7 +62,7 @@ function Format-TrainArt {
     if ($FacingRight) { [array]::Reverse($orderedSegments) }
     # Kleinere Pixelmasken statt ASCII-Kurzform. Lange Züge umbrechen vollständig.
     $useMicro = $Compact -or $MaxWidth -lt 16
-    $useMini = -not $useMicro -and ($Mini -or ($orderedSegments.Count * 16 - 1 -gt $MaxWidth))
+    $useMini = -not $useMicro -and $Mini
     $spriteWidth = if ($useMicro) { 6 } elseif ($useMini) { 9 } else { 15 }
     $spriteHeight = if ($useMicro -or $useMini) { 3 } else { 5 }
     $segmentsPerRow = [Math]::Max(1, [int][Math]::Floor(($MaxWidth + 1) / ($spriteWidth + 1)))
@@ -81,18 +81,20 @@ function Format-TrainArt {
             if ($useColor) { Format-VisualColor $label $drawing.Role } else { $label }
         })
         $labels -join ' '
+        if ($lastSegment -lt $orderedSegments.Count - 1) { '' }
     }
 }
 
 function Test-CompactTrainArt($Train, [int]$Width, [int]$Height) {
-    $perRow = [Math]::Max(1,[int][Math]::Floor(($Width + 1) / 10))
-    # Eine grosse Zeichnung pro Zug. Lange Züge bleiben vollständig als Kurzform sichtbar.
-    return ($Height -lt 23 -or $perRow -lt (@($Train.Wagons).Count + 1))
+    # Grosse Pixelmasken bleiben erhalten. Nur extreme Enge erzwingt Mikro-Sprites.
+    return ($Width -lt 16)
 }
 function Show-TrainArt($Train) {
     $width = Get-DisplayWidth
     $compact = Test-CompactTrainArt $Train $width (Get-DisplayHeight)
-    foreach ($line in @(Format-TrainArt -Train $Train -MaxWidth $width -Compact:$compact -Styled -Mini:((Get-DisplayHeight) -lt 34))) { Show-CenteredLine $line }
+    Write-GameMessage ''
+    foreach ($line in @(Format-TrainArt -Train $Train -MaxWidth $width -Compact:$compact -Styled -Mini:($width -lt 32))) { Show-CenteredLine $line }
+    Write-GameMessage ''
 }
 
 # Die Titelgrafik besitzt eine eigene Pixelmaske und wird proportional zur Fläche gewählt.
@@ -125,7 +127,7 @@ function Show-GameTitleScreen([System.Collections.IDictionary]$Options) {
     Show-TitleArt
     Write-GameMessage ''
     Show-CenteredLine (Get-GameText 'Visual.TitelUnterzeile')
-    Show-CenteredLine (Format-CuiAccent 'v0.19   •   PowerShell 7.6 LTS' 'NebenText')
+    Show-CenteredLine (Format-CuiAccent 'v0.19.1   •   PowerShell 7.6 LTS' 'NebenText')
     Write-GameMessage ''
     Show-MenuGrid -Options $Options -MaxWidth ([Math]::Min(82,(Get-DisplayWidth))) -Centered
     Write-GameMessage ''

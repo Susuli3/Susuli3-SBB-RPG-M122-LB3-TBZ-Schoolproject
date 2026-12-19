@@ -7,7 +7,7 @@
 3. Wenn der Kampf noch läuft, handelt der Gegner.
 4. Die Fahrt schreitet fort und ein nächster Halt kann erreicht werden. Dann beginnt die nächste Runde.
 
-[4] wechselt das Aktionsfeld zur Billetkontrolle [1], Klassenchaos [2], VIP-Sponsoring [3] und Bahnhof-Joker [4]. Mit [0] kehrst du zu den Grundaktionen zurück. Beide Züge und die Meldungen bleiben sichtbar. Nicht verfügbare Aktionen werden abgelehnt. Ein gültiger Versuch kann auch bei Misserfolg eine Runde kosten. Details, Handbuch und ungültige Eingaben kosten keine Runde.
+Spezialaktionen wechselt das Aktionsfeld zur Billetkontrolle, Klassenchaos, VIP-Sponsoring und Bahnhof-Joker. Mit Esc kehrst du zu den Grundaktionen zurück. Beide Züge und die Meldungen bleiben sichtbar. Nicht verfügbare Aktionen werden abgelehnt. Ein gültiger Versuch kann auch bei Misserfolg eine Runde kosten. Details, Handbuch und ungültige Eingaben kosten keine Runde.
 
 ## Was geschieht bei Schaden?
 

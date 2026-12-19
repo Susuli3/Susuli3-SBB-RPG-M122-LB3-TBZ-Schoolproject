@@ -61,7 +61,8 @@ function Start-ShopLoop($Game) {
             $wagonIndex = -1
             if ($choice -eq '4') {
                 Show-Train $player
-                $answer = Read-Choice (Get-GameText 'DepotMenue.Wagennummer12KlasseNochEinstockig')
+                $answer = Read-WagonSelection -Wagons @($player.Wagons) -Prompt 'Wagen für Doppelstock wählen'
+                if ($answer -eq '0') { continue }
                 $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($player.Wagons).Count
             }
             $purchaseResult = Invoke-ShopPurchase -Game $Game -ProductKey $choice -WagonIndex $wagonIndex

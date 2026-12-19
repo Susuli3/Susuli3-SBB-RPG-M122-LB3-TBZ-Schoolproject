@@ -40,7 +40,8 @@ function Start-BuilderLoop($Game) {
                     Wait-GameConfirmation
                     continue
                 }
-                $answer = Read-Choice (Get-GameText 'DepotHub.BestandsnummerZumMontieren')
+                $answer = Read-WagonSelection -Wagons @($Game.Player.OwnedWagons) -Prompt 'Wagen zum Montieren wählen'
+                if ($answer -eq '0') { continue }
                 $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($Game.Player.OwnedWagons).Count
                 if ($wagonIndex -ge 0 -and (Equip-OwnedWagon $Game.Player $wagonIndex)) {
                     $message = (Get-GameText 'DepotHub.WagenMontiert')
@@ -48,7 +49,8 @@ function Start-BuilderLoop($Game) {
                 else { Write-GameMessage (Get-GameText 'DepotHub.UngultigeBestandsnummer'); Wait-GameConfirmation }
             }
             '2' {
-                $answer = Read-Choice (Get-GameText 'DepotHub.MontierteWagennummerZumAbstellen')
+                $answer = Read-WagonSelection -Wagons @($Game.Player.Wagons) -Prompt 'Wagen zum Abstellen wählen'
+                if ($answer -eq '0') { continue }
                 $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($Game.Player.Wagons).Count
                 if ($wagonIndex -ge 0 -and (Store-Wagon $Game.Player $wagonIndex)) {
                     $message = (Get-GameText 'DepotHub.WagenInDenBestandGestellt')
@@ -59,8 +61,10 @@ function Start-BuilderLoop($Game) {
                 }
             }
             '3' {
-                $sourceWagonNumber = Read-Choice (Get-GameText 'DepotHub.BisherigeWagennummer')
-                $destinationWagonNumber = Read-Choice (Get-GameText 'DepotHub.NeuePosition1Vorne')
+                $sourceWagonNumber = Read-WagonSelection -Wagons @($Game.Player.Wagons) -Prompt 'Wagen zum Verschieben wählen'
+                if ($sourceWagonNumber -eq '0') { continue }
+                $destinationWagonNumber = Read-WagonSelection -Wagons @($Game.Player.Wagons) -Prompt 'Neue Position wählen (1 = vorne)'
+                if ($destinationWagonNumber -eq '0') { continue }
                 $sourceWagonIndex = ConvertTo-SelectionIndex -Text $sourceWagonNumber -Count @($Game.Player.Wagons).Count
                 $destinationWagonIndex = ConvertTo-SelectionIndex -Text $destinationWagonNumber -Count @($Game.Player.Wagons).Count
                 if ($sourceWagonIndex -ge 0 -and $destinationWagonIndex -ge 0 -and
@@ -75,11 +79,13 @@ function Start-BuilderLoop($Game) {
                     Wait-GameConfirmation
                     continue
                 }
-                $answer = Read-Choice (Get-GameText 'DepotHub.BestandsnummerZumVerkaufen')
+                $answer = Read-WagonSelection -Wagons @($Game.Player.OwnedWagons) -Prompt 'Wagen zum Verkaufen wählen'
+                if ($answer -eq '0') { continue }
                 $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($Game.Player.OwnedWagons).Count
                 if ($wagonIndex -ge 0) {
                     $wagon = $Game.Player.OwnedWagons[$wagonIndex]
                     $definition = Get-WagonDefinition ([string]$wagon.Kind)
+                    if (-not (Read-SafeConfirmation 'Diesen Wagen wirklich verkaufen?')) { continue }
                     $resale = Complete-WagonResale $Game $wagonIndex `
                         ([int]$definition.Price) 65
                     $message = (Get-GameText 'DepotHub.WagenVerkauft') + $resale + (Get-GameText 'DepotHub.ChfEnde')

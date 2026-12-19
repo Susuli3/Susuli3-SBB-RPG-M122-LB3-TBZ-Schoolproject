@@ -85,9 +85,11 @@ function Start-JourneyLoop($Game) {
                     Write-GameMessage (Get-GameText 'Hauptmenue.DieAuswahlVerandertZunachstNurRegionaleBegegnungen')
                     Write-GameMessage (Get-GameText 'Hauptmenue.EineGeografischeWeltkarteWirdSpaterEingebaut')
                     Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
+                    Show-MenuOption '0' 'Zurück'
                     $answer = Read-Choice (Get-GameText 'Hauptmenue.RegionWahlen')
                     if ($answer -eq 'H') { Show-GameHelp 'Regionen' }
                 } while ($answer -eq 'H')
+                if ($answer -eq '0') { continue }
                 $index = ConvertTo-SelectionIndex -Text $answer -Count $regions.Count
                 if ($index -ge 0 -and $index -lt $regions.Count -and
                     (Select-GameRegion $Game $regions[$index].Id)) {

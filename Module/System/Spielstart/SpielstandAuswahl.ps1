@@ -48,13 +48,15 @@ function Select-SaveSlot {
         }
         if ($choice -eq 'D') {
             if ($saveFiles.Count -eq 0) { continue }
-            $selectedNumber = Read-Choice (Get-GameText 'Hauptmenue.NummerDesZuLoschendenSpielstandes')
+            $deleteOptions = [ordered]@{}
+            for ($fileIndex = 0; $fileIndex -lt $saveFiles.Count; $fileIndex++) { $deleteOptions[[string]($fileIndex + 1)] = $saveFiles[$fileIndex].BaseName }
+            $deleteOptions['0'] = 'Zurück'
+            $selectedNumber = Read-MenuSelection -Options $deleteOptions -Prompt 'Spielstand zum Löschen wählen'
             $index = ConvertTo-SelectionIndex -Text $selectedNumber -Count $saveFiles.Count
             if ($index -lt 0 -or $index -ge $saveFiles.Count) { continue }
             $selectedSaveFile = $saveFiles[$index]
             Write-GameMessage ((Get-GameText 'Hauptmenue.Ausgewahlt') + $selectedSaveFile.Name)
-            $confirmation = Read-Choice (Get-GameText 'Hauptmenue.EndgultigLoschenJaNein')
-            if ($confirmation -ne 'JA') { continue }
+            if (-not (Read-SafeConfirmation (Get-GameText 'Hauptmenue.EndgultigLoschenJaNein'))) { continue }
 
             Remove-Item -LiteralPath $selectedSaveFile.FullName -Force
             $backupDirectory = Join-Path $saveDirectory 'backups'

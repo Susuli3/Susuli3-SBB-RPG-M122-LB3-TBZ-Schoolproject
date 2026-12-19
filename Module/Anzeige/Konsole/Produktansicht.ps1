@@ -8,16 +8,18 @@ function Show-WagonCatalogue {
     $columnWidth = [int][Math]::Floor(($width - 3 * ($columnCount - 1)) / $columnCount)
     $cards = @(foreach ($product in $Products) {
         $visual = Get-WagonVisual ([pscustomobject]@{ Kind = $product.Kind; Decks = 1; Derailed = $false })
-        $lines = @(foreach ($heading in @(Split-DisplayText -Text ($product.Taste + ' ' + $product.Artikel) -Width $columnWidth)) {
-            Format-CuiAccent $heading 'Auswahl'
+        $lines = @(foreach ($heading in @(Split-DisplayText -Text $(if (Test-KeyboardNavigation) { $product.Artikel } else { $product.Taste + ' ' + $product.Artikel }) -Width ($columnWidth - 2))) {
+            Format-CuiAccent ('  ' + $heading) 'Auswahl'
         })
-        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini:((Get-DisplayHeight) -lt 42))
+        $lines += ''
+        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini:($columnWidth -lt 17))
+        $lines += ''
         $priceRole = if ($product.CanBuy) { 'Gesundheit' } else { 'Warnung' }
         foreach ($priceLine in @(Split-DisplayText -Text ($product.Preis + ' | ' + $product.Availability) -Width $columnWidth)) {
             $lines += Format-CuiAccent $priceLine $priceRole
         }
         $lines += @(Split-DisplayText -Text $product.Wirkung -Width $columnWidth)
-        [pscustomobject]@{ Lines = $lines }
+        [pscustomobject]@{ Key = $product.Taste.Trim([char[]]'[]'); Label = ($product.Artikel + ' | ' + $product.Preis); Lines = $lines }
     })
     Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 43) -Centered
 }
@@ -30,7 +32,7 @@ function Show-ProductCards([object[]]$Products) {
     $useIcons = $columnWidth -ge 30
     $textWidth = if ($useIcons) { $columnWidth - 10 } else { $columnWidth - 2 }
     $cards = @(foreach ($product in $Products) {
-        $lines = @(foreach ($heading in @(Split-DisplayText -Text ($product.Taste + ' ' + $product.Artikel) -Width $textWidth)) {
+        $lines = @(foreach ($heading in @(Split-DisplayText -Text $(if (Test-KeyboardNavigation) { $product.Artikel } else { $product.Taste + ' ' + $product.Artikel }) -Width $textWidth)) {
             Format-CuiAccent (' ' + $heading) 'Auswahl'
         })
         $lines += @(foreach ($price in @(Split-DisplayText -Text $product.Preis -Width $textWidth)) { Format-CuiAccent (' ' + $price) 'Warnung' })
@@ -44,7 +46,7 @@ function Show-ProductCards([object[]]$Products) {
             })
             $lines = $combined
         }
-        [pscustomobject]@{ Lines = $lines }
+        [pscustomobject]@{ Key = $product.Taste.Trim([char[]]'[]'); Label = ($product.Artikel + ' | ' + $product.Preis); Lines = $lines }
     })
     Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 43)
 }
@@ -60,7 +62,9 @@ function Show-WagonInventory([object[]]$Wagons) {
         $lines = @(foreach ($nameLine in @(Split-DisplayText -Text ('[{0}] {1}' -f $wagonNumber,(Get-WagonLabel $wagon)) -Width $columnWidth)) {
             Format-CuiAccent $nameLine 'Auswahl'
         })
-        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini)
+        $lines += ''
+        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini:($columnWidth -lt 17))
+        $lines += ''
         $lines += @(Split-DisplayText -Text ((Get-GameText 'DepotHub.Passagiere01') -f $wagon.Passengers,$wagon.Capacity) -Width $columnWidth)
         $lines += @(Split-DisplayText -Text ((Get-GameText 'DepotHub.WagenHp01') -f $wagon.HP,(Get-WagonMaximumHP $wagon)) -Width $columnWidth)
         [pscustomobject]@{ Lines = $lines }

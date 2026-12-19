@@ -93,4 +93,19 @@ function Run-VisualTests {
     $sampleGame.Battle = [pscustomobject]@{ BattleLog = @() }
     Add-GameLog $sampleGame 'Neuer Kampf'
     Assert-True ($sampleGame.Battle.BattleLog.Count -eq 1 -and $sampleGame.Battle.BattleLog[0] -eq 'Neuer Kampf' -and $sampleGame.EventLog.Count -eq 2) 'Kampfmeldungen sind vom allgemeinen Verlauf getrennt'
+    $navigationEntries = @(
+        [pscustomobject]@{ Row = 0; Column = 0 },
+        [pscustomobject]@{ Row = 0; Column = 1 },
+        [pscustomobject]@{ Row = 0; Column = 2 },
+        [pscustomobject]@{ Row = 1; Column = 0 },
+        [pscustomobject]@{ Row = 1; Column = 1 }
+    )
+    Assert-True ((Get-NextMenuIndex $navigationEntries 0 'RightArrow') -eq 1) 'Fokus rechts'
+    Assert-True ((Get-NextMenuIndex $navigationEntries 1 'DownArrow') -eq 4) 'Fokus unten gleiche Spalte'
+    Assert-True ((Get-NextMenuIndex $navigationEntries 2 'DownArrow') -eq 4) 'Fokus unten nächste Spalte bei kurzer Zeile'
+    Assert-True ((Get-NextMenuIndex $navigationEntries 4 'UpArrow') -eq 1) 'Fokus oben'
+    Assert-True ((Get-NextMenuIndex $navigationEntries 0 'LeftArrow') -eq 0) 'Fokus bleibt an erster Position'
+    $largeArt = @(Format-TrainArt -Train $sampleGame.Player -MaxWidth 40)
+    Assert-True ($largeArt.Count -ge 6 -and $largeArt[0].Length -ge 15) 'Grosse Pixelmaske bleibt bei Umbruch erhalten'
+
 }

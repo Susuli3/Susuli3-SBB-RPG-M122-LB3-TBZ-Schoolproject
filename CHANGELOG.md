@@ -1,3 +1,9 @@
+# v0.19.1 – Interaktive Pixel-CUI
+
+- Native Pfeiltastensteuerung und sichere Escape-Navigation.
+- Grosse Sprites, mehr Abstand, breite Ansichten.
+- Auswahl von Wagen und Spielständen ohne Zahleneingabe im ConsoleHost.
+
 # v0.19 – Code-Professionalisierung
 
 - Persistierte Kampfphasen, strukturierte Aktionsresultate, getrennte Kaufregeln und sichere Menüeingaben.

@@ -112,11 +112,13 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
         $enemyAttackLabel = (Get-GameText 'Zuganzeigen.Angriff01Von2') -f $effectiveAttack, $EnemyAttackPercentage, $enemyStats.Attack
     }
     $width = Get-DisplayWidth
-    $columnWidth = if ($width -ge 89) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
+    $minimumBattleWidth = [Math]::Max(89, 2 * (([Math]::Max(@($player.Wagons).Count,@($enemy.Wagons).Count) + 1) * 16 - 1) + 9)
+    $sideBySide = $width -ge $minimumBattleWidth
+    $columnWidth = if ($sideBySide) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
     # Beide Züge erhalten denselben Massstab, auch bei unterschiedlicher Wagenzahl.
     $largestTrain = if (@($player.Wagons).Count -ge @($enemy.Wagons).Count) { $player } else { $enemy }
     $compactArt = Test-CompactTrainArt $largestTrain $columnWidth (Get-DisplayHeight)
-    $miniArt = -not $compactArt -and ((Get-DisplayHeight) -lt 34 -or ((@($largestTrain.Wagons).Count + 1) * 16 - 1) -gt $columnWidth)
+    $miniArt = -not $compactArt -and $columnWidth -lt 32
     $playerLines = @(
         (Format-CuiAccent ((Get-GameText 'Zuganzeigen.Du01') -f $player.Name, $player.Category) 'Auswahl')
         (Format-HealthBar 'HP' ([int]$player.HP) ([int]$playerStats.MaxHP) -Styled)
@@ -125,6 +127,7 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
             ((Get-GameText 'Zuganzeigen.Passagiere01') -f $playerStats.Passengers, $playerStats.Capacity)
             ((Get-GameText 'Zuganzeigen.Essen0') -f $player.Food)
         ))
+        ''
         (Format-TrainArt -Train $player -MaxWidth $columnWidth -Compact:$compactArt -Styled -Mini:$miniArt -FacingRight)
     )
     $enemyLines = @(
@@ -135,9 +138,18 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
             ((Get-GameText 'Zuganzeigen.Passagiere01') -f $enemyStats.Passengers, $enemyStats.Capacity)
             ((Get-GameText 'Zuganzeigen.Essen0') -f $enemy.Food)
         ))
+        ''
         (Format-TrainArt -Train $enemy -MaxWidth $columnWidth -Compact:$compactArt -Styled -Mini:$miniArt -Enemy)
     )
-    foreach ($line in @(Format-CuiColumns -Left $playerLines -Right $enemyLines -MaxWidth $width -MinimumColumnWidth 40)) { Write-GameMessage $line }
+    if ($sideBySide) {
+        foreach ($line in @(Format-CuiColumns -Left $playerLines -Right $enemyLines -MaxWidth $width -MinimumColumnWidth 40)) { Write-GameMessage $line }
+    }
+    else {
+        foreach ($line in $playerLines) { Write-GameMessage $line }
+        Write-GameMessage ''
+        foreach ($line in $enemyLines) { Write-GameMessage $line }
+    }
+    Write-GameMessage ''
 
 }
 
@@ -182,7 +194,9 @@ function Show-Train($Train) {
 function Show-QuickTrainSummary($Train) {
     $stats = Get-Stats $Train
     $width = Get-DisplayWidth
-    $columnWidth = if ($width -ge 89) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
+    $minimumBattleWidth = [Math]::Max(89, 2 * (([Math]::Max(@($player.Wagons).Count,@($enemy.Wagons).Count) + 1) * 16 - 1) + 9)
+    $sideBySide = $width -ge $minimumBattleWidth
+    $columnWidth = if ($sideBySide) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
     $statusLines = @(
         ((Get-GameText 'Zuganzeigen.0Chf1Energie23') -f $Train.Name, $Train.Money)
         (Format-HealthBar 'HP' ([int]$Train.HP) ([int]$stats.MaxHP) -Styled)

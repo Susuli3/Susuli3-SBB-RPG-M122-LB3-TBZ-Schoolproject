@@ -11,6 +11,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 function Write-GameMessage([string]$Message) {
     $margin = ' ' * (Get-CuiMargin)
     foreach ($line in ($Message -split '\r?\n')) {
+        $script:MenuScreenRows += [Math]::Max(1,[int][Math]::Ceiling((Get-CuiTextWidth $line) / [double](Get-CuiPhysicalWidth)))
         if ($line.Length -eq 0) { Write-Host ''; continue }
         # Sehr lange Fremdtexte bleiben lesbar und erhalten keinen zusätzlichen Rand.
         if ((Get-CuiTextWidth $line) -gt (Get-DisplayWidth)) { Write-Host $line }
@@ -29,7 +30,7 @@ function Write-GameMessage([string]$Message) {
 
 
 # Clear-ScreenSafe: Räumt das Terminal. try/catch verhindert Absturz in nicht-interaktiven Hosts.
-function Clear-ScreenSafe { try { Clear-Host } catch { Write-Verbose ('Konsolenfunktion nicht verfügbar: ' + $_.Exception.Message) } }
+function Clear-ScreenSafe { Reset-MenuNavigation; $script:MenuScreenRows = 0; try { Clear-Host } catch { Write-Verbose ('Konsolenfunktion nicht verfügbar: ' + $_.Exception.Message) } }
 
 
 # Get-DisplayWidth: Eine Stelle fuer die Fensterbreite aller Spielansichten.
@@ -49,7 +50,7 @@ function Get-CuiPhysicalWidth {
 function Get-DisplayWidth {
     $physicalWidth = Get-CuiPhysicalWidth
     if ($physicalWidth -lt 60) { return $physicalWidth }
-    return [Math]::Min(156, $physicalWidth - 6)
+    return [Math]::Min(220, $physicalWidth - 6)
 }
 function Get-CuiMargin {
     return [int][Math]::Floor(((Get-CuiPhysicalWidth) - (Get-DisplayWidth)) / 2)
@@ -84,23 +85,36 @@ function Show-Subsection([string]$Title) {
 # Show-MenuOption: Stellt eine auswählbare Menüoption einheitlich dar.
 function Show-MenuOption([string]$Key, [string]$Description) {
     $panelWidth = [Math]::Min(104,(Get-DisplayWidth))
-    foreach ($line in @(Format-SimpleMenuOption -Key $Key -Description $Description -MaxWidth ($panelWidth - 1) -Indent 1)) {
-        $styledLine = [regex]::Replace($line, '\[[^]]+\]', { param($keyMatch) Format-CuiAccent $keyMatch.Value 'Key' })
-        Write-GameMessage (Format-CuiPanelLine -Text $styledLine -Width $panelWidth)
+    if (Test-KeyboardNavigation) {
+        $lines = @(Split-DisplayText -Text $Description -Width ($panelWidth - 4) | ForEach-Object { '  ' + $_ })
+        Show-CuiCardGrid -Cards @([pscustomobject]@{ Key = $Key; Label = $Description; Lines = $lines }) -ColumnWidth $panelWidth -ColumnCount 1 -Compact
+    }
+    else {
+        foreach ($line in @(Format-SimpleMenuOption -Key $Key -Description $Description -MaxWidth ($panelWidth - 1) -Indent 1)) {
+            Write-GameMessage (Format-CuiPanelLine -Text $line -Width $panelWidth)
+        }
     }
 }
 
-# Wait-GameConfirmation: Wartet auf Enter, damit eine Meldung vor der nächsten Ansicht lesbar bleibt.
-function Wait-GameConfirmation([string]$Message = (Get-GameText 'Konsole.WeiterMitEnter')) { Read-Host ((' ' * (Get-CuiMargin)) + $Message) | Out-Null }
+# Eine Bestätigung akzeptiert Enter, Leertaste oder Escape.
+function Wait-GameConfirmation([string]$Message = (Get-GameText 'Konsole.WeiterMitEnter')) {
+    Reset-MenuNavigation
+    if (Test-KeyboardNavigation) {
+        Write-GameMessage $Message
+        do { $pressedKey = [Console]::ReadKey($true) } until ($pressedKey.Key -in @('Enter','Spacebar','Escape'))
+    }
+    else { [void](Read-Host ((' ' * (Get-CuiMargin)) + $Message)) }
+}
 
-
-# Read-Choice: Liest eine Eingabe, entfernt Leerzeichen und macht sie gross für das switch.
-function Read-Choice([string]$Prompt) {
+function Read-Choice([string]$Prompt, [string]$CancelKey = '0', [int]$InitialIndex = 0, [switch]$AllowPaging) {
+    $entries = @($script:MenuEntries.ToArray())
+    Reset-MenuNavigation
+    if ((Test-KeyboardNavigation) -and $entries.Count -gt 0) {
+        return (Read-KeyboardMenu -Entries $entries -CancelKey $CancelKey -InitialIndex $InitialIndex -AllowPaging:$AllowPaging)
+    }
     $answer = Read-Host ((' ' * (Get-CuiMargin)) + $Prompt)
     return ([string]$answer).Trim().ToUpperInvariant()
 }
-
-
 
 # Alle nummerierten Listen verwenden dieselbe Grenze. 0 bleibt die Zurück-Taste.
 function ConvertTo-SelectionIndex {

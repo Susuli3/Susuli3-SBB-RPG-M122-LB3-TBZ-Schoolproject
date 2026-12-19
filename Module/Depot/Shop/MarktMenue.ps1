@@ -30,7 +30,10 @@ function Show-ShopMarketMenu($Game) {
         if ($choice -eq 'H') { Show-GameHelp 'Markt'; continue }
         $success = $false
         if ($choice -eq 'A') { $success = Use-MarketCooling $Game 'Alle' }
-        elseif ($choice -match '^[1-8]$') { $success = Use-MarketCooling $Game 'Einzel' $productIdentifiers[[int]$choice - 1] }
+        else {
+            $productIndex = ConvertTo-SelectionIndex -Text $choice -Count $productIdentifiers.Count
+            if ($productIndex -ge 0) { $success = Use-MarketCooling $Game 'Einzel' $productIdentifiers[$productIndex] }
+        }
         if ($success) {
             Write-GameMessage (Get-GameText 'DepotMenue.MarktberuhigungErfolgreichEingesetzt')
             Save-Game $Game

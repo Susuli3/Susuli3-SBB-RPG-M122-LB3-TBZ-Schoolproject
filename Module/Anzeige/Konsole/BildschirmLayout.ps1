@@ -35,6 +35,10 @@ function Show-MenuGrid {
     $columnCount = if ($MaxWidth -ge 138 -and $Options.Count -ge 6) { 3 } elseif ($MaxWidth -ge 68 -and $Options.Count -ge 4) { 2 } else { 1 }
     $columnWidth = [int][Math]::Floor(($MaxWidth - 3 * ($columnCount - 1)) / $columnCount)
     $cards = @(foreach ($key in $Options.Keys) {
+        if (Test-KeyboardNavigation) {
+            [pscustomobject]@{ Key = [string]$key; Label = [string]$Options[$key]; Lines = @(Split-DisplayText -Text $Options[$key] -Width ($columnWidth - 4) | ForEach-Object { '  ' + $_ }) }
+            continue
+        }
         $optionLines = @(Format-SimpleMenuOption -Key $key -Description $Options[$key] -MaxWidth ($columnWidth - 2) -Indent 1)
         $styledLines = @(foreach ($optionLine in $optionLines) {
             [regex]::Replace($optionLine, '\[[0-9A-Z]+\]', { param($keyMatch) Format-CuiAccent $keyMatch.Value 'Key' })
@@ -76,8 +80,27 @@ function Format-CuiCardGrid {
 
 function Show-CuiCardGrid {
     param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact, [switch]$Centered)
-    foreach ($line in @(Format-CuiCardGrid -Cards $Cards -ColumnWidth $ColumnWidth -ColumnCount $ColumnCount -Compact:$Compact -Centered:$Centered)) {
-        Write-GameMessage $line
+    if ($Cards.Count -eq 0) { return }
+    for ($firstCard = 0; $firstCard -lt $Cards.Count; $firstCard += $ColumnCount) {
+        $lastCard = [Math]::Min($Cards.Count - 1,$firstCard + $ColumnCount - 1)
+        $group = @($Cards[$firstCard..$lastCard])
+        $groupWidth = $group.Count * $ColumnWidth + 3 * ($group.Count - 1)
+        $indent = if ($Centered) { [Math]::Max(0,[int][Math]::Floor(((Get-DisplayWidth) - $groupWidth) / 2)) } else { 0 }
+        if (Test-KeyboardNavigation) {
+            $top = -1
+            try { $top = [Console]::CursorTop } catch { Write-Verbose $_.Exception.Message }
+            for ($columnIndex = 0; $columnIndex -lt $group.Count; $columnIndex++) {
+                $card = $group[$columnIndex]
+                if ($card.PSObject.Properties['Key']) {
+                    $left = (Get-CuiMargin) + $indent + $columnIndex * ($ColumnWidth + 3)
+                    Add-MenuEntry -Key $card.Key -Label $card.Label -Column $columnIndex -Row $script:MenuGroup -Left $left -Top $top
+                }
+            }
+            $script:MenuGroup++
+        }
+        foreach ($line in @(Format-CuiCardGrid -Cards $group -ColumnWidth $ColumnWidth -ColumnCount $ColumnCount -Compact:$Compact -Centered:$Centered)) {
+            Write-GameMessage $line
+        }
     }
 }
 

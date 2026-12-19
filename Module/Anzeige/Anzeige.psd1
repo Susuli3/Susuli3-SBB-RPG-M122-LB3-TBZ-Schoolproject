@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Anzeige.psm1'
-    ModuleVersion     = '0.19.0'
+    ModuleVersion     = '0.19.1'
     GUID              = '13bfec30-79bf-5152-9578-059e35918969'
     Author            = 'SBB-JRPG Team'
     Description       = 'Konsolenausgabe, Zugansichten und getrennte Kampfmeldungen.'
@@ -24,6 +24,10 @@
         'Show-MenuOptions'
         'Wait-GameConfirmation'
         'Read-Choice'
+        'Read-MenuSelection'
+        'Read-WagonSelection'
+        'Read-SafeConfirmation'
+        'Get-NextMenuIndex'
         'ConvertTo-SelectionIndex'
         'Format-HealthBar'
         'Show-HealthBar'
@@ -84,6 +88,7 @@
         'Konsole.ps1'
         'Konsole/Animationen.ps1'
         'Konsole/BildschirmLayout.ps1'
+        'Navigation/Tastatur.ps1'
         'Konsole/ZugArt.ps1'
         'Konsole/VisualDaten.ps1'
         'Konsole/Produktansicht.ps1'

@@ -1,6 +1,6 @@
 # Details, Speichern und Rückzug
 
-[5] zeigt Zugdetails, [6] speichert und verlässt den Kampf. [0] im Grundmenü fragt, ob du den Kampf ohne Belohnung abbrechen willst. Bestätige mit J; N kehrt zum Kampf zurück. In den Untermenüs führt [0] eine Ebene zurück. Ein gespeicherter Kampf wird beim Laden fortgesetzt. [H] öffnet das Handbuch ohne Zugverbrauch.
+Zugdetails zeigt die einzelnen Wagen. Speichern und verlassen speichert den Kampf. Esc öffnet im Grundmenü die Pause, in Untermenüs führt es eine Ebene zurück. Rückzug benötigt eine ausdrückliche Ja-Bestätigung; Nein führt zurück. Ein gespeicherter Kampf wird beim Laden fortgesetzt. Spielhandbuch öffnet die Hilfe ohne Zugverbrauch.
 
 ## Fahrplan
 

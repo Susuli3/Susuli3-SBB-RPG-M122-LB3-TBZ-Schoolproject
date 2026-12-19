@@ -2,11 +2,11 @@
 
 ## Was wird verbessert?
 
-- [4] Doppelstock: Verdoppelt die Kapazität eines einstöckigen Personenwagens. Wähle nach der Kaufentscheidung die Nummer eines montierten Wagens. Restaurantwagen können nicht aufgestockt werden. Es werden dadurch nicht sofort zusätzliche Fahrgäste erzeugt.
-- [5] Compliance: Verbessert die Billetgültigkeit. Weniger ungültige Billette helfen gegen Kontrolle; maximal drei Stufen.
-- [6] Bahnhof-Joker: Einmalige Freischaltung der Bahnhofaktionen. Die Aktionen sind nur in geeigneten Haltefenstern verfügbar.
-- [7] Zug-Evolution: Wechselt in die nächste Zugklasse, soweit verfügbar. Die Produktkarte erklärt die aktuelle Evolution.
-- [8] Traktionsantrieb: +5% Angriff pro Stufe. Weitere Stufen können durch Evolution verfügbar werden.
+- Doppelstock: Verdoppelt die Kapazität eines einstöckigen Personenwagens. Wähle nach der Kaufentscheidung einen montierten Wagen. Restaurantwagen können nicht aufgestockt werden. Es werden dadurch nicht sofort zusätzliche Fahrgäste erzeugt.
+- Compliance: Verbessert die Billetgültigkeit. Weniger ungültige Billette helfen gegen Kontrolle; maximal drei Stufen.
+- Bahnhof-Joker: Einmalige Freischaltung der Bahnhofaktionen. Die Aktionen sind nur in geeigneten Haltefenstern verfügbar.
+- Zug-Evolution: Wechselt in die nächste Zugklasse, soweit verfügbar. Die Produktkarte erklärt die aktuelle Evolution.
+- Traktionsantrieb: +5% Angriff pro Stufe. Weitere Stufen können durch Evolution verfügbar werden.
 
 ## Was bedeutet Maximum oder Erworben?
 

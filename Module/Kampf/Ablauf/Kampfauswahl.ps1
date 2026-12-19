@@ -78,7 +78,13 @@ function Read-BattleAction($Game) {
         foreach ($key in $menu.Keys) { $labels[$key] = $menu[$key].Text }
         Show-MenuGrid $labels
         Write-GameMessage ''
-        $selection = Read-Choice (Get-GameText 'Kampfmenue.Aktion')
+        $selection = Read-Choice -Prompt (Get-GameText 'Kampfmenue.Aktion') -CancelKey 'ESC'
+        if ($selection -eq 'ESC') {
+            if ($menuMode -ne 'Basic') { $menuMode = if ($menuMode -eq 'Station') { 'Special' } else { 'Basic' }; continue }
+            $pauseChoice = Read-MenuSelection -Options ([ordered]@{ '0' = 'Kampf fortsetzen'; '6' = (Get-GameText 'Kampfmenue.KampfSpeichernUndVerlassen'); 'R' = (Get-GameText 'Kampfmenue.RuckzugKampfAufgeben') }) -Prompt 'Pause'
+            if ($pauseChoice -eq '0') { continue }
+            $selection = if ($pauseChoice -eq 'R') { '0' } else { $pauseChoice }
+        }
         if (-not $menu.Contains($selection)) {
             Write-GameMessage (Get-GameText 'Kampfmenue.UngultigeEingabeKeinZugVerbraucht')
             Wait-GameConfirmation
@@ -103,7 +109,7 @@ function Read-BattleAction($Game) {
             }
             'StationRepair' {
                 Show-WagonGrid $Game.Player
-                $answer = Read-Choice (Get-GameText 'Kampfmenue.WagenauswahlAbbrechen')
+                $answer = Read-WagonSelection -Wagons @($Game.Player.Wagons) -Prompt 'Entgleisten Wagen wählen' -DerailedOnly
                 if ($answer -ne '0') {
                     $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($Game.Player.Wagons).Count
                     if ($wagonIndex -ge 0 -and $Game.Player.Wagons[$wagonIndex].Derailed) {
@@ -114,8 +120,7 @@ function Read-BattleAction($Game) {
                 }
             }
             'Retreat' {
-                $confirmation = Read-Choice (Get-GameText 'Kampfmenue.RueckzugBestaetigen')
-                if ($confirmation -in @('J','JA')) { return [pscustomobject]@{ Action = $action; WagonIndex = -1 } }
+                if (Read-SafeConfirmation 'Kampf wirklich ohne Belohnung aufgeben?') { return [pscustomobject]@{ Action = $action; WagonIndex = -1 } }
             }
             default { return [pscustomobject]@{ Action = $action; WagonIndex = -1 } }
         }

@@ -4,6 +4,7 @@
 function Show-GameHelp([string]$Topic = 'Start') {
     $path = Get-GameGuideStartPath $Topic
     $guideNodes = $script:GameGuideData.Knoten
+    $pageIndex = 0
     while ($path -ne '') {
         $currentNode = Get-GameGuideNode $path
         Clear-ScreenSafe
@@ -17,7 +18,20 @@ function Show-GameHelp([string]$Topic = 'Start') {
             foreach ($displayLine in @(Split-DisplayText -Text $breadcrumb -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) { Write-GameMessage ('    ' + $displayLine) }
             Show-Subsection $currentNode.Titel
         }
-        Show-JrpgMarkdownText -Markdown $currentNode.Markdown
+        $readingLines = @(Format-JrpgMarkdownLines $currentNode.Markdown)
+        $pageSize = [Math]::Max(4,(Get-DisplayHeight) - 17)
+        $pageCount = [Math]::Max(1,[int][Math]::Ceiling($readingLines.Count / [double]$pageSize))
+        $pageIndex = [Math]::Min($pageIndex,$pageCount - 1)
+        $firstLine = $pageIndex * $pageSize
+        $lastLine = [Math]::Min($readingLines.Count - 1,$firstLine + $pageSize - 1)
+        if ($lastLine -ge $firstLine) {
+            for ($lineIndex = $firstLine; $lineIndex -le $lastLine; $lineIndex++) { Write-GameMessage $readingLines[$lineIndex] }
+        }
+        if ($pageCount -gt 1) {
+            Show-CenteredLine ("Seite {0}/{1}  |  Bild auf / Bild ab" -f ($pageIndex + 1),$pageCount)
+            if ($pageIndex -gt 0) { Show-MenuOption 'PAGEUP' 'Vorherige Seite' }
+            if ($pageIndex -lt $pageCount - 1) { Show-MenuOption 'PAGEDOWN' 'Nächste Seite' }
+        }
         $chapterOptions = [ordered]@{}
         for ($childIndex = 0; $childIndex -lt @($currentNode.Kinder).Count; $childIndex++) {
             $chapterOptions[[string]($childIndex + 1)] = $guideNodes[$currentNode.Kinder[$childIndex]].Titel
@@ -31,6 +45,11 @@ function Show-GameHelp([string]$Topic = 'Start') {
         else {
             Show-MenuOption '0' (Get-GameGuideText 'Schliessen')
         }
-        $path = Get-GameGuideNextPath -Path $path -Choice (Read-Choice (Get-GameGuideText 'KapitelNavigation'))
+        $chapterChoice = Read-Choice -Prompt (Get-GameGuideText 'KapitelNavigation') -AllowPaging
+        if ($chapterChoice -eq 'PAGEUP') { $pageIndex = [Math]::Max(0,$pageIndex - 1); continue }
+        if ($chapterChoice -eq 'PAGEDOWN') { $pageIndex = [Math]::Min($pageCount - 1,$pageIndex + 1); continue }
+        $newPath = Get-GameGuideNextPath -Path $path -Choice $chapterChoice
+        if ($newPath -ne $path) { $pageIndex = 0 }
+        $path = $newPath
     }
 }

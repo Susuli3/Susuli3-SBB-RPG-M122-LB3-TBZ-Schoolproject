@@ -40,3 +40,7 @@ Das JSON-Feld `Version` bleibt 1. Neue Kämpfe speichern zusätzlich `Battle.Pha
 Native Tests benötigen keine Add-ons. Optionale Entwicklerwerkzeuge siehe `Tests/ENTWICKLUNG.md`. Der Release enthält keine Python- oder C#-Dateien. `NO_COLOR=1` und `SBB_JRPG_ANIMATIONS=0` deaktivieren Farben bzw. Animationen. Terminalgrösse und Vollbild hängen vom Host ab.
 
 Historische README-Version: `Versions/README-v0.18.1.md`.
+
+## v0.19.1 – Tastatursteuerung
+
+Pfeiltasten, Enter/Leertaste, Esc. Die Fokuszeile zeigt die gewählte Aktion auch bei gescrollten Ansichten. Grosse Züge werden bevorzugt umgebrochen statt verkleinert. Bei umgeleiteten Konsolen bleibt die Texteingabe erhalten.

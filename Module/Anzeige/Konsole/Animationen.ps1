@@ -77,7 +77,7 @@ function Show-TrainActionAnimation {
     $label = Get-GameText "Visual.Animation$animationName"
     $displayWidth = Get-DisplayWidth
     $artWidth = $displayWidth - 7
-    $artLines = @(Format-TrainArt -Train $Train -MaxWidth $artWidth -Compact:(Test-CompactTrainArt $Train $artWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34) -FacingRight:(-not $Enemy) -Enemy:$Enemy)
+    $artLines = @(Format-TrainArt -Train $Train -MaxWidth $artWidth -Compact:(Test-CompactTrainArt $Train $artWidth (Get-DisplayHeight)) -Styled -Mini:($artWidth -lt 32) -FacingRight:(-not $Enemy) -Enemy:$Enemy)
     $frames = @(for ($frameIndex = 0; $frameIndex -lt @($definition.Bewegung).Count; $frameIndex++) {
         $offset = [int]$definition.Bewegung[$frameIndex]
         $effect = [string]$definition.Effekt[$frameIndex]
