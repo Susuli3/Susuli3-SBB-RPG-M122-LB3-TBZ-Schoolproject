@@ -27,7 +27,14 @@ function Shop-CategoryLoop($Game, [string]$Category) {
             $wagonPrice = (Get-GameText 'DepotMenue.Chf') + $prices.$wagonType
             $wagonDescription = (Get-GameText 'DepotMenue.Bestand') + (Get-ShopStock $Game $wagonType) +
                 ' | ' + (Get-WagonDefinition $wagonType).ShopDescription
-            New-DepotOption $wagonOptionKey (Get-GameText "Produkte.$wagonType") $wagonPrice $wagonDescription
+            $product = New-DepotOption $wagonOptionKey (Get-GameText "Produkte.$wagonType") $wagonPrice $wagonDescription
+            $stock = Get-ShopStock $Game $wagonType
+            $canBuy = $stock -gt 0 -and $player.Money -ge $prices.$wagonType
+            $availability = if ($stock -le 0) { Get-GameText 'Visual.Ausverkauft' } elseif (-not $canBuy) { Get-GameText 'Visual.ZuWenigGeld' } else { Get-GameText 'Visual.Kaufbar' }
+            $product | Add-Member -NotePropertyName Kind -NotePropertyValue $wagonType
+            $product | Add-Member -NotePropertyName CanBuy -NotePropertyValue $canBuy
+            $product | Add-Member -NotePropertyName Availability -NotePropertyValue $availability
+            $product
         })
         $upgradeOptions = @(
             New-DepotOption '4' (Get-GameText 'Produkte.Doppelstock') ((Get-GameText 'DepotMenue.Chf') + $prices.Doppelstock) ([string]$script:DepotUpgrades.Doppelstock.ShopDescription)
@@ -38,7 +45,9 @@ function Shop-CategoryLoop($Game, [string]$Category) {
             New-DepotOption '9' (Get-GameText 'DepotMenue.Energiereserve') $(if ($player.EnergieLevel -ge $maximumEnergyLevel) { (Get-GameText 'DepotMenue.Maximum') } else { (Get-GameText 'DepotMenue.Chf') + $prices.Energie }) ((Get-GameText 'DepotMenue.1MaximaleEnergieJeStufeStufe0') -f $player.EnergieLevel, $maximumEnergyLevel)
         )
         if ($Category -eq 'Wagen') {
-            Show-DepotOptions $wagonOptions $wagonOptions
+            Show-WagonCatalogue $wagonOptions
+            Say (Get-GameText 'Visual.KaufHinweis')
+            Say ((Get-GameText 'Visual.BestandHinweis') -f @($player.OwnedWagons).Count)
             Say ''
             Show-MenuOption 'D' (Get-GameText 'DepotMenue.WagendetailsMontierteWagen')
         }

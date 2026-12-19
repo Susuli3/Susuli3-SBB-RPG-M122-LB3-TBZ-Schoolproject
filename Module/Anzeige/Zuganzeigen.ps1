@@ -115,26 +115,26 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
     $width = Get-DisplayWidth
     $columnWidth = if ($width -ge 89) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
     $playerLines = @(
-        ((Get-GameText 'Zuganzeigen.Du01') -f $player.Name, $player.Category)
-        (Format-HealthBar 'HP' ([int]$player.HP) ([int]$playerStats.MaxHP))
+        (Format-CuiAccent ((Get-GameText 'Zuganzeigen.Du01') -f $player.Name, $player.Category) 'Auswahl')
+        (Format-HealthBar 'HP' ([int]$player.HP) ([int]$playerStats.MaxHP) -Styled)
         (Format-InlineFields -MaxWidth $columnWidth -Indent 2 -Fields @(
             ((Get-GameText 'Zuganzeigen.Angriff0') -f $playerStats.Attack)
             ((Get-GameText 'Zuganzeigen.Passagiere01') -f $playerStats.Passengers, $playerStats.Capacity)
             ((Get-GameText 'Zuganzeigen.Energie01') -f $player.Energy, $player.MaxEnergy)
             ((Get-GameText 'Zuganzeigen.Essen0') -f $player.Food)
         ))
-        (Format-TrainArt -Train $player -MaxWidth $columnWidth -Compact:((Get-DisplayHeight) -lt 34))
+        (Format-TrainArt -Train $player -MaxWidth $columnWidth -Compact:(Test-CompactTrainArt $player $columnWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34) -FacingRight)
     )
     $enemyLines = @(
-        ((Get-GameText 'Zuganzeigen.Gegner01') -f $enemy.Name, $enemy.Category)
-        (Format-HealthBar 'HP' ([int]$enemy.HP) ([int]$enemyStats.MaxHP))
+        (Format-CuiAccent ((Get-GameText 'Zuganzeigen.Gegner01') -f $enemy.Name, $enemy.Category) 'Gegner')
+        (Format-HealthBar 'HP' ([int]$enemy.HP) ([int]$enemyStats.MaxHP) -Styled)
         (Format-InlineFields -MaxWidth $columnWidth -Indent 2 -Fields @(
             $enemyAttackLabel
             ((Get-GameText 'Zuganzeigen.Passagiere01') -f $enemyStats.Passengers, $enemyStats.Capacity)
             ((Get-GameText 'Zuganzeigen.Energie01') -f $enemy.Energy, $enemy.MaxEnergy)
             ((Get-GameText 'Zuganzeigen.Essen0') -f $enemy.Food)
         ))
-        (Format-TrainArt -Train $enemy -MaxWidth $columnWidth -Compact:((Get-DisplayHeight) -lt 34))
+        (Format-TrainArt -Train $enemy -MaxWidth $columnWidth -Compact:(Test-CompactTrainArt $enemy $columnWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34) -Enemy)
     )
     foreach ($line in @(Format-CuiColumns -Left $playerLines -Right $enemyLines -MaxWidth $width -MinimumColumnWidth 40)) { Say $line }
 
@@ -170,6 +170,7 @@ function Show-Train($Train) {
 
     Say ''
     Say (Get-GameText 'Zuganzeigen.Wagen')
+    Show-TrainArt $Train
     Show-WagonGrid $Train
 }
 
@@ -183,9 +184,9 @@ function Show-QuickTrainSummary($Train) {
     $columnWidth = if ($width -ge 89) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
     $statusLines = @(
         ((Get-GameText 'Zuganzeigen.0Chf1Energie23') -f $Train.Name, $Train.Money, $Train.Energy, $Train.MaxEnergy)
-        (Format-HealthBar 'HP' ([int]$Train.HP) ([int]$stats.MaxHP))
+        (Format-HealthBar 'HP' ([int]$Train.HP) ([int]$stats.MaxHP) -Styled)
         ((Get-GameText 'Zuganzeigen.Angriff0Passagiere12Wagen3') -f $stats.Attack, $stats.Passengers, $stats.Capacity, @($Train.Wagons).Count)
     )
-    $trainLines = @(Format-TrainArt -Train $Train -MaxWidth $columnWidth -Compact:((Get-DisplayHeight) -lt 30))
+    $trainLines = @(Format-TrainArt -Train $Train -MaxWidth $columnWidth -Compact:(Test-CompactTrainArt $Train $columnWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34))
     foreach ($line in @(Format-CuiColumns -Left $statusLines -Right $trainLines -MaxWidth $width -MinimumColumnWidth 40)) { Say $line }
 }

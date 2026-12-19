@@ -5,17 +5,19 @@ function Journey-Loop($Game) {
     while ($true) {
         Clear-ScreenSafe
         Show-Section (Get-GameText 'Hauptmenue.FahrtenUndKampfe')
-        Show-DepotTrainSummary $Game.Player
+        Show-QuickTrainSummary $Game.Player
         Show-Stage $Game
         Say ''
-        Show-MenuOption '1' (Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen')
-        Show-MenuOption '2' (Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline')
-        Show-MenuOption '3' (Get-GameText 'Hauptmenue.OfflineTeststreckeLaden')
-        Show-MenuOption '4' (Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen')
-        Show-MenuOption '5' ((Get-GameText 'Hauptmenue.RegionalerFortschritt') + $Game.Region)
-        Show-MenuOption '6' (Get-GameText 'Hauptmenue.BosszugAufAktuellerStreckeHerausfordern')
-        Show-MenuOption 'H' (Get-GameText 'Hauptmenue.SpielhandbuchFahrten')
-        Show-MenuOption '0' (Get-GameText 'Hauptmenue.ZuruckZumDepot')
+        Show-MenuGrid ([ordered]@{
+            '1' = (Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen')
+            '2' = (Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline')
+            '3' = (Get-GameText 'Hauptmenue.OfflineTeststreckeLaden')
+            '4' = (Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen')
+            '5' = ((Get-GameText 'Hauptmenue.RegionalerFortschritt') + $Game.Region)
+            '6' = (Get-GameText 'Hauptmenue.BosszugAufAktuellerStreckeHerausfordern')
+            'H' = (Get-GameText 'Hauptmenue.SpielhandbuchFahrten')
+            '0' = (Get-GameText 'Hauptmenue.ZuruckZumDepot')
+        })
         Say ''
         $choice = Read-Choice (Get-GameText 'Hauptmenue.Fahrt')
         switch ($choice) {

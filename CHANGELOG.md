@@ -1,3 +1,10 @@
+# v0.17 – Native PS7-Visualisierung
+
+- Farbmasken, ASCII-Fallback, Themes und Animationsdefinitionen als Assets.
+- Native PS7-Darstellung direkt im Spiel; C#-Prototyp entfernt.
+- Aktionsabhängige Rückmeldung, HP-Übergänge, Shop-Produktkarten und Halteanzeige.
+- Neue native Tests; keine Änderungen an Spielregeln, Saveformat oder Preisen.
+
 ## v0.16 – CUI-Layout und visuelle Rückmeldung
 
 - Responsive zweispaltige Kampf-, Meldungs- und Menübereiche.

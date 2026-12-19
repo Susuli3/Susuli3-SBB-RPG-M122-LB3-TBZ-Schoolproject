@@ -18,5 +18,9 @@
     "ErsteKlasse": "#F4C765",
     "ZweiteKlasse": "#D7E2EF",
     "Restaurant": "#82D8A9",
-    "Dach": "#A9BCD1"
+    "Dach": "#A9BCD1",
+    "Dunkel": "#27384B",
+    "Streifen": "#E94954",
+    "Heilung": "#77E3A6",
+    "Gesperrt": "#A4B5C8"
 }

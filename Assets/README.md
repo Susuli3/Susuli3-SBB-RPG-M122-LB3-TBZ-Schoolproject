@@ -1,9 +1,10 @@
-# Visuelle Ressourcen
+# Visuelle Ressourcen (PS7)
 
-Experimentelle Ressourcen für `-VisualDemo`. Die bisherige CUI von v0.16 benutzt weiterhin ihre eigene Darstellung.
+- `ASCII/Zuege/`: fünfzeilige Textzeichnungen für Terminals ohne RGB.
+- `Sprites/Zuege/`: fünfzeilige Farbmasken, jeweils 15 Zeichen breit. `.` = transparent, `D` = Dach, `B` = Wagenfarbe, `W` = Fenster, `R` = roter Streifen, `K` = Räder, `H` = Restaurantakzent, `X` = Schaden. Eine Zelle entspricht einem Unicode-Block im Farbmodus.
+- `ASCII/Kompakt/` und `Sprites/Kompakt/`: dreizeilige Zeichnungen, 9 Zellen breit, gleiche Farbsymbole.
+- `ASCII/Umgebung/Titel.txt`: Titelzeichnung.
+- `Themes/Standard.json`: RGB-Farben als `#RRGGBB`.
+- `Animationen/Kampf.json`: Dauer und Bewegung je Rückmeldung; keine Spielregeln.
 
-- `ASCII/Zuege/`: Zeichnungen (5 Zeilen, 15 Zeichen pro Zeile).
-- `Themes/Standard.json`: gemeinsame semantische Farbrollen im RGB-Format.
-- `Animationen/Kampf.json`: Dauer und Positionswerte für die Vorschau.
-
-Die Dateien enthalten keine ausführbaren Befehle und keine Spielmechaniken.
+Alle Assets werden von `Module/Anzeige/Konsole/VisualDaten.ps1` geladen. Keine DLL, keine eigene C#-Datei und kein Installationsschritt. `NO_COLOR=1` oder `SBB_JRPG_NO_COLOR=1` schaltet die Farbmasken ab; ASCII bleibt lesbar. `SBB_JRPG_ANIMATIONS=0` schaltet Bewegung ab.

@@ -55,6 +55,18 @@ function Show-Stage($Game) {
     # gehoert ausschliesslich zum aktuellen Kampf und wird mitgesichert.
     $stops = @($Game.Route.JourneyStops)
     if ($stops.Count -ge 2) {
+        if ($null -ne $Game.Battle -and $null -ne $Game.Battle.Journey) {
+            $journeyIndex = [int]$Game.Battle.Journey.CurrentStopIndex
+            $firstVisibleStop = [Math]::Max(0, $journeyIndex - 1)
+            $lastVisibleStop = [Math]::Min($stops.Count - 1, $journeyIndex + 2)
+            $stopFields = @(if ($firstVisibleStop -gt 0) { Get-GameText 'Visual.HalteAuslassung' }
+            for ($stopIndex = $firstVisibleStop; $stopIndex -le $lastVisibleStop; $stopIndex++) {
+                $marker = if ($stopIndex -lt $journeyIndex) { '[x]' } elseif ($stopIndex -eq $journeyIndex) { '[>]' } else { '[ ]' }
+                $marker + ' ' + $stops[$stopIndex].Name
+            }
+            if ($lastVisibleStop -lt $stops.Count - 1) { Get-GameText 'Visual.HalteAuslassung' })
+            Show-InlineFields -Fields $stopFields -Indent 2
+        }
         if ($null -eq $Game.Battle -or $null -eq $Game.Battle.Journey) {
             Say ((Get-GameText 'Zuganzeigen.Halteplan012HalteGespeichert') -f
                 $stops[0].Name, $stops[$stops.Count - 1].Name, $stops.Count)

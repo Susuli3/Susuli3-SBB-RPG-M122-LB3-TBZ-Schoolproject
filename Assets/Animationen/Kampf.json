@@ -10,19 +10,153 @@
             2,
             1,
             0
+        ],
+        "Effekt": [
+            ">",
+            ">>",
+            ">>>",
+            ">>> *",
+            "*",
+            ">>",
+            ">",
+            ""
         ]
     },
     "Heilung": {
-        "DauerMillisekunden": 900,
+        "DauerMillisekunden": 850,
         "Bewegung": [
             0,
             0,
             0,
             0,
             0,
+            0
+        ],
+        "Effekt": [
+            "+",
+            "+ +",
+            "+ + +",
+            "+ + + +",
+            "+ +",
+            "+"
+        ]
+    },
+    "Verteidigung": {
+        "DauerMillisekunden": 700,
+        "Bewegung": [
+            0,
+            0,
+            0,
             0,
             0,
             0
+        ],
+        "Effekt": [
+            "[ ]",
+            "[=]",
+            "[==]",
+            "[===]",
+            "[==]",
+            "[=]"
+        ]
+    },
+    "Entgleisung": {
+        "DauerMillisekunden": 850,
+        "Bewegung": [
+            0,
+            1,
+            2,
+            1,
+            0,
+            0
+        ],
+        "Effekt": [
+            "!",
+            "!!",
+            "!!",
+            "*",
+            "!",
+            ""
+        ]
+    },
+    "Kontrolle": {
+        "DauerMillisekunden": 700,
+        "Bewegung": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "Effekt": [
+            "[ ]",
+            "[.]",
+            "[..]",
+            "[...]",
+            "[..]",
+            "[.]"
+        ]
+    },
+    "Bahnhof": {
+        "DauerMillisekunden": 800,
+        "Bewegung": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            1,
+            0
+        ],
+        "Effekt": [
+            "|",
+            "|=",
+            "|==",
+            "|===|",
+            "==|",
+            "=|",
+            "|"
+        ]
+    },
+    "Faehigkeit": {
+        "DauerMillisekunden": 850,
+        "Bewegung": [
+            0,
+            0,
+            1,
+            2,
+            1,
+            0
+        ],
+        "Effekt": [
+            "*",
+            "* *",
+            "* * *",
+            "* * * *",
+            "* *",
+            "*"
+        ]
+    },
+    "Gegner": {
+        "DauerMillisekunden": 850,
+        "Bewegung": [
+            0,
+            1,
+            2,
+            3,
+            2,
+            1,
+            0
+        ],
+        "Effekt": [
+            "<",
+            "<<",
+            "<<<",
+            "<<<",
+            "<<",
+            "<",
+            ""
         ]
     }
 }

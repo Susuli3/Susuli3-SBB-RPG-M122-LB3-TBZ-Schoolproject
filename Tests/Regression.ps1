@@ -65,7 +65,7 @@ function Run-RegressionTests {
         }
     }
     Assert-True ($filesWithoutBom.Count -eq 0) `
-        'UTF-8: Alle PowerShell-Dateien haben genau einen BOM'
+        ('UTF-8: Alle PowerShell-Dateien haben genau einen BOM; fehlend: ' + ($filesWithoutBom -join ', '))
 
     # Fruehspiel-Balance: Spieler und alte Funktionsaufrufe bleiben bei 100%,
     # nur gegnerische Rundenangriffe erhalten die Stufen-Skalierung.

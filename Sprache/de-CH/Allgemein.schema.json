@@ -5,7 +5,8 @@
         "Speicherdateien",
         "Meldungen",
         "Raster",
-        "Konsole"
+        "Konsole",
+        "Visual"
     ],
     "properties": {
         "Speicherdateien": {
@@ -129,6 +130,119 @@
                     "minLength": 1
                 },
                 "GegnerHp": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Visual": {
+            "type": "object",
+            "required": [
+                "AnimationAngriff",
+                "AnimationHeilung",
+                "AnimationVerteidigung",
+                "AnimationEntgleisung",
+                "AnimationKontrolle",
+                "AnimationBahnhof",
+                "AnimationFaehigkeit",
+                "AnimationGegner",
+                "KeinEssen",
+                "Ausverkauft",
+                "ZuWenigGeld",
+                "Kaufbar",
+                "KaufHinweis",
+                "TitelUnterzeile",
+                "Farbmodus",
+                "FarbeEin",
+                "FarbeAus",
+                "FarbeHost",
+                "HalteLegende",
+                "HalteAuslassung",
+                "BestandHinweis"
+            ],
+            "properties": {
+                "AnimationAngriff": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AnimationHeilung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AnimationVerteidigung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AnimationEntgleisung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AnimationKontrolle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AnimationBahnhof": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AnimationFaehigkeit": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AnimationGegner": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeinEssen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Ausverkauft": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuWenigGeld": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Kaufbar": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KaufHinweis": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "TitelUnterzeile": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Farbmodus": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FarbeEin": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FarbeAus": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FarbeHost": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "HalteLegende": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "HalteAuslassung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BestandHinweis": {
                     "type": "string",
                     "minLength": 1
                 }

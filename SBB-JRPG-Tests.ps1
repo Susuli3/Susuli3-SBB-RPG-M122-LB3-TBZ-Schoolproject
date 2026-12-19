@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.16)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.17)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
@@ -14,7 +14,7 @@ Module/ muss ebenfalls im Projektordner liegen.
 [CmdletBinding()]
 param(
     [switch]$Demo,
-    [switch]$VisualDemo, # Experimentelle CUI-Vorschau ohne Spielstand.
+    [switch]$VisualDemo, # Native CUI-Vorschau ohne Spielstand.
     [switch]$SelfTest, # Preserved explicit test flag; tests also run by default.
     [string]$SavePath = ''
 )
@@ -29,11 +29,6 @@ if ($version.Major -lt 7 -or ($version.Major -eq 7 -and $version.Minor -lt 6)) {
 }
 
 $ErrorActionPreference = 'Stop'
-if ($VisualDemo) {
-    . (Join-Path $PSScriptRoot 'Visual/CUI/KampfVorschau.ps1')
-    Start-VisualDemo -ProjectRoot $PSScriptRoot
-    return
-}
 if ([string]::IsNullOrWhiteSpace($SavePath)) {
     if ($Demo) { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-demo.json' }
     else { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-selftest.json' }
@@ -43,6 +38,11 @@ $script:TestProjectRoot = $PSScriptRoot
 
 # Gemeinsame Initialisierung: UTF-8 und Spielmodule.
 . (Join-Path $PSScriptRoot 'Module/System/Initialisierung.ps1')
+if ($VisualDemo) {
+    . (Join-Path $PSScriptRoot 'Tests/VisualDemo.ps1')
+    Run-VisualDemo
+    return
+}
 # Der Save-Pfad liegt im Speicher-Modul, nicht im Tests-Script.
 Set-SaveFile $SavePath
 
@@ -55,6 +55,7 @@ Set-SaveFile $SavePath
 . (Join-Path $PSScriptRoot 'Tests/PowerShell76.ps1')
 . (Join-Path $PSScriptRoot 'Tests/Spielhandbuch.ps1')
 . (Join-Path $PSScriptRoot 'Tests/Projektstruktur.ps1')
+. (Join-Path $PSScriptRoot 'Tests/Visualisierung.ps1')
 
 . (Join-Path $PSScriptRoot 'Tests/TestHilfen.ps1')
 . (Join-Path $PSScriptRoot 'Tests/Selbsttest.ps1')

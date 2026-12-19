@@ -321,6 +321,7 @@ function Run-SelfTest {
     Run-PowerShell76Tests
     Run-HandbookTests
     Run-ProjectStructureTests
+    Run-VisualTests
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'

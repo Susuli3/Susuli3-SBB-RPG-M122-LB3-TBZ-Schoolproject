@@ -549,3 +549,7 @@ im Ereignislog statt vor einer gelöschten Bildschirmansicht.
 
 ## CUI ab v0.16
 `Konsole/BildschirmLayout.ps1` berechnet zwei Spalten aus der sichtbaren Breite. `Konsole/ZugArt.ps1` rendert die tatsächliche Wagenreihenfolge ohne Zustandsänderungen. Die Höhe entscheidet über Voll- oder Kurzform. `Konsole/Animationen.ps1` enthält optionale Rückmeldungen nach gültigen Aktionen. `Module/System/VollbildStart.ps1` versucht einen separaten Windows-Terminal-Vollbildstart und hat einen Fallback. Die Spielregeln bleiben in ihren bisherigen Modulen.
+
+## Native Darstellung ab v0.17
+
+`Assets/` enthält ausschliesslich visuelle Daten. `VisualDaten.ps1` lädt die Ressourcen, `TerminalStil.ps1` setzt RGB-Stile, `ZugArt.ps1` formatiert echte Wagen, `BildschirmLayout.ps1` richtet nach sichtbarer Breite aus, `Produktansicht.ps1` zeigt Produktkarten und `Animationen.ps1` zeichnet nur ihren reservierten Zeilenbereich neu. Die Kampf- und Depot-Module rufen diese Funktionen auf, ohne visuelle Daten selbst zu berechnen. Keine zweite Programmiersprache und keine Abhängigkeit von externen Modulen.

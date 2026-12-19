@@ -25,5 +25,28 @@
         "Aktion": "Aktion",
         "DeinHp": "Dein HP",
         "GegnerHp": "Gegner HP"
+    },
+    "Visual": {
+        "AnimationAngriff": "Angriff",
+        "AnimationHeilung": "Restaurant / Heilung",
+        "AnimationVerteidigung": "Verteidigung",
+        "AnimationEntgleisung": "Entgleisungsaktion",
+        "AnimationKontrolle": "Billetkontrolle",
+        "AnimationBahnhof": "Bahnhofaktion",
+        "AnimationFaehigkeit": "Wagenfähigkeit",
+        "AnimationGegner": "Gegneraktion",
+        "KeinEssen": "Essen (nicht verfügbar: kein Essen)",
+        "Ausverkauft": "Ausverkauft",
+        "ZuWenigGeld": "Zu wenig Guthaben",
+        "Kaufbar": "Kaufbar",
+        "KaufHinweis": "Artikelnummer + Enter kauft den Wagen. Danach im Zugbau aus dem Bestand montieren.",
+        "TitelUnterzeile": "Dein Zug. Deine Fahrt. Dein nächster Kampf.",
+        "Farbmodus": "Farben und Sprites: {0}",
+        "FarbeEin": "Ein",
+        "FarbeAus": "Aus (ASCII)",
+        "FarbeHost": "Terminal ohne RGB-Ausgabe",
+        "HalteLegende": "[x] passiert  [>] letzter erreichter Halt  [ ] folgt",
+        "HalteAuslassung": "...",
+        "BestandHinweis": "Gekaufte Wagen liegen im Bestand: {0} nicht montiert."
     }
 }

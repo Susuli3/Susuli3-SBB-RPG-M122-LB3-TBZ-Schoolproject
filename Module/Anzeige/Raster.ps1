@@ -211,6 +211,10 @@ function Show-MenuOptions {
 
     $lines = @(Format-MenuOptions -Options $Options -WidthOptions $WidthOptions -MaxWidth $MaxWidth -Indent $Indent)
     foreach ($line in $lines) {
+        if (Test-CuiAnsiSupport) {
+            $line = [regex]::Replace($line, '\[[0-9A-Z]+\]', { param($keyMatch) Format-CuiAccent $keyMatch.Value 'Key' })
+            $line = [regex]::Replace($line, 'CHF\s*\d+(?:[.,]\d+)?', { param($priceMatch) Format-CuiAccent $priceMatch.Value 'ErsteKlasse' })
+        }
         Say $line
     }
 }

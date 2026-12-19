@@ -40,19 +40,15 @@ function Get-DisplayHeight {
 
 # Show-Section: Zeigt eine grosse Überschrift als Bereichstrennung.
 function Show-Section([string]$Title) {
-    Say ''
     $separatorWidth = [Math]::Min(180, (Get-DisplayWidth) - 1)
     Say (Format-CuiAccent ('  ' + $Title))
-    Say ('=' * $separatorWidth)
+    Say (Format-CuiAccent ('=' * $separatorWidth) 'Linie')
 }
 
 
 # Show-Subsection: Zeigt eine kleine Überschrift für Informationen innerhalb einer Ansicht.
 function Show-Subsection([string]$Title) {
-    Say ''
-    Say (Format-CuiAccent ('  ' + $Title) 'Subheading')
-    $separatorWidth = [Math]::Min(100, (Get-DisplayWidth) - 3)
-    Say ('  ' + ('-' * $separatorWidth))
+    Say (Format-CuiAccent ('  -- ' + $Title + ' --') 'Subheading')
 }
 
 

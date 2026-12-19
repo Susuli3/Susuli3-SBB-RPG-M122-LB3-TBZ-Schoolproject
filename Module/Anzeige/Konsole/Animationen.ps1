@@ -1,69 +1,87 @@
 ﻿#requires -Version 7.6
-# Animationen sind optional; keine Spielwerte oder Zufallszahlen verändern.
+# Animationen sind reine Ausgabe. Keine Spielwerte, keine Zufallszahlen.
 function Test-ConsoleAnimation {
     if ($env:SBB_JRPG_ANIMATIONS -eq '0') { return $false }
     try {
-        if ([Console]::IsOutputRedirected -or [Console]::IsInputRedirected) { return $false }
-        return ($Host.Name -eq 'ConsoleHost' -and (Get-DisplayWidth) -ge 30)
+        return (-not [Console]::IsOutputRedirected -and -not [Console]::IsInputRedirected -and
+            $Host.UI.SupportsVirtualTerminal -and (Get-DisplayWidth) -ge 35 -and (Get-DisplayHeight) -ge 12)
     }
     catch { return $false }
 }
 
-# Die Rückmeldung dauert sichtbar länger und bleibt als letzte Zeile stehen.
-function Show-ConsolePulse([string]$Label = (Get-GameText 'Konsole.Aktion')) {
-    if (-not (Test-ConsoleAnimation)) { return }
+# Ein Frame-Bereich wird einmal ausgegeben, danach nur dieser Bereich überschrieben.
+# Bei Grössenänderung wird die Animation beendet; die nächste Ansicht berechnet sich neu.
+function Show-CuiAnimationFrames {
+    param([object[]]$Frames, [int]$DurationMilliseconds)
+    if (-not (Test-ConsoleAnimation) -or $Frames.Count -eq 0) { return }
+    $initialWidth = Get-DisplayWidth
+    $initialHeight = Get-DisplayHeight
+    $rowCount = @($Frames[0].Lines).Count
+    if ($rowCount -ge $initialHeight) { return }
+    $frameDelay = [Math]::Max(20,[int]($DurationMilliseconds / $Frames.Count))
     try {
-        $width = Get-DisplayWidth
-        $labelWidth = [Math]::Max(1, $width - 20)
-        $shortLabel = if ($Label.Length -gt $labelWidth) { $Label.Substring(0,$labelWidth) } else { $Label }
-        for ($animationStep = 1; $animationStep -le 4; $animationStep++) {
-            $filledLength = $animationStep * 3
-            $frame = '  {0} [{1}{2}]' -f $shortLabel, ('=' * $filledLength), (' ' * (12 - $filledLength))
-            [Console]::Write("`r" + $frame)
-            Start-Sleep -Milliseconds 150
+        # Keine Cursor-Hide-Zustände, die bei Abbruch in der Konsole hängen bleiben.
+        for ($frameIndex = 0; $frameIndex -lt $Frames.Count; $frameIndex++) {
+            if ((Get-DisplayWidth) -ne $initialWidth -or (Get-DisplayHeight) -ne $initialHeight) { break }
+            $lines = @($Frames[$frameIndex].Lines)
+            if ($lines.Count -ne $rowCount) { break }
+            if (@($lines | Where-Object { (Get-CuiTextWidth $_) -gt $initialWidth }).Count -gt 0) { break }
+            if ($frameIndex -gt 0) { [Console]::Write("`e[${rowCount}A") }
+            foreach ($line in $lines) { [Console]::Write("`r`e[2K" + $line + "`n") }
+            Start-Sleep -Milliseconds $frameDelay
         }
-        [Console]::WriteLine()
     }
-    catch { } # Kein Fehler in einer optischen Funktion darf den Kampf stoppen.
+    catch { } # Anzeige darf einen bereits gespeicherten Spielzug nicht unterbrechen.
 }
 
-# Reale HP-Differenz nach der Aktion, kein fiktiver Schaden.
+function Show-ConsolePulse([string]$Label = (Get-GameText 'Konsole.Aktion')) {
+    if (-not (Test-ConsoleAnimation)) { return }
+    $labelWidth = [Math]::Max(1, (Get-DisplayWidth) - 20)
+    $shortLabel = if ($Label.Length -gt $labelWidth) { $Label.Substring(0,$labelWidth) } else { $Label }
+    $frames = @(for ($animationStep = 1; $animationStep -le 4; $animationStep++) {
+        $bar = Format-CuiAccent (('=' * ($animationStep * 3)) + ('-' * (12 - $animationStep * 3))) 'Warnung'
+        [pscustomobject]@{ Lines = @("  $shortLabel [$bar]") }
+    })
+    Show-CuiAnimationFrames $frames 600
+}
+
 function Show-HealthTransition {
     param([string]$Label, [int]$Previous, [int]$Current, [int]$Maximum)
     if ($Previous -eq $Current -or -not (Test-ConsoleAnimation)) { return }
-    try {
-        $width = Get-DisplayWidth
-        if ($width -lt 35) { return }
-        for ($frameIndex = 1; $frameIndex -le 5; $frameIndex++) {
-            $displayValue = [int][Math]::Round($Previous + ($Current - $Previous) * $frameIndex / 5.0)
-            $frame = Format-HealthBar $Label $displayValue $Maximum
-            if ($frame.Length -gt $width) { return }
-            [Console]::Write("`r" + $frame.PadRight($width))
-            Start-Sleep -Milliseconds 105
-        }
-        [Console]::WriteLine()
-        Start-Sleep -Milliseconds 250
-    }
-    catch { }
+    $difference = $Current - $Previous
+    $role = if ($difference -gt 0) { 'Heilung' } else { 'Schaden' }
+    $deltaText = if ($difference -gt 0) { "+$difference HP" } else { "$difference HP" }
+    $frames = @(for ($frameIndex = 0; $frameIndex -le 5; $frameIndex++) {
+        $displayValue = [int][Math]::Round($Previous + $difference * $frameIndex / 5.0)
+        [pscustomobject]@{ Lines = @((Format-CuiAccent "$Label  $deltaText" $role), (Format-HealthBar 'HP' $displayValue $Maximum -Styled)) }
+    })
+    Show-CuiAnimationFrames $frames 650
 }
 
-# Die Formation bewegt sich als optische Rückmeldung eines gültigen Spielzugs.
-# Die Animation ist unabhängig von Angriffswert, Zufall und Kampfergebnis.
-function Show-TrainActionAnimation($Train) {
+# Der Aufrufer kennt die gültige Aktion. Keine Simulation eines falschen Angriffs.
+function Show-TrainActionAnimation {
+    param($Train, [string]$Action = '1', [switch]$Enemy)
     if (-not (Test-ConsoleAnimation)) { return }
-    try {
-        $displayWidth = Get-DisplayWidth
-        if ($displayWidth -lt 42) { return }
-        $artLines = @(Format-TrainArt -Train $Train -MaxWidth ($displayWidth - 10) -Compact)
-        # Lange Züge bleiben in der normalen Übersicht vollständig sichtbar.
-        if ($artLines.Count -ne 1) { return }
-        $artLine = [string]$artLines[0]
-        for ($movementStep = 0; $movementStep -le 3; $movementStep++) {
-            $frame = (' ' * ($movementStep * 2)) + $artLine
-            [Console]::Write("`r" + $frame.PadRight($displayWidth))
-            Start-Sleep -Milliseconds 125
+    $animationName = if ($Enemy) { 'Gegner' } else {
+        switch ($Action) {
+            '1' { 'Angriff' }; '2' { 'Entgleisung' }; '3' { 'Kontrolle' }; '4' { 'Heilung' }
+            '5' { 'Bahnhof' }; '6' { 'Verteidigung' }; '7' { 'Faehigkeit' }; default { 'Angriff' }
         }
-        [Console]::WriteLine()
     }
-    catch { }
+    $definition = $script:VisualAnimations[$animationName]
+    $role = switch ($animationName) {
+        'Heilung' { 'Heilung' }; 'Verteidigung' { 'Auswahl' }; 'Gegner' { 'Gegner' }; default { 'Warnung' }
+    }
+    $label = Get-GameText "Visual.Animation$animationName"
+    $displayWidth = Get-DisplayWidth
+    $artWidth = $displayWidth - 7
+    $artLines = @(Format-TrainArt -Train $Train -MaxWidth $artWidth -Compact:(Test-CompactTrainArt $Train $artWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34) -FacingRight:(-not $Enemy) -Enemy:$Enemy)
+    $frames = @(for ($frameIndex = 0; $frameIndex -lt @($definition.Bewegung).Count; $frameIndex++) {
+        $offset = [int]$definition.Bewegung[$frameIndex]
+        $effect = [string]$definition.Effekt[$frameIndex]
+        $frameLines = @((Format-CuiAccent "  $label  $effect" $role))
+        foreach ($artLine in $artLines) { $frameLines += (' ' * $offset) + $artLine }
+        [pscustomobject]@{ Lines = $frameLines }
+    })
+    Show-CuiAnimationFrames $frames ([int]$definition.DauerMillisekunden)
 }
