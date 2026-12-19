@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Lädt die visuellen Ressourcen, ohne Spiellogik oder Spielstände zu berühren.
 function Import-VisualDemoAssets {
     param([string]$ProjectRoot)

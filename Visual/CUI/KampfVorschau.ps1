@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Experimenteller Bildschirm. Alle Werte sind Vorschauwerte, keine Spielstände.
 
 function Show-VisualDemoPanel {
