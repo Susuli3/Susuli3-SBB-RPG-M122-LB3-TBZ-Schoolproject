@@ -119,7 +119,7 @@
         "Wagenfahigkeiten": "WAGENFÄHIGKEITEN",
         "DieseFahigkeitenKommenVonDenMontiertenWagen": "    Diese Fähigkeiten kommen von den montierten Wagen.",
         "SieBrauchenKeineGekauftenPersonenItems": "    Sie brauchen keine gekauften Personen-Items.",
-        "Klassenchaos15UngultigeBilletteGegnerische1Klasse": "Klassenchaos: 15% ungültige Billette, gegnerische 1. Klasse -55% für 3 Angriffe",
+        "Klassenchaos15UngultigeBilletteGegnerische1Klasse": "Klassenchaos: 15% der aktuell sichtbaren Fahrgäste erhalten ungültige Billette; der genaue Anteil wird beim Auslösen zufällig bestimmt. Permanente Verstösse bleiben bestehen. Gegnerische 1. Klasse -55% für 3 Angriffe",
         "VipSponsoring20UmklassierungEigene2Klasse": "VIP-Sponsoring: 20% Umklassierung, eigene 2. Klasse +100% für 3 Angriffe",
         "Fahigkeit": "  Fähigkeit",
         "Details": "DETAILS",

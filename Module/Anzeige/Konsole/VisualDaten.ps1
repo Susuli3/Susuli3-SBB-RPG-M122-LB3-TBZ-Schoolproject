@@ -34,8 +34,16 @@ foreach ($sceneName in @('Depot','Shop','Bahnhof','Fahrten','Service','Sieg','Ni
 $script:VisualLogo = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory 'Sprites/Umgebung/Logo.txt') -Encoding utf8)
 
 $script:VisualProductIcons = @{}
-foreach ($productNumber in 4..8) {
-    $script:VisualProductIcons["[$productNumber]"] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Produkte/$productNumber.txt") -Encoding utf8)
+# Semantische IDs halten die Produktgrafiken auch ausserhalb des Shops lesbar.
+$productSprites = [ordered]@{
+    '[4]' = 'Doppelstockwagen'
+    '[5]' = 'Billetkontrolle'
+    '[6]' = 'BahnhofJoker'
+    '[7]' = 'ZugEvolution'
+    '[8]' = 'Traktionsantrieb'
+}
+foreach ($icon in $productSprites.GetEnumerator()) {
+    $script:VisualProductIcons[$icon.Key] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory ("Sprites/Produkte/" + $icon.Value + '.txt')) -Encoding utf8)
 }
 
 # Originalmasken bleiben für klassische Darstellung und Archiv erhalten.

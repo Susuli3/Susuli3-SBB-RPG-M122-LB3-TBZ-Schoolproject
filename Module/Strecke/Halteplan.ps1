@@ -66,7 +66,7 @@ function New-JourneyRoute(
 
     # Haltezeiten bleiben im Snapshot; das Kampftempo erhält ein eigenes Budget.
     $totalTurns = ($Stops | Measure-Object TurnsFromPrevious -Sum).Sum + $Stops.Count - 2
-    $battleTurns = [Math]::Max(2,[Math]::Min(6,[int]$totalTurns))
+    $battleTurns = [Math]::Max(5,[Math]::Min(14,[int]($totalTurns * 2)))
     $departure = [string]$Stops[0].Name
     $destination = [string]$Stops[$Stops.Count - 1].Name
     return [pscustomobject]@{

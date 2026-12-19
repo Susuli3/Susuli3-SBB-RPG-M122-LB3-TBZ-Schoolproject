@@ -142,6 +142,7 @@ function Read-KeyboardMenu {
             if ($previousIndex -ne $selectionIndex) {
                 $entry = $Entries[$selectionIndex]
                 if ($useViewport) {
+                    if ($selectionIndex -eq 0) { $viewportStart = 0 }
                     $range = Get-MenuViewportRange -Entries $Entries -Entry $entry -CurrentStart $viewportStart -VisibleRows ($initialHeight - 2) -PageLength $page.Count
                     $viewportStart = $range.Start
                     Show-KeyboardMenuViewport -Page $page -Entry $entry -Start $range.Start -End $range.End -Height $initialHeight
@@ -164,7 +165,12 @@ function Read-KeyboardMenu {
                 'Escape' { return $CancelKey }
                 'PageUp' { if ($AllowPaging) { return 'PAGEUP' } }
                 'PageDown' { if ($AllowPaging) { return 'PAGEDOWN' } }
-                'Home' { $selectionIndex = 0 }
+                'Home' {
+                    $selectionIndex = 0
+                    # Home setzt das Sichtfenster explizit an den Seitenanfang.
+                    $viewportStart = 0
+                    $previousIndex = -1
+                }
                 'End' { $selectionIndex = $Entries.Count - 1 }
                 { $_ -in @('UpArrow','DownArrow','LeftArrow','RightArrow') } {
                     $selectionIndex = Get-NextMenuIndex -Entries $Entries -Index $selectionIndex -Direction $_

@@ -54,7 +54,7 @@ function Run-WorldMapTests {
                 if (-not $neighbours.Contains($path[$i])) { throw 'Fehlendes Gleis' }
                 $turns += $neighbours[$path[$i]]
             }
-            if ([Math]::Max(2,[Math]::Min(6,$turns)) -ne $all[$destination].Turns) { throw 'Falsche Reisedauer' }
+            if ([Math]::Max(5,[Math]::Min(14,2*$turns)) -ne $all[$destination].Turns) { throw 'Falsche Reisedauer' }
             $allPairs++
         }
     }

@@ -13,7 +13,7 @@ function New-BattleJourney($Route) {
     if ($stops.Count -lt 2) { return $null }
 
     if ($Route.BattleTravelTurns -gt 0) {
-        # Die Fahrtzeit wird auf höchstens sechs Kampfrunden verteilt.
+        # Die Fahrtzeit wird auf höchstens vierzehn Kampfrunden verteilt.
         # Bei mehreren Halten in einer Runde bleibt ein Joker-Fenster.
         $schedule = @(Get-CompressedJourneySchedule $Route)
         return [pscustomobject]@{

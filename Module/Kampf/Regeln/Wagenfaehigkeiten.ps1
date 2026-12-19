@@ -3,7 +3,7 @@
 Wagenfaehigkeiten (kein Kauf-Item):
 VIP: 20% der Passagiere der 1. Klasse wechseln in die 2. Klasse;
      drei spaetere Angriffe erhalten +100% auf den Anteil der 2. Klasse.
-Klassenchaos: 15% der Passagiere 2. Klasse verlieren dauerhaft ihr Billet;
+Klassenchaos: bis zu 15% der aktuell sichtbaren Passagiere 2. Klasse erhalten ungültige Billette (konkrete Zahl zufällig); permanente Billette bleiben bestehen;
              drei gegnerische Angriffe verlieren 55% ihres 1.-Klasse-Anteils.
 Beide benoetigen aktive Wagen, Mindestbelegung, eine Aktion und Cooldown.
 #>

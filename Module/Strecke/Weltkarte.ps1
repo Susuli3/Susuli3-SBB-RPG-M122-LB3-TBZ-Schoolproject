@@ -105,7 +105,7 @@ function Get-WorldMapPlans {
         while ($path[0] -ne $Start) {
             $path = @($previous[$path[0]]) + $path
         }
-        $plans[$id] = [pscustomobject]@{ Path = $path; Turns = [Math]::Max(2,[Math]::Min(6,$cost[$id])) }
+        $plans[$id] = [pscustomobject]@{ Path = $path; Turns = [Math]::Max(5,[Math]::Min(14,2*$cost[$id])) }
     }
     return $plans
 }
