@@ -105,9 +105,10 @@ try {
 } finally {
     try { if ($added) { $store.Remove($public) } }
     finally {
-        $store?.Dispose()
-        $public?.Dispose()
-        $cert?.Dispose()
+        # Bei einem frühen Abbruch sind eventuell erst einzelne Objekte vorhanden.
+        if ($null -ne $store)  { $store.Dispose() }
+        if ($null -ne $public) { $public.Dispose() }
+        if ($null -ne $cert)   { $cert.Dispose() }
         $work.Delete($true)
     }
 }
