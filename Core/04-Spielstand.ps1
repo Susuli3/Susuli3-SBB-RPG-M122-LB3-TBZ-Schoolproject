@@ -14,8 +14,7 @@ function New-Game($Route) {
         Version = 1; Player = $player; Route = $Route
         StageIndex = 0; InRun = $false; Battle = $null
         StationUnlocked = $false; Level = 1; XP = 0; Wins = 0; Losses = 0
-        Ending = ''; EventLog = @(); EnemyEventLog = @()
-        ReturnToDepot = $false  # Nach Niederlage Depot automatisch öffnen
+        Ending = ''; EventLog = @()
     }
 }
 
@@ -53,13 +52,6 @@ function Load-Game {
     try {
         $loaded = Get-Content -Path $script:SaveFile -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($loaded.Version -ne 1 -or $null -eq $loaded.Player -or $null -eq $loaded.Route) { throw 'Falsches Saveformat' }
-        # Alte Version-1-Savefiles besitzen diese Eigenschaft noch nicht.
-        if ($null -eq $loaded.PSObject.Properties['ReturnToDepot']) {
-            $loaded | Add-Member -NotePropertyName ReturnToDepot -NotePropertyValue $false
-        }
-        if ($null -eq $loaded.PSObject.Properties['EnemyEventLog']) {
-            $loaded | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
-        }
         return $loaded
     }
     catch { Say ('Savefile konnte nicht gelesen werden: ' + $_.Exception.Message); return $null }

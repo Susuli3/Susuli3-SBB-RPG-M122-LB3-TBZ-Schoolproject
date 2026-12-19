@@ -7,7 +7,7 @@ Run:
     .\SBB-JRPG-Tests.ps1            # Same checks, -SelfTest optional
     .\SBB-JRPG-Tests.ps1 -Demo    # Shows the mechanics without input
 
-All tests call the REAL functions from SBB-JRPG-Core.ps1.
+All tests call the REAL functions from SBB-JRPG-Core-Modules-Router.ps1.
 Default test/demo saves are separate from the normal game save.
 Core/ muss ebenfalls im Projektordner liegen.
 #>
@@ -25,7 +25,7 @@ if ([string]::IsNullOrWhiteSpace($SavePath)) {
 }
 $script:SaveFile = $SavePath
 
-. (Join-Path $PSScriptRoot 'SBB-JRPG-Core.ps1')
+. (Join-Path $PSScriptRoot 'SBB-JRPG-Core-Modules-Router.ps1')
 
 # ---------- Assertions and automated checks ----------
 function Assert-True([bool]$Condition, [string]$Message) {
@@ -72,58 +72,17 @@ function Run-SelfTest {
     $h = Load-Game
     Assert-True (($null -ne $h) -and $h.StationUnlocked) 'JSON save/load roundtrip'
 
-    # TEST 9: Niederlage beendet den Kampf und markiert den direkten Depot-Wechsel.
-    # Die Niederlage heilt NICHT automatisch: 0 HP bleiben bis zum Depot-Service.
+    # TEST 9: Nach einer Niederlage MUSS die HP-Leiste im Depot wieder voll sein.
+    # Dieser Test reproduziert den gemeldeten Fehler; der neue Code behebt ihn.
     $verlust = New-Game (Offline-Route)
     $verlust.Battle = [pscustomobject]@{ Enemy = (New-Enemy $verlust); Turn = 1; TurnStarted = 1; BattleLog = @() }
     $verlust.Player.HP = 0
     End-Battle $verlust
-    Assert-True (($verlust.Player.HP -eq 0) -and $verlust.ReturnToDepot -and
-        ($verlust.Losses -eq 1) -and ($null -eq $verlust.Battle)) 'Niederlage: 0 HP, Rückkehr zum Depot vorgemerkt'
+    Assert-True (($verlust.Player.HP -eq (Get-Stats $verlust.Player).MaxHP) -and
+        ($verlust.Losses -eq 1) -and ($null -eq $verlust.Battle)) 'Niederlage: HP vollständig restauriert, Kampf beendet'
     $verlustGeladen = Load-Game
-    Assert-True (($verlustGeladen.Player.HP -eq 0) -and $verlustGeladen.ReturnToDepot -and
-        ($verlustGeladen.Losses -eq 1)) 'Niederlage: Depot-Rückkehr wird gespeichert'
-
-    # TEST 10: Erst der kostenlose Depot-Service füllt Passagiere, HP und Energie auf.
-    $meldung = Repair-TrainAtDepot $verlust
-    Assert-True (($meldung -like 'Zug instandgesetzt*') -and
-        ($verlust.Player.HP -eq (Get-Stats $verlust.Player).MaxHP) -and
-        ((Get-Stats $verlust.Player).Passengers -gt 0) -and
-        ($verlust.Player.Energy -eq $verlust.Player.MaxEnergy)) 'Depot-Service: Zug wird auf Wunsch wiederhergestellt'
-
-    # TEST 11: Gegneraktionen erscheinen im SEPARATEN Gegner-Verlauf.
-    $gegnerTest = New-Game (Offline-Route)
-    $gegnerTest.Battle = [pscustomobject]@{ Enemy = (New-Enemy $gegnerTest); Turn = 1; TurnStarted = 1; BattleLog = @() }
-    Enemy-Turn $gegnerTest
-    Assert-True ((@($gegnerTest.EnemyEventLog).Count -gt 0) -and
-        ([string]$gegnerTest.EnemyEventLog[0] -like '[[]Gegner]*')) 'Gegneraktion erscheint im eigenen Ereignisverlauf'
-    Save-Game $gegnerTest
-    $gegnerGeladen = Load-Game
-    Assert-True ([string]$gegnerGeladen.EnemyEventLog[0] -like '[[]Gegner]*') 'Gegner-Ereignis bleibt im Savefile erhalten'
-
-    # TEST 12: Ausgeglichenere Angriffs-Power und 70% sichere Angriffe.
-    $balancing = New-Game (Offline-Route)
-    $balancing.Battle = [pscustomobject]@{ Enemy = (New-Enemy $balancing); Turn = 1; TurnStarted = 1; BattleLog = @() }
-    $spielerAtk = (Get-Stats $balancing.Player).Attack
-    $gegnerAtk = (Get-Stats $balancing.Battle.Enemy).Attack
-    Assert-True (($gegnerAtk -ge [Math]::Floor($spielerAtk * 0.95)) -and
-        ($gegnerAtk -le [Math]::Ceiling($spielerAtk * 1.4))) 'Gegner-Angriff ist in Startkämpfen ähnlich stark'
-    $nurAngriff = $true
-    foreach ($w in 31..100) {
-        if ((Select-EnemyAction $balancing $w) -ne 'Attack') { $nurAngriff = $false; break }
-    }
-    Assert-True $nurAngriff '70% der KI-Würfel führen zu normalen Angriffen'
-    Assert-True ([Math]::Abs($balancing.Battle.Enemy.AttackMultiplier - 1.0) -gt 0.01) 'Gegner-Schadensfaktor ist gesetzt'
-
-    # TEST 13: Alte Version-1-Saves bleiben ohne neue Eigenschaften lesbar.
-    $alt = New-Game (Offline-Route)
-    $alt.PSObject.Properties.Remove('ReturnToDepot')
-    $alt.PSObject.Properties.Remove('EnemyEventLog')
-    Save-Game $alt
-    $altGeladen = Load-Game
-    Assert-True (($null -ne $altGeladen.PSObject.Properties['ReturnToDepot']) -and
-        (-not $altGeladen.ReturnToDepot) -and
-        ($null -ne $altGeladen.PSObject.Properties['EnemyEventLog'])) 'Altes Savefile ergänzt neue Depot-/Gegner-Flags'
+    Assert-True (($verlustGeladen.Player.HP -eq (Get-Stats $verlustGeladen.Player).MaxHP) -and
+        ($verlustGeladen.Losses -eq 1)) 'Niederlage: reparierter Zustand wird gespeichert'
 
     Say ''; Say '    ALLE SELBSTTESTS BESTANDEN'
     if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }

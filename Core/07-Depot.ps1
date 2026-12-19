@@ -13,33 +13,13 @@ function Buy-Item($Game, [int]$Cost) {
     return $true
 }
 
-# Repair-TrainAtDepot: Kostenloser Depot-Service für manuelle Genesung.
-# Stellt Fahrgäste, HP und Energie wieder her, ohne Upgrades oder Geld zu ändern.
-# Wird sowohl vom Depot-Menü [8] als auch von den Selbsttests verwendet.
-function Repair-TrainAtDepot($Game) {
-    Restore-Wagons $Game.Player
-    foreach ($w in @($Game.Player.Wagons)) {
-        # Der Service setzt die Standardbelegung auf 85% der Sitzplätze.
-        $w.Passengers = [int][Math]::Floor($w.Capacity * 0.85)
-        $w.InvalidTickets = [int][Math]::Floor($w.Passengers * 0.10)
-    }
-    $Game.Player.HP = (Get-Stats $Game.Player).MaxHP
-    $Game.Player.Energy = $Game.Player.MaxEnergy
-    $meldung = 'Zug instandgesetzt und Passagiere neu aufgenommen.'
-    Add-GameLog $Game $meldung
-    return $meldung
-}
-
-# Depot-Loop: Shop-Menü, Gratis-Service, Upgrades und Autosave.
+# Depot-Loop: Beinhaltet den Depot-Shop; jede Menüaktion wird über Funktionen verarbeitet und gespeichert.
 function Depot-Loop($Game) {
     while ($true) {
         $evo = Get-NextTrainEvolution $Game.Player
         $stationStatus = if ($Game.StationUnlocked) { 'Freigeschaltet' } else { 'Gesperrt' }
         Clear-ScreenSafe
         Show-Section 'DEPOT / SHOP'
-        if ($Game.ReturnToDepot) {
-            Say '    Nach der Niederlage angekommen: [8] Service stellt den Zug wieder her.'
-        }
         Show-DepotTrainSummary $Game.Player
         Say ('    Bahnhof-Joker: ' + $stationStatus + '   |   Billet-Compliance-Stufe: ' + $Game.Player.InspectorUpgrade)
         Show-RecentLog $Game
@@ -52,9 +32,9 @@ function Depot-Loop($Game) {
         Show-Subsection 'UPGRADES / EVOS'
         Say '    [4] Doppelstock   CHF 65   1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.'
         Say '    [5] Compliance    CHF 35   Weniger ungültige Tickets; Kontrollen werden sicherer.'
-        Say ('    [6] Bahnhof-Joker ' + $(if ($Game.StationUnlocked) { '--- bereits frei' } else { 'CHF 50   Erlaubt Stationsaktionen in Bahnhof-Stages.' }))
+        Say ('   [6] Bahnhof-Joker ' + $(if ($Game.StationUnlocked) { '--- bereits frei' } else { 'CHF 50   Erlaubt Stationsaktionen in Bahnhof-Stages.' }))
         if ($evo.Available) {
-            Say ('    [7] Zug-Evolution CHF ' + $evo.Cost + '   ' + $evo.Label + '   - ' + $evo.Description)
+            Say ('   [7] Zug-Evolution CHF ' + $evo.Cost + '   ' + $evo.Label + '   - ' + $evo.Description)
         } else {
             Say '    [7] Zug-Evolution ---      Maximalstufe bereits erreicht.'
         }
@@ -62,7 +42,7 @@ function Depot-Loop($Game) {
         Show-Subsection 'VERSORGUNG / PERSONEN'
         Say '    [8] Service gratis         Stellt HP, Energie, Wagons und Standard-Passagiere wieder her.'
         Say '    [9] Schülergruppe CHF 12   Einsetzbares Personen-Item für 2.-Klasse-Wagen.'
-        Say '    [A] VIP-Gruppe     CHF 15   Einsetzbares Personen-Item für 1.-Klasse-Wagen.'
+        Say '    [A] VIP-Gruppe    CHF 15   Einsetzbares Personen-Item für 1.-Klasse-Wagen.'
 
         Say ''
         Show-MenuOption 'D' 'Wagendetails anzeigen'
@@ -106,8 +86,13 @@ function Depot-Loop($Game) {
                 else { Say 'Höchste Klasse erreicht.'; Pause-Info }
             }
             '8' {
-                $msg = Repair-TrainAtDepot $Game
+                Restore-Wagons $Game.Player
+                foreach ($w in @($Game.Player.Wagons)) { $w.Passengers = [int][Math]::Floor($w.Capacity * 0.85); $w.InvalidTickets = [int][Math]::Floor($w.Passengers * 0.10) }
+                $Game.Player.HP = (Get-Stats $Game.Player).MaxHP
+                $Game.Player.Energy = $Game.Player.MaxEnergy
+                $msg = 'Zug instandgesetzt und Passagiere neu aufgenommen.'
                 Say $msg
+                Add-GameLog $Game $msg
             }
             '9' { if (Buy-Item $Game 12) { $Game.Player.SchoolGroups++; $msg = 'Schülergruppe ins Inventar gelegt.'; Say $msg; Add-GameLog $Game $msg } }
             'A' { if (Buy-Item $Game 15) { $Game.Player.VIPGroups++; $msg = 'VIP-Gruppe ins Inventar gelegt.'; Say $msg; Add-GameLog $Game $msg } }

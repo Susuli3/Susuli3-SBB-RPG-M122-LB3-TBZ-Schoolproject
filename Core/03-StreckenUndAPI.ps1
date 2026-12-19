@@ -127,17 +127,5 @@ function New-Enemy($Game) {
     }
     $enemy = New-Train ('Gegner-' + $cat) $cat $wagons $true
     $enemy.Money = 60
-
-    # Balancing: Bisher griff die KI nur etwa in jeder zweiten Runde an.
-    # Der Gegner soll Schaden ähnlich dem Spieler verursachen, ohne seine
-    # echten/erzeugten Wagen oder Passagierzahlen künstlich zu verändern.
-    # Die Skalierung wird beim Start jedes Kampfs einmal berechnet.
-    $spielerAngriff = [Math]::Max(1, (Get-Stats $Game.Player).Attack)
-    $basisAngriff = [Math]::Max(1, (Get-Stats $enemy).Attack)
-    $fortschritt = [Math]::Max(0, ([int]$Game.Level - 1))
-    $strecke = [Math]::Max(0, [int]$Game.StageIndex)
-    $zielAngriff = $spielerAngriff * (1.25 + 0.04 * [Math]::Min($fortschritt, 10) + 0.06 * [Math]::Min($strecke, 5))
-    # Der Faktor ist auf 0.90..2.25 begrenzt: Upgrades bleiben wertvoll.
-    $enemy.AttackMultiplier = [Math]::Min(2.25, [Math]::Max(0.90, $zielAngriff / $basisAngriff))
     return $enemy
 }

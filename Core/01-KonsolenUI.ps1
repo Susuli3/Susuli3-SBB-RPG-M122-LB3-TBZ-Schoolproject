@@ -43,32 +43,10 @@ function Add-GameLog($Game, [string]$Message) {
 }
 
 # Show-RecentLog: Zeigt die vier aktuellsten Spielereignisse (z.B. Kauf oder Angriff).
-function Show-RecentLog($Game, [int]$Count = 4) {
+function Show-RecentLog($Game) {
     if ($null -eq $Game -or $null -eq $Game.EventLog -or @($Game.EventLog).Count -eq 0) { return }
     Show-Subsection 'LETZTE MELDUNGEN'
-    foreach ($entry in @($Game.EventLog | Select-Object -First $Count)) { Say ('    - ' + $entry) }
-}
-
-# Add-EnemyLog: Separater Verlauf der Gegneraktionen (maximal 10 Nachrichten).
-function Add-EnemyLog($Game, [string]$Message) {
-    if ($null -eq $Game) { return }
-    if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
-        $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
-    }
-    $Game.EnemyEventLog = @($Message) + @($Game.EnemyEventLog | Select-Object -First 9)
-}
-
-# Show-BattleLogs: Spieler- und Gegneraktionen jeweils mit eigener Überschrift.
-# Maximal zwei pro Zug halten die Kampfoberfläche kompakt.
-function Show-BattleLogs($Game) {
-    Show-Subsection 'LETZTE MELDUNGEN - DEIN ZUG'
-    $spielerMeldungen = @($Game.EventLog | Select-Object -First 2)
-    if ($spielerMeldungen.Count -eq 0) { Say '    (noch keine)' }
-    else { foreach ($meldung in $spielerMeldungen) { Say ('    - ' + $meldung) } }
-    Show-Subsection 'LETZTE MELDUNGEN - GEGNER'
-    $gegnerMeldungen = @($Game.EnemyEventLog | Select-Object -First 2)
-    if ($gegnerMeldungen.Count -eq 0) { Say '    (noch keine)' }
-    else { foreach ($meldung in $gegnerMeldungen) { Say ('    - ' + $meldung) } }
+    foreach ($entry in @($Game.EventLog | Select-Object -First 4)) { Say ('    - ' + $entry) }
 }
 
 # Wagon-Label: Ersetzt interne englische Wagen-Typen durch lesbare deutsche Bezeichnungen.
@@ -114,7 +92,8 @@ function Show-BattleSummary($Game) {
     Say ('    DU:     {0} [{1}]' -f $spieler.Name, $spieler.Category)
     Say ('      HP {0}/{1} | ATK {2} | Passagiere {3}/{4}' -f $spieler.HP,$spielerWerte.MaxHP,$spielerWerte.Attack,$spielerWerte.Passengers,$spielerWerte.Capacity)
     Say ('      Energie {0}/{1} | Essen {2}' -f $spieler.Energy,$spieler.MaxEnergy,$spieler.Food)
-    Say ('    GEGNER: {0} [{1}]' -f $gegner.Name, $gegner.Category)
+    Say ('')
+	Say ('    GEGNER: {0} [{1}]' -f $gegner.Name, $gegner.Category)
     Say ('      HP {0}/{1} | ATK {2} | Passagiere {3}/{4}' -f $gegner.HP,$gegnerWerte.MaxHP,$gegnerWerte.Attack,$gegnerWerte.Passengers,$gegnerWerte.Capacity)
     Say ('      Energie {0}/{1} | Essen {2}' -f $gegner.Energy,$gegner.MaxEnergy,$gegner.Food)
 }

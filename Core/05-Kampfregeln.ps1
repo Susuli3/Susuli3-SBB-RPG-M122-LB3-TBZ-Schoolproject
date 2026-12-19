@@ -1,8 +1,9 @@
 ﻿#requires -Version 5.1
 <#
-KAMPFMECHANIKEN UND KAMPFENDE
-Funktionen verändern den Zustand von Spieler, Gegner und Wagen.
-Keine Read-Host-Menüs hier: Diese gehören zu 06-Kampfablauf.ps1.
+KAMPFREGELN (SPIELLOGIK)
+Berechnet Angriffe, Fähigkeiten, Joker, KI-Auswahl und Kampfresultate.
+Ändert Spielzustände ohne Benutzereingaben (kein Read-Host/Clear-Host).
+06-Kampfablauf.ps1 organisiert die Zugreihenfolge und die CLI-Menüs.
 Nach einer Niederlage wird der Zug ins Depot geleitet; erst der Depot-Service stellt ihn wieder her.
 #>
 
@@ -133,16 +134,6 @@ function Action-Derail($Attacker, $Victim, [int]$Index) {
     return ('Rangiermanöver gescheitert. Nur ' + $small + ' HP Schaden.')
 }
 
-# Turn-Start: Beginn eigener Runde: Restaurant produziert Essen; Cooldowns sinken.
-function Turn-Start($Game) {
-    $p = $Game.Player
-    if (Has-Restaurant $p) {
-        $p.Food = [Math]::Min(5, [int]$p.Food + 1)
-        Say 'Restaurantwagen produziert +1 Essen.'
-    }
-    if ($p.InspectorCooldown -gt 0) { $p.InspectorCooldown-- }
-    if ($p.FineTurns -gt 0) { $p.FineTurns-- }
-}
 
 # Select-EnemyAction: Testbare KI-Entscheidung anhand eines Würfels (1..100).
 # 1..12: Kontrolle, 13..24: Entgleisung, 25..30: Essen, 31..100: Angriff.
@@ -158,37 +149,6 @@ function Select-EnemyAction($Game, [int]$Roll) {
     return 'Attack'
 }
 
-# Enemy-Turn: Einfache Gegner-KI wählt zwischen Kontrolle, Entgleisung, Essen und Angriff.
-function Enemy-Turn($Game) {
-    $e = $Game.Battle.Enemy
-    $p = $Game.Player
-    if ($e.HP -le 0 -or $p.HP -le 0) { return }
-    if ($e.InspectorCooldown -gt 0) { $e.InspectorCooldown-- }
-    if ($e.FineTurns -gt 0) { $e.FineTurns-- }
-    if (Has-Restaurant $e) { $e.Food = [Math]::Min(5, [int]$e.Food + 1) }
-    # 70% Grundwahrscheinlichkeit für einen Angriff; Spezialzüge seltener.
-    $aktion = Select-EnemyAction $Game (Random-Number 1 100)
-    $meldung = ''
-    switch ($aktion) {
-        'Inspect' { $meldung = Inspector-Check $e $p }
-        'Derail' {
-            $candidates = @()
-            for ($i=0; $i -lt @($p.Wagons).Count; $i++) { if (-not $p.Wagons[$i].Derailed) { $candidates += $i } }
-            $target = $candidates | Get-Random
-            $meldung = Action-Derail $e $p $target
-        }
-        'Heal' {
-            $e.Food--
-            $e.HP = Limit ([int]$e.HP + 15) 0 (Get-Stats $e).MaxHP
-            $meldung = 'Restaurant: +15 HP.'
-        }
-        default { $meldung = Action-Attack $e $p $Game.Route.Stages[$Game.StageIndex] }
-    }
-    # Separater Verlauf für Gegnerzüge; wird im Save mitgespeichert.
-    $logEintrag = '[Gegner] ' + $meldung
-    Say $logEintrag
-    Add-EnemyLog $Game $logEintrag
-}
 
 # End-Battle: Gibt Belohnung oder Niederlagenstrafe, repariert temporäre Entgleisungen und speichert.
 function End-Battle($Game) {
@@ -232,3 +192,32 @@ function End-Battle($Game) {
     $Game.Battle = $null
     Save-Game $Game
 }
+
+# Action-Eat: Verbraucht Essen und heilt, ohne Fahrgäste zu erzeugen.
+# Die Prüfung auf vorhandenes Essen erfolgt auch im CLI, damit ein ungültiger
+# Versuch keinen Kampfzug kostet. Die Regel selbst prüft das ebenfalls.
+function Action-Eat($Train) {
+    if ([int]$Train.Food -le 0) { return 'Kein Essen vorhanden.' }
+    $Train.Food--
+    $Train.HP = Limit ([int]$Train.HP + 20) 0 (Get-Stats $Train).MaxHP
+    return 'Essen: +20 HP (bis Maximum).'
+}
+
+# Action-Defend: Schutz gilt für den nächsten eingehenden Treffer.
+# Deal-Damage halbiert diesen Treffer und entfernt danach den Schutz.
+function Action-Defend($Train) {
+    $Train.Guard = $true
+    return 'Defensive Haltung: nächster Treffer halbiert.'
+}
+
+# Action-Retreat: Beendet den Kampf ohne Belohnung und setzt die Fahrt zurück.
+# Entgleiste Wagen werden angehängt; verlorene Passagiere bleiben verloren.
+# Die CLI ist für Meldung, Ereignislog und anschliessendes Speichern zuständig.
+function Action-Retreat($Game) {
+    Restore-Wagons $Game.Player
+    $Game.Battle = $null
+    $Game.InRun = $false
+    $Game.StageIndex = 0
+    return 'Rückzug: Kampf ohne Belohnung abgebrochen.'
+}
+
