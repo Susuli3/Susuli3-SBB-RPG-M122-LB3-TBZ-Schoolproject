@@ -11,7 +11,7 @@ function Start-JourneyLoop($Game) {
         $preferAtlas = $preferredMap -eq 'Kantonsatlas'
         $overviewLabel = Get-GameText 'Weltkarte.Menue'
         $atlasLabel = 'Kantonsatlas · Städte und Bahnhöfe'
-        $importDirectory = Join-Path $PSScriptRoot '../../../Daten/Import'
+        $importDirectory = Join-Path $PSScriptRoot '../../Strecke/Daten/Import'
         $imports = @(Get-ChildItem -LiteralPath $importDirectory -Filter '*.railml' -File)
         Show-JrpgScreen 'Fahrten' @{
             Title = Get-GameText 'Hauptmenue.FahrtenUndKampfe'

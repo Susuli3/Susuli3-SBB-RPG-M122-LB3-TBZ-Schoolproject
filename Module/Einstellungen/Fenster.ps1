@@ -11,7 +11,7 @@ function Start-JrpgDisplay {
     $session.Requested = $Renderer
     if ($Renderer -eq 'PowerShell') { return }
     if ($Renderer -eq 'Automatisch' -and ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected)) { return }
-    $program = Join-Path $script:Root 'Laufzeit/Avalonia/Alpenfenster.dll'
+    $program = Join-Path $script:Root 'Module/Anzeige/Fenster/Laufzeit/Avalonia/Alpenfenster.dll'
     $child = $null
     try {
         if (-not (Test-Path -LiteralPath $program)) { throw 'Grafikpaket fehlt.' }
@@ -37,7 +37,7 @@ function Start-JrpgDisplay {
             foreach ($argValue in @('-NoLogo','-NoProfile','-NonInteractive')) { $info.ArgumentList.Add($argValue) }
             if ($IsWindows) { $info.ArgumentList.Add('-STA') }
             $info.ArgumentList.Add('-File')
-            $info.ArgumentList.Add((Join-Path $script:Root 'Grafik/Start-Fenster.ps1'))
+            $info.ArgumentList.Add((Join-Path $script:Root 'Module/Anzeige/Fenster/Quellcode/Start-Fenster.ps1'))
         }
         $child = [Diagnostics.Process]::Start($info)
         $session.Errors = $child.StandardError.ReadToEndAsync()

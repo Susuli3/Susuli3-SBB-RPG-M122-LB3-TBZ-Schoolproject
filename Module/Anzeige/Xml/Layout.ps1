@@ -3,7 +3,7 @@
 $script:UiRoot = (Get-Item (Join-Path $PSScriptRoot '../../..')).FullName
 $script:Screens = @{}
 $script:Grids = @{}
-$layout = Read-JrpgXml (Join-Path $script:UiRoot 'Oberflaeche/Raster.xml') (Join-Path $script:UiRoot 'Schemas/Raster.xsd')
+$layout = Read-JrpgXml (Join-Path $script:UiRoot 'Assets/Oberflaeche/Raster.xml') (Join-Path $script:UiRoot 'Assets/Oberflaeche/Schemas/Raster.xsd')
 foreach ($grid in $layout.SelectNodes('/Layouts/Grid')) { $script:Grids[$grid.id] = $grid }
 
 function Get-JrpgColumns([string]$Name, [int]$Width, [int]$Items) {
@@ -21,8 +21,8 @@ function Get-JrpgColumns([string]$Name, [int]$Width, [int]$Items) {
 function Show-JrpgScreen {
     param([ValidateSet('Fahrten','Fahrtenbuch','Titel','Einstieg')][string]$Name, [hashtable]$Model)
     if (-not $script:Screens.ContainsKey($Name)) {
-        $file = Join-Path $script:UiRoot "Oberflaeche/$Name.xml"
-        $script:Screens[$Name] = (Read-JrpgXml $file (Join-Path $script:UiRoot 'Schemas/Ansicht.xsd')).DocumentElement
+        $file = Join-Path $script:UiRoot "Assets/Oberflaeche/$Name.xml"
+        $script:Screens[$Name] = (Read-JrpgXml $file (Join-Path $script:UiRoot 'Assets/Oberflaeche/Schemas/Ansicht.xsd')).DocumentElement
     }
     $screen = $script:Screens[$Name]
     foreach ($part in $screen.SelectNodes('*')) {

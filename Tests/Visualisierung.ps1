@@ -48,7 +48,11 @@ function Run-VisualTests {
     $columns = @(Format-CuiColumns -Left @($coloredLine) -Right @('Gegner') -MaxWidth 100)
     $plainLine = [regex]::Replace($columns[0], '\x1b\[[0-9;]*m','')
     Assert-True ($columns.Count -eq 1 -and $plainLine.Length -le 100 -and $plainLine -match 'Spieler.*Gegner') 'ANSI zählt nicht zur Spaltenbreite'
-    Assert-True (@(Get-ChildItem -LiteralPath $projectRoot -Recurse -File -Filter '*.cs').Count -eq 0) 'Keine eigene C#-Implementierung'
+    # Nur der optionale Fensteradapter darf C# enthalten.
+    $windowRoot = (Resolve-Path (Join-Path $projectRoot 'Module/Anzeige/Fenster')).Path + [IO.Path]::DirectorySeparatorChar
+    $outside = @(Get-ChildItem -LiteralPath $projectRoot -Recurse -File -Filter '*.cs' |
+        Where-Object { -not $_.FullName.StartsWith($windowRoot, [StringComparison]::OrdinalIgnoreCase) })
+    Assert-True ($outside.Count -eq 0) 'C# bleibt auf den Fensteradapter beschränkt'
     # Geschlossene Rahmen benötigen zwei zusätzliche Zeilen. Die Breite bleibt exakt.
     $displayModule = Get-Module -Name Anzeige | Select-Object -First 1
     $cardResults = & $displayModule {

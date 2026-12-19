@@ -4,7 +4,20 @@
 function Run-ProjectStructureTests {
     Show-Subsection 'PROJEKTSTRUKTUR'
     $projectRoot = Split-Path -Parent $PSScriptRoot
+    # Neue Komponenten gehören zu den vorhandenen Fachbereichen.
+    foreach ($obsolete in @('Daten','Grafik','Konfiguration','Laufzeit','Oberflaeche','Schemas','Werkzeuge')) {
+        Assert-True (-not (Test-Path -LiteralPath (Join-Path $projectRoot $obsolete) -PathType Container)) ("Kein zusätzlicher Projektordner: " + $obsolete)
+    }
     $requiredFiles = @(
+        'Module/Anzeige/Fenster/Quellcode/Spiel.axaml'
+        'Module/Anzeige/Fenster/Quellcode/Start-Fenster.ps1'
+        'Module/Anzeige/Fenster/FensterStart/FensterStart.csproj'
+        'Module/Einstellungen/Konfiguration/Standard.json'
+        'Module/System/Werkzeuge/Build-Fenster.ps1'
+        'Module/System/Werkzeuge/Build-Daten.ps1'
+        'Module/Strecke/Daten/Import/Bahnpost.railml'
+        'Assets/Oberflaeche/Titel.xml'
+        'Assets/Oberflaeche/Schemas/Ansicht.xsd'
         'Handbuch/Struktur.json'
         'Handbuch/Bibliothek.md'
         'Handbuch/Gemeinsam/NiederlageUndWiederherstellung.md'

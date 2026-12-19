@@ -2,6 +2,10 @@
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
+## Wechsel von einer früheren Ausgabe
+
+Entpacke das ZIP in einen leeren Ordner. Übernimm bei Bedarf deinen bisherigen Ordner `saves`. Eigene railML-Dateien aus dem früheren Importordner gehören nach `Module/Strecke/Daten/Import`. Das persönliche Einstellungsprofil bleibt am bisherigen Speicherort. Beim Entpacken über eine alte Installation bleiben überzählige Ordner stehen.
+
 ## Voraussetzungen und Installation
 
 - PowerShell 7.6 LTS oder neuer (`pwsh`), vollständigen ZIP-Inhalt entpacken.
@@ -59,7 +63,7 @@ Für den normalen Start mit deinen gespeicherten Einstellungen genügt `pwsh -No
 
 - **command not found** – Prüfe mit `command -v pwsh` und `command -v dotnet`, welches Programm fehlt. Öffne nach der Installation ein neues Terminal. Bei einer eigenen Installation muss der Ordner mit dem jeweiligen Programm im Suchpfad PATH stehen.
 - **Nur eine andere .NET-Version sichtbar** – Installiere die 10.0-Laufzeit zusätzlich. Prüfe mit `dotnet --info` die Architektur des aktiven Hosts und vergleiche sie mit dem gewählten Paket.
-- **Das Spiel öffnet sich im Terminal** – Lies den Hinweis auf dem Titelbildschirm. Prüfe, ob `Laufzeit/Avalonia/Alpenfenster.dll` und der Unterordner `Laufzeit/Avalonia/runtimes/osx/native` mit entpackt wurden. Mit der Terminalansicht kannst du weiterspielen.
+- **Das Spiel öffnet sich im Terminal** – Lies den Hinweis auf dem Titelbildschirm. Prüfe, ob `Module/Anzeige/Fenster/Laufzeit/Avalonia/Alpenfenster.dll` und der Unterordner `Module/Anzeige/Fenster/Laufzeit/Avalonia/runtimes/osx/native` mit entpackt wurden. Mit der Terminalansicht kannst du weiterspielen.
 - **Skript nicht gefunden** – Prüfe mit `ls ./SBB-JRPG-Main.ps1`, ob du im richtigen Ordner bist.
 
 ## Schnellstart
@@ -126,7 +130,7 @@ Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, de
 
 - **Fahrten → Kantonsatlas** öffnet 26 Kantone und 39 Bahnhöfe. Oben und unten wählen, rechts oder Enter vergrössert den Ausschnitt, links oder Esc geht eine Ebene zurück. Die Übersicht mit 15 Halten bleibt verfügbar.
 - **Fahrten → Fahrtenbuch** zeigt vier zusammenhängende Briefaufträge. Der erste geht nach Olten. Das Spiel schreibt die Prämie erst beim Abschluss am Ziel gut.
-- **Fahrten → Lokaler Fahrplan** liest Dateien aus `Daten/Import/`. Die fiktive Bahnpost von Zürich HB über Aarau nach Olten braucht elf Runden bis zum Ziel. Der reguläre Atlas verwendet bevorzugt die API.
+- **Fahrten → Lokaler Fahrplan** liest Dateien aus `Module/Strecke/Daten/Import/`. Die fiktive Bahnpost von Zürich HB über Aarau nach Olten braucht elf Runden bis zum Ziel. Der reguläre Atlas verwendet bevorzugt die API.
 - **Fahrt fortsetzen** übernimmt bei einem frühen Sieg den Countdown und ein offenes Haltefenster. Wer eine andere Verbindung bestätigt, ersetzt die laufende Reise.
 
 Die [technische Übersicht](Dokumentation/CODE-GUIDE.html#layout) erklärt die XML-Ansichten. Das [Streckenregister](Dokumentation/Streckenregister.html) ist offline durchsuchbar.
@@ -168,9 +172,12 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 
 | Pfad | Zweck |
 | --- | --- |
-| `Konfiguration`, `Module/Einstellungen` | Standardwerte, Optionskatalog, JSON-Schema, Profil und Fensterstart |
-| `Grafik`, `Werkzeuge/FensterStart` | AXAML-Fenster, Raster und Ladehilfe im Quellcode |
-| `Laufzeit` | Kompilierte Anzeige, Plattformbibliotheken und Lizenzhinweise |
+| `Module/Einstellungen/Konfiguration`, `Module/Einstellungen` | Standardwerte, Optionskatalog, JSON-Schema, Profil und Fensterstart |
+| `Module/Anzeige/Fenster/Quellcode`, `Module/Anzeige/Fenster/FensterStart` | AXAML-Fenster, Raster und Ladehilfe im Quellcode |
+| `Module/Anzeige/Fenster/Laufzeit` | Kompilierte Anzeige, Plattformbibliotheken und Lizenzhinweise |
+| `Module/System/Werkzeuge` | Datenbuild, Fensterbuild und Export des Streckenregisters |
+| `Assets/Oberflaeche` | XML-Ansichten und zugehörige XSD-Dateien im Unterordner Schemas |
+| `Module/Strecke/Daten/Import` | Lokale Fahrpläne im railML-Format |
 | `Module/System` | Startbrücke, Initialisierung und Sitzungskoordination |
 | `Module/Zug` | Wagen, Werte, Passagiere und HP |
 | `Module/Kampf/Regeln`, `Module/Kampf/Ablauf` | Mechaniken, Phasen, Aktionsresultate und Steuerung |
@@ -204,4 +211,4 @@ Martim Lopes Mena und Loris Mariotti – ICT M122 LB3. Technische Umsetzung und 
 
 ## Neu bauen
 
-Zum Spielen genügen das entpackte Paket und die oben beschriebenen Laufzeiten. Nur bei Änderungen an der Fensteransicht brauchst du das .NET-10-SDK und beim ersten Build eine Verbindung zu NuGet. Starte im Projektordner `./Werkzeuge/Build-Fenster.ps1`. Die kompilierte Ausgabe liegt in `Laufzeit/Avalonia`. `./Werkzeuge/Build-Daten.ps1` prüft die PowerShell-Syntax, lädt die Module, liest den Atlas und erzeugt die Einstellungsreferenz sowie das HTML-Streckenregister. Der Datenbuild benötigt kein SDK.
+Zum Spielen genügen das entpackte Paket und die oben beschriebenen Laufzeiten. Nur bei Änderungen an der Fensteransicht brauchst du das .NET-10-SDK und beim ersten Build eine Verbindung zu NuGet. Starte im Projektordner `./Module/System/Werkzeuge/Build-Fenster.ps1`. Die kompilierte Ausgabe liegt in `Module/Anzeige/Fenster/Laufzeit/Avalonia`. `./Module/System/Werkzeuge/Build-Daten.ps1` prüft die PowerShell-Syntax, lädt die Module, liest den Atlas und erzeugt die Einstellungsreferenz sowie das HTML-Streckenregister. Der Datenbuild benötigt kein SDK.

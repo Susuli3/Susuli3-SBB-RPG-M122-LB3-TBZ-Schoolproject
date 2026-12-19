@@ -214,7 +214,7 @@
                         Auf dem Titelbildschirm steht bei erfolgreichem Start Avalonia. Lass das
                         Terminal geöffnet. Falls die Terminalansicht erscheint, prüfe mit
                         command -v dotnet den Pfad und mit dotnet --info die Architektur.
-                        Kontrolliere auch, ob Laufzeit/Avalonia/runtimes/osx/native vorhanden ist.
+                        Kontrolliere auch, ob Module/Anzeige/Fenster/Laufzeit/Avalonia/runtimes/osx/native vorhanden ist.
                         Weitere Hinweise findest du in der <a href="../README.md">README</a>.
                     </p>
                     <pre><code>pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Renderer PowerShell -Offline</code></pre>
@@ -480,14 +480,14 @@ $wege.BE.Turns</code></pre>
                     </p>
                     <p>
                         Der <a href="Streckenregister.html">Stationsindex</a> entsteht mit
-                        <a href="../Werkzeuge/Export-Streckenregister.ps1">Export-Streckenregister.ps1</a>
+                        <a href="../Module/System/Werkzeuge/Export-Streckenregister.ps1">Export-Streckenregister.ps1</a>
                         aus Schweiz.xml und einer XSLT-Vorlage. Nach Änderungen am Netz erneut erzeugen.
                     </p>
                     <p>
                         Import-JrpgTimetable liest ein Teilprofil von railML 2.x. Ein trainPart verweist über ocpRef
                         auf bekannte Halte. Das Spiel liest scheduled-Zeiten im Format HH:mm:ss, bei Bedarf mit
                         arrivalDay und departureDay. Es überspringt Durchfahrten und prüft die Freigabe der Halte.
-                        Das <a href="../Daten/Import/Bahnpost.railml">Beispiel</a> ist fiktiv. Infrastruktur und
+                        Das <a href="../Module/Strecke/Daten/Import/Bahnpost.railml">Beispiel</a> ist fiktiv. Infrastruktur und
                         Rollmaterial werden nicht in die Spielwelt importiert.
                     </p>
                     <p>
@@ -902,8 +902,8 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                         <li><a href="../Module/Einstellungen/Fenster.ps1">Prozessstart und Rückkehr zum Terminal</a></li>
                         <li><a href="../Module/Anzeige/Konsole/Optionen.ps1">Auswahl und Live-Vorschau</a></li>
                         <li><a href="../Module/Anzeige/Konsole/Ausgabe.ps1">Nachrichten zwischen Spiel und Anzeige</a></li>
-                        <li><a href="../Grafik/Spiel.axaml">Fensterlayout</a></li>
-                        <li><a href="../Grafik/Raster.cs">Zeichenraster und Farben</a></li>
+                        <li><a href="../Module/Anzeige/Fenster/Quellcode/Spiel.axaml">Fensterlayout</a></li>
+                        <li><a href="../Module/Anzeige/Fenster/Quellcode/Raster.cs">Zeichenraster und Farben</a></li>
                         <li><a href="Einstellungen.md">Vollständige Einstellungsreferenz</a></li>
                     </ul>
                     <h3>Layout</h3>
@@ -921,7 +921,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     </p>
                     <h3>Ein Bildschirm aus XML</h3>
                     <p>
-                        Show-JrpgScreen lädt Titel, Einstieg, Fahrten und Fahrtenbuch aus Oberflaeche.
+                        Show-JrpgScreen lädt Titel, Einstieg, Fahrten und Fahrtenbuch aus Assets/Oberflaeche.
                         Ansicht.xsd legt die erlaubten Komponenten fest. PowerShell liefert die Werte als Hashtabelle.
                         source nennt den Schlüssel, when blendet einen Teil abhängig vom Wert ein.
                         Repeat erzeugt je Eintrag eine Karte. Der Renderer übergibt die fertige Auswahl an Show-MenuGrid.

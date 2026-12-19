@@ -1,5 +1,5 @@
 #requires -Version 7.6
-# Katalog, Standardwerte und Schema liegen zusammen unter Konfiguration.
+# Katalog, Standardwerte und Schema liegen zusammen unter Module/Einstellungen/Konfiguration.
 # Die Pfeile ändern genau einen Wert. Esc verlässt die Seite ohne Zusatzdialog.
 function Show-OptionGroup([string]$Group) {
     $state = $script:DisplaySession
