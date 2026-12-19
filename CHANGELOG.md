@@ -1,0 +1,132 @@
+﻿# SBB JRPG – Änderungsverlauf
+
+Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
+historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
+Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
+heutigen v1.5.2. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+
+## v1.5.2 – Layout-Reparatur (aktuell)
+
+**Grundlage:** v1.5.1.
+
+- Wagen verwenden gemeinsame berechnete Spaltenbreiten über den ganzen Zug.
+- Schmale Fenster zeigen alle Wagen im gleichen mehrzeiligen Layout.
+- Depot-Taste, Artikel, Preis und Beschreibung erhalten gemeinsame Breiten
+  über alle drei Kategorien hinweg.
+- Lange Depot-Beschreibungen bleiben vollständig, ohne Tabellenköpfe.
+- Zug- und Kampfstatus verwenden wieder vertraute beschriftete Zeilengruppen.
+- Streckendetails verwenden die bekannten Feldpaare mit dynamischer Breite.
+- Ereignismeldungen umbrechen nur in der Anzeige; gespeicherte Meldungen
+  werden nicht geändert.
+- Der Modul-Router verwendet `Import-Module -Force`, um ältere geladene
+  Modulfassungen im selben PowerShell-Prozess zu aktualisieren.
+- Die Layout-Selbsttests prüfen breite und schmale Konsole sowie Wagon-/Depot-Ausrichtung.
+
+**Nicht beabsichtigt geändert:** Kampfregeln, Depot-Kaufaktionen, Balancing,
+Datentabellen, API-/Offline-Verhalten, Save-Format, Modulorganisation und
+`-SelfTest`/`-Demo`. Keine Emojis in den Spieltexten.
+
+**Prüfung:** Statische Checks; echter Laufzeittest unter Windows PowerShell
+5.1 ist weiterhin auf dem Zielrechner erforderlich.
+
+## v1.5.1 – Zurück zum vertrauten Menü-Stil
+
+Die v1.5 hatte neue Tabellenüberschriften eingeführt, obwohl nur die
+Leerschläge dynamisch werden sollten. v1.5.1 korrigierte diesen Ansatz:
+
+- Tabellenüberschriften für Depot, Wagen, Kampfstatus, Route, Inventar und
+  Save-Slots entfernt.
+- Ursprüngliche, ausführliche Depot-Erklärungen aus dem lesbaren Zweig
+  wiederhergestellt.
+- Optionen der Depot-Kategorien wieder einheitlich ausgerichtet.
+- Lange Beschreibungstexte mit Umbruch statt Kürzung.
+- Vertraute beschriftete Status- und Wagenzeilen statt Tabellenansichten.
+- Layout-Tests angepasst, ohne Kampfregeln, Preise, API, Saves oder Zugwerte
+  absichtlich zu ändern.
+
+**Historische Einschränkung:** v1.5.1 enthielt noch Fehler bei Layout-Tests
+und übergreifender Spaltenausrichtung; v1.5.2 korrigiert diese Fälle.
+
+## v1.5 – Erstes dynamisches Raster (später überarbeitet)
+
+Das neue `Module/Anzeige/Raster.ps1` berechnete Spalten aus tatsächlichen
+Werten und orientierte den Zeilenumbruch an der Konsolenbreite.
+
+- `Format-Grid`/`Show-Grid` wurden zunächst für Tabellenansichten verwendet.
+- Wagen, Depot, Kampfwerte, Inventar, Strecke und Save-Slots wurden auf
+  dynamische Rasteranzeigen umgestellt.
+- Bei sehr schmalen Fenstern gab es eine vertikale Darstellung.
+- Überschriften passten sich der Terminalbreite an.
+- Erste Selbsttests prüften die Spaltenausrichtung und Textumbrüche.
+
+**Wichtig:** Das waren Zwischenlösungen. Die sichtbaren Tabellenköpfe und
+die damaligen `Format-Grid`/`Show-Grid`-Aufrufe wurden später zurückgenommen.
+Die aktuelle v1.5.2 soll das alte Layout mit berechneten Abständen erhalten.
+Spielregeln, Preise, Zugabläufe, API-Fallback, Saves, sieben Module und sechs
+Datentabellen sollten unverändert bleiben.
+
+## v1.4 – UI-Korrekturen und eindeutige Streckenquelle
+
+**Grundlage:** offizielle v1.3.
+
+- `Neue Route` zeigt im Log und als Rückmeldung die verwendete Quelle:
+  `LIVE-API`, manuelles `OFFLINE` oder `OFFLINE (API-Fallback)`.
+- `Get-Route` speichert die Unterscheidung im vorhandenen `Source`-Feld;
+  alte Offline-Saves bleiben als `OFFLINE (simuliert)` interpretierbar.
+- `Zugstatus und Strecke` zeigt dieselbe Quellkennzeichnung.
+- Depot-Optionen `[1]` bis `[A]` verwenden erstmals eine gemeinsame
+  Anzeigehilfe statt individuell gesetzter Leerzeichen.
+- Bereits freigeschaltete oder maximale Upgrades werden angezeigt.
+- Personen-Item-Optionen `[S]` und `[V]` verwenden `Show-MenuOption`.
+- `-SelfTest` ergänzt Prüfungen der Quellkennzeichnung für alte und neue Saves.
+
+**Unverändert:** Kampfberechnungen, Kosten, Gegenstände, Zufall, Autosave,
+Backups, Entwicklung, sieben Module, sieben Standard-Manifeste, sechs
+Datentabellen und JSON-Schema 1. Die API-Auslastung aus `journey.capacity2nd`
+bleibt fachlich ungeprüft; Live-Gegnerformationen bleiben experimentell.
+
+## v1.3 – Datentabellen und konventionelle Modulmanifeste
+
+**Offizielle v1.3 und Grundlage der späteren Versionen.**
+
+- Sieben echte PowerShell-Module mit gleichnamigen `.psd1`-Manifesten
+  (z. B. `Zug.psd1` neben `Zug.psm1`).
+- Sechs Datentabellen in `Daten/`: Wagenarten, Zugentwicklungen,
+  Personengruppen, Offline-Strecken, Gegnerformationen und Depot-Upgrades.
+- Die Spiellogik bleibt in lesbaren, kommentierten `.ps1`-Dateien.
+- Keine beabsichtigte Änderung der Kampfregeln, Preise, Saves,
+  API-Fallback-Mechanik oder Befehle.
+- Die ausgelieferten Quellen waren unsigniert.
+
+Die zuvor erwogene Variante mit `*-Manifest.psd1`-Dateinamen wurde verworfen
+und zählt **nicht** als eigenständige offizielle Version.
+
+## v1.1R – Historischer Lesbarkeits-Refactor
+
+Auf Basis von v1.1 mit denselben sieben `.psm1`-Modulen und Manifesten:
+
+- Zusammengedrängte Anweisungen wurden in lesbare Blöcke aufgeteilt.
+- Aussagekräftigere lokale Variablennamen und präzisere Dateikommentare.
+- Klarere Reihenfolge von Menüwahl, Aktion, Autosave und Gegenzug.
+- Verständlichere Depot-Kostenprüfung, Upgrades und Meldungen.
+- Kommentierter API-Fallback, drei Streckenabschnitte, Backup-Rotation,
+  Passagierwerte und aktivierte Wagen-Effekte.
+
+Beabsichtigt waren **keine Änderungen** an Kampfregeln, Zufall, Zahlen,
+Anzeigen, API-Adressen, Save-Schema, Funktionsnamen, Exporten oder Startbefehlen.
+
+Die separate v1.2 war eine alternative Vereinfachungsrichtung; die offizielle
+v1.3 wurde aus dem **lesbaren v1.1R-Zweig** entwickelt.
+
+## Testbefehle und Versionswechsel
+
+```powershell
+.\SBB-JRPG-Tests.ps1 -SelfTest
+.\SBB-JRPG-Tests.ps1 -Demo
+.\SBB-JRPG-Main.ps1 -Offline -NewGame
+```
+
+Vor einem Versionswechsel die alte Projektkopie und vorhandene Saves/Backups
+behalten. Unter Windows PowerShell 5.1 die Selbsttests ausführen und die
+Menüs, den Depotservice und den Kampf zusätzlich manuell prüfen.
+Die bereitgestellten Quelltexte werden nicht automatisch signiert.
