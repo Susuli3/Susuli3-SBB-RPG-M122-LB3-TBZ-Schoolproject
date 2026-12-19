@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>SBB JRPG – Technisches Handbuch v0.20.1</title>
+        <title>SBB JRPG – Technisches Handbuch v0.20.2</title>
         <!-- Gestaltung: bewusst eingebettet für eine vollständig offline nutzbare Einzeldatei. -->
         <style>
             /* Grundlayout und Typografie */
@@ -69,7 +69,8 @@
                 border-bottom: 1px solid #cbd5e1;
             }
 
-            nav a:hover {
+            nav a:hover,
+            nav a:focus-visible {
                 color: #b52531;
             }
 
@@ -172,9 +173,21 @@
                 background: #192a3b;
             }
 
+            .dark nav input {
+                background: #101824;
+                color: #dbe5ef;
+                border-color: #42556a;
+            }
+
             .dark nav a {
                 color: #b8d2eb;
                 border-color: #35475b;
+            }
+
+            .dark nav a:hover,
+            .dark nav a:focus-visible {
+                color: #ffffff;
+                text-decoration: underline;
             }
 
             .dark section {
@@ -184,6 +197,12 @@
 
             .dark h2,.dark h3,.dark a {
                 color: #b4d9f4;
+            }
+
+            .dark button {
+                background: #192a3b;
+                color: #dbe5ef;
+                border-color: #60768c;
             }
 
             .dark footer {
@@ -216,6 +235,18 @@
 
             /* Druckdarstellung */
             @media print {
+                /* Auch aus dem Dunkelmodus kontrastreich auf weissem Papier drucken. */
+                body, body.dark,
+                body.dark section {
+                    background: white;
+                    color: black;
+                }
+
+                body.dark h2, body.dark h3, body.dark a,
+                body.dark footer, body.dark figcaption {
+                    color: black;
+                }
+
                 nav,button {
                     display: none;
                 }
@@ -260,15 +291,16 @@
         <!-- Titel und Umschalter für das Farbschema. -->
         <header>
             <h1>SBB JRPG / Technical Reference</h1>
-            <p>ICT M122 LB3 · v0.20.1 · Native PowerShell 7.6 · Technisches Handbuch</p>
-            <button id="theme" type="button">Hell / Dunkel</button>
+            <p>ICT M122 LB3 · v0.20.2 · Native PowerShell 7.6 · Technisches Handbuch</p>
+            <button id="theme" type="button" aria-pressed="false">Hell / Dunkel</button>
+            <noscript>Suche und Farbumschaltung benötigen JavaScript. Alle Kapitel bleiben lesbar.</noscript>
         </header>
         <div class="shell">
             <!-- Kapitelverweise entsprechen exakt den IDs der folgenden Abschnitte. -->
             <nav aria-label="Kapitel">
                 <label for="search">Dokumentation durchsuchen</label>
                 <input id="search" type="search" placeholder="Begriff oder Funktion"/>
-                <p id="status">18 / 18 Kapitel</p>
+                <p id="status" role="status">18 / 18 Kapitel</p>
                 <a href="#projekt">01 / Projekt und Anforderungen</a>
                 <a href="#architektur">02 / Architektur und Modulgrenzen</a>
                 <a href="#start">03 / Laufzeit und Start</a>
@@ -297,7 +329,7 @@
                     <p>
                         SBB JRPG ist ein rundenbasiertes Eisenbahnspiel im ICT-Modul M122 LB3. Das Team zeigt native
                         PowerShell-Programmierung, strukturierte Zustände, Datenhaltung und Bedienbarkeit. Die
-                        Entwicklungsversion v0.20.1 ist kein finaler Release.
+                        Entwicklungsversion v0.20.2 ist kein finaler Release.
                     </p>
                     <h3>Abgrenzung</h3>
                     <p>
@@ -1166,7 +1198,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Neue Prüfungen</h3>
                     <p>
                         Dokumentation.ps1 prüft die HTML-Akten, eindeutige IDs, lokale Dateiverweise, Markdown-Quellen,
-                        Archivshortcut und Detailmasken. Visuelle Tests behalten bisherige Geometrie- und
+                        Archivshortcut, Detailmasken sowie das unveränderte JavaScript im HTML-Quelltext. Visuelle Tests behalten bisherige Geometrie- und
                         Fokusprüfungen. Farblose Tests prüfen Zeichenbreiten; native interaktive Darstellung erfordert
                         zusätzlich manuelle Sichtprüfung.
                     </p>
@@ -1198,7 +1230,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                             <a href="Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a>
                         </li>
                         <li>
-                            <a href="Tests/TESTSTATUS-v0.20.1.md">Tests/TESTSTATUS-v0.20.1.md</a>
+                            <a href="Tests/TESTSTATUS-v0.20.2.md">Tests/TESTSTATUS-v0.20.2.md</a>
                         </li>
                     </ul>
                 </section>
@@ -1305,7 +1337,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <p>
                         Für Spielbedienung README und Spielhandbuch nutzen; für historische Details den
                         Änderungsverlauf; für Fehler die relevanten Tests und den Teststatus. Diese Datei beschreibt die
-                        aktuelle Architektur v0.20.1.
+                        aktuelle Architektur v0.20.2.
                     </p>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
                     <aside data-view="archive">Für alle, die sich gefragt haben, warum Züge kämpfen: Die Werkstatt übernimmt keine Verantwortung für verspätete Fantasie-Fahrpläne. Danke fürs Spielen und fürs genaue Hinschauen.</aside>
@@ -1316,21 +1348,32 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
         </footer>
         <!-- Browserinteraktion; im Spiel wird dieses Skript niemals ausgeführt. -->
         <script>
+            // <![CDATA[
+            // CDATA schützt JavaScript vor XML-Escaping; im Browser sind die Begrenzungen Kommentare.
             // Die Fachtexte bleiben in den HTML-Kapiteln. Das Archiv liest nur diese Struktur.
             const searchInput = document.getElementById('search');
             const chapters = Array.from(document.querySelectorAll('main section'));
             const searchStatus = document.getElementById('status');
             const themeButton = document.getElementById('theme');
 
+            // Zeilenumbrüche und Einrückungen dürfen mehrteilige Suchbegriffe nicht stören.
+            function normalizeSearchText(text) {
+                return text.replace(/\s+/g, ' ').trim().toLocaleLowerCase();
+            }
+
             // Archivnotizen sind nicht Teil der professionellen Suche.
+            const chapterIndex = chapters.map((chapter) => {
+                const searchableChapter = chapter.cloneNode(true);
+                searchableChapter.querySelectorAll('aside[data-view="archive"]').forEach((note) => note.remove());
+                return normalizeSearchText(searchableChapter.textContent);
+            });
+
             function updateSearch() {
-                const term = searchInput.value.trim().toLocaleLowerCase();
+                const term = normalizeSearchText(searchInput.value);
                 let visibleCount = 0;
 
-                chapters.forEach((chapter) =&gt; {
-                    const searchableChapter = chapter.cloneNode(true);
-                    searchableChapter.querySelectorAll('aside').forEach((note) =&gt; note.remove());
-                    const matches = searchableChapter.textContent.toLocaleLowerCase().includes(term);
+                chapters.forEach((chapter, index) => {
+                    const matches = chapterIndex[index].includes(term);
                     chapter.hidden = !matches;
                     if (matches) {
                         visibleCount++;
@@ -1343,17 +1386,22 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
             searchInput.addEventListener('input', updateSearch);
 
             // Ein Kapitelverweis hebt die Suche auf, damit auch ausgeblendete Ziele erreichbar sind.
-            document.querySelectorAll('nav a').forEach((chapterLink) =&gt; {
-                chapterLink.addEventListener('click', () =&gt; {
+            document.querySelectorAll('nav a').forEach((chapterLink) => {
+                chapterLink.addEventListener('click', () => {
                     searchInput.value = '';
                     updateSearch();
                 });
             });
 
             // Die Ansicht wechselt lokal, ohne den Dokumentinhalt oder das Spiel zu verändern.
-            themeButton.addEventListener('click', () =&gt; {
-                document.body.classList.toggle('dark');
+            themeButton.addEventListener('click', () => {
+                const darkMode = document.body.classList.toggle('dark');
+                themeButton.setAttribute('aria-pressed', String(darkMode));
             });
+
+            // Berücksichtigt auch vom Browser wiederhergestellte Suchbegriffe.
+            updateSearch();
+            // ]]>
         </script>
     </body>
 </html>

@@ -5,7 +5,19 @@ function Run-DocumentationTests {
     $displayModule = Get-Module -Name Anzeige | Select-Object -First 1
     $result = & $displayModule {
         param($Root)
-        $document = Read-ArchiveHtml (Join-Path $Root 'CODE-GUIDE.html')
+        $htmlPath = Join-Path $Root 'CODE-GUIDE.html'
+        $document = Read-ArchiveHtml $htmlPath
+        # Browser behandeln script als Rohtext, anders als XML. Nie nur InnerText testen.
+        $rawHtml = Get-Content -LiteralPath $htmlPath -Raw -Encoding utf8
+        $scriptBlock = [regex]::Match($rawHtml, '(?is)<script\b[^>]*>(.*?)</script\s*>')
+        $browserScript = $scriptBlock.Groups[1].Value
+        $rawScriptCorrect = $scriptBlock.Success -and
+            $browserScript.Contains('// <![CDATA[') -and
+            $browserScript.Contains('// ]]>') -and
+            ($browserScript -notmatch '&(?:gt|lt|amp|quot|apos|#\d+|#x[0-9a-f]+);') -and
+            $browserScript.Contains('=>') -and
+            $browserScript.Contains("themeButton.addEventListener('click'") -and
+            $browserScript.Contains("searchInput.addEventListener('input'")
         $records = @(Get-ArchiveTechnicalRecords (Join-Path $Root 'CODE-GUIDE.html'))
         $project = @(Get-ArchiveMarkdownRecords (Join-Path $Root 'README.md'))
         $history = @(Get-ArchiveMarkdownRecords (Join-Path $Root 'CHANGELOG.md'))
@@ -44,9 +56,10 @@ function Run-DocumentationTests {
             Chapters=$records.Count
             UniqueIds=@($records.Id | Sort-Object -Unique).Count
             BadLinks=$badLinks.Count
+            RawScriptCorrect=$rawScriptCorrect
             ProjectSections=$project.Count
             HistorySections=$history.Count
-            HasLatest=(@($history | Where-Object Title -like 'v0.20.1 *').Count -eq 1)
+            HasLatest=(@($history | Where-Object Title -like 'v0.20.2 *').Count -eq 1)
             Shortcut=(Test-ArchiveShortcut $shortcut)
             RejectsOtherKeys=((-not (Test-ArchiveShortcut $unsafe)) -and (-not (Test-ArchiveShortcut $plain)) -and (-not (Test-ArchiveShortcut $wrongModifier)))
             DetailCount=$detailCount
@@ -61,6 +74,7 @@ function Run-DocumentationTests {
     } $projectRoot
     Assert-True ($result.Chapters -ge 18 -and $result.Chapters -eq $result.UniqueIds) 'Technische Kapitel mit eindeutigen IDs'
     Assert-True ($result.BadLinks -eq 0) 'Alle lokalen HTML-Verweise vorhanden'
+    Assert-True $result.RawScriptCorrect 'HTML-Skript im Browser-Rohtext ohne versehentliche XML-Entities'
     Assert-True ($result.ProjectSections -ge 8 -and $result.HistorySections -ge 38 -and $result.HasLatest) 'Projektakte und vollständige Entwicklungschronik'
     Assert-True ($result.Shortcut -and $result.RejectsOtherKeys) 'Archivshortcut ohne Alt+F4'
     Assert-True ($result.DetailCount -eq 35 -and $result.BadMasks -eq 0 -and $result.Glyphs) 'Detailmasken und Halbpixelgeometrie'

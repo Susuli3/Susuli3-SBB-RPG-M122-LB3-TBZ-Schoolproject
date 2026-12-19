@@ -1,6 +1,13 @@
 # SBB JRPG – Änderungsverlauf
 
-Aktuelle Entwicklungsversion: **v0.20.1**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+Aktuelle Entwicklungsversion: **v0.20.2**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+
+## v0.20.2 – HTML-Funktionskorrekturen
+
+- JavaScript im HTML-Quelltext gegen XML-Escaping geschützt; Hell/Dunkel, Suche und Kapitelwechsel wieder funktionsfähig.
+- Suche ignoriert Formatierungsleerraum, Status und Farbumschalter erhalten zugängliche Zustandsangaben.
+- Dunkelmodus umfasst auch Eingabe und Umschalter; Druckdarstellung verwendet dunklen Text auf weissem Hintergrund.
+- Regressionstest prüft den rohen Skripttext zusätzlich zum XML-Archivadapter. Keine Änderung der Spielmechanik, Sprites oder Archivpalette.
 
 ## v0.20.1 – Visueller Feinschliff und Quellcode-Lesbarkeit
 
