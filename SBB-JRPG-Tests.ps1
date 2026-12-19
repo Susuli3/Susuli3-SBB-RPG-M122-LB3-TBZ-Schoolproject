@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.13)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.13.1)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
@@ -404,7 +404,7 @@ function Assert-Demo([bool]$Condition, [string]$Description) {
 }
 
 function Run-Demo {
-    Show-Section 'SBB JRPG v0.13 - SPIELREGEL-DEMO (OFFLINE)'
+    Show-Section 'SBB JRPG v0.13.1 - SPIELREGEL-DEMO (OFFLINE)'
     Say '    Keine Spielereingaben, keine Internetverbindung.'
     Say '    Das Demo prüft neue Wirtschaft und Wagenfähigkeiten, keine echten UI-Klicks.'
     $game = New-Game (Offline-Route)

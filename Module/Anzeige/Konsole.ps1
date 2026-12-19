@@ -152,14 +152,41 @@ function Get-GameGuideChapters {
     }
 }
 
+# Navigation: -1 = Inhaltsverzeichnis, -2 = Handbuch verlassen.
+# Die Zurück-Taste geht immer genau eine Ebene nach oben.
+function Get-GameGuideNextIndex([int]$CurrentIndex, [string]$Choice, [int]$ChapterCount) {
+    if ($Choice -eq '0' -or $Choice -eq '') {
+        if ($CurrentIndex -ge 0) { return -1 }
+        return -2
+    }
+    if ($CurrentIndex -ge 0) {
+        # H bleibt als bisherige Abkürzung zum Inhaltsverzeichnis erhalten.
+        if ($Choice -eq 'H') { return -1 }
+        return $CurrentIndex
+    }
+    $number = 0
+    if ([int]::TryParse($Choice, [ref]$number) -and $number -ge 1 -and $number -le $ChapterCount) {
+        return ($number - 1)
+    }
+    return $CurrentIndex
+}
+
 function Show-GameHelp([string]$Topic = 'Start') {
     $chapters = @(Get-GameGuideChapters)
-    $selected = @($chapters | Where-Object { $_.Id -eq $Topic } | Select-Object -First 1)
-    if ($Topic -eq 'Start') { $selected = @() }
-    while ($true) {
+    $currentIndex = -1
+    if ($Topic -ne 'Start') {
+        for ($index = 0; $index -lt $chapters.Count; $index++) {
+            if ($chapters[$index].Id -eq $Topic) {
+                $currentIndex = $index
+                break
+            }
+        }
+    }
+
+    while ($currentIndex -ne -2) {
         Clear-ScreenSafe
         Show-Section (Get-GameText 'Handbuch.Titel')
-        if ($selected.Count -eq 0) {
+        if ($currentIndex -eq -1) {
             Say (Get-GameText 'Handbuch.Einleitung')
             Say ''
             for ($index = 0; $index -lt $chapters.Count; $index++) {
@@ -167,24 +194,19 @@ function Show-GameHelp([string]$Topic = 'Start') {
             }
             Show-MenuOption '0' (Get-GameText 'Handbuch.Zurueck')
             $choice = Read-Choice (Get-GameText 'Handbuch.Kapitelwahl')
-            if ($choice -eq '0' -or $choice -eq '') { return }
-            $number = 0
-            if ([int]::TryParse($choice, [ref]$number) -and $number -ge 1 -and $number -le $chapters.Count) {
-                $selected = @($chapters[$number - 1])
-            }
-            continue
         }
-        Show-Subsection $selected[0].Titel
-        foreach ($paragraph in $selected[0].Abschnitte) {
-            foreach ($line in @(Split-DisplayText -Text ([string]$paragraph) -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) {
-                Say ('    ' + $line)
+        else {
+            $chapter = $chapters[$currentIndex]
+            Show-Subsection $chapter.Titel
+            foreach ($paragraph in $chapter.Abschnitte) {
+                foreach ($line in @(Split-DisplayText -Text ([string]$paragraph) -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) {
+                    Say ('    ' + $line)
+                }
+                Say ''
             }
-            Say ''
+            Show-MenuOption '0' (Get-GameText 'Handbuch.Uebersicht')
+            $choice = Read-Choice (Get-GameText 'Handbuch.KapitelNavigation')
         }
-        Show-MenuOption 'H' (Get-GameText 'Handbuch.Uebersicht')
-        Show-MenuOption '0' (Get-GameText 'Handbuch.Zurueck')
-        $choice = Read-Choice (Get-GameText 'Handbuch.KapitelNavigation')
-        if ($choice -eq 'H') { $selected = @(); continue }
-        if ($choice -eq '0' -or $choice -eq '') { return }
+        $currentIndex = Get-GameGuideNextIndex -CurrentIndex $currentIndex -Choice $choice -ChapterCount $chapters.Count
     }
 }

@@ -1,3 +1,11 @@
+## v0.13.1 - Hierarchische Handbuchnavigation
+
+- Kontextzugriff bleibt erhalten: [H] öffnet das passende Kapitel.
+- [0] und ENTER führen im Kapitel zum Inhaltsverzeichnis; erst dort zurück zum Spiel.
+- [H] bleibt im Kapitel als Abkürzung erhalten.
+- Native Regressionstests für die Navigationszustände ergänzt; keine Änderung an Spielregeln oder Saves.
+- Native PowerShell-Ausführung in der Buildumgebung nicht verfügbar.
+
 ## v0.13 - Spielhandbuch und zentrale Sprache
 
 - Hauptmenü: Spielhandbuch statt «Spiel erklären (für Einsteiger)».

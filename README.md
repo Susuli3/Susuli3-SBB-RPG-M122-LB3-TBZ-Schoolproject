@@ -1,4 +1,4 @@
-# SBB JRPG v0.13 - Spielhandbuch und zentrale Sprache
+# SBB JRPG v0.13.1 - Hierarchische Handbuchnavigation
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
 Diese Ausgabe enthaelt den gesamten spielbaren CUI-Stand aus v0.11 sowie die
@@ -211,7 +211,9 @@ Formation bleibt eine experimentelle, optionale Quelle.
 
 Im Hauptmenü öffnet [H] das Spielhandbuch mit Inhaltsverzeichnis. [H] in
 Depot, Shop, Zugbau, Kampf und Fahrten öffnet das passende Kapitel. Dort
-führt [H] zum Inhaltsverzeichnis und [0] oder ENTER zurück zur vorherigen Ansicht.
+führt [0] oder ENTER zum Inhaltsverzeichnis. Dort führen [0] oder ENTER
+zurück zur ursprünglichen Spielansicht. [H] bleibt im Kapitel als Abkürzung
+zum Inhaltsverzeichnis erhalten.
 Es werden keine Kampfzüge verbraucht und kein Spielstand verändert.
 
 Texte stehen in `Module/Anzeige/Sprache/de-CH.json`, gruppiert nach Bereich.
