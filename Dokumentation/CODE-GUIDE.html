@@ -3,295 +3,15 @@
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>SBB JRPG – Technisches Handbuch v0.20.2</title>
-        <!-- Gestaltung: bewusst eingebettet für eine vollständig offline nutzbare Einzeldatei. -->
-        <style>
-            /* Grundlayout und Typografie */
-            * {
-                box-sizing: border-box;
-            }
-
-            html {
-                scroll-behavior: smooth;
-                scroll-padding-top: 24px;
-            }
-
-            body {
-                margin: 0;
-                background: #f2f5f9;
-                color: #182b40;
-                font: 16px/1.65 system-ui,sans-serif;
-            }
-
-            /* Kopfbereich */
-            header {
-                background: #12243a;
-                color: #fff;
-                padding: 28px 36px;
-                border-bottom: 5px solid #d7494e;
-            }
-
-            header h1 {
-                margin: 0;
-                font-size: 30px;
-                letter-spacing: -.6px;
-            }
-
-            header p {
-                margin: 5px 0;
-                color: #b9c9dc;
-            }
-
-            /* Zweispaltiges Layout */
-            .shell {
-                display: grid;
-                grid-template-columns: 280px minmax(0,1fr);
-                max-width: 1500px;
-                margin: auto;
-            }
-
-            /* Kapitelnavigation und Suche */
-            nav {
-                position: sticky;
-                top: 0;
-                max-height: 100vh;
-                overflow: auto;
-                padding: 24px;
-                background: #e7edf5;
-            }
-
-            nav a {
-                display: block;
-                color: #294764;
-                text-decoration: none;
-                padding: 6px 5px;
-                font-size: 14px;
-                border-bottom: 1px solid #cbd5e1;
-            }
-
-            nav a:hover,
-            nav a:focus-visible {
-                color: #b52531;
-            }
-
-            nav input {
-                width: 100%;
-                padding: 10px;
-                border: 1px solid #b1c3d6;
-                border-radius: 4px;
-                font: inherit;
-            }
-
-            /* Lesebereich */
-            main {
-                padding: 24px 40px;
-                max-width: 1040px;
-            }
-
-            section {
-                background: #fff;
-                border: 1px solid #d8e0e9;
-                border-radius: 9px;
-                padding: 28px;
-                margin-bottom: 22px;
-            }
-
-            h2 {
-                font-size: 24px;
-                margin: 0 0 16px;
-                color: #183652;
-                border-bottom: 2px solid #e0e7ef;
-                padding-bottom: 12px;
-            }
-
-            h3 {
-                font-size: 17px;
-                margin: 22px 0 6px;
-                color: #234e70;
-            }
-
-            p {
-                margin: 8px 0 14px;
-            }
-
-            a {
-                color: #14578b;
-                overflow-wrap: anywhere;
-            }
-
-            /* Code und Schaubilder */
-            pre {
-                background: #14283c;
-                color: #d9f0f7;
-                padding: 16px;
-                overflow: auto;
-                border-radius: 5px;
-                font-size: 14px;
-            }
-
-            figure {
-                margin: 24px 0;
-            }
-
-            figcaption {
-                font-size: 13px;
-                color: #64748b;
-                margin-top: 8px;
-            }
-
-            .dark figcaption {
-                color: #a4b5c8;
-            }
-
-            /* Archivnotizen: nur in der Spielansicht sichtbar */
-            aside[data-view="archive"] {
-                display: none;
-            }
-
-            footer {
-                padding: 16px 36px;
-                color: #53667b;
-                font-size: 14px;
-            }
-
-            button {
-                padding: 8px 12px;
-                border: 1px solid #aebbd0;
-                border-radius: 4px;
-                background: #fff;
-                color: #17334d;
-                cursor: pointer;
-            }
-
-            /* Dunkles Farbschema */
-            .dark {
-                background: #101824;
-                color: #dbe5ef;
-            }
-
-            .dark nav {
-                background: #192a3b;
-            }
-
-            .dark nav input {
-                background: #101824;
-                color: #dbe5ef;
-                border-color: #42556a;
-            }
-
-            .dark nav a {
-                color: #b8d2eb;
-                border-color: #35475b;
-            }
-
-            .dark nav a:hover,
-            .dark nav a:focus-visible {
-                color: #ffffff;
-                text-decoration: underline;
-            }
-
-            .dark section {
-                background: #1b2939;
-                border-color: #42556a;
-            }
-
-            .dark h2,.dark h3,.dark a {
-                color: #b4d9f4;
-            }
-
-            .dark button {
-                background: #192a3b;
-                color: #dbe5ef;
-                border-color: #60768c;
-            }
-
-            .dark footer {
-                color: #b4c3d2;
-            }
-
-            /* Kleine Fenster */
-            @media(max-width:760px) {
-                /* Zweispaltiges Layout */
-                .shell {
-                    display: block;
-                }
-
-                /* Kapitelnavigation und Suche */
-                nav {
-                    position: static;
-                    max-height: 240px;
-                }
-
-                /* Lesebereich */
-                main {
-                    padding: 12px;
-                }
-
-                section {
-                    padding: 18px;
-                }
-
-            }
-
-            /* Druckdarstellung */
-            @media print {
-                /* Auch aus dem Dunkelmodus kontrastreich auf weissem Papier drucken. */
-                body, body.dark,
-                body.dark section {
-                    background: white;
-                    color: black;
-                }
-
-                body.dark h2, body.dark h3, body.dark a,
-                body.dark footer, body.dark figcaption {
-                    color: black;
-                }
-
-                nav,button {
-                    display: none;
-                }
-
-                /* Zweispaltiges Layout */
-                .shell {
-                    display: block;
-                }
-
-                /* Lesebereich */
-                main {
-                    max-width: none;
-                    padding: 0;
-                }
-
-                section {
-                    border: none;
-                    break-inside: auto;
-                }
-
-                /* Kopfbereich */
-                header {
-                    background: white;
-                    color: black;
-                }
-
-                header p {
-                    color: black;
-                }
-
-                /* Code und Schaubilder */
-                pre {
-                    white-space: pre-wrap;
-                    color: black;
-                    background: white;
-                }
-
-            }
-        </style>
+        <title>SBB JRPG – Technisches Handbuch v0.20.2.1</title>
+        <!-- Lokale Gestaltung: gleicher Ordner, auch offline verfügbar. -->
+        <link rel="stylesheet" href="CODE-GUIDE.css"/>
     </head>
     <body>
         <!-- Titel und Umschalter für das Farbschema. -->
         <header>
             <h1>SBB JRPG / Technical Reference</h1>
-            <p>ICT M122 LB3 · v0.20.2 · Native PowerShell 7.6 · Technisches Handbuch</p>
+            <p>ICT M122 LB3 · v0.20.2.1 · Native PowerShell 7.6 · Technisches Handbuch</p>
             <button id="theme" type="button" aria-pressed="false">Hell / Dunkel</button>
             <noscript>Suche und Farbumschaltung benötigen JavaScript. Alle Kapitel bleiben lesbar.</noscript>
         </header>
@@ -329,7 +49,7 @@
                     <p>
                         SBB JRPG ist ein rundenbasiertes Eisenbahnspiel im ICT-Modul M122 LB3. Das Team zeigt native
                         PowerShell-Programmierung, strukturierte Zustände, Datenhaltung und Bedienbarkeit. Die
-                        Entwicklungsversion v0.20.2 ist kein finaler Release.
+                        Entwicklungsversion v0.20.2.1 ist kein finaler Release.
                     </p>
                     <h3>Abgrenzung</h3>
                     <p>
@@ -341,13 +61,13 @@
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="SBB-JRPG-Main.ps1">SBB-JRPG-Main.ps1</a>
+                            <a href="../SBB-JRPG-Main.ps1">SBB-JRPG-Main.ps1</a>
                         </li>
                         <li>
-                            <a href="SBB-JRPG-Tests.ps1">SBB-JRPG-Tests.ps1</a>
+                            <a href="../SBB-JRPG-Tests.ps1">SBB-JRPG-Tests.ps1</a>
                         </li>
                         <li>
-                            <a href="README.md">README.md</a>
+                            <a href="../README.md">README.md</a>
                         </li>
                     </ul>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
@@ -409,31 +129,31 @@
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/System/Initialisierung.ps1">Module/System/Initialisierung.ps1</a>
+                            <a href="../Module/System/Initialisierung.ps1">Module/System/Initialisierung.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Anzeige.psd1">Module/Anzeige/Anzeige.psd1</a>
+                            <a href="../Module/Anzeige/Anzeige.psd1">Module/Anzeige/Anzeige.psd1</a>
                         </li>
                         <li>
-                            <a href="Module/Kampf/Ablauf/Ablauf.psm1">Module/Kampf/Ablauf/Ablauf.psm1</a>
+                            <a href="../Module/Kampf/Ablauf/Ablauf.psm1">Module/Kampf/Ablauf/Ablauf.psm1</a>
                         </li>
                         <li>
-                            <a href="Module/Kampf/Regeln/Regeln.psm1">Module/Kampf/Regeln/Regeln.psm1</a>
+                            <a href="../Module/Kampf/Regeln/Regeln.psm1">Module/Kampf/Regeln/Regeln.psm1</a>
                         </li>
                         <li>
-                            <a href="Module/Depot/Depot.psm1">Module/Depot/Depot.psm1</a>
+                            <a href="../Module/Depot/Depot.psm1">Module/Depot/Depot.psm1</a>
                         </li>
                         <li>
-                            <a href="Module/Speicher/Speicher.psm1">Module/Speicher/Speicher.psm1</a>
+                            <a href="../Module/Speicher/Speicher.psm1">Module/Speicher/Speicher.psm1</a>
                         </li>
                         <li>
-                            <a href="Module/Strecke/Strecke.psm1">Module/Strecke/Strecke.psm1</a>
+                            <a href="../Module/Strecke/Strecke.psm1">Module/Strecke/Strecke.psm1</a>
                         </li>
                         <li>
-                            <a href="Module/Zug/Zug.psm1">Module/Zug/Zug.psm1</a>
+                            <a href="../Module/Zug/Zug.psm1">Module/Zug/Zug.psm1</a>
                         </li>
                         <li>
-                            <a href="Module/Wirtschaft/Wirtschaft.psm1">Module/Wirtschaft/Wirtschaft.psm1</a>
+                            <a href="../Module/Wirtschaft/Wirtschaft.psm1">Module/Wirtschaft/Wirtschaft.psm1</a>
                         </li>
                     </ul>
                 </section>
@@ -463,16 +183,16 @@
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/System/PowerShellStart.ps1">Module/System/PowerShellStart.ps1</a>
+                            <a href="../Module/System/PowerShellStart.ps1">Module/System/PowerShellStart.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/System/VollbildStart.ps1">Module/System/VollbildStart.ps1</a>
+                            <a href="../Module/System/VollbildStart.ps1">Module/System/VollbildStart.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/System/Initialisierung.ps1">Module/System/Initialisierung.ps1</a>
+                            <a href="../Module/System/Initialisierung.ps1">Module/System/Initialisierung.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/System/Spielstart/SpielSchleife.ps1">Module/System/Spielstart/SpielSchleife.ps1</a>
+                            <a href="../Module/System/Spielstart/SpielSchleife.ps1">Module/System/Spielstart/SpielSchleife.ps1</a>
                         </li>
                     </ul>
                 </section>
@@ -500,19 +220,19 @@
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Speicher/NeuesSpiel.ps1">Module/Speicher/NeuesSpiel.ps1</a>
+                            <a href="../Module/Speicher/NeuesSpiel.ps1">Module/Speicher/NeuesSpiel.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Zug/Wagen.ps1">Module/Zug/Wagen.ps1</a>
+                            <a href="../Module/Zug/Wagen.ps1">Module/Zug/Wagen.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Zug/Werte.ps1">Module/Zug/Werte.ps1</a>
+                            <a href="../Module/Zug/Werte.ps1">Module/Zug/Werte.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Gemeinsam/JsonDaten.ps1">Module/Gemeinsam/JsonDaten.ps1</a>
+                            <a href="../Module/Gemeinsam/JsonDaten.ps1">Module/Gemeinsam/JsonDaten.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Zug/Daten/Wagentypen.json">Module/Zug/Daten/Wagentypen.json</a>
+                            <a href="../Module/Zug/Daten/Wagentypen.json">Module/Zug/Daten/Wagentypen.json</a>
                         </li>
                     </ul>
                 </section>
@@ -550,16 +270,16 @@
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Zug/Werte.ps1">Module/Zug/Werte.ps1</a>
+                            <a href="../Module/Zug/Werte.ps1">Module/Zug/Werte.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Zug/Gesundheit.ps1">Module/Zug/Gesundheit.ps1</a>
+                            <a href="../Module/Zug/Gesundheit.ps1">Module/Zug/Gesundheit.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Kampf/Regeln/SchadenUndAktionen.ps1">Module/Kampf/Regeln/SchadenUndAktionen.ps1</a>
+                            <a href="../Module/Kampf/Regeln/SchadenUndAktionen.ps1">Module/Kampf/Regeln/SchadenUndAktionen.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Kampf/Regeln/Wagenfaehigkeiten.ps1">Module/Kampf/Regeln/Wagenfaehigkeiten.ps1</a>
+                            <a href="../Module/Kampf/Regeln/Wagenfaehigkeiten.ps1">Module/Kampf/Regeln/Wagenfaehigkeiten.ps1</a>
                         </li>
                     </ul>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
@@ -596,16 +316,16 @@ Tod nach Aktion -&gt; Completed</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Kampf/Ablauf/Kampfphasen.ps1">Module/Kampf/Ablauf/Kampfphasen.ps1</a>
+                            <a href="../Module/Kampf/Ablauf/Kampfphasen.ps1">Module/Kampf/Ablauf/Kampfphasen.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Kampf/Ablauf/AktionsErgebnis.ps1">Module/Kampf/Ablauf/AktionsErgebnis.ps1</a>
+                            <a href="../Module/Kampf/Ablauf/AktionsErgebnis.ps1">Module/Kampf/Ablauf/AktionsErgebnis.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Kampf/Ablauf/SpielerAktionen.ps1">Module/Kampf/Ablauf/SpielerAktionen.ps1</a>
+                            <a href="../Module/Kampf/Ablauf/SpielerAktionen.ps1">Module/Kampf/Ablauf/SpielerAktionen.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Kampf/Ablauf/Kampfauswahl.ps1">Module/Kampf/Ablauf/Kampfauswahl.ps1</a>
+                            <a href="../Module/Kampf/Ablauf/Kampfauswahl.ps1">Module/Kampf/Ablauf/Kampfauswahl.ps1</a>
                         </li>
                     </ul>
                 </section>
@@ -634,28 +354,28 @@ Tod nach Aktion -&gt; Completed</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Depot/Ansichten/ZugBuilder.ps1">Module/Depot/Ansichten/ZugBuilder.ps1</a>
+                            <a href="../Module/Depot/Ansichten/ZugBuilder.ps1">Module/Depot/Ansichten/ZugBuilder.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Depot/Shop/KaufMenue.ps1">Module/Depot/Shop/KaufMenue.ps1</a>
+                            <a href="../Module/Depot/Shop/KaufMenue.ps1">Module/Depot/Shop/KaufMenue.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Depot/Shop/KaufAktionen.ps1">Module/Depot/Shop/KaufAktionen.ps1</a>
+                            <a href="../Module/Depot/Shop/KaufAktionen.ps1">Module/Depot/Shop/KaufAktionen.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Depot/DepotService.ps1">Module/Depot/DepotService.ps1</a>
+                            <a href="../Module/Depot/DepotService.ps1">Module/Depot/DepotService.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Wirtschaft/Logik/Markt.ps1">Module/Wirtschaft/Logik/Markt.ps1</a>
+                            <a href="../Module/Wirtschaft/Logik/Markt.ps1">Module/Wirtschaft/Logik/Markt.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Wirtschaft/Logik/Auftraege.ps1">Module/Wirtschaft/Logik/Auftraege.ps1</a>
+                            <a href="../Module/Wirtschaft/Logik/Auftraege.ps1">Module/Wirtschaft/Logik/Auftraege.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Wirtschaft/Logik/Kampfabrechnung.ps1">Module/Wirtschaft/Logik/Kampfabrechnung.ps1</a>
+                            <a href="../Module/Wirtschaft/Logik/Kampfabrechnung.ps1">Module/Wirtschaft/Logik/Kampfabrechnung.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Wirtschaft/Logik/Regionen.ps1">Module/Wirtschaft/Logik/Regionen.ps1</a>
+                            <a href="../Module/Wirtschaft/Logik/Regionen.ps1">Module/Wirtschaft/Logik/Regionen.ps1</a>
                         </li>
                     </ul>
                 </section>
@@ -682,19 +402,19 @@ Tod nach Aktion -&gt; Completed</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Strecke/FahrplanAPI.ps1">Module/Strecke/FahrplanAPI.ps1</a>
+                            <a href="../Module/Strecke/FahrplanAPI.ps1">Module/Strecke/FahrplanAPI.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Strecke/Halteplan.ps1">Module/Strecke/Halteplan.ps1</a>
+                            <a href="../Module/Strecke/Halteplan.ps1">Module/Strecke/Halteplan.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Strecke/Zugformationen.ps1">Module/Strecke/Zugformationen.ps1</a>
+                            <a href="../Module/Strecke/Zugformationen.ps1">Module/Strecke/Zugformationen.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Strecke/OfflineStrecken.ps1">Module/Strecke/OfflineStrecken.ps1</a>
+                            <a href="../Module/Strecke/OfflineStrecken.ps1">Module/Strecke/OfflineStrecken.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/System/Spielstart/FahrtenMenue.ps1">Module/System/Spielstart/FahrtenMenue.ps1</a>
+                            <a href="../Module/System/Spielstart/FahrtenMenue.ps1">Module/System/Spielstart/FahrtenMenue.ps1</a>
                         </li>
                     </ul>
                 </section>
@@ -725,16 +445,16 @@ Tod nach Aktion -&gt; Completed</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Speicher/SpielstandSchreiben.ps1">Module/Speicher/SpielstandSchreiben.ps1</a>
+                            <a href="../Module/Speicher/SpielstandSchreiben.ps1">Module/Speicher/SpielstandSchreiben.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Speicher/SpielstandLesen.ps1">Module/Speicher/SpielstandLesen.ps1</a>
+                            <a href="../Module/Speicher/SpielstandLesen.ps1">Module/Speicher/SpielstandLesen.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Speicher/SaveSchema.ps1">Module/Speicher/SaveSchema.ps1</a>
+                            <a href="../Module/Speicher/SaveSchema.ps1">Module/Speicher/SaveSchema.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Speicher/Sicherungen.ps1">Module/Speicher/Sicherungen.ps1</a>
+                            <a href="../Module/Speicher/Sicherungen.ps1">Module/Speicher/Sicherungen.ps1</a>
                         </li>
                     </ul>
                 </section>
@@ -977,22 +697,22 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Anzeige/Konsole/DetailPixel.ps1">Module/Anzeige/Konsole/DetailPixel.ps1</a>
+                            <a href="../Module/Anzeige/Konsole/DetailPixel.ps1">Module/Anzeige/Konsole/DetailPixel.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Konsole/ZugArt.ps1">Module/Anzeige/Konsole/ZugArt.ps1</a>
+                            <a href="../Module/Anzeige/Konsole/ZugArt.ps1">Module/Anzeige/Konsole/ZugArt.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Konsole/VisualDaten.ps1">Module/Anzeige/Konsole/VisualDaten.ps1</a>
+                            <a href="../Module/Anzeige/Konsole/VisualDaten.ps1">Module/Anzeige/Konsole/VisualDaten.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Konsole/TerminalStil.ps1">Module/Anzeige/Konsole/TerminalStil.ps1</a>
+                            <a href="../Module/Anzeige/Konsole/TerminalStil.ps1">Module/Anzeige/Konsole/TerminalStil.ps1</a>
                         </li>
                         <li>
-                            <a href="Assets/Sprites/Detail/Zuege/ZweiteKlasse.txt">Assets/Sprites/Detail/Zuege/ZweiteKlasse.txt</a>
+                            <a href="../Assets/Sprites/Detail/Zuege/ZweiteKlasse.txt">Assets/Sprites/Detail/Zuege/ZweiteKlasse.txt</a>
                         </li>
                         <li>
-                            <a href="Assets/Themes/Standard.json">Assets/Themes/Standard.json</a>
+                            <a href="../Assets/Themes/Standard.json">Assets/Themes/Standard.json</a>
                         </li>
                     </ul>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
@@ -1023,16 +743,16 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Anzeige/Konsole/BildschirmLayout.ps1">Module/Anzeige/Konsole/BildschirmLayout.ps1</a>
+                            <a href="../Module/Anzeige/Konsole/BildschirmLayout.ps1">Module/Anzeige/Konsole/BildschirmLayout.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Konsole/Animationen.ps1">Module/Anzeige/Konsole/Animationen.ps1</a>
+                            <a href="../Module/Anzeige/Konsole/Animationen.ps1">Module/Anzeige/Konsole/Animationen.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Konsole.ps1">Module/Anzeige/Konsole.ps1</a>
+                            <a href="../Module/Anzeige/Konsole.ps1">Module/Anzeige/Konsole.ps1</a>
                         </li>
                         <li>
-                            <a href="Assets/Animationen/Kampf.json">Assets/Animationen/Kampf.json</a>
+                            <a href="../Assets/Animationen/Kampf.json">Assets/Animationen/Kampf.json</a>
                         </li>
                     </ul>
                 </section>
@@ -1063,16 +783,16 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Anzeige/Navigation/Tastatur.ps1">Module/Anzeige/Navigation/Tastatur.ps1</a>
+                            <a href="../Module/Anzeige/Navigation/Tastatur.ps1">Module/Anzeige/Navigation/Tastatur.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Konsole/BildschirmLayout.ps1">Module/Anzeige/Konsole/BildschirmLayout.ps1</a>
+                            <a href="../Module/Anzeige/Konsole/BildschirmLayout.ps1">Module/Anzeige/Konsole/BildschirmLayout.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Konsole.ps1">Module/Anzeige/Konsole.ps1</a>
+                            <a href="../Module/Anzeige/Konsole.ps1">Module/Anzeige/Konsole.ps1</a>
                         </li>
                         <li>
-                            <a href="SBB-JRPG-Main.ps1">SBB-JRPG-Main.ps1</a>
+                            <a href="../SBB-JRPG-Main.ps1">SBB-JRPG-Main.ps1</a>
                         </li>
                     </ul>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
@@ -1103,22 +823,22 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Gemeinsam/Sprache.ps1">Module/Gemeinsam/Sprache.ps1</a>
+                            <a href="../Module/Gemeinsam/Sprache.ps1">Module/Gemeinsam/Sprache.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Gemeinsam/MarkdownDaten.ps1">Module/Gemeinsam/MarkdownDaten.ps1</a>
+                            <a href="../Module/Gemeinsam/MarkdownDaten.ps1">Module/Gemeinsam/MarkdownDaten.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Handbuch/HandbuchDaten.ps1">Module/Anzeige/Handbuch/HandbuchDaten.ps1</a>
+                            <a href="../Module/Anzeige/Handbuch/HandbuchDaten.ps1">Module/Anzeige/Handbuch/HandbuchDaten.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Handbuch/HandbuchNavigation.ps1">Module/Anzeige/Handbuch/HandbuchNavigation.ps1</a>
+                            <a href="../Module/Anzeige/Handbuch/HandbuchNavigation.ps1">Module/Anzeige/Handbuch/HandbuchNavigation.ps1</a>
                         </li>
                         <li>
-                            <a href="Handbuch/Struktur.json">Handbuch/Struktur.json</a>
+                            <a href="../Handbuch/Struktur.json">Handbuch/Struktur.json</a>
                         </li>
                         <li>
-                            <a href="Handbuch/Navigation.json">Handbuch/Navigation.json</a>
+                            <a href="../Handbuch/Navigation.json">Handbuch/Navigation.json</a>
                         </li>
                     </ul>
                 </section>
@@ -1127,10 +847,11 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h2>14 / Technisches Archiv und Dokumentationsadapter</h2>
                     <h3>Ein Inhalt, zwei Ansichten</h3>
                     <p>
-                        CODE-GUIDE.html ist der kanonische technische Text. README.md und CHANGELOG.md bleiben die
-                        kanonischen Projekt- und Versionsinformationen. Die Browseransicht hat lesbar formatierte,
-                        kommentierte CSS- und JavaScript-Bereiche; keine Netzressourcen. Der Archivleser verwendet
-                        dieselben Dateien, ohne einen Browser zu starten.
+                        Dokumentation/CODE-GUIDE.html ist der kanonische technische Text. README.md und CHANGELOG.md
+                        bleiben die kanonischen Projekt- und Versionsinformationen. Die Browseransicht lädt
+                        CODE-GUIDE.css für die Gestaltung und CODE-GUIDE.js für Interaktionen aus demselben Ordner.
+                        Alle drei Dateien sind lesbar formatiert, kommentiert und vollständig offline nutzbar.
+                        Der Archivleser liest nur die Inhaltsquellen, ohne einen Browser zu starten.
                     </p>
                     <h3>Adapter</h3>
                     <p>
@@ -1159,28 +880,34 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Anzeige/Archiv/Archiv.ps1">Module/Anzeige/Archiv/Archiv.ps1</a>
+                            <a href="../Module/Anzeige/Archiv/Archiv.ps1">Module/Anzeige/Archiv/Archiv.ps1</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Navigation/Tastatur.ps1">Module/Anzeige/Navigation/Tastatur.ps1</a>
+                            <a href="../Module/Anzeige/Navigation/Tastatur.ps1">Module/Anzeige/Navigation/Tastatur.ps1</a>
                         </li>
                         <li>
-                            <a href="CODE-GUIDE.html">CODE-GUIDE.html</a>
+                            <a href="CODE-GUIDE.html">Dokumentation/CODE-GUIDE.html</a>
                         </li>
                         <li>
-                            <a href="README.md">README.md</a>
+                            <a href="CODE-GUIDE.css">Dokumentation/CODE-GUIDE.css</a>
                         </li>
                         <li>
-                            <a href="CHANGELOG.md">CHANGELOG.md</a>
+                            <a href="CODE-GUIDE.js">Dokumentation/CODE-GUIDE.js</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Archiv/Quellen.ps1">Module/Anzeige/Archiv/Quellen.ps1</a>
+                            <a href="../README.md">README.md</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Archiv/Aktenfenster.ps1">Module/Anzeige/Archiv/Aktenfenster.ps1</a>
+                            <a href="../CHANGELOG.md">CHANGELOG.md</a>
                         </li>
                         <li>
-                            <a href="Module/Anzeige/Archiv/Lesemodus.ps1">Module/Anzeige/Archiv/Lesemodus.ps1</a>
+                            <a href="../Module/Anzeige/Archiv/Quellen.ps1">Module/Anzeige/Archiv/Quellen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="../Module/Anzeige/Archiv/Aktenfenster.ps1">Module/Anzeige/Archiv/Aktenfenster.ps1</a>
+                        </li>
+                        <li>
+                            <a href="../Module/Anzeige/Archiv/Lesemodus.ps1">Module/Anzeige/Archiv/Lesemodus.ps1</a>
                         </li>
                     </ul>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
@@ -1198,7 +925,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Neue Prüfungen</h3>
                     <p>
                         Dokumentation.ps1 prüft die HTML-Akten, eindeutige IDs, lokale Dateiverweise, Markdown-Quellen,
-                        Archivshortcut, Detailmasken sowie das unveränderte JavaScript im HTML-Quelltext. Visuelle Tests behalten bisherige Geometrie- und
+                        Archivshortcut, Detailmasken sowie die Trennung von HTML, CSS und JavaScript. Visuelle Tests behalten bisherige Geometrie- und
                         Fokusprüfungen. Farblose Tests prüfen Zeichenbreiten; native interaktive Darstellung erfordert
                         zusätzlich manuelle Sichtprüfung.
                     </p>
@@ -1215,22 +942,22 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Tests/Selbsttest.ps1">Tests/Selbsttest.ps1</a>
+                            <a href="../Tests/Selbsttest.ps1">Tests/Selbsttest.ps1</a>
                         </li>
                         <li>
-                            <a href="Tests/Visualisierung.ps1">Tests/Visualisierung.ps1</a>
+                            <a href="../Tests/Visualisierung.ps1">Tests/Visualisierung.ps1</a>
                         </li>
                         <li>
-                            <a href="Tests/Dokumentation.ps1">Tests/Dokumentation.ps1</a>
+                            <a href="../Tests/Dokumentation.ps1">Tests/Dokumentation.ps1</a>
                         </li>
                         <li>
-                            <a href="Tests/Kampfphasen.ps1">Tests/Kampfphasen.ps1</a>
+                            <a href="../Tests/Kampfphasen.ps1">Tests/Kampfphasen.ps1</a>
                         </li>
                         <li>
-                            <a href="Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a>
+                            <a href="../Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a>
                         </li>
                         <li>
-                            <a href="Tests/TESTSTATUS-v0.20.2.md">Tests/TESTSTATUS-v0.20.2.md</a>
+                            <a href="../Tests/TESTSTATUS-v0.20.2.1.md">Tests/TESTSTATUS-v0.20.2.1.md</a>
                         </li>
                     </ul>
                 </section>
@@ -1253,8 +980,8 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <p>
                         Neue Mechanik: Spielerhandbuch und Code Guide aktualisieren. Startparameter und Bedienung:
                         README aktualisieren. Jede Version: Änderungsverlauf, Versionseintrag und Teststatus. Technische
-                        HTML-Abschnitte bleiben XML-kompatibel; keine externen Ressourcen oder Skriptausführung im
-                        Archiv.
+                        HTML-Abschnitte bleiben XML-kompatibel; CSS und JavaScript sind lokale, getrennte Dateien.
+                        Keine Netzressourcen oder Skriptausführung im Archiv.
                     </p>
                     <h3>Bereitstellung</h3>
                     <p>
@@ -1267,16 +994,16 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Module/Anzeige/Anzeige.psd1">Module/Anzeige/Anzeige.psd1</a>
+                            <a href="../Module/Anzeige/Anzeige.psd1">Module/Anzeige/Anzeige.psd1</a>
                         </li>
                         <li>
-                            <a href="Tests/Projektstruktur.ps1">Tests/Projektstruktur.ps1</a>
+                            <a href="../Tests/Projektstruktur.ps1">Tests/Projektstruktur.ps1</a>
                         </li>
                         <li>
-                            <a href="Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a>
+                            <a href="../Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a>
                         </li>
                         <li>
-                            <a href="CHANGELOG.md">CHANGELOG.md</a>
+                            <a href="../CHANGELOG.md">CHANGELOG.md</a>
                         </li>
                     </ul>
                 </section>
@@ -1306,13 +1033,13 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="Versions/CODE-GUIDE-v0.19.5.md">Versions/CODE-GUIDE-v0.19.5.md</a>
+                            <a href="../Versions/CODE-GUIDE-v0.19.5.md">Versions/CODE-GUIDE-v0.19.5.md</a>
                         </li>
                         <li>
-                            <a href="Versions/v0.19.4-Auswahlfokus.md">Versions/v0.19.4-Auswahlfokus.md</a>
+                            <a href="../Versions/v0.19.4-Auswahlfokus.md">Versions/v0.19.4-Auswahlfokus.md</a>
                         </li>
                         <li>
-                            <a href="Versions/v0.19.5-Wagenansicht.md">Versions/v0.19.5-Wagenansicht.md</a>
+                            <a href="../Versions/v0.19.5-Wagenansicht.md">Versions/v0.19.5-Wagenansicht.md</a>
                         </li>
                     </ul>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
@@ -1337,71 +1064,16 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <p>
                         Für Spielbedienung README und Spielhandbuch nutzen; für historische Details den
                         Änderungsverlauf; für Fehler die relevanten Tests und den Teststatus. Diese Datei beschreibt die
-                        aktuelle Architektur v0.20.2.
+                        aktuelle Architektur v0.20.2.1.
                     </p>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
                     <aside data-view="archive">Für alle, die sich gefragt haben, warum Züge kämpfen: Die Werkstatt übernimmt keine Verantwortung für verspätete Fantasie-Fahrpläne. Danke fürs Spielen und fürs genaue Hinschauen.</aside>
                 </section>
             </main>
         </div>
-        <footer>SBB JRPG · Technische Referenz · Offline · <a href="README.md">README</a> · <a href="CHANGELOG.md">Änderungsverlauf</a>
+        <footer>SBB JRPG · Technische Referenz · Offline · <a href="../README.md">README</a> · <a href="../CHANGELOG.md">Änderungsverlauf</a>
         </footer>
         <!-- Browserinteraktion; im Spiel wird dieses Skript niemals ausgeführt. -->
-        <script>
-            // <![CDATA[
-            // CDATA schützt JavaScript vor XML-Escaping; im Browser sind die Begrenzungen Kommentare.
-            // Die Fachtexte bleiben in den HTML-Kapiteln. Das Archiv liest nur diese Struktur.
-            const searchInput = document.getElementById('search');
-            const chapters = Array.from(document.querySelectorAll('main section'));
-            const searchStatus = document.getElementById('status');
-            const themeButton = document.getElementById('theme');
-
-            // Zeilenumbrüche und Einrückungen dürfen mehrteilige Suchbegriffe nicht stören.
-            function normalizeSearchText(text) {
-                return text.replace(/\s+/g, ' ').trim().toLocaleLowerCase();
-            }
-
-            // Archivnotizen sind nicht Teil der professionellen Suche.
-            const chapterIndex = chapters.map((chapter) => {
-                const searchableChapter = chapter.cloneNode(true);
-                searchableChapter.querySelectorAll('aside[data-view="archive"]').forEach((note) => note.remove());
-                return normalizeSearchText(searchableChapter.textContent);
-            });
-
-            function updateSearch() {
-                const term = normalizeSearchText(searchInput.value);
-                let visibleCount = 0;
-
-                chapters.forEach((chapter, index) => {
-                    const matches = chapterIndex[index].includes(term);
-                    chapter.hidden = !matches;
-                    if (matches) {
-                        visibleCount++;
-                    }
-                });
-
-                searchStatus.textContent = visibleCount + ' / ' + chapters.length + ' Kapitel';
-            }
-
-            searchInput.addEventListener('input', updateSearch);
-
-            // Ein Kapitelverweis hebt die Suche auf, damit auch ausgeblendete Ziele erreichbar sind.
-            document.querySelectorAll('nav a').forEach((chapterLink) => {
-                chapterLink.addEventListener('click', () => {
-                    searchInput.value = '';
-                    updateSearch();
-                });
-            });
-
-            // Die Ansicht wechselt lokal, ohne den Dokumentinhalt oder das Spiel zu verändern.
-            themeButton.addEventListener('click', () => {
-                const darkMode = document.body.classList.toggle('dark');
-                themeButton.setAttribute('aria-pressed', String(darkMode));
-            });
-
-            // Berücksichtigt auch vom Browser wiederhergestellte Suchbegriffe.
-            updateSearch();
-            // ]]>
-        </script>
+        <script src="CODE-GUIDE.js"></script>
     </body>
 </html>

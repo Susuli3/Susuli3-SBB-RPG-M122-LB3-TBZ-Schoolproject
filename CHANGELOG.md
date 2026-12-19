@@ -1,6 +1,12 @@
 # SBB JRPG – Änderungsverlauf
 
-Aktuelle Entwicklungsversion: **v0.20.2**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+Aktuelle Entwicklungsversion: **v0.20.2.1**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+
+## v0.20.2.1 – Dokumentationstrennung
+
+- Technisches Handbuch in `Dokumentation/`: HTML, CSS und JavaScript als eigenständige, kommentierte Dateien.
+- Lokale Verweise, Archivquelle und Regressionstests angepasst. Browseransicht und Archivpalette unverändert.
+- Keine zusätzlichen Abhängigkeiten und keine Änderungen an Spielregeln, Spielständen oder Grafiken.
 
 ## v0.20.2 – HTML-Funktionskorrekturen
 

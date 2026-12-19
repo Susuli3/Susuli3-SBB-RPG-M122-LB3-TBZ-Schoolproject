@@ -1,0 +1,280 @@
+/* SBB JRPG – Gestaltung des technischen Handbuchs (offline). */
+/* Grundlayout und Typografie */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    margin: 0;
+    background: #f2f5f9;
+    color: #182b40;
+    font: 16px/1.65 system-ui,sans-serif;
+}
+
+/* Kopfbereich */
+header {
+    background: #12243a;
+    color: #fff;
+    padding: 28px 36px;
+    border-bottom: 5px solid #d7494e;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: -.6px;
+}
+
+header p {
+    margin: 5px 0;
+    color: #b9c9dc;
+}
+
+/* Zweispaltiges Layout */
+.shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0,1fr);
+    max-width: 1500px;
+    margin: auto;
+}
+
+/* Kapitelnavigation und Suche */
+nav {
+    position: sticky;
+    top: 0;
+    max-height: 100vh;
+    overflow: auto;
+    padding: 24px;
+    background: #e7edf5;
+}
+
+nav a {
+    display: block;
+    color: #294764;
+    text-decoration: none;
+    padding: 6px 5px;
+    font-size: 14px;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: #b52531;
+}
+
+nav input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b1c3d6;
+    border-radius: 4px;
+    font: inherit;
+}
+
+/* Lesebereich */
+main {
+    padding: 24px 40px;
+    max-width: 1040px;
+}
+
+section {
+    background: #fff;
+    border: 1px solid #d8e0e9;
+    border-radius: 9px;
+    padding: 28px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 0 0 16px;
+    color: #183652;
+    border-bottom: 2px solid #e0e7ef;
+    padding-bottom: 12px;
+}
+
+h3 {
+    font-size: 17px;
+    margin: 22px 0 6px;
+    color: #234e70;
+}
+
+p {
+    margin: 8px 0 14px;
+}
+
+a {
+    color: #14578b;
+    overflow-wrap: anywhere;
+}
+
+/* Code und Schaubilder */
+pre {
+    background: #14283c;
+    color: #d9f0f7;
+    padding: 16px;
+    overflow: auto;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+figure {
+    margin: 24px 0;
+}
+
+figcaption {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.dark figcaption {
+    color: #a4b5c8;
+}
+
+/* Archivnotizen: nur in der Spielansicht sichtbar */
+aside[data-view="archive"] {
+    display: none;
+}
+
+footer {
+    padding: 16px 36px;
+    color: #53667b;
+    font-size: 14px;
+}
+
+button {
+    padding: 8px 12px;
+    border: 1px solid #aebbd0;
+    border-radius: 4px;
+    background: #fff;
+    color: #17334d;
+    cursor: pointer;
+}
+
+/* Dunkles Farbschema */
+.dark {
+    background: #101824;
+    color: #dbe5ef;
+}
+
+.dark nav {
+    background: #192a3b;
+}
+
+.dark nav input {
+    background: #101824;
+    color: #dbe5ef;
+    border-color: #42556a;
+}
+
+.dark nav a {
+    color: #b8d2eb;
+    border-color: #35475b;
+}
+
+.dark nav a:hover,
+.dark nav a:focus-visible {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.dark section {
+    background: #1b2939;
+    border-color: #42556a;
+}
+
+.dark h2,.dark h3,.dark a {
+    color: #b4d9f4;
+}
+
+.dark button {
+    background: #192a3b;
+    color: #dbe5ef;
+    border-color: #60768c;
+}
+
+.dark footer {
+    color: #b4c3d2;
+}
+
+/* Kleine Fenster */
+@media(max-width:760px) {
+    /* Zweispaltiges Layout */
+    .shell {
+        display: block;
+    }
+
+    /* Kapitelnavigation und Suche */
+    nav {
+        position: static;
+        max-height: 240px;
+    }
+
+    /* Lesebereich */
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+}
+
+/* Druckdarstellung */
+@media print {
+    /* Auch aus dem Dunkelmodus kontrastreich auf weissem Papier drucken. */
+    body, body.dark,
+    body.dark section {
+        background: white;
+        color: black;
+    }
+
+    body.dark h2, body.dark h3, body.dark a,
+    body.dark footer, body.dark figcaption {
+        color: black;
+    }
+
+    nav,button {
+        display: none;
+    }
+
+    /* Zweispaltiges Layout */
+    .shell {
+        display: block;
+    }
+
+    /* Lesebereich */
+    main {
+        max-width: none;
+        padding: 0;
+    }
+
+    section {
+        border: none;
+        break-inside: auto;
+    }
+
+    /* Kopfbereich */
+    header {
+        background: white;
+        color: black;
+    }
+
+    header p {
+        color: black;
+    }
+
+    /* Code und Schaubilder */
+    pre {
+        white-space: pre-wrap;
+        color: black;
+        background: white;
+    }
+
+}

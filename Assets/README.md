@@ -1,4 +1,4 @@
-# Assets – v0.20.2
+# Assets – v0.20.2.1
 
 `Sprites/Detail/` spiegelt 35 Originalmasken in doppelter vertikaler Auflösung. Standardzüge wurden neu gestaltet; kleine Zugvarianten behalten ihre Silhouette. Produkt-Icons sind neu 8 × 8 Bildpunkte (8 × 4 Zellen), Szenen und Titel/Logo sind individuell verfeinert. Die klassische Grafik bleibt unverändert. Die ursprünglichen Masken bleiben als Fallback erhalten. `Sprites/Archiv/Terminal.txt` ist eine bewusst niedrig aufgelöste Werkstatt-OS-Grafik. Kein Bildformat oder externer Renderer erforderlich.
 

@@ -1,4 +1,4 @@
-# SBB JRPG v0.20.2 – HTML-Funktionskorrekturen
+# SBB JRPG v0.20.2.1 – Dokumentationstrennung
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
@@ -63,13 +63,14 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 | `Module/Speicher`, `Module/Strecke` | JSON-Saves, Fahrplan, Formationen und Offline-Daten |
 | `Module/Anzeige` | Native Darstellung, Navigation, Handbuch und Archiv |
 | `Assets`, `Sprache`, `Handbuch` | Pixelmasken, Daten, Texte und Spielerbibliothek |
+| `Dokumentation` | Technisches Handbuch, Gestaltung und Browserinteraktion |
 | `Tests`, `Versions` | Selbsttests, Demos, historische Berichte |
 
-[Technisches Handbuch (HTML)](CODE-GUIDE.html) direkt im Browser öffnen. Es arbeitet vollständig offline und enthält Kapitel, Suche, Codebeispiele und technische Erläuterungen. HTML, CSS und JavaScript sind in derselben Datei lesbar eingerückt und kommentiert. Der JavaScript-Bereich ist durch kommentierte CDATA-Grenzen für den XML-Archivadapter geschützt. Diese Grenzen bei der Bearbeitung beibehalten. Suche und Hell/Dunkel benötigen JavaScript; die Kapitel sind auch ohne Skripte lesbar. [Änderungsverlauf](CHANGELOG.md) beschreibt alle belegten Entwicklungsversionen. Das Spielerhandbuch ist unabhängig davon in `Handbuch/` gespeichert.
+[Technisches Handbuch (HTML)](Dokumentation/CODE-GUIDE.html) direkt im Browser öffnen. Es arbeitet vollständig offline und enthält Kapitel, Suche, Codebeispiele und technische Erläuterungen. HTML (Inhalt), CSS (Gestaltung) und JavaScript (Interaktion) liegen als drei separat lesbare, kommentierte Dateien unter `Dokumentation/`. Für die Browseransicht alle drei Dateien zusammen lassen. Das Werkstattarchiv liest nur das XML-kompatible HTML. Suche und Hell/Dunkel benötigen JavaScript; die Kapitel sind auch ohne Skripte lesbar. [Änderungsverlauf](CHANGELOG.md) beschreibt alle belegten Entwicklungsversionen. Das Spielerhandbuch ist unabhängig davon in `Handbuch/` gespeichert.
 
 ## Qualität, Signierung und Bereitstellung
 
-Native Selbsttests verwenden die echten Spielmodule. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.20.2.md) unterscheidet statische Prüfungen und noch offene native Ausführung. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
+Native Selbsttests verwenden die echten Spielmodule. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.20.2.1.md) unterscheidet statische Prüfungen und noch offene native Ausführung. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
 
 ## Fehlerbehebung und Grenzen
 

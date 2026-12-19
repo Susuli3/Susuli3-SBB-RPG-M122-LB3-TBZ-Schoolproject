@@ -19,7 +19,7 @@ function Show-DeveloperArchive {
     $retroTheme.Heilung='#C4F5A9'; $retroTheme.Dunkel='#0A160D'; $retroTheme.Dach='#71985D'; $retroTheme.Fenster='#D0E8C9'; $retroTheme.Streifen='#8EA462'; $retroTheme.Raeder='#536B46'
     $script:VisualTheme=$retroTheme
     try {
-        $technical = @(Get-ArchiveTechnicalRecords (Join-Path $script:ArchiveProjectRoot 'CODE-GUIDE.html'))
+        $technical = @(Get-ArchiveTechnicalRecords (Join-Path $script:ArchiveProjectRoot 'Dokumentation/CODE-GUIDE.html'))
         $project = @(Get-ArchiveMarkdownRecords (Join-Path $script:ArchiveProjectRoot 'README.md'))
         $history = @(Get-ArchiveMarkdownRecords (Join-Path $script:ArchiveProjectRoot 'CHANGELOG.md'))
         # Museumsexponate verwenden die Originalmasken und dokumentierte Entwicklungsgeschichte.
