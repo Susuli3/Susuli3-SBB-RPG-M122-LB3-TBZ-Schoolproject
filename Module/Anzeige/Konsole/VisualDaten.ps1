@@ -37,3 +37,15 @@ $script:VisualProductIcons = @{}
 foreach ($productNumber in 4..8) {
     $script:VisualProductIcons["[$productNumber]"] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Produkte/$productNumber.txt") -Encoding utf8)
 }
+
+# Originalmasken bleiben für klassische Darstellung und Archiv erhalten.
+$script:VisualDetail = @{}
+foreach ($folder in @('Zuege','Kompakt','Mikro','Umgebung','Produkte')) {
+    $script:VisualDetail[$folder] = @{}
+    $originalFolder = Join-Path $visualAssetDirectory "Sprites/$folder"
+    foreach ($file in Get-ChildItem -LiteralPath $originalFolder -Filter '*.txt' -File) {
+        $original = @(Get-Content -LiteralPath $file.FullName -Encoding utf8)
+        $detailPath = Join-Path $visualAssetDirectory "Sprites/Detail/$folder/$($file.Name)"
+        $script:VisualDetail[$folder][$file.BaseName] = @(Import-DetailMask -Path $detailPath -Original $original)
+    }
+}

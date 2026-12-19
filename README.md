@@ -1,8 +1,15 @@
-# SBB JRPG v0.19.5 – Wagen umpositionieren
+# SBB JRPG v0.20 – Detail-Pixel-CUI und Werkstattarchiv
 
-Ein rundenbasiertes Eisenbahn-JRPG mit farbiger Pixel-CUI. Die Spiellogik und die Darstellung bleiben vollständig in PowerShell 7.6 LTS.
+Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
-## Starten
+## Voraussetzungen und Installation
+
+- PowerShell 7.6 LTS oder neuer (`pwsh`), vollständigen ZIP-Inhalt entpacken.
+- Für Farben, Halbpixel und Pfeiltasten: interaktiver ConsoleHost mit ANSI/VT-Unterstützung, geeigneter Monospace-Schrift und genügend Platz. Windows Terminal empfohlen. Linux und macOS sind vorgesehen, nicht vollständig abgenommen.
+- Keine zusätzlichen Laufzeitbibliotheken, kein Python, kein C# und kein Webserver. Internet ist optional; Offline-Strecken sind enthalten.
+- Windows PowerShell 5.1 dient nur als Startbrücke zur installierten PS7.6. Keine automatische Installation und keine Änderung der Execution Policy.
+
+## Starten und testen
 
 ```powershell
 .\SBB-JRPG-Main.ps1
@@ -12,43 +19,66 @@ Ein rundenbasiertes Eisenbahn-JRPG mit farbiger Pixel-CUI. Die Spiellogik und di
 .\SBB-JRPG-Tests.ps1 -VisualDemo
 ```
 
-Bei Start aus Windows PowerShell 5.1 wechseln die beiden Einstiegsskripte automatisch zu einer installierten PowerShell 7.6 oder neuer. Sie installieren keine Software und ändern die Execution Policy nicht. Unter Linux/macOS: `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Offline`.
+Unter Linux/macOS: `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Offline`. Ohne Parameter führt Tests den Selbsttest aus; explizites `-SelfTest` ist für automatisierte Aufrufe vorgesehen. Demo und Selbsttest verwenden eigene Dateien, nicht den normalen Spielstand. `-Archive` im Teststarter öffnet die technische Bibliothek für die manuelle Abnahme (siehe Code Guide).
 
-## Spielen
+## Startparameter
 
-Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, den Zug zusammenstellen und bei Bedarf den kostenlosen Service verwenden. Anschliessend eine Fahrt beginnen. Im Kampf mit den Pfeiltasten Aktionen auswählen und mit Enter oder Leertaste bestätigen. Esc öffnet die Pause oder führt zurück. Rückzug erfordert eine Bestätigung. Für weitere Informationen: `Handbuch/` oder die Menüoption Spielhandbuch. Der Shop zeigt das gesamte Sortiment; gekaufte Wagen müssen im Builder montiert werden.
+| Parameter | Funktion |
+| --- | --- |
+| `-Offline` | Fahrplan ohne Online-Abfrage |
+| `-Windowed` | Automatischen Windows-Terminal-Vollbildstart überspringen |
+| `-NewGame` | Neuen Spielstand beim Öffnen anlegen; vorhandene Daten vorher sichern |
+| `-From`, `-To` | Abfrageorte, standardmässig Zürich HB und Bern |
+| `-SavePath` | Direkter Spielstandpfad, überspringt Titelauswahl |
+| `-FormationKey` | Optionaler API-Schlüssel, Standard aus `ODP_API_KEY` |
+| `-FormationTrainNumber`, `-EnemyFormation`, `-FormationEVU` | Optionale Formationskonfiguration; EVU-Standard SBBP |
+| Tests `-SavePath` | Eigener Test-/Demo-Pfad; niemals einen produktiven Save angeben |
+
+## Steuerung und Darstellung
+
+Pfeiltasten wählen Karten, Enter oder Leertaste bestätigt. Esc führt zurück oder öffnet im Kampf das Pausenmenü. Im Titel erscheint eine Sicherheitsabfrage mit Nein als Vorgabe. Home/End springt zu erster/letzter Auswahl; Bild auf/ab blättert im Handbuch. Echte Texteingaben (z. B. Spielstandname) bleiben erhalten. Nicht unterstützte Hosts verwenden die ursprüngliche textbasierte Auswahl. In der aktiven Karte erscheinen Pfeil und Doppelrahmen gleichzeitig. Bei langen Menüs folgt das Sichtfenster der Auswahl; nach Grössenänderung kann die Fusszeile bis zum nächsten Aufbau als Fallback dienen.
+
+Die Detailgrafik nutzt zwei vertikale Farbpixel pro Terminalzelle. Die Standardgrösse bleibt 15 × 5 Zellen. Grosse Züge werden bevorzugt umgebrochen. `SBB_JRPG_CLASSIC_PIXELS=1` wählt die ursprünglichen Vollblockmasken; `NO_COLOR=1` oder `SBB_JRPG_NO_COLOR=1` deaktiviert ANSI-Farben; `SBB_JRPG_ANIMATIONS=0` deaktiviert Animationen. Diese Variablen können vor dem Start in PowerShell gesetzt werden, z. B. `$env:SBB_JRPG_CLASSIC_PIXELS='1'`.
+
+## Spielablauf
+
+Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, den Zug zusammenstellen und bei Bedarf den kostenlosen Service nutzen. Eine Fahrt starten, einen Gegner bekämpfen und mit Belohnungen die Formation verbessern. Gekaufte Wagen liegen zunächst im Bestand und werden im Builder montiert. Wagen umpositionieren zeigt die montierte Formation bei beiden Schritten; das bisherige Ziel ist vorausgewählt. Normale HP-Schäden senken den Angriff nicht direkt; Passagierverlust oder Entgleisung können dies tun. Bahnhof-Joker und Depot erlauben Wiederherstellung. Für sämtliche Details die kontextbezogene Option Spielhandbuch öffnen. Direkte Entgleisungsangriffe und Energieaktionen sind seit v0.18 entfernt.
+
+## Online und offline
+
+Das Fahrplanmodul versucht die konfigurierte Verbindung über transport.opendata.ch; bei Fehlern oder im Offline-Modus wird eine lokale Route verwendet. Formationsdaten sind optional; die lokale Gegnerformation funktioniert ohne Schlüssel. Angezeigte Fahrplandaten sind keine Garantie für aktuelle reale Verbindungen. API-Schlüssel nicht im Code oder im Release ablegen.
+
+## Spielstände und Sicherungen
+
+Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/backups/` (bei Direktpfaden entsprechend neben dem Save). Drei Sicherungen werden verwaltet. `Version = 1` bleibt erhalten; fehlende Eigenschaften alter Saves werden ergänzt. Bereits gespeicherte Kampfphasen werden fortgesetzt. Bei sehr alten, mitten in einer Runde gespeicherten Kämpfen lässt sich die schon ausgeführte Aktion nicht sicher rekonstruieren. Vor Versionswechsel den gesamten Save-Ordner separat sichern. Beim Laden werden Hauptdatei und danach bis zu drei Sicherungen geprüft. Wenn keine lesbar ist, bricht das Laden ab, statt eine bestehende Datei zu überschreiben. Löschbestätigungen sind bewusst nicht als Ersatz für externe Sicherungen gedacht.
 
 ## Technische Orientierung
 
-| Ordner | Zweck |
+| Pfad | Zweck |
 | --- | --- |
-| Module/Kampf/Ablauf | Auswahl, Aktionsresultat, persistierte Kampfphasen und Steuerung |
-| Module/Kampf/Regeln | Kampfmechaniken und Abrechnung |
-| Module/Depot/Shop | Shopdarstellung und getrennte Kaufregeln |
-| Module/Speicher | JSON-Spielstände, Migration und atomarer Austausch |
-| Assets | Pixel-Sprites, Farben, Animationen |
-| Handbuch | Markdown-Bücher und JSON-Navigation |
-| Sprache | Allgemeine Texte und Schema-Dateien |
-| Tests | Native Selbsttests, Demo und optionale Entwicklerprüfungen |
+| `Module/System` | Startbrücke, Initialisierung und Sitzungskoordination |
+| `Module/Zug` | Wagen, Werte, Passagiere und HP |
+| `Module/Kampf/Regeln`, `Module/Kampf/Ablauf` | Mechaniken, Phasen, Aktionsresultate und Steuerung |
+| `Module/Depot`, `Module/Wirtschaft` | Builder, Shop, Markt, Verträge und Fortschritt |
+| `Module/Speicher`, `Module/Strecke` | JSON-Saves, Fahrplan, Formationen und Offline-Daten |
+| `Module/Anzeige` | Native Darstellung, Navigation, Handbuch und Archiv |
+| `Assets`, `Sprache`, `Handbuch` | Pixelmasken, Daten, Texte und Spielerbibliothek |
+| `Tests`, `Versions` | Selbsttests, Demos, historische Berichte |
 
-Die acht Modulmanifeste bilden weiterhin die öffentlichen Schnittstellen. Die neuen Funktionsnamen verwenden die Verb-Noun-Konvention. Umbenannte öffentliche Kommandos besitzen Kompatibilitätsaliase. Details: `CODE-GUIDE.md` und `Versions/v0.19-Code-Professionalisierung.md`.
+[Technisches Handbuch (HTML)](CODE-GUIDE.html) direkt im Browser öffnen. Es arbeitet vollständig offline und enthält Kapitel, Suche, Codebeispiele und technische Erläuterungen. [Änderungsverlauf](CHANGELOG.md) beschreibt alle belegten Entwicklungsversionen. Das Spielerhandbuch ist unabhängig davon in `Handbuch/` gespeichert.
 
-## Spielstände und Tests
+## Qualität, Signierung und Bereitstellung
 
-Das JSON-Feld `Version` bleibt 1. Neue Kämpfe speichern zusätzlich `Battle.Phase`. Alte Saves werden ohne Verlust bestehender Werte ergänzt; bei einem alten, mitten im Zug gespeicherten Kampf kann die bereits erfolgte Aktion nicht sicher erkannt werden. Vor dem Austausch des Projektordners die Spielstände und Backups separat sichern. Nach Änderungen die eigene Release-Signierung erneut ausführen.
+Native Selbsttests verwenden die echten Spielmodule. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.20.md) unterscheidet statische Prüfungen und noch offene native Ausführung. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
 
-Native Tests benötigen keine Add-ons. Optionale Entwicklerwerkzeuge siehe `Tests/ENTWICKLUNG.md`. Der Release enthält keine Python- oder C#-Dateien. `NO_COLOR=1` und `SBB_JRPG_ANIMATIONS=0` deaktivieren Farben bzw. Animationen. Terminalgrösse und Vollbild hängen vom Host ab.
+## Fehlerbehebung und Grenzen
 
-Historische README-Version: `Versions/README-v0.18.1.md`.
+- `pwsh` nicht gefunden: PowerShell 7.6 installieren und erneut starten.
+- Grafik unlesbar: grössere Terminalfläche, geeignete Schrift, klassischer Pixelmodus oder NO_COLOR verwenden.
+- API-Ausfall: Offline-Modus aktivieren.
+- Native Selbsttests mit Fehler: Meldung und Stacktrace sichern; alte Version und Save-Backup behalten.
+- Kein WPF-Fenster, keine frei begehbare Weltkarte, keine garantierte Darstellung in jedem Host. Das Betriebssystem kann Fenster-Schliessbefehle abfangen; nur die interne Esc-Bestätigung wird vom Spiel kontrolliert.
 
-## v0.19.1 – Tastatursteuerung
+## Mitwirkende
 
-Pfeiltasten, Enter/Leertaste, Esc. Die Fokuszeile zeigt die gewählte Aktion auch bei gescrollten Ansichten. Grosse Züge werden bevorzugt umgebrochen statt verkleinert. Bei umgeleiteten Konsolen bleibt die Texteingabe erhalten.
-
-## v0.19.2 – Beenden
-
-Esc im Hauptmenü und Spiel beenden öffnen dieselbe Sicherheitsabfrage. Nein ist vorausgewählt. Nur Ja beendet das Spiel; Esc bricht die Abfrage ab.
-
-## Auswahlrahmen
-
-Der aktive Menüpunkt hat einen cyanfarbenen Doppelrahmen und einen Pfeil im Inneren. Bei langen Seiten folgt das Sichtfenster der Auswahl. Nach einer Änderung der Fenstergrösse gilt bis zum nächsten Bildschirmaufbau die Fusszeile als Auswahlhilfe.
+Martim Lopes Mena und Loris Mariotti – ICT M122 LB3. Technische Umsetzung und Projektentwicklung mit KI-Unterstützung; die native Abnahme und schulische Verantwortung verbleiben beim Projektteam.

@@ -22,7 +22,8 @@ function Format-VisualSpriteRow {
 function Format-VisualSprite {
     param([string]$Name, [string]$Role, [switch]$Styled, [switch]$Mini, [switch]$Micro)
     $colorRows = if ($Micro) { $script:VisualMicroSprites[$Name] } elseif ($Mini) { $script:VisualMiniSprites[$Name] } else { $script:VisualSprites[$Name] }
-    foreach ($mask in $colorRows) { Format-VisualSpriteRow $mask $Role -Styled:$Styled }
+    $folder = if ($Micro) { 'Mikro' } elseif ($Mini) { 'Kompakt' } else { 'Zuege' }
+    Format-DetailSprite -Original $colorRows -Detail $script:VisualDetail[$folder][$Name] -Role $Role -Styled:$Styled
 }
 
 function Get-WagonVisual($Wagon) {
@@ -102,7 +103,7 @@ function Show-TitleArt {
     $width = Get-DisplayWidth
     $height = Get-DisplayHeight
     if ($width -ge $script:VisualTitle[0].Length -and $height -ge 36) {
-        foreach ($row in $script:VisualTitle) { Show-CenteredLine (Format-VisualSpriteRow $row 'Spieler' -Styled) }
+        foreach ($row in @(Format-DetailSprite -Original $script:VisualTitle -Detail $script:VisualDetail.Umgebung.Titel -Role 'Spieler' -Styled)) { Show-CenteredLine $row }
     }
     else {
         $mini = $height -lt 24 -or $width -lt 48
@@ -121,13 +122,13 @@ function Show-GameTitleScreen([System.Collections.IDictionary]$Options) {
     $topMargin = [Math]::Max(0,[int][Math]::Floor(($height - $estimatedHeight) / 2))
     for ($rowIndex = 0; $rowIndex -lt $topMargin; $rowIndex++) { Write-GameMessage '' }
     if ($showLargeLogo) {
-        foreach ($logoRow in $script:VisualLogo) { Show-CenteredLine (Format-VisualSpriteRow $logoRow 'Spieler' -Styled) }
+        foreach ($logoRow in @(Format-DetailSprite -Original $script:VisualLogo -Detail $script:VisualDetail.Umgebung.Logo -Role 'Spieler' -Styled)) { Show-CenteredLine $logoRow }
     } else { Show-CenteredLine (Format-CuiAccent 'S B B   J R P G' 'Titel') }
     Write-GameMessage ''
     Show-TitleArt
     Write-GameMessage ''
     Show-CenteredLine (Get-GameText 'Visual.TitelUnterzeile')
-    Show-CenteredLine (Format-CuiAccent 'v0.19.5   •   PowerShell 7.6 LTS' 'NebenText')
+    Show-CenteredLine (Format-CuiAccent 'v0.20   •   PowerShell 7.6 LTS' 'NebenText')
     Write-GameMessage ''
     Show-MenuGrid -Options $Options -MaxWidth ([Math]::Min(82,(Get-DisplayWidth))) -Centered
     Write-GameMessage ''
@@ -141,12 +142,12 @@ function Show-SceneHeader([string]$Title, [string]$Scene) {
         return
     }
     $sceneRole = if ($Scene -eq 'Shop') { 'Restaurant' } elseif ($Scene -eq 'Depot') { 'Spieler' } else { 'Auswahl' }
-    $sceneRows = $script:VisualScenes[$Scene]
+    $sceneRows = @(Format-DetailSprite -Original $script:VisualScenes[$Scene] -Detail $script:VisualDetail.Umgebung[$Scene] -Role $sceneRole -Styled)
     $titleRows = @(Split-DisplayText -Text $Title -Width ($width - 20))
     $rowCount = [Math]::Max($sceneRows.Count,$titleRows.Count)
     $titleStart = [int][Math]::Floor(($rowCount - $titleRows.Count) / 2)
     for ($rowIndex = 0; $rowIndex -lt $rowCount; $rowIndex++) {
-        $sceneLine = if ($rowIndex -lt $sceneRows.Count) { Format-VisualSpriteRow $sceneRows[$rowIndex] $sceneRole -Styled } else { ' ' * 14 }
+        $sceneLine = if ($rowIndex -lt $sceneRows.Count) { $sceneRows[$rowIndex] } else { ' ' * 14 }
         $titleIndex = $rowIndex - $titleStart
         $titleLine = if ($titleIndex -ge 0 -and $titleIndex -lt $titleRows.Count) { Format-CuiAccent $titleRows[$titleIndex] 'Titel' } else { '' }
         Write-GameMessage (Format-CuiPanelLine -Text ('  ' + $sceneLine + '   ' + $titleLine) -Width $width)

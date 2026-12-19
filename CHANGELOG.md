@@ -1,36 +1,56 @@
-# v0.19.5 – Wagen umpositionieren
+# SBB JRPG – Änderungsverlauf
+
+Aktuelle Entwicklungsversion: **v0.20**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+
+## v0.20 – Detail-Pixel-CUI und Werkstattarchiv
+
+- Neue 15 × 10 Detailmasken für Standardzüge, 9 × 6 und 6 × 6 für kleine Varianten. Halbpixel verdoppeln die vertikale Auflösung ohne zusätzliche Terminalzeilen.
+- 35 Detailmasken; ursprüngliche Masken bleiben für klassische Darstellung und farblosen Fallback erhalten.
+- Selbstständiger HTML-Code-Guide mit Kapiteln, Suche und eigener Gestaltung; README und Änderungsverlauf überarbeitet.
+- Verstecktes, schreibgeschütztes Werkstattarchiv liest die drei aktuellen Dokumente; eigene Retro-Farbwelt und Werkstattnotizen.
+- Keine beabsichtigten Änderungen an Spielregeln, Preisen, Spielständen oder bestehender Menüanordnung. Native Abnahme ausstehend.
+
+## v0.19.5 – Wagen umpositionieren
 
 - Beide Schritte zeigen wieder den montierten Zug und die Wagen in ihrer bisherigen Reihenfolge.
 - Rahmen, Pfeil und scrollsicheres Sichtfenster bleiben erhalten.
 - Bei der Zielauswahl bleibt der gewählte Wagen sichtbar beschrieben; seine bisherige Position ist vorausgewählt.
 - Kauf, Kampf, Spielstände und andere Ansichten bleiben unverändert.
 
-# v0.19.4 – Sichtbarer Auswahlfokus
+## v0.19.4 – Sichtbarer Auswahlfokus
 
 - Geschlossene Rahmen, cyanfarbener Doppelrahmen und Pfeil gemeinsam.
 - Sichtfenster folgt der Auswahl; keine Änderungen an Spielmechaniken.
 - Selbsttests prüfen die neue Rahmengeometrie und das Seitenmodell.
 
-# v0.19.2 – Sicherheitsabfrage beim Beenden
+## v0.19.3.1 – Zwischenkorrektur der Rahmen
+
+- Zusätzliche Rahmenzeilen vorübergehend entfernt, um die bisherige Rasterhöhe zu erhalten. Der sichtbare Auswahlpfeil und vollständige Rahmen fehlten; v0.19.4 korrigierte diese Einschränkung.
+- Historische Details: `Versions/v0.19.3.1-Shop-Auswahlrahmen-Testfix.md`.
+
+## v0.19.3 – Shop-Auswahlrahmen
+
+- Geschlossene Kartenrahmen eingeführt. Die erste Implementierung hatte einen Fehler bei unterschiedlicher Kartenhöhe und älteren Layouttests.
+- Historische Details: `Versions/v0.19.3-Shop-Auswahlrahmen.md`.
+
+## v0.19.2 – Sicherheitsabfrage beim Beenden
 
 - Esc und Spiel beenden im Hauptmenü verlangen eine ausdrückliche Bestätigung.
 - Nein vorausgewählt; Esc bricht ab. Keine Änderungen an Spielregeln oder Spielständen.
 
-# v0.19.1 – Interaktive Pixel-CUI
+## v0.19.1 – Interaktive Pixel-CUI
 
 - Native Pfeiltastensteuerung und sichere Escape-Navigation.
 - Grosse Sprites, mehr Abstand, breite Ansichten.
 - Auswahl von Wagen und Spielständen ohne Zahleneingabe im ConsoleHost.
 
-# v0.19 – Code-Professionalisierung
+## v0.19 – Code-Professionalisierung
 
 - Persistierte Kampfphasen, strukturierte Aktionsresultate, getrennte Kaufregeln und sichere Menüeingaben.
 - Verb-Noun-Konvention mit Kompatibilitätsaliasen, erweiterte native Tests und optionale Entwicklerwerkzeuge.
 - Pixel-CUI und Balancing unverändert; siehe `Versions/v0.19-Code-Professionalisierung.md`.
 
----
-
-# v0.18.1 – Kampfmenüs und Layout
+## v0.18.1 – Kampfmenüs und Layout
 
 - Einheitlicher Kampfbildschirm mit Grund-, Spezial- und Bahnhofaktionen.
 - Fortlaufende Tasten pro Menü; stabile interne Aktionsnamen; Hilfe und Zurück ohne Zugverbrauch.
@@ -38,7 +58,7 @@
 - Handbuch, Einführung und aktuelle Dokumentation auf neue Tasten aktualisiert.
 - Kampfprotokoll vom allgemeinen Verlauf getrennt; Rückzug mit Bestätigung; sichere Wagennummer-Eingabe.
 
-# v0.18 – Pixel-CUI und Spielverständnis
+## v0.18 – Pixel-CUI und Spielverständnis
 
 - Zentrierter Pixel-Titel, RGB-Panels, drei Zugauflösungen und Szenenbilder.
 - Vollständige Shopübersicht mit bestehenden Preis- und Kaufregeln.
@@ -47,7 +67,7 @@
 - Animationen mit Pixel-Effekten und Rückmeldung bei tatsächlicher Entgleisung.
 - Keine neue Laufzeit oder Bibliothek.
 
-# v0.17 – Native PS7-Visualisierung
+## v0.17 – Native PS7-Visualisierung
 
 - Farbmasken, ASCII-Fallback, Themes und Animationsdefinitionen als Assets.
 - Native PS7-Darstellung direkt im Spiel; C#-Prototyp entfernt.
@@ -61,7 +81,7 @@
 - Vollbildstart unter Windows Terminal mit Fallback und `-Windowed`.
 - Keine absichtlichen Änderungen an Kampfregeln, Preisen oder Save-Schema.
 
-## v0.15 - Handbuch und Datenorganisation
+## v0.15 – Handbuch und Datenorganisation
 
 - 50 Markdown-Knoten in einer physischen Bibliothek; 14 einleitende Abschnitte ergänzt.
 - Sieben Sprachressourcen nach Fachbereich, bestehende Textschlüssel unverändert.
@@ -71,7 +91,7 @@
 - Saveformat, öffentliche Module und Spielregeln nicht absichtlich verändert.
 - Native PowerShell-Abnahme ausstehend; keine Python-Dateien im Release.
 
-## v0.14 - Architektur und Lesbarkeit
+## v0.14 – Architektur und Lesbarkeit
 
 - Handbuchstruktur und lokalisierte Inhalte getrennt; eigene Navigation, Datenladung und Darstellung.
 - Main und Tests auf Start und Koordination reduziert; vorhandene Modulgrenzen und Exporte beibehalten.
@@ -80,7 +100,7 @@
 - Neue Struktur- und Handbuchtests, aktualisierte Demo.
 - Keine beabsichtigten Änderungen an Balancing, Spielmechanik oder Saveformat.
 
-## v0.13.2 - Handbuchbibliothek
+## v0.13.2 – Handbuchbibliothek
 
 - Bücher, Kapitel und Unterkapitel; Kontext bestimmt Einstiegsposition.
 - [0] eine Ebene zurück, [Q] direkt zur ursprünglichen Spielansicht.
@@ -88,7 +108,7 @@
 - Zusätzliche Kontexte für Spezialaktionen, Markt und Verträge.
 - Keine Änderungen an Regeln, Balancing oder Saves.
 
-## v0.13.1 - Hierarchische Handbuchnavigation
+## v0.13.1 – Hierarchische Handbuchnavigation
 
 - Kontextzugriff bleibt erhalten: [H] öffnet das passende Kapitel.
 - [0] und ENTER führen im Kapitel zum Inhaltsverzeichnis; erst dort zurück zum Spiel.
@@ -96,7 +116,7 @@
 - Native Regressionstests für die Navigationszustände ergänzt; keine Änderung an Spielregeln oder Saves.
 - Native PowerShell-Ausführung in der Buildumgebung nicht verfügbar.
 
-## v0.13 - Spielhandbuch und zentrale Sprache
+## v0.13 – Spielhandbuch und zentrale Sprache
 
 - Hauptmenü: Spielhandbuch statt «Spiel erklären (für Einsteiger)».
 - Elf nach Themen gegliederte Kapitel; Kontextzugriff und Inhaltsverzeichnis.
@@ -106,7 +126,7 @@
 - Demo und native Selbsttests um Sprachdatei und Handbuch erweitert.
 - Native PowerShell-Abnahme steht noch aus.
 
-## v0.12.2 - Aufgeräumte Projektstruktur
+## v0.12.2 – Aufgeräumte Projektstruktur
 
 - Nur Main und Tests als öffentliche PowerShell-Einstiege im Projektordner.
 - Automatischer Wechsel auf PowerShell 7.6+ in `Module/System/PowerShellStart.ps1`.
@@ -115,31 +135,20 @@
 - Strukturprüfungen im Selbsttest ergänzt. Demo, Spielregeln, Daten, Module und Saves unverändert.
 - Native Start- und Spieltests stehen noch aus.
 
-## v0.12.1 - Automatischer PowerShell-Start
+## v0.12.1 – Automatischer PowerShell-Start
 
 - Spiel und Tests starten aus 5.1 oder einer zu alten PS7-Version automatisch in installiertem PowerShell >= 7.6.
 - Parameter und Rueckgabecode werden weitergegeben; kein automatischer Download und keine Policy-Aenderung.
 - Spielregeln, Modulversionen, Daten und Save-Schema bleiben unveraendert.
 - Native Starttests stehen noch aus.
 
+## v0.12 – PowerShell 7.6 LTS und Datenmodernisierung
 
+- Wechsel zu PowerShell Core 7.6; erste statische Tabellen nach JSON mit Schema migriert.
+- Gleiche Save-Version 1; atomarer Austausch unter Windows und Unix, optionaler ANSI-Farbmodus.
+- Historischer CMD-Starter, später entfernt. Details: `Versions/AENDERUNGEN-v0.12.md`.
 
-## v0.8.2 - Fruehspiel-Balance und Zeichensatz
-
-- Normale Gegnerangriffe werden nach der Spielerstufe skaliert (55 % auf Stufe 1, schrittweise bis 100 % ab Stufe 6). Spielerangriffe sind unveraendert.
-- Einheitliche UTF-8-Konsolenkonfiguration fuer Launcher und Tests; weiterhin `chcp.com 65001`.
-- Deutsche Meldungen und Testtexte vereinheitlicht, ohne API-Logik oder Speicherschema zu aendern.
-- Zusaetzliche Regressionstests zur Angriffs-Skalierung und zu einzelnen BOMs.
-- Einzelheiten: `Versions/AENDERUNGEN-v0.8.2.md`.
-
-# SBB JRPG – Änderungsverlauf
-
-Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
-historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
-Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v0.12.2. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
-
-## v0.11 - CUI-Einstieg, Menükategorien und Demo
+## v0.11 – CUI-Einstieg, Menükategorien und Demo
 
 - Depot zeigt kompakte Kernwerte und eine empfohlene nächste Aktion.
 - Shop öffnet zunächst vier Kategorien statt elf gleichzeitiger Kaufoptionen;
@@ -156,7 +165,7 @@ heutigen v0.12.2. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
   Windows-PowerShell-5.1-Test und manuelle UX-Abnahme bleiben erforderlich.
 - Details: `Versions/AENDERUNGEN-v0.11.md`.
 
-## v0.10 - Ökonomie, Wagenfähigkeiten und regionale Herausforderungen
+## v0.10 – Ökonomie, Wagenfähigkeiten und regionale Herausforderungen
 
 - Neues Wirtschaft-Modul: Nachfrage, Lieferbestand, automatische Erholung,
   Rückverkauf, Marktnachschub und Lieferantenaufträge.
@@ -185,6 +194,14 @@ heutigen v0.12.2. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
   sichtbar; weitere Offline-Regressionschecks.
 - Keine Änderungen an Schadensformeln, Wagen-HP, Gegnerbalance oder API-Antworten.
 - `Versions/AENDERUNGEN-v0.9.md` enthält die Details.
+
+## v0.8.2 – Fruehspiel-Balance und Zeichensatz
+
+- Normale Gegnerangriffe werden nach der Spielerstufe skaliert (55 % auf Stufe 1, schrittweise bis 100 % ab Stufe 6). Spielerangriffe sind unveraendert.
+- Einheitliche UTF-8-Konsolenkonfiguration fuer Launcher und Tests; weiterhin `chcp.com 65001`.
+- Deutsche Meldungen und Testtexte vereinheitlicht, ohne API-Logik oder Speicherschema zu aendern.
+- Zusaetzliche Regressionstests zur Angriffs-Skalierung und zu einzelnen BOMs.
+- Einzelheiten: `Versions/AENDERUNGEN-v0.8.2.md`.
 
 ## v0.8.1 – Windows-PowerShell-Kompatibilitaet und Testkorrekturen
 
@@ -373,6 +390,11 @@ bleibt fachlich ungeprüft; Live-Gegnerformationen bleiben experimentell.
 Die zuvor erwogene Variante mit `*-Manifest.psd1`-Dateinamen wurde verworfen
 und zählt **nicht** als eigenständige offizielle Version.
 
+## v0.2 – Vereinfachung ohne Gameplay-Änderungen
+
+- Manifeste als einzige Exportliste; doppelte Exporte entfernt, Save-Pfad zentralisiert.
+- Sieben damalige Module; keine absichtlichen Änderungen an Spielregeln. Details: `Versions/CHANGELOG-v0.2.md`.
+
 ## v0.1R – Historischer Lesbarkeits-Refactor
 
 Auf Basis von v0.1 mit denselben sieben `.psm1`-Modulen und Manifesten:
@@ -389,16 +411,3 @@ Anzeigen, API-Adressen, Save-Schema, Funktionsnamen, Exporten oder Startbefehlen
 
 Die separate v0.2 war eine alternative Vereinfachungsrichtung; die offizielle
 v0.3 wurde aus dem **lesbaren v0.1R-Zweig** entwickelt.
-
-## Testbefehle und Versionswechsel
-
-```powershell
-.\SBB-JRPG-Tests.ps1 -SelfTest
-.\SBB-JRPG-Tests.ps1 -Demo
-.\SBB-JRPG-Main.ps1 -Offline -NewGame
-```
-
-Vor einem Versionswechsel die alte Projektkopie und vorhandene Saves/Backups
-behalten. Unter Windows PowerShell 5.1 die Selbsttests ausführen und die
-Menüs, den Depotservice und den Kampf zusätzlich manuell prüfen.
-Die bereitgestellten Quelltexte werden nicht automatisch signiert.

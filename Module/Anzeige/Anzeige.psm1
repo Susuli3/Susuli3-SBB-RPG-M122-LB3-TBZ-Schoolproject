@@ -11,6 +11,7 @@ Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -Dis
 . (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/MarkdownDaten.ps1')
 . (Join-Path $PSScriptRoot 'Konsole.ps1')
+. (Join-Path $PSScriptRoot 'Konsole/DetailPixel.ps1')
 . (Join-Path $PSScriptRoot 'Konsole/VisualDaten.ps1')
 . (Join-Path $PSScriptRoot 'Konsole/TerminalStil.ps1')
 . (Join-Path $PSScriptRoot 'Konsole/MarkdownAnzeige.ps1')
@@ -38,3 +39,5 @@ Set-Alias -Name 'Pause-Info' -Value 'Wait-GameConfirmation'
 Set-Alias -Name 'Wagon-Label' -Value 'Format-WagonLabel'
 Set-Alias -Name 'Wagon-EffectText' -Value 'Get-WagonEffectText'
 Set-Alias -Name 'Person-ItemDescription' -Value 'Get-PersonItemDescription'
+
+. (Join-Path $PSScriptRoot 'Archiv/Archiv.ps1')

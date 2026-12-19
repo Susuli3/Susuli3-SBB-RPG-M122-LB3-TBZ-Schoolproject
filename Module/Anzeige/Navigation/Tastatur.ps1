@@ -86,7 +86,7 @@ function Show-KeyboardMenuViewport {
 }
 
 function Read-KeyboardMenu {
-    param([object[]]$Entries, [string]$CancelKey = '0', [int]$InitialIndex = 0, [switch]$AllowPaging)
+    param([object[]]$Entries, [string]$CancelKey = '0', [int]$InitialIndex = 0, [switch]$AllowPaging, [switch]$AllowArchive)
     if ($Entries.Count -eq 0) { return $CancelKey }
     $selectionIndex = [Math]::Max(0,[Math]::Min($InitialIndex,$Entries.Count - 1))
     $page = $script:MenuPageLines.ToArray()
@@ -125,6 +125,7 @@ function Read-KeyboardMenu {
                 $previousIndex = $selectionIndex
             }
             $pressedKey = [Console]::ReadKey($true)
+            if ($AllowArchive -and (Test-ArchiveShortcut $pressedKey)) { return 'ARCHIVE' }
             switch ($pressedKey.Key.ToString()) {
                 'Enter' { return $Entries[$selectionIndex].Key }
                 'Spacebar' { return $Entries[$selectionIndex].Key }

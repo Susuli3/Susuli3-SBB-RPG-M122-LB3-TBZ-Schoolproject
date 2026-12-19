@@ -104,11 +104,11 @@ function Wait-GameConfirmation([string]$Message = (Get-GameText 'Konsole.WeiterM
     else { [void](Read-Host ((' ' * (Get-CuiMargin)) + $Message)) }
 }
 
-function Read-Choice([string]$Prompt, [string]$CancelKey = '0', [int]$InitialIndex = 0, [switch]$AllowPaging) {
+function Read-Choice([string]$Prompt, [string]$CancelKey = '0', [int]$InitialIndex = 0, [switch]$AllowPaging, [switch]$AllowArchive) {
     $entries = @($script:MenuEntries.ToArray())
     Reset-MenuNavigation
     if ((Test-KeyboardNavigation) -and $entries.Count -gt 0) {
-        return (Read-KeyboardMenu -Entries $entries -CancelKey $CancelKey -InitialIndex $InitialIndex -AllowPaging:$AllowPaging)
+        return (Read-KeyboardMenu -Entries $entries -CancelKey $CancelKey -InitialIndex $InitialIndex -AllowPaging:$AllowPaging -AllowArchive:$AllowArchive)
     }
     $answer = Read-Host ((' ' * (Get-CuiMargin)) + $Prompt)
     return ([string]$answer).Trim().ToUpperInvariant()

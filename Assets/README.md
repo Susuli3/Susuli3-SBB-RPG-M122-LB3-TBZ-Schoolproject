@@ -1,3 +1,7 @@
+# Assets – v0.20
+
+`Sprites/Detail/` spiegelt 35 Originalmasken in doppelter vertikaler Auflösung. Standardzüge wurden neu gestaltet; kleine Varianten, Produkt- und Szenenmasken sind anhand ihrer Silhouette verfeinert. Die ursprünglichen Masken bleiben als Fallback erhalten. `Sprites/Archiv/Terminal.txt` ist eine bewusst niedrig aufgelöste Werkstatt-OS-Grafik. Kein Bildformat oder externer Renderer erforderlich.
+
 # Pixelgrafik (PS7)
 
 - `Sprites/Zuege`: 15 × 5 Zellen, Standardauflösung.

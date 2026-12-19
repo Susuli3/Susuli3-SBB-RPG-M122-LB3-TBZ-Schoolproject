@@ -38,9 +38,10 @@ function Show-ProductCards([object[]]$Products) {
         $lines += @(foreach ($price in @(Split-DisplayText -Text $product.Preis -Width $textWidth)) { Format-CuiAccent (' ' + $price) 'Warnung' })
         $lines += @(Split-DisplayText -Text $product.Wirkung -Width $textWidth | ForEach-Object { ' ' + $_ })
         if ($useIcons -and $script:VisualProductIcons.ContainsKey($product.Taste)) {
-            $iconRows = $script:VisualProductIcons[$product.Taste]
+            $iconKey = $product.Taste.Trim([char[]]'[]')
+            $iconRows = @(Format-DetailSprite -Original $script:VisualProductIcons[$product.Taste] -Detail $script:VisualDetail.Produkte[$iconKey] -Role 'Spieler' -Styled)
             $combined = @(for ($rowIndex = 0; $rowIndex -lt [Math]::Max($lines.Count,$iconRows.Count); $rowIndex++) {
-                $pixelRow = if ($rowIndex -lt $iconRows.Count) { Format-VisualSpriteRow $iconRows[$rowIndex] 'Spieler' -Styled } else { '      ' }
+                $pixelRow = if ($rowIndex -lt $iconRows.Count) { $iconRows[$rowIndex] } else { '      ' }
                 $textRow = if ($rowIndex -lt $lines.Count) { $lines[$rowIndex] } else { '' }
                 ' ' + $pixelRow + ' ' + $textRow
             })

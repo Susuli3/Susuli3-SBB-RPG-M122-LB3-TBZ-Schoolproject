@@ -323,6 +323,7 @@ function Run-SelfTest {
     Run-ProjectStructureTests
     Run-VisualTests
     Run-BattlePhaseTests
+    Run-DocumentationTests
 
     Write-GameMessage ''
     Write-GameMessage '    ALLE SELBSTTESTS BESTANDEN'
