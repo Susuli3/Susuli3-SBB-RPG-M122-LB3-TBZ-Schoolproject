@@ -35,9 +35,10 @@ try {
         $target = [string]$payload.EntryPath
         $parameters = $payload.Parameters
         # Nur die beiden bekannten Einstiege duerfen gestartet werden.
+        $projectRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
         $allowed = @(
-            (Join-Path $PSScriptRoot 'SBB-JRPG-Main.ps1')
-            (Join-Path $PSScriptRoot 'SBB-JRPG-Tests.ps1')
+            (Join-Path $projectRoot 'SBB-JRPG-Main.ps1')
+            (Join-Path $projectRoot 'SBB-JRPG-Tests.ps1')
         )
         if ($target -notin $allowed) { throw 'Unbekannter Spieleinstieg.' }
         $global:LASTEXITCODE = 0

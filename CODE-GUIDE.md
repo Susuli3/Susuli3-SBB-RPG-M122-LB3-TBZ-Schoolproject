@@ -1,8 +1,18 @@
 # SBB JRPG – Code-Guide
 
-Dieser Guide erklärt die **vorhandene Architektur von v0.10**, ohne die
-Spiellogik zu ändern. Lernweg: erst Zugobjekte, dann Spielzustand, danach
+Dieser Guide beschreibt die Architektur mit historischen Abschnitten ab v0.10.
+Für die Startstruktur gilt der aktuelle Abschnitt v0.12.2. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
+
+## v0.12.2: Startstruktur
+
+- `SBB-JRPG-Main.ps1`: öffentlicher Spieleinstieg.
+- `SBB-JRPG-Tests.ps1`: öffentlicher Test- und Demo-Einstieg.
+- `Module/System/PowerShellStart.ps1`: interner Laufzeitwechsel, in PS5.1 parsbar.
+- `Module/System/Initialisierung.ps1`: UTF-8 und Import der acht Spielmodule;
+  erst in PowerShell 7.6+ laden. Kein eigenes Modulmanifest erforderlich.
+- Die vier statischen JSON-Tabellen seit v0.12 bleiben unverändert. Ältere
+  PSD1-Beispiele weiter unten dokumentieren historische Versionen.
 
 ## v0.10: Verantwortlichkeiten für die neuen Systeme
 
@@ -128,23 +138,24 @@ Prüfen:
 
 ```powershell
 Test-ModuleManifest .\Module\Zug\Zug.psd1
-. .\SBB-JRPG-Core-Modules-Router.ps1
+. .\Module/System/Initialisierung.ps1
 Get-Module Zug | Select-Object Name, Version, Path
 ```
 
-## 2. Die sieben Module
+## 2. Die Spielmodule
 
 | Modul | Zuständigkeit | Beispiele |
 |---|---|---|
 | `Zug` | Wagen, Passagiere, Werte, Entgleisung | `New-Wagon`, `Get-Stats`, `Eject-Passengers`, `Restore-Wagons` |
 | `Anzeige` | UI, Ereignisse, Status und dynamische Textausrichtung | `Show-Train`, `Show-WagonGrid`, `Read-Choice` |
+| `Wirtschaft` | Markt, Verträge, Kampfbelohnungen | siehe Modulmanifest für Exporte |
 | `Speicher` | Neues Spiel, JSON, Autosave, Backups, Altsaves | `New-Game`, `Set-SaveFile`, `Save-Game`, `Load-Game` |
 | `Strecke` | Fahrplan-API, Offline-Fallback, Formationen | `Get-Route`, `Offline-Route`, `New-Enemy` |
 | `Kampf/Regeln` | Schaden, Fähigkeiten, Kampfende | `Deal-Damage`, `Inspector-Check`, `End-Battle` |
 | `Kampf/Ablauf` | Eingaben, Runden, gegnerischer Zug | `Battle-Loop`, `Enemy-Turn`, `Turn-Start` |
 | `Depot` | Shop, Zugentwicklung und Service | `Buy-Item`, `Repair-TrainAtDepot`, `Depot-Loop` |
 
-`SBB-JRPG-Core-Modules-Router.ps1` ist ein **kleiner Import-Router**, kein
+`Module/System/Initialisierung.ps1` ist ein **Initialisierungsskript mit UTF-8-Konfiguration und Import-Router**, kein
 achträglich verstecktes Spielmodul. `Main.ps1` und `Tests.ps1` verwenden ihn,
 um die Module einzubinden. Einzelne Module importieren eigene Abhängigkeiten,
 sodass sie grundsätzlich unabhängig vom vollständigen Launcher ladbar sind.
@@ -338,7 +349,7 @@ Das zeigt sich insbesondere hier:
 
 Zum Lernen eignet sich diese Reihenfolge:
 
-1. `SBB-JRPG-Core-Modules-Router.ps1`
+1. `Module/System/Initialisierung.ps1`
 2. `Module/Zug/Zug.psm1`, dann `Wagen.ps1` und `Werte.ps1`
 3. `Module/Speicher/NeuesSpiel.ps1`
 4. `Module/Kampf/Regeln/SchadenUndAktionen.ps1`
@@ -349,7 +360,7 @@ Zum Lernen eignet sich diese Reihenfolge:
 
 ```powershell
 # Module einmal in die aktuelle Session laden
-. .\SBB-JRPG-Core-Modules-Router.ps1
+. .\Module/System/Initialisierung.ps1
 
 # Zugwerte isoliert ansehen
 $zug = New-Train 'Testzug' 'S' @((New-Wagon 'Second'))
@@ -433,8 +444,8 @@ wird an `Action-Attack` weitergegeben. Dessen optionaler vierter Parameter
 `AttackPercentage` hat den Standardwert 100, sodass andere Aufrufe ihre
 bisherige Wirkung behalten.
 
-`SBB-JRPG-KonsolenEncoding.ps1` ist ein gemeinsames Startskript fuer Launcher
-und Tests. Beide Quellen dot-sourcen es. Keine der internen Module stellt
+Die gemeinsame UTF-8-Konfiguration liegt seit v0.12.2 in `Module/System/Initialisierung.ps1`.
+Main und Tests laden diese Datei per Dot-Sourcing. Keine der internen Module stellt
 bei jedem Import die Codepage erneut um.
 
 ## v0.9 – Kampfergebnis und Spielunterbrechung

@@ -1,4 +1,4 @@
-# SBB JRPG v0.12.1 - Automatischer PowerShell-Start
+# SBB JRPG v0.12.2 - Aufgeräumte Projektstruktur
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
 Diese Ausgabe enthaelt den gesamten spielbaren CUI-Stand aus v0.11 sowie die
@@ -13,7 +13,18 @@ in eine vorhandene PowerShell 7.6 oder neuer. Dasselbe gilt fuer die Tests;
 alle angegebenen Spiel-/Testparameter werden weitergegeben. Es werden weder
 PowerShell installiert noch die Execution Policy geaendert.
 
-`Start-SBB-JRPG.cmd` bleibt ein optionaler Doppelklick-Starter. Beispiele:
+Im Projektordner gibt es nur zwei PowerShell-Einstiege: `SBB-JRPG-Main.ps1`
+für das Spiel und `SBB-JRPG-Tests.ps1` für Tests und Demo. Interne Startlogik
+liegt unter `Module/System/`. Ein separater CMD-Starter ist nicht mehr nötig.
+
+In einer geöffneten PowerShell im Projektordner genügt unter Windows:
+
+```powershell
+.\SBB-JRPG-Main.ps1
+.\SBB-JRPG-Tests.ps1 -Demo
+```
+
+Direkter Aufruf mit PowerShell 7 (auch Linux/macOS):
 
 ```powershell
 pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Offline
@@ -61,7 +72,7 @@ Im entpackten Ordner `SBB-JRPG` eine PowerShell öffnen:
 .\SBB-JRPG-Tests.ps1 -Demo
 ```
 
-Die aktuellen Einstiegsskripte verwenden die UTF-8-Konfiguration aus v0.12.
+Die aktuellen Einstiegsskripte verwenden `Module/System/Initialisierung.ps1` für UTF-8 und Modulimporte.
 Die 5.1-kompatiblen Startdateien haben weiterhin UTF-8 mit BOM. Kein Code-Signing im Entwicklungs-ZIP;
 bereits signierte Dateien müssen nach einer Änderung neu signiert werden.
 

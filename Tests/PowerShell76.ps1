@@ -8,6 +8,19 @@ function Run-PowerShell76Tests {
     Assert-True ($PSVersionTable.PSVersion -ge [version]'7.6') 'PowerShell >= 7.6 vorhanden'
     Assert-True ($PSVersionTable.PSEdition -eq 'Core') 'Moderne Core-Edition aktiv'
 
+    $projectRoot = Split-Path -Parent $PSScriptRoot
+    $entryScripts = @(Get-ChildItem -LiteralPath $projectRoot -File -Filter '*.ps1')
+    Assert-True (($entryScripts.Count -eq 2) -and
+        ('SBB-JRPG-Main.ps1' -in $entryScripts.Name) -and
+        ('SBB-JRPG-Tests.ps1' -in $entryScripts.Name)) `
+        'Nur Main und Tests sind PowerShell-Einstiege im Projektordner'
+    foreach ($helper in @('PowerShellStart.ps1', 'Initialisierung.ps1')) {
+        Assert-True (Test-Path -LiteralPath (Join-Path $projectRoot ('Module/System/' + $helper)) -PathType Leaf) `
+            ('Interne Startdatei vorhanden: ' + $helper)
+    }
+    Assert-True (-not (Test-Path -LiteralPath (Join-Path $projectRoot 'Start-SBB-JRPG.cmd'))) `
+        'Kein separater CMD-Starter erforderlich'
+
     $definitions = @(
         'Zug/Daten/Wagentypen.json'
         'Zug/Daten/Zugtypen.json'

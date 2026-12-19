@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v0.12.1 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
+SBB JRPG v0.12.2 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -32,18 +32,16 @@ param(
 # Erst nach dem Laufzeitwechsel werden die PowerShell-7-Module geladen.
 $version = $PSVersionTable.PSVersion
 if ($version.Major -lt 7 -or ($version.Major -eq 7 -and $version.Minor -lt 6)) {
-    & (Join-Path $PSScriptRoot 'SBB-JRPG-PowerShellStart.ps1') `
+    & (Join-Path $PSScriptRoot 'Module/System/PowerShellStart.ps1') `
         -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters
     exit $LASTEXITCODE
 }
 
-# Gemeinsame UTF-8-Konfiguration fuer Spiel und Tests (plattformunabhaengiges UTF-8).
-. (Join-Path $PSScriptRoot 'SBB-JRPG-KonsolenEncoding.ps1')
-
 $ErrorActionPreference = 'Stop'
 $script:OfflineMode = [bool]$Offline
 $script:SelectedSavePath = ''
-. (Join-Path $PSScriptRoot 'SBB-JRPG-Core-Modules-Router.ps1')
+# Gemeinsame Initialisierung: UTF-8 und Spielmodule.
+. (Join-Path $PSScriptRoot 'Module/System/Initialisierung.ps1')
 Set-RouteEndpoints $From $To
 
 function Select-SaveSlot {

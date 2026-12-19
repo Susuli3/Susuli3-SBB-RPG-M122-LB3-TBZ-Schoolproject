@@ -1,3 +1,12 @@
+## v0.12.2 - Aufgeräumte Projektstruktur
+
+- Nur Main und Tests als öffentliche PowerShell-Einstiege im Projektordner.
+- Automatischer Wechsel auf PowerShell 7.6+ in `Module/System/PowerShellStart.ps1`.
+- Gemeinsame UTF-8-Initialisierung und unveränderte Modulimport-Reihenfolge in `Module/System/Initialisierung.ps1`.
+- CMD-Starter entfernt; Aufruf über PowerShell bleibt möglich.
+- Strukturprüfungen im Selbsttest ergänzt. Demo, Spielregeln, Daten, Module und Saves unverändert.
+- Native Start- und Spieltests stehen noch aus.
+
 ## v0.12.1 - Automatischer PowerShell-Start
 
 - Spiel und Tests starten aus 5.1 oder einer zu alten PS7-Version automatisch in installiertem PowerShell >= 7.6.
@@ -20,9 +29,9 @@
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v0.11. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v0.12.2. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 
-## v0.11 - CUI-Einstieg, Menükategorien und Demo (aktuell)
+## v0.11 - CUI-Einstieg, Menükategorien und Demo
 
 - Depot zeigt kompakte Kernwerte und eine empfohlene nächste Aktion.
 - Shop öffnet zunächst vier Kategorien statt elf gleichzeitiger Kaufoptionen;

@@ -1,13 +1,13 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.12.1)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.12.2)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
     .\SBB-JRPG-Tests.ps1            # Gleiche Tests ohne Parameter
     .\SBB-JRPG-Tests.ps1 -Demo      # Zeigt die Mechaniken ohne Eingaben
 
-Alle Tests nutzen die echten Funktionen aus SBB-JRPG-Core-Modules-Router.ps1.
+Alle Tests nutzen die echten Funktionen aus den über Module/System/Initialisierung.ps1 geladenen Modulen.
 Test- und Demo-Spielstaende sind von normalen Spielstaenden getrennt.
 Module/ muss ebenfalls im Projektordner liegen.
 #>
@@ -22,13 +22,10 @@ param(
 # Erst nach dem Laufzeitwechsel werden die PowerShell-7-Module geladen.
 $version = $PSVersionTable.PSVersion
 if ($version.Major -lt 7 -or ($version.Major -eq 7 -and $version.Minor -lt 6)) {
-    & (Join-Path $PSScriptRoot 'SBB-JRPG-PowerShellStart.ps1') `
+    & (Join-Path $PSScriptRoot 'Module/System/PowerShellStart.ps1') `
         -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters
     exit $LASTEXITCODE
 }
-
-# Gemeinsame UTF-8-Konfiguration fuer Spiel und Tests (plattformunabhaengiges UTF-8).
-. (Join-Path $PSScriptRoot 'SBB-JRPG-KonsolenEncoding.ps1')
 
 $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($SavePath)) {
@@ -37,7 +34,8 @@ if ([string]::IsNullOrWhiteSpace($SavePath)) {
 }
 $script:SaveFile = $SavePath
 
-. (Join-Path $PSScriptRoot 'SBB-JRPG-Core-Modules-Router.ps1')
+# Gemeinsame Initialisierung: UTF-8 und Spielmodule.
+. (Join-Path $PSScriptRoot 'Module/System/Initialisierung.ps1')
 # Der Save-Pfad liegt im Speicher-Modul, nicht im Tests-Script.
 Set-SaveFile $SavePath
 
@@ -404,7 +402,7 @@ function Assert-Demo([bool]$Condition, [string]$Description) {
 }
 
 function Run-Demo {
-    Show-Section 'SBB JRPG v0.12 - SPIELREGEL-DEMO (OFFLINE)'
+    Show-Section 'SBB JRPG v0.12.2 - SPIELREGEL-DEMO (OFFLINE)'
     Say '    Keine Spielereingaben, keine Internetverbindung.'
     Say '    Das Demo prüft neue Wirtschaft und Wagenfähigkeiten, keine echten UI-Klicks.'
     $game = New-Game (Offline-Route)
