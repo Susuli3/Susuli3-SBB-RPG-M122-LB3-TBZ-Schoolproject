@@ -1,4 +1,7 @@
-﻿# SBB JRPG v1.5 – Einheitliche Konsolenraster (M122)
+﻿> **v1.5.1:** Dynamische Spaltenabstaende mit dem urspruenglichen, beschrifteten
+> Menue-Stil. Keine neuen Tabellenkoepfe. Details: `AENDERUNGEN-v1.5.1.md`.
+
+# SBB JRPG v1.5 – Einheitliche Konsolenraster (M122)
 
 Diese Version verwendet **echte PowerShell-Module (`.psm1`) mit Manifesten (`.psd1`)**. Die `.ps1`-Dateien unterhalb
 von `Module/` sind kurze, kommentierte Kapitel innerhalb ihrer jeweiligen Module.

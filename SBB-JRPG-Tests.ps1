@@ -237,45 +237,57 @@ function Run-SelfTest {
         (Get-RouteSourceLabel (Offline-Route)) -eq 'OFFLINE (simuliert)'
     ) 'Alte Offline-Spielstände erhalten weiterhin eine korrekte Kennzeichnung'
 
-    # TEST 20: Gemeinsames Raster statt manuell gesetzter Leerschlaege.
-    $gridRows = @(
-        [pscustomobject]@{ Wagen = 1; Typ = '2. Klasse';  Passagiere = '20/40'; Status = 'aktiv' }
-        [pscustomobject]@{ Wagen = 3; Typ = 'Restaurant'; Passagiere = '0/0';   Status = 'ENTGLEIST' }
-    )
-    $gridColumns = @('Wagen', 'Typ', 'Passagiere', 'Status')
-    $wideGrid = @(Format-Grid -Columns $gridColumns -Rows $gridRows -MaxWidth 100)
-    Assert-True (
-        ($wideGrid.Count -eq 4) -and
-        ($wideGrid[0] -like '*Wagen*Typ*Passagiere*Status*') -and
-        ($wideGrid[3] -like '*Restaurant*0/0*ENTGLEIST*')
-    ) 'Raster: Kopfzeile und alle Wagen stehen in gemeinsamen Spalten'
-
-    # Auch in kleinen Fenstern duerfen weder Status noch Namen verloren gehen.
-    $narrowGrid = @(Format-Grid -Columns $gridColumns -Rows $gridRows -MaxWidth 42)
-    $narrowText = $narrowGrid -join "`n"
-    $tooWide = @($narrowGrid | Where-Object { $_.Length -gt 42 })
-    Assert-True (
-        ($tooWide.Count -eq 0) -and
-        ($narrowText -like '*Restaurant*') -and
-        ($narrowText -like '*ENTGLEIST*') -and
-        ($narrowText -like '*20/40*')
-    ) 'Raster: schmales Fenster ohne abgeschnittene Werte'
-
-    # Beschreibungstext darf in der letzten Spalte umbrechen.
-    $descriptionRows = @(
+    # TEST 20: Das gemeinsame Layout richtet Texte aus, ohne Tabellen zu erzeugen.
+    $menuOptions = @(
         [pscustomobject]@{
-            Taste   = '[1]'
-            Artikel = 'Doppelstock'
-            Preis   = 'CHF 65'
+            Taste = '[1]'; Artikel = '2. Klasse'; Preis = 'CHF 45'
+            Wirkung = 'Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.'
+        }
+        [pscustomobject]@{
+            Taste = '[7]'; Artikel = 'Zug-Evolution'; Preis = 'CHF 140'
             Wirkung = 'Doppelte Kapazitaet fuer geeignete Wagen ohne Werteverlust.'
         }
     )
-    $descriptionGrid = @(Format-Grid -Columns @('Taste', 'Artikel', 'Preis', 'Wirkung') -Rows $descriptionRows -MaxWidth 67)
+
+    $wideMenu = @(Format-MenuOptions -Options $menuOptions -MaxWidth 120)
     Assert-True (
-        ($descriptionGrid.Count -gt 3) -and
-        (($descriptionGrid -join ' ') -like '*ohne Werteverlust.*') -and
-        (@($descriptionGrid | Where-Object { $_.Length -gt 67 }).Count -eq 0)
-    ) 'Raster: lange Depot-Beschreibungen werden vollstaendig umgebrochen'
+        ($wideMenu.Count -eq 2) -and
+        ($wideMenu[0] -like '    [1]*') -and
+        ($wideMenu[1] -like '    [7]*') -and
+        (($wideMenu -join ' ') -like '*Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.*') -and
+        (-not (($wideMenu -join ' ') -like '*Taste*Artikel*Preis*Wirkung*'))
+    ) 'Layout: [Taste]-Menue statt unnoetiger Tabellenkoepfe'
+
+    # Auch ueber unterschiedliche Kategorien hinweg bleiben Preis und Textanfang ausgerichtet.
+    $singleFirst = @(Format-MenuOptions -Options @($menuOptions[0]) -WidthOptions $menuOptions -MaxWidth 120)
+    $singleSecond = @(Format-MenuOptions -Options @($menuOptions[1]) -WidthOptions $menuOptions -MaxWidth 120)
+    $firstDescriptionColumn = $singleFirst[0].IndexOf('Robuster Standardwagen')
+    $secondDescriptionColumn = $singleSecond[0].IndexOf('Doppelte Kapazitaet')
+    Assert-True (
+        ($firstDescriptionColumn -gt 0) -and
+        ($firstDescriptionColumn -eq $secondDescriptionColumn)
+    ) 'Layout: Beschreibungen bleiben ueber alle Depot-Kategorien ausgerichtet'
+
+    # Schmale Fenster erhalten den kompletten Text auf Folgezeilen.
+    $narrowMenu = @(Format-MenuOptions -Options $menuOptions -MaxWidth 45)
+    $narrowText = ($narrowMenu -join ' ')
+    Assert-True (
+        ($narrowMenu.Count -gt 2) -and
+        (@($narrowMenu | Where-Object { $_.Length -gt 45 }).Count -eq 0) -and
+        ($narrowText -like '*ohne Werteverlust.*') -and
+        ($narrowText -like '*wenig Schaden.*')
+    ) 'Layout: lange Depot-Beschreibungen bleiben bei schmalem Fenster vollstaendig'
+
+    # Statusfelder bleiben beschriftete Zeilen und umbrechen ohne Abschneiden.
+    $statusLines = @(Format-InlineFields -Fields @(
+        'HP 94/94', 'Angriff 32', 'Passagiere 54/64', 'Energie 6/6'
+    ) -MaxWidth 35)
+    Assert-True (
+        ($statusLines.Count -gt 1) -and
+        (@($statusLines | Where-Object { $_.Length -gt 35 }).Count -eq 0) -and
+        (($statusLines -join ' ') -like '*Passagiere 54/64*') -and
+        (($statusLines -join ' ') -like '*Energie 6/6*')
+    ) 'Layout: dynamische Statuszeilen im bisherigen Stil'
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'

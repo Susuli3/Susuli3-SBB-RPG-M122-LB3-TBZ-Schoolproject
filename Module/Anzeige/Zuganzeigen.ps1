@@ -58,53 +58,54 @@ function Person-ItemDescription([string]$Code) {
 # Show-TrainValuesGrid: Einheitliche Werte-Spalten fuer alle Zugansichten.
 # Die Spaltenbreite passt sich an die aktuellen Werte an.
 function Show-TrainValuesGrid($Train, $Stats) {
-    $values = @(
-        [pscustomobject]@{
-            HP         = ('{0}/{1}' -f $Train.HP, $Stats.MaxHP)
-            Angriff    = $Stats.Attack
-            Passagiere = ('{0}/{1}' -f $Stats.Passengers, $Stats.Capacity)
-            Energie    = ('{0}/{1}' -f $Train.Energy, $Train.MaxEnergy)
-            Essen      = $Train.Food
-            Guthaben   = ('CHF {0}' -f $Train.Money)
-        }
+    # Dieselbe vertraute Statuszeile fuer Depot und Zugansicht.
+    # Bei schmalem Fenster werden ganze Felder in weitere Zeilen verschoben.
+    Show-InlineFields -Fields @(
+        ('HP {0}/{1}' -f $Train.HP, $Stats.MaxHP)
+        ('Angriff {0}' -f $Stats.Attack)
+        ('Passagiere {0}/{1}' -f $Stats.Passengers, $Stats.Capacity)
+        ('Energie {0}/{1}' -f $Train.Energy, $Train.MaxEnergy)
+        ('Essen {0}' -f $Train.Food)
+        ('Guthaben CHF {0}' -f $Train.Money)
     )
-    Show-Grid -Columns @('HP', 'Angriff', 'Passagiere', 'Energie', 'Essen', 'Guthaben') -Rows $values
 }
 
 
 # Show-WagonGrid: Alle Wagen erscheinen in demselben Spaltenraster.
 # Beim Reparaturstatus wird die zusaetzliche Spalte nur bei Bedarf angezeigt.
 function Show-WagonGrid($Train) {
-    $wagonRows = @()
-    $showRepair = $false
-    $wagonNumber = 1
-
-    foreach ($wagon in @($Train.Wagons)) {
-        $status = if ($wagon.Derailed) { 'ENTGLEIST' } else { 'aktiv' }
-        $repair = '-'
-        if ($wagon.Derailed) {
-            $repair = '{0}/{1} Aktionen' -f $wagon.RepairProgress, $wagon.RepairNeeded
-            $showRepair = $true
-        }
-
-        $wagonRows += [pscustomobject]@{
-            Wagen        = $wagonNumber
-            Typ          = (Wagon-Label $wagon)
-            Passagiere   = ('{0}/{1}' -f $wagon.Passengers, $wagon.Capacity)
-            Status       = $status
-            'Wiederanhängen' = $repair
-        }
-        $wagonNumber++
-    }
-
-    if ($wagonRows.Count -eq 0) {
+    $wagons = @($Train.Wagons)
+    if ($wagons.Count -eq 0) {
         Say '    Keine Wagen vorhanden.'
         return
     }
 
-    $columns = @('Wagen', 'Typ', 'Passagiere', 'Status')
-    if ($showRepair) { $columns += 'Wiederanhängen' }
-    Show-Grid -Columns $columns -Rows $wagonRows
+    # Alle Wagentypen werden nur fuer die optische Ausrichtung ausgemessen.
+    # Keine Tabellenkoepfe und keine Aenderungen an den Wagenobjekten.
+    $wagonNameWidth = 0
+    foreach ($wagon in $wagons) {
+        $wagonNameWidth = [Math]::Max($wagonNameWidth, (Wagon-Label $wagon).Length)
+    }
+    $numberWidth = ([string]$wagons.Count).Length
+
+    $wagonNumber = 1
+    foreach ($wagon in $wagons) {
+        $status = if ($wagon.Derailed) { 'ENTGLEIST' } else { 'aktiv' }
+        $wagonText = 'Wagen ' + ([string]$wagonNumber).PadLeft($numberWidth) + ':'
+        $nameText = (Wagon-Label $wagon).PadRight($wagonNameWidth)
+        $fields = @(
+            ($wagonText + ' ' + $nameText)
+            ('Passagiere {0}/{1}' -f $wagon.Passengers, $wagon.Capacity)
+            $status
+        )
+
+        if ($wagon.Derailed) {
+            $fields += ('Wiederanhängen {0}/{1} Aktionen' -f $wagon.RepairProgress, $wagon.RepairNeeded)
+        }
+
+        Show-InlineFields -Fields $fields
+        $wagonNumber++
+    }
 }
 
 
@@ -115,27 +116,25 @@ function Show-BattleSummary($Game) {
     $playerStats = Get-Stats $player
     $enemyStats = Get-Stats $enemy
 
-    $rows = @(
-        [pscustomobject]@{
-            Zug        = ('DU: {0} [{1}]' -f $player.Name, $player.Category)
-            HP         = ('{0}/{1}' -f $player.HP, $playerStats.MaxHP)
-            Angriff    = $playerStats.Attack
-            Passagiere = ('{0}/{1}' -f $playerStats.Passengers, $playerStats.Capacity)
-            Energie    = ('{0}/{1}' -f $player.Energy, $player.MaxEnergy)
-            Essen      = $player.Food
-        }
-        [pscustomobject]@{
-            Zug        = ('GEGNER: {0} [{1}]' -f $enemy.Name, $enemy.Category)
-            HP         = ('{0}/{1}' -f $enemy.HP, $enemyStats.MaxHP)
-            Angriff    = $enemyStats.Attack
-            Passagiere = ('{0}/{1}' -f $enemyStats.Passengers, $enemyStats.Capacity)
-            Energie    = ('{0}/{1}' -f $enemy.Energy, $enemy.MaxEnergy)
-            Essen      = $enemy.Food
-        }
+    Show-Subsection 'KAMPFSTATUS'
+
+    Say ('    DU: {0} [{1}]' -f $player.Name, $player.Category)
+    Show-InlineFields -Fields @(
+        ('HP {0}/{1}' -f $player.HP, $playerStats.MaxHP)
+        ('Angriff {0}' -f $playerStats.Attack)
+        ('Passagiere {0}/{1}' -f $playerStats.Passengers, $playerStats.Capacity)
+        ('Energie {0}/{1}' -f $player.Energy, $player.MaxEnergy)
+        ('Essen {0}' -f $player.Food)
     )
 
-    Show-Subsection 'KAMPFSTATUS'
-    Show-Grid -Columns @('Zug', 'HP', 'Angriff', 'Passagiere', 'Energie', 'Essen') -Rows $rows
+    Say ('    GEGNER: {0} [{1}]' -f $enemy.Name, $enemy.Category)
+    Show-InlineFields -Fields @(
+        ('HP {0}/{1}' -f $enemy.HP, $enemyStats.MaxHP)
+        ('Angriff {0}' -f $enemyStats.Attack)
+        ('Passagiere {0}/{1}' -f $enemyStats.Passengers, $enemyStats.Capacity)
+        ('Energie {0}/{1}' -f $enemy.Energy, $enemy.MaxEnergy)
+        ('Essen {0}' -f $enemy.Food)
+    )
 }
 
 
@@ -201,16 +200,22 @@ function Get-RouteSourceLabel($Route) {
 # Show-Stage: Zeigt Streckenabschnitt, Halt, Baustelle, Verspätung und Datenquelle.
 function Show-Stage($Game) {
     $stage = $Game.Route.Stages[$Game.StageIndex]
-    Show-Subsection ('STRECKE {0}/{1}: {2}' -f ($Game.StageIndex+1),@($Game.Route.Stages).Count,$stage.Name)
+    Show-Subsection ('STRECKE {0}/{1}: {2}' -f ($Game.StageIndex + 1), @($Game.Route.Stages).Count, $stage.Name)
+
     $stationLabel = if ($stage.Station) { 'Ja' } else { 'Nein' }
     $constructionLabel = if ($stage.Construction) { 'Ja' } else { 'Nein' }
-    $rows = @(
-        [pscustomobject]@{ Merkmal = 'Bahnhof';          Wert = $stationLabel }
-        [pscustomobject]@{ Merkmal = 'Verspätung';       Wert = ('{0} Min.' -f $stage.Delay) }
-        [pscustomobject]@{ Merkmal = 'Auslastungsstufe'; Wert = $stage.Occupancy }
-        [pscustomobject]@{ Merkmal = 'Baustelle';        Wert = $constructionLabel }
-        [pscustomobject]@{ Merkmal = 'Quelle';           Wert = (Get-RouteSourceLabel $Game.Route) }
-        [pscustomobject]@{ Merkmal = 'Zugformation';     Wert = $Game.Route.FormationSource }
+
+    # Keine neue Merkmal/Wert-Tabelle: nur die urspruenglichen beschrifteten
+    # Wertezeilen. Lange Quellenangaben bleiben vollstaendig sichtbar.
+    $fields = @(
+        ('Bahnhof: {0}' -f $stationLabel)
+        ('Verspätung: {0} Min.' -f $stage.Delay)
+        ('Auslastungsstufe: {0}' -f $stage.Occupancy)
+        ('Baustelle: {0}' -f $constructionLabel)
+        ('Quelle: {0}' -f (Get-RouteSourceLabel $Game.Route))
+        ('Zugformation: {0}' -f $Game.Route.FormationSource)
     )
-    Show-Grid -Columns @('Merkmal', 'Wert') -Rows $rows
+    foreach ($field in $fields) {
+        Show-InlineFields -Fields @($field)
+    }
 }

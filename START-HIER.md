@@ -1,4 +1,7 @@
-﻿# SBB JRPG v1.5 – Gleichmaessige Tabellen
+﻿> **v1.5.1:** Dynamische Spaltenabstaende mit dem urspruenglichen, beschrifteten
+> Menue-Stil. Keine neuen Tabellenkoepfe. Details: `AENDERUNGEN-v1.5.1.md`.
+
+# SBB JRPG v1.5 – Gleichmaessige Tabellen
 
 **Was ist neu?** Alle strukturierten Anzeigen benutzen jetzt dieselbe
 Tabellenfunktion. Im Depot sind Tasten, Preise und Wirkungen ausgerichtet;

@@ -39,14 +39,11 @@ function Battle-Loop($Game) {
         Show-MenuOption '8' 'Details zu allen Wagen anzeigen'
         Show-MenuOption '0' 'Rückzug'
         Say ''
-        $inventoryRows = @(
-            [pscustomobject]@{
-                Schülergruppen = $player.SchoolGroups
-                'VIP-Gruppen'  = $player.VIPGroups
-                'Kontrolleur-CD' = $player.InspectorCooldown
-            }
+        Show-InlineFields -Fields @(
+            ('Inventar: Schülergruppen {0}' -f $player.SchoolGroups)
+            ('VIP-Gruppen {0}' -f $player.VIPGroups)
+            ('Kontrolleur-CD {0}' -f $player.InspectorCooldown)
         )
-        Show-Grid -Columns @('Schülergruppen', 'VIP-Gruppen', 'Kontrolleur-CD') -Rows $inventoryRows
         Say ''
         $choice = Read-Choice '  Aktion'
         $actionUsed = $false

@@ -7,9 +7,8 @@ Diese Implementierungsdatei wird von Depot.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# New-DepotOption: Baut nur einen Datensatz fuer das gemeinsame Tabellenraster.
-# Preise und Beschreibungen bleiben normale Texte; die Rasterformatierung
-# ist zentral im Anzeige-Modul geregelt.
+# New-DepotOption: Enthaelt die vier Werte einer Depot-Auswahl.
+# Dieser Datensatz ist nur fuer die Anzeige. Kaufregeln stehen weiter unten.
 function New-DepotOption([string]$Key, [string]$Name, [string]$PriceText, [string]$Description) {
     return [pscustomobject]@{
         Taste   = '[' + $Key + ']'
@@ -20,9 +19,10 @@ function New-DepotOption([string]$Key, [string]$Name, [string]$PriceText, [strin
 }
 
 
-# Show-DepotOptions: Alle Eintraege einer Kategorie teilen sich Spaltenbreiten.
-function Show-DepotOptions([object[]]$Options) {
-    Show-Grid -Columns @('Taste', 'Artikel', 'Preis', 'Wirkung') -Rows $Options
+# Show-DepotOptions: Keine Tabelle! Dieselben [Taste]-Zeilen wie frueher,
+# aber dynamisch und ueber alle Shop-Kategorien einheitlich ausgerichtet.
+function Show-DepotOptions([object[]]$Options, [object[]]$AllOptions) {
+    Show-MenuOptions -Options $Options -WidthOptions $AllOptions
 }
 
 
@@ -53,28 +53,26 @@ function Depot-Loop($Game) {
         Clear-ScreenSafe
         Show-Section 'DEPOT / SHOP'
         Show-DepotTrainSummary $Game.Player
-        $depotStatus = @(
-            [pscustomobject]@{ 'Bahnhof-Joker' = $stationStatus; 'Billet-Compliance' = $Game.Player.InspectorUpgrade }
+        Show-InlineFields -Fields @(
+            ('Bahnhof-Joker: {0}' -f $stationStatus)
+            ('Billet-Compliance-Stufe: {0}' -f $Game.Player.InspectorUpgrade)
         )
-        Show-Grid -Columns @('Bahnhof-Joker', 'Billet-Compliance') -Rows $depotStatus
         Show-RecentLog $Game
 
-        # Jede Kategorie wird als eine Tabelle gezeichnet. So richten sich
-        # alle Preise und Beschreibungen nach denselben Spaltenbreiten.
-        Show-Subsection 'WAGEN KAUFEN'
+        # Anzeige-Daten fuer alle Kategorien zuerst aufbauen.
+        # Die Preise stammen unveraendert aus ihren Definitionstabellen.
+        # Lange Erklaerungen werden nicht abgekuerzt, sondern umgebrochen.
         $wagonOptions = @(
-            New-DepotOption '1' '2. Klasse' ('CHF ' + $secondClassPrice) 'Viele Passagiere und HP; wenig Schaden.'
-            New-DepotOption '2' '1. Klasse' ('CHF ' + $firstClassPrice) 'Weniger Plätze; hoher Schaden pro Passagier.'
-            New-DepotOption '3' 'Restaurant' ('CHF ' + $restaurantPrice) 'Produziert 1 Essen pro Kampfrunde.'
+            New-DepotOption '1' '2. Klasse' ('CHF ' + $secondClassPrice) 'Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.'
+            New-DepotOption '2' '1. Klasse' ('CHF ' + $firstClassPrice) 'Komfortwagen: weniger Plätze, dafür hoher Schaden pro Passagier.'
+            New-DepotOption '3' 'Restaurant' ('CHF ' + $restaurantPrice) 'Supportwagen: produziert 1 Essen pro Runde im Kampf.'
         )
-        Show-DepotOptions $wagonOptions
 
-        Show-Subsection 'UPGRADES / EVOS'
         $upgradeOptions = @()
-        $upgradeOptions += New-DepotOption '4' 'Doppelstock' ('CHF ' + $doubleDeckPrice) '1./2.-Klasse-Wagen: doppelte Kapazität.'
+        $upgradeOptions += New-DepotOption '4' 'Doppelstock' ('CHF ' + $doubleDeckPrice) '1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.'
 
         if ($Game.Player.InspectorUpgrade -lt 3) {
-            $upgradeOptions += New-DepotOption '5' 'Compliance' ('CHF ' + $compliancePrice) 'Weniger ungültige Tickets und Strafrisiko.'
+            $upgradeOptions += New-DepotOption '5' 'Compliance' ('CHF ' + $compliancePrice) 'Weniger ungültige Tickets; Kontrollen werden sicherer.'
         }
         else {
             $upgradeOptions += New-DepotOption '5' 'Compliance' 'MAXIMUM' 'Bereits vollständig verbessert.'
@@ -84,27 +82,35 @@ function Depot-Loop($Game) {
             $upgradeOptions += New-DepotOption '6' 'Bahnhof-Joker' 'FREI' 'Bereits freigeschaltet.'
         }
         else {
-            $upgradeOptions += New-DepotOption '6' 'Bahnhof-Joker' ('CHF ' + $stationJokerPrice) 'Stationsaktionen an Bahnhof-Etappen.'
+            $upgradeOptions += New-DepotOption '6' 'Bahnhof-Joker' ('CHF ' + $stationJokerPrice) 'Erlaubt Stationsaktionen in Bahnhof-Etappen.'
         }
 
         if ($nextEvolution.Available) {
-            # Die zweite Beschreibung bleibt sichtbar; sie gehoert zur gleichen
-            # Auswahl und wird nicht als eigener Menueeintrag behandelt.
             $evolutionDescription = $nextEvolution.Label + ' - ' + $nextEvolution.Description
             $upgradeOptions += New-DepotOption '7' 'Zug-Evolution' ('CHF ' + $nextEvolution.Cost) $evolutionDescription
         }
         else {
-            $upgradeOptions += New-DepotOption '7' 'Zug-Evolution' 'MAXIMUM' 'Höchste Zugkategorie erreicht.'
+            $upgradeOptions += New-DepotOption '7' 'Zug-Evolution' 'MAXIMUM' 'Maximalstufe bereits erreicht.'
         }
-        Show-DepotOptions $upgradeOptions
+
+        $supplyOptions = @(
+            New-DepotOption '8' 'Service' 'GRATIS' 'Stellt HP, Energie, Wagen und Standard-Passagiere wieder her.'
+            New-DepotOption '9' 'Schülergruppe' ('CHF ' + $schoolGroupPrice) 'Einsetzbares Personen-Item für 2.-Klasse-Wagen.'
+            New-DepotOption 'A' 'VIP-Gruppe' ('CHF ' + $vipGroupPrice) 'Einsetzbares Personen-Item für 1.-Klasse-Wagen.'
+        )
+
+        # Gemeinsame Maximalbreiten verhindern verschobene [Taste]-Eintraege,
+        # auch zwischen WAGEN, UPGRADES und VERSORGUNG.
+        $allOptions = @($wagonOptions) + @($upgradeOptions) + @($supplyOptions)
+
+        Show-Subsection 'WAGEN KAUFEN'
+        Show-DepotOptions $wagonOptions $allOptions
+
+        Show-Subsection 'UPGRADES / EVOS'
+        Show-DepotOptions $upgradeOptions $allOptions
 
         Show-Subsection 'VERSORGUNG / PERSONEN'
-        $supplyOptions = @(
-            New-DepotOption '8' 'Service' 'GRATIS' 'HP, Energie, Wagen und Standard-Passagiere.'
-            New-DepotOption '9' 'Schülergruppe' ('CHF ' + $schoolGroupPrice) 'Personen-Item für 2.-Klasse-Wagen.'
-            New-DepotOption 'A' 'VIP-Gruppe' ('CHF ' + $vipGroupPrice) 'Personen-Item für 1.-Klasse-Wagen.'
-        )
-        Show-DepotOptions $supplyOptions
+        Show-DepotOptions $supplyOptions $allOptions
 
         Say ''
         Show-MenuOption 'D' 'Wagendetails anzeigen'
@@ -228,21 +234,16 @@ function Depot-Loop($Game) {
             'D' {
                 Clear-ScreenSafe
                 Show-Section 'WAGENDETAILS'
-                # Die Wagen und ihre Effekte verwenden dasselbe Raster wie
-                # die Depot-Uebersicht. Beschreibungen werden bei Bedarf umgebrochen.
+                # Effekte stehen unter der Wagenliste als beschriftete Zeilen.
+                # Auch hier bleibt die vollstaendige Beschreibung sichtbar.
                 Show-WagonGrid $Game.Player
                 Say ''
-                $effectRows = @()
                 $wagonNumber = 1
                 foreach ($wagon in @($Game.Player.Wagons)) {
-                    $effectRows += [pscustomobject]@{
-                        Wagen  = $wagonNumber
-                        Effekt = (Wagon-EffectText $wagon)
-                    }
+                    Show-InlineFields -Fields @(
+                        ('Wagen {0}: {1}' -f $wagonNumber, (Wagon-EffectText $wagon))
+                    )
                     $wagonNumber++
-                }
-                if ($effectRows.Count -gt 0) {
-                    Show-Grid -Columns @('Wagen', 'Effekt') -Rows $effectRows
                 }
                 Pause-Info
             }
