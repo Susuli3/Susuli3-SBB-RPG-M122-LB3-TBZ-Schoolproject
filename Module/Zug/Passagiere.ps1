@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Passagiere.ps1 - Züge, Wagen, Passagiere und ihre Werte.
-Diese Datei wird nur von Zug.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Passagiere: internes Kapitel von Zug.psm1 (nicht direkt starten).
 
 # Eject-Passengers: Wirft zuerst Personen ohne gültige Tickets hinaus, danach ggf. weitere; reduziert HP und Schaden.
 function Eject-Passengers($Train, [int]$Count) {

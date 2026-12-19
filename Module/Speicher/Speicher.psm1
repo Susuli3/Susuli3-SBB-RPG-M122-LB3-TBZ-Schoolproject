@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 <#
 Speicher.psm1 - Einfaches JSON-Speichern, alte Saves und Backups. Eigenes Modul-State für Save-Pfad.
-Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.
+Ein richtiges PowerShell-Modul: eigener Scope; Exporte definiert das Manifest.
 Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 #>
 
@@ -15,13 +15,4 @@ Import-Module (Join-Path $PSScriptRoot '..\Anzeige\Anzeige.psd1') -ErrorAction S
 . (Join-Path $PSScriptRoot 'Speicherdateien.ps1')
 . (Join-Path $PSScriptRoot 'SaveSchema.ps1')
 
-# Nur diese Funktionen dürfen andere Module, Tests und CLI aufrufen.
-Export-ModuleMember -Function @(
-    'New-Game',
-    'Set-SaveFile',
-    'Get-SaveFile',
-    'Write-SaveBackup',
-    'Save-Game',
-    'Load-Game',
-    'Update-SaveSchema'
-)
+# Die öffentliche Schnittstelle wird nur im passenden .psd1-Manifest gepflegt.

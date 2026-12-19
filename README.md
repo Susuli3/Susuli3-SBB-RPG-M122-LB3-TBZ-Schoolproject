@@ -1,4 +1,4 @@
-﻿# SBB JRPG – PowerShell-Modulversion mit Manifesten (M122)
+﻿# SBB JRPG v1.2 – vereinfachte PowerShell-Modulversion (M122)
 
 Diese Version verwendet **echte PowerShell-Module (`.psm1`) mit Manifesten (`.psd1`)**. Die `.ps1`-Dateien unterhalb
 von `Module/` sind kurze, kommentierte Kapitel innerhalb ihrer jeweiligen Module.
@@ -130,11 +130,11 @@ Deren letzte Offline-Änderung wurde hier ebenfalls nicht in PowerShell ausgefü
 
 Jedes der sieben Module hat jetzt eine gleichnamige `.psd1` neben seiner `.psm1`:
 
-- **`.psd1`**: Name, Version `1.0.0`, GUID, Beschreibung, Mindestversion PowerShell 5.1, oeffentliche Funktionen und Dateiliste.
-- **`.psm1`**: Eigener Modul-Scope, Abhaengigkeiten, interne `.ps1` laden und Funktionen exportieren.
+- **`.psd1`**: Name, Version `1.1.0`, GUID, Beschreibung, Mindestversion PowerShell 5.1, oeffentliche Funktionen und Dateiliste.
+- **`.psm1`**: Eigener Modul-Scope, Abhaengigkeiten und interne `.ps1` laden.
 - **Interne `.ps1`**: Die eigentliche Spielelogik. Sie bleiben unveraendert und sind keine eigenen Module.
 
-Der Router und die Modul-Abhaengigkeiten importieren jetzt die `.psd1`-Dateien. So wird die Manifest-Metadatenverwaltung auch wirklich verwendet. `FunctionsToExport` steht sowohl im Manifest als auch in `Export-ModuleMember`: Bei einer neuen oeffentlichen Funktion **beide Listen ergaenzen**. Die `FileList` ist rein beschreibend; die `.psm1` laedt die Unterdateien weiter selbst.
+Der Router und die Modul-Abhaengigkeiten importieren jetzt die `.psd1`-Dateien. So wird die Manifest-Metadatenverwaltung auch wirklich verwendet. `FunctionsToExport` im Manifest ist die **einzige Exportliste**. Bei einer neuen oeffentlichen Funktion reicht ein Eintrag im `.psd1`. Die `FileList` ist rein beschreibend; die `.psm1` laedt die Unterdateien weiter selbst.
 
 Aufruf in Windows PowerShell 5.1:
 
@@ -145,3 +145,11 @@ Get-Module Zug | Select-Object Name,Version,Path
 ```
 
 **Signaturen:** Diese ZIP enthaelt Quellcode ohne deine persoenlichen Authenticode-Signaturen. Wenn du eine signierte Release-Version erstellen willst, signiere die `.ps1`, `.psm1` und neuen `.psd1` erst nach dem Bearbeiten und Testen. Signiere nicht die Entwicklungsdateien, wenn du sie laufend aenderst.
+
+## Vereinfachung in v1.2
+
+- **Nur eine Exportliste:** `FunctionsToExport` im Manifest statt doppelter Pflege in `.psd1` und `.psm1`.
+- **Weniger Boilerplate:** Kapiteldateien behalten ihre Funktionserklaerungen, aber nicht dieselben Dateikopf-Kommentare und Versionsvorgaben.
+- **Weniger Zustandskopien:** Launcher und Tests verwenden ihren vorhandenen `$SavePath`; das Speichermodul behaelt seinen eigenen Pfad via `Set-SaveFile`.
+- **Versionstests ohne feste Nummer:** `-SelfTest` vergleicht die geladene Modulversion mit dem jeweiligen Manifest.
+- **Unveraendert:** alle bisherigen Spielfunktionen, Zahlen, API-Fallbacks, JSON-Saves und CLI-Befehle.

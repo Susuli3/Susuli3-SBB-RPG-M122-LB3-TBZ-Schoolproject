@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-BahnhofJoker.ps1 - Berechnungen und Zustandsänderungen. Keine interaktive Menüschleife.
-Diese Datei wird nur von Regeln.psm1 geladen. Nicht direkt starten.
-#>
+﻿# BahnhofJoker: internes Kapitel von Regeln.psm1 (nicht direkt starten).
 
 # Can-Use-Station: Prüft Joker-Freischaltung, Bahnhof in Stage und nicht-aufeinanderfolgende Aktionen.
 function Can-Use-Station($Game) {

@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Zugformationen.ps1 - Live-Fahrplan, Offline-Daten und Gegnerformationen. Nur hier gibt es HTTP-Aufrufe.
-Diese Datei wird nur von Strecke.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Zugformationen: internes Kapitel von Strecke.psm1 (nicht direkt starten).
 
 # Get-FormationTypes: Experimenteller Adapter für reale Zugformationen mit Token; erkennt nur explizite Klassenangaben.
 function Get-FormationTypes([string]$Key, [string]$TrainNumber, [string]$Evu) {

@@ -25,8 +25,6 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$script:From = $From
-$script:To = $To
 # Dot-sourcing makes the game functions available without starting a second game.
 . (Join-Path $PSScriptRoot 'SBB-JRPG-Core-Modules-Router.ps1')
 # Modul-Zustand gehört zum Streckenmodul, nicht zur Main.ps1.
@@ -72,7 +70,6 @@ if ([string]::IsNullOrWhiteSpace($SavePath)) {
     if ($null -eq $selected) { return }
     $SavePath = $selected
 }
-$script:SaveFile = $SavePath
 # Übergibt den gewählten Speicherpfad an das Speicher-Modul.
 Set-SaveFile $SavePath
 
@@ -95,7 +92,7 @@ try {
         $game = New-Game $route
         Save-Game $game
     }
-    Say ('Spielstand: ' + $script:SaveFile)
+    Say ('Spielstand: ' + $SavePath)
     # Hauptmenü-Schleife. Ein gespeicherter Kampf wird direkt fortgesetzt.
     while ($true) {
         # Nach Niederlage (auch nach Neustart) direkt ins Depot zur Reparatur.
@@ -110,7 +107,7 @@ try {
         if ($null -ne $game.Battle) { Battle-Loop $game; continue }
         Clear-ScreenSafe
         Show-Section 'HAUPTMENÜ'
-        Say ('    Savefile: ' + [System.IO.Path]::GetFileName($script:SaveFile))
+        Say ('    Savefile: ' + [System.IO.Path]::GetFileName($SavePath))
         Say ('    Level {0}   |   Siege {1}   |   Niederlagen {2}' -f $game.Level,$game.Wins,$game.Losses)
         Say ('    Guthaben: CHF {0}' -f $game.Player.Money)
         if ($game.Ending) { Say ('    Letztes Ende: ' + $game.Ending) }
@@ -146,7 +143,7 @@ try {
                 Save-Game $game
                 $selected = Select-SaveSlot
                 if ($selected) {
-                    $script:SaveFile = $selected
+                    $SavePath = $selected
                     Set-SaveFile $selected
                     $loaded = Load-Game
                     if ($loaded) { $game = $loaded; Say 'Savefile geladen.' }

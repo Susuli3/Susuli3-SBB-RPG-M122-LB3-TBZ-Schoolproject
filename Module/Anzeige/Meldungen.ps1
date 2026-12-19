@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Meldungen.ps1 - Konsolenanzeige und Logs. Keine Kampfregeln und kein Speichern.
-Diese Datei wird nur von Anzeige.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Meldungen: internes Kapitel von Anzeige.psm1 (nicht direkt starten).
 
 # Add-GameLog: Speichert eine neue Spielmeldung vorne im Verlauf; höchstens zehn bleiben.
 function Add-GameLog($Game, [string]$Message) {

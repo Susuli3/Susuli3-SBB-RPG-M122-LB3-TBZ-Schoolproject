@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-DepotService.ps1 - Shop, Upgrades, manuelle Recovery und Depot-Bildschirm.
-Diese Datei wird nur von Depot.psm1 geladen. Nicht direkt starten.
-#>
+﻿# DepotService: internes Kapitel von Depot.psm1 (nicht direkt starten).
 
 # Buy-Item: Kontrolliert das Guthaben und zieht einen Preis nur bei ausreichendem Geld ab.
 function Buy-Item($Game, [int]$Cost) {

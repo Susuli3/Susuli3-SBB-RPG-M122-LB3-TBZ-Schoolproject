@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Billetkontrolle.ps1 - Berechnungen und Zustandsänderungen. Keine interaktive Menüschleife.
-Diese Datei wird nur von Regeln.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Billetkontrolle: internes Kapitel von Regeln.psm1 (nicht direkt starten).
 
 # Inspector-Check: Chance-basierte Billetkontrolle mit kleinen Bussen, Malus oder Fahrgastentfernung.
 function Inspector-Check($Source, $Target) {

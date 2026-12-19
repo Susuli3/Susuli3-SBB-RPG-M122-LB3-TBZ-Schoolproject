@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-KampfstartUndEnde.ps1 - Berechnungen und Zustandsänderungen. Keine interaktive Menüschleife.
-Diese Datei wird nur von Regeln.psm1 geladen. Nicht direkt starten.
-#>
+﻿# KampfstartUndEnde: internes Kapitel von Regeln.psm1 (nicht direkt starten).
 
 # Begin-Battle: Erstellt den Gegner, setzt turnbezogene Werte zurück und autospeichert den Kampf.
 function Begin-Battle($Game) {

@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Wagen.ps1 - Züge, Wagen, Passagiere und ihre Werte.
-Diese Datei wird nur von Zug.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Wagen: internes Kapitel von Zug.psm1 (nicht direkt starten).
 
 # New-Wagon: Erstellt einen Wagen als Objekt: Klasse, Etagen, Kapazität, Passagiere, Ticketstatus und Reparatur.
 function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {

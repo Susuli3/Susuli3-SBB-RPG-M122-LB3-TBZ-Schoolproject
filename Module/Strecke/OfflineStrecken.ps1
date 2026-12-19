@@ -1,10 +1,5 @@
-﻿#requires -Version 5.1
-<#
-OfflineStrecken.ps1 - Live-Fahrplan, Offline-Daten und Gegnerformationen. Nur hier gibt es HTTP-Aufrufe.
-Diese Datei wird nur von Strecke.psm1 geladen. Nicht direkt starten.
-#>
+﻿# OfflineStrecken: internes Kapitel von Strecke.psm1 (nicht direkt starten).
 
-#>
 # Offline-Route: Liefert drei bewusst simulierte Etappen, die ohne Internet testbar sind.
 function Offline-Route {
     [pscustomobject]@{

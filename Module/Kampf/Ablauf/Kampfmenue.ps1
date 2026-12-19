@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Kampfmenue.ps1 - Ablauf und Eingabe im Kampf: wer wann handelt und was angezeigt wird.
-Diese Datei wird nur von Ablauf.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Kampfmenue: internes Kapitel von Ablauf.psm1 (nicht direkt starten).
 
 # Battle-Loop: Die CLI-Zugschleife verbindet Menüauswahl und Regel-Funktionen. Kein Zweitkampfcode.
 function Battle-Loop($Game) {

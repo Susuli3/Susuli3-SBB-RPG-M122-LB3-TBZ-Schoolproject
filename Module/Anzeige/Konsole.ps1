@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Konsole.ps1 - Konsolenanzeige und Logs. Keine Kampfregeln und kein Speichern.
-Diese Datei wird nur von Anzeige.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Konsole: internes Kapitel von Anzeige.psm1 (nicht direkt starten).
 
 # Say: Gibt eine Textzeile aus; gemeinsame Ausgabestelle für alle Spielbereiche.
 function Say([string]$Message) { Write-Host $Message }

@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Runden.ps1 - Ablauf und Eingabe im Kampf: wer wann handelt und was angezeigt wird.
-Diese Datei wird nur von Ablauf.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Runden: internes Kapitel von Ablauf.psm1 (nicht direkt starten).
 
 # Turn-Start: Beginn eigener Runde: Restaurant produziert Essen; Cooldowns sinken.
 function Turn-Start($Game) {

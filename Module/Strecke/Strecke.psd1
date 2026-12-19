@@ -1,14 +1,14 @@
 ﻿@{
     # Eindeutiger Modulname und konstante Identitaet fuer neue Releases.
     RootModule        = 'Strecke.psm1'
-    ModuleVersion     = '1.0.0'
+    ModuleVersion     = '1.1.0'
     GUID              = '216db411-b469-516a-b996-77919e8e51e7'
     Author            = 'SBB-JRPG Team'
     Description       = 'Schweizer Fahrplan-API, Offline-Fallback und Gegnerformationen.'
     PowerShellVersion = '5.1'
 
     # Oeffentliche Funktionen sind explizit aufgelistet.
-    # Bei neuen Exporten auch die Liste in der .psm1 aktualisieren.
+    # Einzige Exportliste: nicht zusätzlich in .psm1 pflegen.
     FunctionsToExport = @(
         'New-Stage'
         'Offline-Route'

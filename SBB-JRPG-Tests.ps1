@@ -23,7 +23,6 @@ if ([string]::IsNullOrWhiteSpace($SavePath)) {
     if ($Demo) { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-demo.json' }
     else { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-selftest.json' }
 }
-$script:SaveFile = $SavePath
 
 . (Join-Path $PSScriptRoot 'SBB-JRPG-Core-Modules-Router.ps1')
 # Der Save-Pfad liegt im Speicher-Modul, nicht im Tests-Script.
@@ -131,17 +130,17 @@ function Run-SelfTest {
         $geladen = Get-Module -Name $name
         Assert-True (($null -ne $manifestInfo) -and
             ($null -ne $geladen) -and
-            ($geladen.Version.ToString() -eq '1.0.0') -and
+            ($geladen.Version -eq $manifestInfo.Version) -and
             ($null -ne (Get-Command -Module $name -ErrorAction SilentlyContinue)))
             ('Manifest und Exporte geladen: ' + $name)
     }
 
     Say ''; Say '    ALLE SELBSTTESTS BESTANDEN'
-    if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }
+    if (Test-Path $SavePath) { Remove-Item $SavePath -Force }
     # Eigene Test-Backups aufräumen, niemals die normalen Spieler-Saves.
-    $testBackupOrdner = Join-Path (Split-Path -Parent $script:SaveFile) 'backups'
+    $testBackupOrdner = Join-Path (Split-Path -Parent $SavePath) 'backups'
     if (Test-Path $testBackupOrdner) {
-        $saveName = [System.IO.Path]::GetFileNameWithoutExtension($script:SaveFile)
+        $saveName = [System.IO.Path]::GetFileNameWithoutExtension($SavePath)
         Get-ChildItem -LiteralPath $testBackupOrdner -Filter ($saveName + '.backup*.json') -File |
             Remove-Item -Force
     }
@@ -186,7 +185,7 @@ function Run-Demo {
     Say (Can-Use-Station $g)
     $g.StageIndex = 0
     Save-Game $g
-    Say ('Demo-Save: ' + $script:SaveFile)
+    Say ('Demo-Save: ' + $SavePath)
     Say 'Demo-Ende (kein interaktiver Kampf); für Vollspiel ohne -Demo starten.'
 }
 

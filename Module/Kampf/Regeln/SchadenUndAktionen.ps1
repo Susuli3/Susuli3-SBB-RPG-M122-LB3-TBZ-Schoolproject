@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-SchadenUndAktionen.ps1 - Berechnungen und Zustandsänderungen. Keine interaktive Menüschleife.
-Diese Datei wird nur von Regeln.psm1 geladen. Nicht direkt starten.
-#>
+﻿# SchadenUndAktionen: internes Kapitel von Regeln.psm1 (nicht direkt starten).
 
 # Deal-Damage: Rechnet Schaden, Schutz und Überfüllungs-Effekte ein; ändert NUR HP, nicht Angriff.
 function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0) {

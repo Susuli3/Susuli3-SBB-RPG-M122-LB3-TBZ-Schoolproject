@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-DepotMenue.ps1 - Shop, Upgrades, manuelle Recovery und Depot-Bildschirm.
-Diese Datei wird nur von Depot.psm1 geladen. Nicht direkt starten.
-#>
+﻿# DepotMenue: internes Kapitel von Depot.psm1 (nicht direkt starten).
 
 # Depot-Loop: Beinhaltet den Depot-Shop; jede Menüaktion wird über Funktionen verarbeitet und gespeichert.
 function Depot-Loop($Game) {

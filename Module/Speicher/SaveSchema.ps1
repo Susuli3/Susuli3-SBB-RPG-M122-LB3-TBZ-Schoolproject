@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-SaveSchema.ps1 - Einfaches JSON-Speichern, alte Saves und Backups. Eigenes Modul-State für Save-Pfad.
-Diese Datei wird nur von Speicher.psm1 geladen. Nicht direkt starten.
-#>
+﻿# SaveSchema: internes Kapitel von Speicher.psm1 (nicht direkt starten).
 
 # Update-SaveSchema: Alte Spielstände besitzen neue Eigenschaften noch nicht.
 # Add-Member ergänzt sie ohne die bestehenden Wagons, Käufe oder Werte zu verändern.

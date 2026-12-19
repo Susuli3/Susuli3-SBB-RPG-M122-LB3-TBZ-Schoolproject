@@ -8,20 +8,19 @@ Ein `.ps1` unterhalb eines Moduls ist lediglich ein **internes Kapitel**, das vo
 geladen wird. Das ist einfacher zu lesen als eine einzige 300-Zeilen-Datei.
 
 - **`.ps1`:** Skriptdatei (zum Ausführen oder per Dot-Sourcing einbinden).
-- **`.psm1`:** PowerShell-Modul mit eigenem Variablenbereich und definierten Exporten.
+- **`.psm1`:** PowerShell-Modul mit eigenem Variablenbereich; lädt seine internen Kapitel.
 - **`.psd1`:** Modulmanifest; Version, Metadaten, Dateiliste und erlaubte Exporte.
 - **Dot-Sourcing `.`:** Bindet die Funktionen aus einer Unterdatei in das Modul ein.
 - **`Import-Module`:** Macht die exportierten Funktionen eines anderen Moduls verfügbar.
-- **`Export-ModuleMember`:** Legt fest, welche Funktionen als öffentliche Schnittstelle gelten.
+- **`FunctionsToExport`:** Legt im `.psd1`-Manifest die öffentlichen Funktionen fest. Die `.psm1` benötigt hier keine zweite Liste.
 
-Beispiel aus `Module/Zug/Zug.psm1`:
+Beispiel: `Zug.psm1` lädt die interne Implementierung:
 
 ```powershell
 . (Join-Path $PSScriptRoot 'Werte.ps1')
-Export-ModuleMember -Function 'Get-Stats'
 ```
 
-Im Projekt exportiert das Zugmodul ausserdem seine weiteren Funktionen.
+Die Liste der öffentlich verfügbaren Funktionen steht **einmal** in `Zug.psd1`, z. B. `Get-Stats` und `New-Wagon`.
 
 ## 2. Wer ist wofür zuständig?
 
@@ -111,7 +110,7 @@ Load-Game
 ## 8. Debugging bei Modulfehlern
 
 Bei `CommandNotFoundException`: Prüfe zuerst, ob das Modul importiert wurde,
-ob der relative Dateipfad stimmt und ob die Funktion in `Export-ModuleMember` steht.
+ob der relative Dateipfad stimmt und ob die Funktion in `FunctionsToExport` im Manifest steht.
 Bei falschem Speicherpfad: Prüfe den Aufruf `Set-SaveFile`.
 Bei fehlenden Route-Werten: Prüfe `Set-RouteEndpoints`.
 
@@ -138,7 +137,7 @@ Bei jedem Modul liegen ein Manifest und eine Implementierung nebeneinander:
 ```text
 Module/Zug/
   Zug.psd1          Manifest und oeffentliche Funktionsliste
-  Zug.psm1          Modul-Scope, interne Skripte laden, Exporte
+  Zug.psm1          Modul-Scope und interne Skripte laden
   Wagen.ps1         Wagentypen
   Werte.ps1         Werte berechnen
   Passagiere.ps1    Passagiere und Personen-Items
@@ -148,12 +147,9 @@ Module/Zug/
 Abhaengigkeits-Importe verwenden `.psd1` statt `.psm1`. Dadurch sind
 `Get-Module Zug | Select Name, Version, Path` und `Test-ModuleManifest` sinnvoll.
 
-`ModuleVersion = '1.0.0'` ist die erste Manifest-Version der Module. Eine neue
+`ModuleVersion = '1.1.0'` ist die aktuelle Version der Module. Eine neue
 Gameplay-Version bedeutet nicht automatisch eine Aenderung jedes einzelnen
-Moduls. Wenn du neue Funktionen exportierst, musst du beide Stellen pflegen:
-
-- `Export-ModuleMember` im `.psm1` (tatsaechlicher Export).
-- `FunctionsToExport` im `.psd1` (oeffentliche Schnittstelle/Metadaten).
+Moduls. Für eine neue öffentliche Funktion genügt jetzt **ein Eintrag** in `FunctionsToExport` des `.psd1`-Manifests. Interne Helfer müssen dort nicht stehen.
 
 `FileList` dokumentiert die Unterdateien, laedt sie aber nicht. Die interne
 Dot-Sourcing-Struktur bleibt gleich. Abhaengigkeiten werden weiterhin

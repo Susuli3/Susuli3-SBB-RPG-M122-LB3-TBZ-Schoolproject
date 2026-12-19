@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-GegnerKI.ps1 - Berechnungen und Zustandsänderungen. Keine interaktive Menüschleife.
-Diese Datei wird nur von Regeln.psm1 geladen. Nicht direkt starten.
-#>
+﻿# GegnerKI: internes Kapitel von Regeln.psm1 (nicht direkt starten).
 
 # Select-EnemyAction: Testbare KI-Entscheidung anhand eines Würfels (1..100).
 # 1..12: Kontrolle, 13..24: Entgleisung, 25..30: Essen, 31..100: Angriff.

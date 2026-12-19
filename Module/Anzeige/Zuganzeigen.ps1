@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Zuganzeigen.ps1 - Konsolenanzeige und Logs. Keine Kampfregeln und kein Speichern.
-Diese Datei wird nur von Anzeige.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Zuganzeigen: internes Kapitel von Anzeige.psm1 (nicht direkt starten).
 
 # Wagon-Label: Ersetzt interne englische Wagen-Typen durch lesbare deutsche Bezeichnungen.
 function Wagon-Label($Wagon) {

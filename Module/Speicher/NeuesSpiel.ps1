@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-NeuesSpiel.ps1 - Einfaches JSON-Speichern, alte Saves und Backups. Eigenes Modul-State für Save-Pfad.
-Diese Datei wird nur von Speicher.psm1 geladen. Nicht direkt starten.
-#>
+﻿# NeuesSpiel: internes Kapitel von Speicher.psm1 (nicht direkt starten).
 
 # New-Game: Erzeugt ein neues Spiel mit Startzug, Geld, Route, Level und leeren Kämpfen.
 function New-Game($Route) {

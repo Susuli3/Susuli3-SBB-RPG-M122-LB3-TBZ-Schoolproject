@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-FahrplanAPI.ps1 - Live-Fahrplan, Offline-Daten und Gegnerformationen. Nur hier gibt es HTTP-Aufrufe.
-Diese Datei wird nur von Strecke.psm1 geladen. Nicht direkt starten.
-#>
+﻿# FahrplanAPI: internes Kapitel von Strecke.psm1 (nicht direkt starten).
 
 # API-Konfiguration: Quelle/Ziel gehören zum Strecken-Modul.
 function Set-RouteEndpoints([string]$From, [string]$To) {

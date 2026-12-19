@@ -1,8 +1,4 @@
-﻿#requires -Version 5.1
-<#
-Werte.ps1 - Züge, Wagen, Passagiere und ihre Werte.
-Diese Datei wird nur von Zug.psm1 geladen. Nicht direkt starten.
-#>
+﻿# Werte: internes Kapitel von Zug.psm1 (nicht direkt starten).
 
 # Random-Number: Zufallszahl zwischen Min und Max, beide Grenzen eingeschlossen.
 function Random-Number([int]$Min, [int]$Max) { Get-Random -Minimum $Min -Maximum ($Max + 1) }
