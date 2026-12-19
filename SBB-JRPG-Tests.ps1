@@ -14,6 +14,7 @@ Module/ muss ebenfalls im Projektordner liegen.
 [CmdletBinding()]
 param(
     [switch]$Demo,
+    [switch]$VisualDemo, # Experimentelle CUI-Vorschau ohne Spielstand.
     [switch]$SelfTest, # Preserved explicit test flag; tests also run by default.
     [string]$SavePath = ''
 )
@@ -28,6 +29,11 @@ if ($version.Major -lt 7 -or ($version.Major -eq 7 -and $version.Minor -lt 6)) {
 }
 
 $ErrorActionPreference = 'Stop'
+if ($VisualDemo) {
+    . (Join-Path $PSScriptRoot 'Visual/CUI/KampfVorschau.ps1')
+    Start-VisualDemo -ProjectRoot $PSScriptRoot
+    return
+}
 if ([string]::IsNullOrWhiteSpace($SavePath)) {
     if ($Demo) { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-demo.json' }
     else { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-selftest.json' }

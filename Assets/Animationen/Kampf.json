@@ -1,0 +1,28 @@
+{
+    "Angriff": {
+        "DauerMillisekunden": 900,
+        "Bewegung": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            2,
+            1,
+            0
+        ]
+    },
+    "Heilung": {
+        "DauerMillisekunden": 900,
+        "Bewegung": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    }
+}

@@ -244,3 +244,7 @@ vollständige Mehrsprachigkeits-Engine.
 
 ## Darstellung v0.16
 Unter Windows startet der normale interaktive Spieleinstieg nach Möglichkeit in einem eigenen Windows-Terminal-Vollbild. `-Windowed` behält die aktuelle Konsole. Direkte Aufrufe mit SavePath/API-Parametern bleiben unverändert. Das Layout nutzt die aktuelle Zeichenbreite beim nächsten Neuaufbau; Schriftgrösse und DPI steuert der Terminal-Host. Animationen sind optional.
+
+### Experimentelle visuelle Vorschau (separat vom Spiel)
+
+`./SBB-JRPG-Tests.ps1 -VisualDemo` startet eine C#-Zeichenraster-Vorschau mit RGB-Farben, getrennten ASCII-Ressourcen und Animationen. Sie verwendet Beispieldaten und schreibt keinen Spielstand. Siehe `Visual/README.md`. Native Ausführung noch nicht geprüft.

@@ -1,0 +1,22 @@
+{
+    "Hintergrund": "#101824",
+    "Panel": "#1B2939",
+    "Linie": "#526A83",
+    "Text": "#EAF0F7",
+    "NebenText": "#A4B5C8",
+    "Titel": "#FF666B",
+    "Spieler": "#EBF1F5",
+    "Gegner": "#ED7780",
+    "Fenster": "#66D5F5",
+    "Raeder": "#8596AB",
+    "Schiene": "#708399",
+    "Gesundheit": "#58DA9B",
+    "Warnung": "#FFC45E",
+    "Schaden": "#FF686F",
+    "Auswahl": "#56D8EF",
+    "AuswahlHintergrund": "#234657",
+    "ErsteKlasse": "#F4C765",
+    "ZweiteKlasse": "#D7E2EF",
+    "Restaurant": "#82D8A9",
+    "Dach": "#A9BCD1"
+}
