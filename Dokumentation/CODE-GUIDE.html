@@ -172,6 +172,52 @@
                         Start-GameSession setzt einen gespeicherten Kampf vor dem Depot fort; ansonsten wechselt die
                         Sitzung zwischen Depot, Fahrten und Spielstandauswahl.
                     </p>
+                    <h3 id="macos">macOS – manuelle Installation</h3>
+                    <p>
+                        Für das Terminal genügt PowerShell ab 7.6. Für das Grafikfenster startet
+                        Fenster.ps1 die Datei Alpenfenster.dll mit dem ersten ausführbaren dotnet
+                        im Suchpfad. Die mit PowerShell gelieferte Laufzeit allein genügt dafür
+                        auf macOS nicht. Das SDK ist zum Spielen unnötig.
+                    </p>
+                    <ol>
+                        <li>
+                            Öffne im Apple-Menü «Über diesen Mac». Wähle Arm64 für Apple Silicon
+                            oder x64 für einen Intel-Prozessor.
+                        </li>
+                        <li>
+                            Prüfe im Terminal mit pwsh --version und dotnet --list-runtimes die
+                            vorhandenen Versionen. Installiere nur die fehlenden Komponenten.
+                        </li>
+                        <li>
+                            Lade bei Bedarf das stabile
+                            <a href="https://learn.microsoft.com/de-de/powershell/scripting/install/install-powershell-on-macos?view=powershell-7.6">PowerShell-7.6-Paket</a>
+                            für deinen Prozessor herunter und öffne die .pkg-Datei.
+                        </li>
+                        <li>
+                            Öffne den <a href="https://dotnet.microsoft.com/de-de/download/dotnet/10.0">Download von .NET 10</a>.
+                            Wähle bei der neuesten stabilen .NET Runtime 10.0.x die Zeile macOS
+                            und unter Installers die passende Architektur. Öffne die .pkg-Datei
+                            und folge dem Installationsassistenten.
+                        </li>
+                        <li>
+                            Starte Terminal neu. Prüfe, ob dotnet --list-runtimes jetzt
+                            Microsoft.NETCore.App 10.0.x aufführt. Die letzte Zahl ist variabel.
+                        </li>
+                    </ol>
+                    <p>
+                        Entpacke das gesamte ZIP. Tippe im Terminal cd und ein Leerzeichen, ziehe
+                        den Ordner mit SBB-JRPG-Main.ps1 ins Terminal und drücke Enter.
+                        Der folgende Befehl öffnet das Grafikfenster ohne Online-Abfrage.
+                    </p>
+                    <pre><code>pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Renderer Avalonia -Windowed -Offline</code></pre>
+                    <p>
+                        Auf dem Titelbildschirm steht bei erfolgreichem Start Avalonia. Lass das
+                        Terminal geöffnet. Falls die Terminalansicht erscheint, prüfe mit
+                        command -v dotnet den Pfad und mit dotnet --info die Architektur.
+                        Kontrolliere auch, ob Laufzeit/Avalonia/runtimes/osx/native vorhanden ist.
+                        Weitere Hinweise findest du in der <a href="../README.md">README</a>.
+                    </p>
+                    <pre><code>pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Renderer PowerShell -Offline</code></pre>
                     <h3>Terminal</h3>
                     <p>
                         VollbildStart.ps1 versucht den Windows-Terminal-Start; Windowed überspringt ihn. Initialisierung

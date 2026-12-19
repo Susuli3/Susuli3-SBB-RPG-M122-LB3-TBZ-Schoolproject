@@ -4,6 +4,8 @@ Aktuelle Entwicklungsversion: **v0.24**. Die Einträge beschreiben historische �
 
 ## v0.24 – Alpenfenster und Einstellungen
 
+- README und technisches Handbuch erklären die manuelle macOS-Installation, die Wahl zwischen Arm64 und x64 sowie den Start mit und ohne Grafikfenster.
+
 - Das Spiel lässt sich über dieselben PowerShell-Module im Terminal und im neuen Avalonia-Fenster bedienen. Die bisherigen separaten Stationsfenster entfallen.
 - Fünf Gruppen mit 40 Einstellungen, einem lokalen Profil und einem eigenen JSON-Schema. Die Auswahl zeigt Hilfetexte und eine Zugvorschau.
 - Zusätzliche Tastenbelegungen, Kaufbestätigung, Animationstempo, Kartenansicht und API-Cache lassen sich anpassen.

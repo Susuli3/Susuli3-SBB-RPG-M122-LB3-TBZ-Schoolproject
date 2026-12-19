@@ -11,6 +11,57 @@ Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen 
 - Das Paket enthält Windows und Linux (glibc) für x64 und ARM64 sowie die macOS-Bibliotheken. Das Spiel lädt beim Start keine Grafikpakete aus dem Netz.
 - Windows PowerShell 5.1 dient nur als Startbrücke zur installierten PS7.6. Keine automatische Installation und keine Änderung der Execution Policy.
 
+## macOS – Installation und erster Start
+
+Für das Spiel im Terminal genügt PowerShell 7.6 oder neuer. Für das Avalonia-Fenster muss macOS zusätzlich den Befehl `dotnet` mit der Laufzeit **Microsoft.NETCore.App 10.0.x** finden. Das SDK brauchst du nur für die Entwicklung.
+
+### 1. Passendes Paket wählen
+
+Öffne das Apple-Menü und wähle **Über diesen Mac**. Steht dort bei Chip ein Apple-Chip wie M1, M2 oder neuer, wähle **Arm64**. Bei einem Intel-Prozessor wählst du **x64**. Prüfe bei einem älteren Mac die [unterstützten macOS-Versionen](https://learn.microsoft.com/de-de/dotnet/core/install/macos).
+
+### 2. Vorhandene Installation prüfen
+
+Öffne die App Terminal und führe beide Befehle einzeln aus.
+
+```sh
+pwsh --version
+dotnet --list-runtimes
+```
+
+Wenn PowerShell 7.6 oder neuer und eine Zeile mit `Microsoft.NETCore.App 10.0.` erscheinen, gehe direkt zu Schritt 4. Andere .NET-Versionen dürfen parallel installiert bleiben. Für die reine Terminalansicht kannst du den zweiten Befehl überspringen.
+
+### 3. Fehlende Komponenten installieren
+
+1. Fehlt PowerShell oder ist die Version zu alt, lade bei Microsoft das stabile [PowerShell-7.6-Paket für macOS](https://learn.microsoft.com/de-de/powershell/scripting/install/install-powershell-on-macos?view=powershell-7.6) für deinen Prozessor herunter. Öffne die Datei mit der Endung `.pkg` und folge dem Installationsassistenten.
+2. Für das Grafikfenster öffne den [Download von .NET 10](https://dotnet.microsoft.com/de-de/download/dotnet/10.0). Suche bei der neuesten stabilen 10.0-Ausgabe den Abschnitt **.NET Runtime 10.0.x**. Wähle in der Zeile **macOS** unter **Installers** die passende Architektur. Die Windows-Komponente «.NET Desktop Runtime» ist dafür ungeeignet.
+3. Öffne die heruntergeladene `.pkg`-Datei, folge dem Assistenten und bestätige die Installation, falls macOS danach fragt.
+4. Beende Terminal mit Cmd + Q, öffne es erneut und wiederhole Schritt 2. Die letzte Zahl der 10.0-Version kann abweichen.
+
+### 4. Spiel starten
+
+Entpacke das gesamte ZIP im Finder. Öffne den Ordner, in dem `SBB-JRPG-Main.ps1` liegt. Tippe im Terminal `cd` gefolgt von einem Leerzeichen, ziehe diesen Ordner ins Terminal und drücke Enter. So funktionieren auch Pfade mit Leerzeichen.
+
+Für das Grafikfenster kannst du den ersten Start ohne Fahrplanabfrage durchführen.
+
+```sh
+pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Renderer Avalonia -Windowed -Offline
+```
+
+Auf dem Titelbildschirm steht **Avalonia**, wenn der Fensterstart gelungen ist. Lass Terminal während des Spiels geöffnet. Für die Terminalansicht ohne separate .NET-Installation verwende diesen Befehl.
+
+```sh
+pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Renderer PowerShell -Offline
+```
+
+Für den normalen Start mit deinen gespeicherten Einstellungen genügt `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1`.
+
+### Wenn das Fenster ausbleibt
+
+- **command not found** – Prüfe mit `command -v pwsh` und `command -v dotnet`, welches Programm fehlt. Öffne nach der Installation ein neues Terminal. Bei einer eigenen Installation muss der Ordner mit dem jeweiligen Programm im Suchpfad PATH stehen.
+- **Nur eine andere .NET-Version sichtbar** – Installiere die 10.0-Laufzeit zusätzlich. Prüfe mit `dotnet --info` die Architektur des aktiven Hosts und vergleiche sie mit dem gewählten Paket.
+- **Das Spiel öffnet sich im Terminal** – Lies den Hinweis auf dem Titelbildschirm. Prüfe, ob `Laufzeit/Avalonia/Alpenfenster.dll` und der Unterordner `Laufzeit/Avalonia/runtimes/osx/native` mit entpackt wurden. Mit der Terminalansicht kannst du weiterspielen.
+- **Skript nicht gefunden** – Prüfe mit `ls ./SBB-JRPG-Main.ps1`, ob du im richtigen Ordner bist.
+
 ## Schnellstart
 
 Öffne im entpackten Projektordner PowerShell und starte `./SBB-JRPG-Main.ps1`. Automatisch versucht zuerst das Avalonia-Fenster. Das Terminal bleibt währenddessen geöffnet. Falls der Fensterstart scheitert, erscheint das Spiel dort mit einem Hinweis. Beende das Spiel über die Menüoption oder bestätige im Fenster mit J. Esc bricht das Schliessen ab.
@@ -153,4 +204,4 @@ Martim Lopes Mena und Loris Mariotti – ICT M122 LB3. Technische Umsetzung und 
 
 ## Neu bauen
 
-Zum Spielen genügt das entpackte Paket. Nur bei Änderungen an der Fensteransicht brauchst du das .NET-10-SDK und beim ersten Build eine Verbindung zu NuGet. Starte im Projektordner `./Werkzeuge/Build-Fenster.ps1`. Die kompilierte Ausgabe liegt in `Laufzeit/Avalonia`. `./Werkzeuge/Build-Daten.ps1` prüft die PowerShell-Syntax, lädt die Module, liest den Atlas und erzeugt die Einstellungsreferenz sowie das HTML-Streckenregister. Der Datenbuild benötigt kein SDK.
+Zum Spielen genügen das entpackte Paket und die oben beschriebenen Laufzeiten. Nur bei Änderungen an der Fensteransicht brauchst du das .NET-10-SDK und beim ersten Build eine Verbindung zu NuGet. Starte im Projektordner `./Werkzeuge/Build-Fenster.ps1`. Die kompilierte Ausgabe liegt in `Laufzeit/Avalonia`. `./Werkzeuge/Build-Daten.ps1` prüft die PowerShell-Syntax, lädt die Module, liest den Atlas und erzeugt die Einstellungsreferenz sowie das HTML-Streckenregister. Der Datenbuild benötigt kein SDK.
