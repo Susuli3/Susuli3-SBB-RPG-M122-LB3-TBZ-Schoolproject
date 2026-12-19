@@ -1,4 +1,4 @@
-# SBB JRPG v0.12 - PowerShell 7.6 LTS Migration
+# SBB JRPG v0.12.1 - Automatischer PowerShell-Start
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
 Diese Ausgabe enthaelt den gesamten spielbaren CUI-Stand aus v0.11 sowie die
@@ -7,7 +7,13 @@ vorbehaltlich nativer Abnahmetests auf jedem Betriebssystem.
 
 ## Erste Schritte
 
-Unter Windows `Start-SBB-JRPG.cmd` doppelklicken oder aus PowerShell 7.6:
+Unter Windows kann `SBB-JRPG-Main.ps1` direkt aus Windows PowerShell 5.1
+oder PowerShell 7 gestartet werden. Der Einstieg wechselt bei Bedarf automatisch
+in eine vorhandene PowerShell 7.6 oder neuer. Dasselbe gilt fuer die Tests;
+alle angegebenen Spiel-/Testparameter werden weitergegeben. Es werden weder
+PowerShell installiert noch die Execution Policy geaendert.
+
+`Start-SBB-JRPG.cmd` bleibt ein optionaler Doppelklick-Starter. Beispiele:
 
 ```powershell
 pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Offline
@@ -39,14 +45,14 @@ von v0.11. Fuer den Einstieg und die PowerShell-Version gilt der Abschnitt oben.
 
 # SBB JRPG v0.11 - Einfachere CUI, Einstieg und aktualisierte Demo
 
-Rundenbasiertes Zugsystem in **Windows PowerShell 5.1**. Die CUI ist vollständig
+Historischer v0.11-Stand (damals Windows PowerShell 5.1). Die CUI ist vollständig
 spielbar; eine optionale WPF-GUI und eine grafische Weltkarte bleiben spätere
 Vorhaben. Keine Internetverbindung nötig: Fahrpläne werden bei Bedarf zuerst
 über die API geladen, bei Problemen kommt der Offline-Fallback.
 
 ## Starten und testen
 
-Im entpackten Ordner `SBB-JRPG` Windows PowerShell 5.1 öffnen:
+Im entpackten Ordner `SBB-JRPG` eine PowerShell öffnen:
 
 ```powershell
 .\SBB-JRPG-Main.ps1
@@ -55,8 +61,8 @@ Im entpackten Ordner `SBB-JRPG` Windows PowerShell 5.1 öffnen:
 .\SBB-JRPG-Tests.ps1 -Demo
 ```
 
-Beide Einstiegsskripte konfigurieren Windows-Konsolen mit `chcp.com 65001`.
-Dateien sind UTF-8 mit BOM. Kein Code-Signing im Entwicklungs-ZIP;
+Die aktuellen Einstiegsskripte verwenden die UTF-8-Konfiguration aus v0.12.
+Die 5.1-kompatiblen Startdateien haben weiterhin UTF-8 mit BOM. Kein Code-Signing im Entwicklungs-ZIP;
 bereits signierte Dateien müssen nach einer Änderung neu signiert werden.
 
 **Wichtig:** Vor dem Wechsel einen eigenen Backup-Ordner mit den bisherigen

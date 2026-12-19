@@ -1,3 +1,10 @@
+## v0.12.1 - Automatischer PowerShell-Start
+
+- Spiel und Tests starten aus 5.1 oder einer zu alten PS7-Version automatisch in installiertem PowerShell >= 7.6.
+- Parameter und Rueckgabecode werden weitergegeben; kein automatischer Download und keine Policy-Aenderung.
+- Spielregeln, Modulversionen, Daten und Save-Schema bleiben unveraendert.
+- Native Starttests stehen noch aus.
+
 
 
 ## v0.8.2 - Fruehspiel-Balance und Zeichensatz

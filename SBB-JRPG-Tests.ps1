@@ -1,6 +1,6 @@
-﻿#requires -Version 7.6
+﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.12)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.12.1)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
@@ -17,6 +17,15 @@ param(
     [switch]$SelfTest, # Preserved explicit test flag; tests also run by default.
     [string]$SavePath = ''
 )
+
+# Der Einstieg bleibt absichtlich mit Windows PowerShell 5.1 parsbar.
+# Erst nach dem Laufzeitwechsel werden die PowerShell-7-Module geladen.
+$version = $PSVersionTable.PSVersion
+if ($version.Major -lt 7 -or ($version.Major -eq 7 -and $version.Minor -lt 6)) {
+    & (Join-Path $PSScriptRoot 'SBB-JRPG-PowerShellStart.ps1') `
+        -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters
+    exit $LASTEXITCODE
+}
 
 # Gemeinsame UTF-8-Konfiguration fuer Spiel und Tests (plattformunabhaengiges UTF-8).
 . (Join-Path $PSScriptRoot 'SBB-JRPG-KonsolenEncoding.ps1')
