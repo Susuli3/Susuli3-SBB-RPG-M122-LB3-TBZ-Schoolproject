@@ -47,9 +47,9 @@ function Show-Subsection([string]$Title) {
 }
 
 
-# Show-MenuOption: Stellt eine auswählbare Menüoption einheitlich dar.
+# Show-MenuOption: Vertraute [Taste]-Zeile; lange Texte umbrechen bei Bedarf.
 function Show-MenuOption([string]$Key, [string]$Description) {
-    Say ('    [{0}] {1}' -f $Key, $Description)
+    Show-InlineFields -Fields @(('[{0}] {1}' -f $Key, $Description))
 }
 
 

@@ -50,45 +50,77 @@ function Show-InlineFields {
     foreach ($line in @(Format-InlineFields -Fields $Fields -MaxWidth $MaxWidth -Indent $Indent)) { Say $line }
 }
 
+# Berechnet einmal die gemeinsamen Spaltenbreiten fuer [Taste], Artikel und Preis.
+# Es wird KEINE Tabelle gezeichnet: Jede Zeile sieht wie das Original-Menue aus.
+# Die WidthOptions koennen Angebote mehrerer Depot-Abschnitte enthalten.
 function Format-MenuOptions {
-    param([Parameter(Mandatory=$true)][object[]]$Options, [object[]]$WidthOptions = @(),
-          [int]$MaxWidth = 0, [int]$Indent = 4)
+    param(
+        [Parameter(Mandatory = $true)][object[]]$Options,
+        [object[]]$WidthOptions = @(),
+        [int]$MaxWidth = 0,
+        [int]$Indent = 4
+    )
+
     if ($MaxWidth -le 0) { $MaxWidth = Get-DisplayWidth }
     if ($WidthOptions.Count -eq 0) { $WidthOptions = $Options }
+
     $nameWidth = 0
     $priceWidth = 0
     foreach ($option in $WidthOptions) {
         $nameWidth = [Math]::Max($nameWidth, ([string]$option.Artikel).Length)
         $priceWidth = [Math]::Max($priceWidth, ([string]$option.Preis).Length)
     }
+
     $padding = ' ' * $Indent
-    $available = [Math]::Max(1, $MaxWidth - $Indent)
+    $contentWidth = [Math]::Max(1, $MaxWidth - $Indent)
+
     foreach ($option in $Options) {
-        $heading = ([string]$option.Taste) + ' ' +
-            ([string]$option.Artikel).PadRight($nameWidth) + '  ' +
-            ([string]$option.Preis).PadRight($priceWidth)
+        $name = [string]$option.Artikel
+        $price = [string]$option.Preis
         $description = [string]$option.Wirkung
-        $offset = $heading.Length + 2
-        $descriptionWidth = $available - $offset
+
+        $heading = [string]$option.Taste + ' ' +
+            $name.PadRight($nameWidth) + '  ' +
+            $price.PadRight($priceWidth)
+
+        $descriptionOffset = $heading.Length + 2
+        $descriptionWidth = $contentWidth - $descriptionOffset
+
         if ($descriptionWidth -ge 18) {
-            $parts = @(Split-DisplayText $description $descriptionWidth)
+            # Genuegend Platz: Erklaerung steht neben dem Preis.
+            $parts = @(Split-DisplayText -Text $description -Width $descriptionWidth)
             Write-Output ($padding + $heading + '  ' + $parts[0])
-            for ($i = 1; $i -lt $parts.Count; $i++) {
-                Write-Output ($padding + (' ' * $offset) + $parts[$i])
+
+            for ($index = 1; $index -lt $parts.Count; $index++) {
+                Write-Output ($padding + (' ' * $descriptionOffset) + $parts[$index])
             }
         }
         else {
-            foreach ($line in @(Split-DisplayText $heading $available)) { Write-Output ($padding + $line) }
-            $descriptionPadding = $Indent + 4
-            foreach ($line in @(Split-DisplayText $description ([Math]::Max(1,$MaxWidth-$descriptionPadding)))) {
-                Write-Output ((' ' * $descriptionPadding) + $line)
+            # Enges Terminal: Preis und Beschreibung werden untereinander gezeigt.
+            # Es geht kein Wort verloren und es entstehen keine ueberlangen Zeilen.
+            foreach ($part in @(Split-DisplayText -Text $heading -Width $contentWidth)) {
+                Write-Output ($padding + $part)
+            }
+
+            $continuationIndent = $Indent + 4
+            $continuationPadding = ' ' * $continuationIndent
+            $descriptionWidth = [Math]::Max(1, $MaxWidth - $continuationIndent)
+            foreach ($part in @(Split-DisplayText -Text $description -Width $descriptionWidth)) {
+                Write-Output ($continuationPadding + $part)
             }
         }
     }
 }
 
 function Show-MenuOptions {
-    param([Parameter(Mandatory=$true)][object[]]$Options, [object[]]$WidthOptions = @(),
-          [int]$MaxWidth = 0, [int]$Indent = 4)
-    foreach ($line in @(Format-MenuOptions -Options $Options -WidthOptions $WidthOptions -MaxWidth $MaxWidth -Indent $Indent)) { Say $line }
+    param(
+        [Parameter(Mandatory = $true)][object[]]$Options,
+        [object[]]$WidthOptions = @(),
+        [int]$MaxWidth = 0,
+        [int]$Indent = 4
+    )
+
+    foreach ($line in @(Format-MenuOptions -Options $Options -WidthOptions $WidthOptions -MaxWidth $MaxWidth -Indent $Indent)) {
+        Say $line
+    }
 }

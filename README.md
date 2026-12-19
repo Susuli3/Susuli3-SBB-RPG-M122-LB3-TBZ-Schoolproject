@@ -1,35 +1,34 @@
 ﻿> **v1.5.1:** Dynamische Spaltenabstaende mit dem urspruenglichen, beschrifteten
 > Menue-Stil. Keine neuen Tabellenkoepfe. Details: `AENDERUNGEN-v1.5.1.md`.
 
-# SBB JRPG v1.5 – Einheitliche Konsolenraster (M122)
+# SBB JRPG v1.5.1 – Dynamische Ausrichtung, vertraute Darstellung (M122)
 
-Diese Version verwendet **echte PowerShell-Module (`.psm1`) mit Manifesten (`.psd1`)**. Die `.ps1`-Dateien unterhalb
-von `Module/` sind kurze, kommentierte Kapitel innerhalb ihrer jeweiligen Module.
-**Die CLI bleibt eine `.ps1`-Datei.** Das Spiel ist weiterhin für Windows PowerShell 5.1 gedacht.
+Die sieben PowerShell-Module und die sechs Datentabellen bleiben erhalten.
+Spielregeln, Preise und JSON-Spielstaende sind unveraendert.
 
-**Lesbarkeitsgrundlage:** Siehe [LESBARKEIT.md](LESBARKEIT.md). Die offizielle v1.5 baut auf v1.4 auf. Die Spielregeln und Speicherdateien sind unveraendert.
+## Gemeinsame Anzeige statt starrer Leerzeichen
 
-## Einheitliche Anzeigen (v1.5)
+- `Module/Anzeige/Raster.ps1` berechnet Abstaende aus den angezeigten Werten.
+- `Format-InlineFields` / `Show-InlineFields` zeigen Statusfelder mit ` | `.
+- `Format-MenuOptions` / `Show-MenuOptions` zeigen gewohnte
+  `[Taste] Artikel Preis Beschreibung`-Zeilen, ohne Tabellenueberschriften.
+- Die Depot-Optionen sind auch ueber die drei Shop-Abschnitte ausgerichtet.
+- Lange Beschreibungen werden vollstaendig umgebrochen, nicht gekuerzt.
+- Zugstatus, Kampfwerte, Wagen, Route, Inventar und Save-Slots nutzen
+  dieselben Anzeigeprinzipien.
+- Keine Emoji-Zeichen in Spieltexten oder Quellcode.
 
-- `Module/Anzeige/Raster.ps1` enthaelt die gemeinsame Tabellenformatierung.
-- `Format-Grid` berechnet aus Spaltennamen und Werten die passenden Breiten
-  und gibt pruefbare Textzeilen zurueck. `Show-Grid` zeigt diese Zeilen an.
-- Lange Beschreibungen werden vollstaendig umgebrochen. In engen Fenstern
-  wird eine Tabelle untereinander statt nebeneinander dargestellt.
-- Depot-Angebote, Zug-/Wagenwerte, Kampfstatus, Inventar, Streckeninformationen,
-  Save-Slots und Fortschrittsanzeige verwenden dasselbe Raster.
-- Meldungen und einfache Menueeintraege bleiben bewusst normaler Text.
-- Keine zusaetzlichen Abhaengigkeiten und keine Emoji-Zeichen im Spiel.
-
-Beispiel fuer eigene Tabellen in einem importierenden Modul:
+Beispiel:
 
 ```powershell
-$rows = @(
-    [pscustomobject]@{ Wagen = 1; Typ = '2. Klasse'; Passagiere = '20/40' }
-    [pscustomobject]@{ Wagen = 2; Typ = 'Restaurant'; Passagiere = '0/0' }
+$optionen = @(
+    [pscustomobject]@{ Taste = '[1]'; Artikel = '2. Klasse'; Preis = 'CHF 45'; Wirkung = 'Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.' }
+    [pscustomobject]@{ Taste = '[3]'; Artikel = 'Restaurant'; Preis = 'CHF 75'; Wirkung = 'Supportwagen: produziert 1 Essen pro Runde im Kampf.' }
 )
-Show-Grid -Columns @('Wagen', 'Typ', 'Passagiere') -Rows $rows
+Show-MenuOptions -Options $optionen
 ```
+
+Siehe `AENDERUNGEN-v1.5.1.md` fuer die Korrekturen zu v1.5.
 
 ## Schnellstart
 
@@ -74,7 +73,7 @@ SBB-JRPG/
 │   │   ├── Anzeige.psd1                  Modulmanifest
 │   │   ├── Anzeige.psm1
 │   │   ├── Konsole.ps1
-│   │   ├── Raster.ps1                Tabellenraster und Textumbruch
+│   │   ├── Raster.ps1                Dynamische Ausrichtung und Textumbruch
 │   │   ├── Meldungen.ps1
 │   │   └── Zuganzeigen.ps1
 │   ├── Speicher/

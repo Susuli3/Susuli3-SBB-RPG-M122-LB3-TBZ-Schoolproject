@@ -252,8 +252,8 @@ function Run-SelfTest {
     $wideMenu = @(Format-MenuOptions -Options $menuOptions -MaxWidth 120)
     Assert-True (
         ($wideMenu.Count -eq 2) -and
-        ($wideMenu[0] -like '    [1]*') -and
-        ($wideMenu[1] -like '    [7]*') -and
+        ($wideMenu[0].StartsWith('    [1] ')) -and
+        ($wideMenu[1].StartsWith('    [7] ')) -and
         (($wideMenu -join ' ') -like '*Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.*') -and
         (-not (($wideMenu -join ' ') -like '*Taste*Artikel*Preis*Wirkung*'))
     ) 'Layout: [Taste]-Menue statt unnoetiger Tabellenkoepfe'
