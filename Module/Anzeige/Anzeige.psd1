@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Anzeige.psm1'
-    ModuleVersion     = '0.23.0'
+    ModuleVersion     = '0.24.0'
     GUID              = '13bfec30-79bf-5152-9578-059e35918969'
     Author            = 'SBB-JRPG Team'
     Description       = 'Konsolenausgabe, Zugansichten und getrennte Kampfmeldungen.'
@@ -15,6 +15,12 @@
         'Show-JrpgScreen'
         'Show-DepartureScene'
         'Write-GameMessage'
+        'Read-JrpgKey'
+        'Read-JrpgText'
+        'Test-KeyboardNavigation'
+        'Get-DisplayHeight'
+        'Update-JrpgStyle'
+        'Show-JrpgOptions'
         'Clear-ScreenSafe'
         'Show-Section'
         'Show-Subsection'
@@ -86,6 +92,7 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
+        'Konsole/Optionen.ps1'
         'Xml/Layout.ps1'
         'Xml/Szenen.ps1'
         'Weltkarte/Kacheln.ps1'
@@ -96,6 +103,7 @@
         'Handbuch/HandbuchDaten.ps1'
         'Handbuch/HandbuchNavigation.ps1'
         'Konsole.ps1'
+        'Konsole/Ausgabe.ps1'
         'Konsole/Animationen.ps1'
         'Konsole/BildschirmLayout.ps1'
         'Navigation/Tastatur.ps1'

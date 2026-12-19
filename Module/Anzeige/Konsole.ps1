@@ -22,19 +22,30 @@ function Write-GameMessage([string]$Message) {
             $outputLine += $PSStyle.Reset
             if ((Get-CuiTextWidth $outputLine) -lt $physicalWidth) { $outputLine += ' ' }
         }
-        Write-Host $outputLine
+        if ($script:DisplaySession.Active -eq 'Avalonia') { Write-JrpgRaw ($outputLine + "`r`n") }
+        else { Write-Host $outputLine }
     }
 }
 
 
 # Clear-ScreenSafe: Räumt das Terminal. try/catch verhindert Absturz in nicht-interaktiven Hosts.
-function Clear-ScreenSafe { Reset-MenuNavigation; $script:MenuPageLines.Clear(); try { Clear-Host } catch { Write-Verbose ('Konsolenfunktion nicht verfügbar: ' + $_.Exception.Message) } }
+function Clear-ScreenSafe {
+    Reset-MenuNavigation
+    $script:MenuPageLines.Clear()
+    if ($script:DisplaySession.Active -eq 'Avalonia') {
+        [void]$script:DisplaySession.Buffer.Clear()
+        Write-JrpgRaw "`e[2J`e[H"
+        return
+    }
+    try { Clear-Host } catch { Write-Verbose $_.Exception.Message }
+}
 
 
 # Get-DisplayWidth: Eine Stelle fuer die Fensterbreite aller Spielansichten.
 # Ein Zeichen Reserve verhindert unerwuenschte Terminal-Autoumbrueche.
 # Ein nicht-interaktiver Host verwendet deshalb 79 statt 80 Zeichen.
 function Get-CuiPhysicalWidth {
+    if ($script:DisplaySession.Active -eq 'Avalonia') { return ($script:DisplaySession.Columns - 1) }
     try {
         $width = [int]$Host.UI.RawUI.WindowSize.Width
         if ($width -ge 25) { return ($width - 1) }
@@ -56,6 +67,7 @@ function Get-CuiMargin {
 
 # Fensterhöhe bestimmt die Dichte der Zugdarstellung, nicht die Schriftgrösse.
 function Get-DisplayHeight {
+    if ($script:DisplaySession.Active -eq 'Avalonia') { return $script:DisplaySession.Rows }
     try {
         $height = [int]$Host.UI.RawUI.WindowSize.Height
         if ($height -ge 8) { return $height }
@@ -99,9 +111,9 @@ function Wait-GameConfirmation([string]$Message = (Get-GameText 'Konsole.WeiterM
     Reset-MenuNavigation
     if (Test-KeyboardNavigation) {
         Write-GameMessage $Message
-        do { $pressedKey = [Console]::ReadKey($true) } until ($pressedKey.Key -in @('Enter','Spacebar','Escape'))
+        do { $pressedKey = (Read-JrpgKey) } until ($pressedKey.Key -in @('Enter','Spacebar','Escape'))
     }
-    else { [void](Read-Host ((' ' * (Get-CuiMargin)) + $Message)) }
+    else { [void](Read-JrpgText ((' ' * (Get-CuiMargin)) + $Message)) }
 }
 
 # Die sichtbaren Karten speichern interne IDs. Nach Übernahme wird die Registrierung geleert, bevor das nächste Menü aufgebaut wird.
@@ -109,9 +121,19 @@ function Read-Choice([string]$Prompt, [string]$CancelKey = '0', [int]$InitialInd
     $entries = @($script:MenuEntries.ToArray())
     Reset-MenuNavigation
     if ((Test-KeyboardNavigation) -and $entries.Count -gt 0) {
-        return (Read-KeyboardMenu -Entries $entries -CancelKey $CancelKey -InitialIndex $InitialIndex -AllowPaging:$AllowPaging -AllowArchive:$AllowArchive)
+        # Dialoge mit eigener Vorwahl (z.B. Nein) haben immer Vorrang.
+        $remember = $script:Prefs.Remember -eq 'Ein' -and -not $PSBoundParameters.ContainsKey('InitialIndex')
+        $memory = $script:DisplaySession.Memory
+        $id = $Prompt + '|' + ($entries.Key -join '|')
+        if ($remember -and $memory.ContainsKey($id)) { $InitialIndex = $memory[$id] }
+        $answer = (Read-KeyboardMenu -Entries $entries -CancelKey $CancelKey -InitialIndex $InitialIndex -AllowPaging:$AllowPaging -AllowArchive:$AllowArchive)
+        if ($remember -and $answer -notin @($CancelKey,'0','JA','ARCHIVE','PAGEUP','PAGEDOWN')) {
+            $memory[$id] = [Math]::Max(0,[array]::IndexOf(@($entries.Key),$answer))
+        }
+        return $answer
     }
-    $answer = Read-Host ((' ' * (Get-CuiMargin)) + $Prompt)
+    $answer = Read-JrpgText ((' ' * (Get-CuiMargin)) + $Prompt)
+    if ($null -eq $answer) { throw [OperationCanceledException]::new('Eingabe beendet.') }
     return ([string]$answer).Trim().ToUpperInvariant()
 }
 

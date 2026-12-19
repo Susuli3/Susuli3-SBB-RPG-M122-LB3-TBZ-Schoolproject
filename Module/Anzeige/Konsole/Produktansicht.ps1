@@ -19,7 +19,7 @@ function Show-WagonCatalogue {
         foreach ($priceLine in @(Split-DisplayText -Text ($product.Preis + ' | ' + $product.Availability) -Width ($columnWidth - 4))) {
             $lines += Format-CuiAccent $priceLine $priceRole
         }
-        $lines += @(Split-DisplayText -Text $product.Wirkung -Width ($columnWidth - 4))
+        if ($script:Prefs.LongText -eq 'Ein') { $lines += @(Split-DisplayText -Text $product.Wirkung -Width ($columnWidth - 4)) }
         [pscustomobject]@{ Key = $product.Taste.Trim([char[]]'[]'); Label = ($product.Artikel + ' | ' + $product.Preis); Lines = $lines }
     })
     Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt [int]$script:Grids['Wagen'].compactBelow) -Centered
@@ -44,9 +44,9 @@ function Show-ProductCards([object[]]$Products) {
             Format-CuiAccent (' ' + $heading) 'Auswahl'
         })
         $lines += @(foreach ($price in @(Split-DisplayText -Text $product.Preis -Width $textWidth)) { Format-CuiAccent (' ' + $price) 'Warnung' })
-        $lines += @(Split-DisplayText -Text $product.Wirkung -Width $textWidth | ForEach-Object { ' ' + $_ })
+        if ($script:Prefs.LongText -eq 'Ein') { $lines += @(Split-DisplayText -Text $product.Wirkung -Width $textWidth | ForEach-Object { ' ' + $_ }) }
         if ($useIcons -and $script:VisualProductIcons.ContainsKey($product.Taste)) {
-            $iconKey = $product.Taste.Trim([char[]]'[]')
+            $iconKey = $script:productSprites[$product.Taste]
             $iconRows = @(Format-DetailSprite -Original $script:VisualProductIcons[$product.Taste] -Detail $script:VisualDetail.Produkte[$iconKey] -Role 'Spieler' -Styled)
             $combined = @(for ($rowIndex = 0; $rowIndex -lt [Math]::Max($lines.Count,$iconRows.Count); $rowIndex++) {
                 $pixelRow = if ($rowIndex -lt $iconRows.Count) { $iconRows[$rowIndex] + (' ' * [Math]::Max(0,8-(Get-CuiTextWidth $iconRows[$rowIndex]))) } else { '        ' }

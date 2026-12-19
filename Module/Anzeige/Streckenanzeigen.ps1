@@ -10,7 +10,7 @@ function Get-RouteSourceLabel($Route) {
     $source = [string]$Route.Source
 
     if ($source -eq 'OFFLINE / WELTKARTE') { return (Get-GameText 'Weltkarte.Quelle') }
-    if ($source -like 'CACHE:*') { return 'CACHE · Fahrplan (bis 5 Min.)' }
+    if ($source -like 'CACHE:*') { return "CACHE · Fahrplan ($($script:Prefs.Cache))" }
     if ($source -like 'ECHT:*') {
         return (Get-GameText 'Zuganzeigen.LiveApiFahrplan')
     }
@@ -119,7 +119,7 @@ function Show-JourneyStopList($Route) {
             if ([string]$stop.Arrival -match 'T(\d{2}:\d{2})') { 'An ' + $Matches[1] }
             if ([string]$stop.Departure -match 'T(\d{2}:\d{2})') { 'Ab ' + $Matches[1] }
         )
-        if ($times.Count) { $timing += ' · ' + ($times -join ' / ') }
+        if ($times.Count -and $script:Prefs.Times -eq 'Ein') { $timing += ' · ' + ($times -join ' / ') }
         Write-GameMessage ((Format-CuiAccent '    ◆' 'Auswahl') + (' {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing))
     }
     Write-GameMessage (Get-GameText 'Zuganzeigen.DerFahrplanBleibtFurDiesenSpielstandUnverandert')

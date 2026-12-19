@@ -70,6 +70,10 @@ function Set-WorldMapJourney {
 function Show-WorldMapPlanner($Game, [switch]$Random, [switch]$Atlas) {
     try {
         if ($null -ne $Game.Battle) { throw (Get-GameText 'Weltkarte.Blockiert') }
+        if (-not $Random -and -not $PSBoundParameters.ContainsKey('Atlas')) {
+            $mode = if ($script:Prefs.Map -eq 'Zuletzt benutzt') { $script:Prefs.LastMap } else { $script:Prefs.Map }
+            $Atlas = $mode -eq 'Kantonsatlas'
+        }
         $network = Get-WorldMapNetwork -Atlas:$Atlas
         # Bei einem lokalen Bahnhof darf der Wechsel zur Übersicht den Zug
         # nicht unbemerkt versetzen. Auch Zufallsfahrten beginnen am Standort.
@@ -78,6 +82,10 @@ function Show-WorldMapPlanner($Game, [switch]$Random, [switch]$Atlas) {
             $Atlas = $true
         }
         $access = Get-WorldMapAccess $Game
+        if (-not $Random) {
+            $script:Prefs.LastMap = if ($Atlas) { 'Kantonsatlas' } else { 'Übersicht' }
+            Save-JrpgPreferences
+        }
         $current = @($Game.Route.JourneyStops)
         $origin = 'ZH'
         $target = ''

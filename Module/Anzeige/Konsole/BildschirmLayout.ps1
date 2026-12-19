@@ -86,6 +86,8 @@ function Format-CuiCardGrid {
 # Vor dem Schreiben wird die Position jeder Kartengruppe registriert, damit der Fokus später die richtige Zeile neu zeichnet.
 function Show-CuiCardGrid {
     param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact, [switch]$Centered)
+    if ($script:Prefs.Density -ne 'Automatisch') { $Compact = $script:Prefs.Density -eq 'Kompakt' }
+    if ($script:Prefs.Align -eq 'Links') { $Centered = $false }
     if ($Cards.Count -eq 0) { return }
     for ($firstCard = 0; $firstCard -lt $Cards.Count; $firstCard += $ColumnCount) {
         $lastCard = [Math]::Min($Cards.Count - 1,$firstCard + $ColumnCount - 1)

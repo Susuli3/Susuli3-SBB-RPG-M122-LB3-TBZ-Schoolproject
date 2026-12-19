@@ -1,6 +1,15 @@
 # SBB JRPG – Änderungsverlauf
 
-Aktuelle Entwicklungsversion: **v0.23**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+Aktuelle Entwicklungsversion: **v0.24**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+
+## v0.24 – Alpenfenster und Einstellungen
+
+- Das Spiel lässt sich über dieselben PowerShell-Module im Terminal und im neuen Avalonia-Fenster bedienen. Die bisherigen separaten Stationsfenster entfallen.
+- Fünf Gruppen mit 40 Einstellungen, einem lokalen Profil und einem eigenen JSON-Schema. Die Auswahl zeigt Hilfetexte und eine Zugvorschau.
+- Zusätzliche Tastenbelegungen, Kaufbestätigung, Animationstempo, Kartenansicht und API-Cache lassen sich anpassen.
+- Sicherungen rotieren in drei, fünf oder zehn Ständen. Die Spielstandauswahl kann eine gültige Sicherung in eine eigene Datei kopieren.
+- Detailgrafiken für die fünf Shopartikel werden jetzt über ihre lesbaren Dateinamen geladen. Die Archivpalette bleibt erhalten.
+- Die Version des Spielstands, der Streckenmassstab und die Kampfwerte bleiben unverändert.
 
 ## v0.23 – Kantonsatlas und Bahnpost
 

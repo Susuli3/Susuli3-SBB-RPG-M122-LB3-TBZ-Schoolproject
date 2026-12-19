@@ -29,7 +29,7 @@ function Save-Game {
     # Bei $null kann die PowerShell-Bindung stattdessen eine leere Zeichenkette
     # an .NET übergeben. Das führt bei wiederholtem Speichern zu einem Fehler.
     # Diese zusätzliche Sicherung wird nur für die atomare Ersetzung benutzt.
-    # Die drei langfristigen Backups bleiben unter "backups" erhalten.
+    # Die langfristigen Backups bleiben unter "backups" erhalten.
     $replacementBackupFile = $script:SaveFile + '.' +
         [guid]::NewGuid().ToString('N') + '.previous'
 
@@ -71,13 +71,14 @@ function Save-Game {
             }
             else {
                 # Unix: auf demselben Dateisystem durch atomisches Umbenennen
-                # ersetzen. Die drei Spielstands-Backups wurden schon erstellt.
+                # ersetzen. Die Spielstands-Backups wurden schon erstellt.
                 [System.IO.File]::Move($temporarySaveFile, $script:SaveFile, $true)
             }
         }
         else {
             [System.IO.File]::Move($temporarySaveFile, $script:SaveFile)
         }
+        $script:DisplaySession.LastWrite = Get-Date -Format 'HH:mm:ss'
     }
     finally {
         if (Test-Path -LiteralPath $temporarySaveFile -PathType Leaf) {
@@ -85,7 +86,7 @@ function Save-Game {
         }
 
         # Dieses Austausch-Backup ist nur kurzfristig erforderlich.
-        # Die eigentlichen drei Spielstand-Backups verwaltet Write-SaveBackup.
+        # Die eigentlichen Spielstand-Backups verwaltet Write-SaveBackup.
         if (Test-Path -LiteralPath $replacementBackupFile -PathType Leaf) {
             Remove-Item -LiteralPath $replacementBackupFile -Force -ErrorAction SilentlyContinue
         }

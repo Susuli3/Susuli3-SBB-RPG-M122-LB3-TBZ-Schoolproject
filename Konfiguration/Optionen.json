@@ -1,0 +1,399 @@
+{
+    "Darstellung": [
+        {
+            "Id": "Renderer",
+            "Titel": "Grafikmodus",
+            "Werte": [
+                "Automatisch",
+                "PowerShell",
+                "Avalonia"
+            ],
+            "Hinweis": "Automatisch startet das Grafikfenster, falls verfügbar. Wechsel beim nächsten Start."
+        },
+        {
+            "Id": "Window",
+            "Titel": "Fenster",
+            "Werte": [
+                "Vollbild",
+                "Fenster",
+                "Rahmenlos"
+            ],
+            "Hinweis": "In Avalonia sofort. Der Terminalstart unterstützt Vollbild unter Windows."
+        },
+        {
+            "Id": "Scale",
+            "Titel": "Skalierung",
+            "Werte": [
+                "Auto",
+                "75 %",
+                "100 %",
+                "125 %",
+                "150 %",
+                "175 %",
+                "200 %"
+            ],
+            "Hinweis": "Das Grafikfenster passt den Inhalt an die Fenstergrösse an. Grössere Schrift zeigt weniger Zeilen."
+        },
+        {
+            "Id": "Pixels",
+            "Titel": "Pixelstil",
+            "Werte": [
+                "Detail",
+                "Klassisch"
+            ],
+            "Hinweis": "Detail zeichnet zwei Bildpunkte je Zelle. Klassisch verwendet die ursprünglichen Masken."
+        },
+        {
+            "Id": "Size",
+            "Titel": "Zuggrösse",
+            "Werte": [
+                "Gross",
+                "Adaptiv",
+                "Mittel",
+                "Klein"
+            ],
+            "Hinweis": "Grosse Züge belegen bei Platzmangel mehrere Reihen."
+        },
+        {
+            "Id": "Density",
+            "Titel": "Abstände",
+            "Werte": [
+                "Automatisch",
+                "Kompakt",
+                "Luftig"
+            ],
+            "Hinweis": "Legt den Abstand zwischen Kartenreihen fest."
+        },
+        {
+            "Id": "Align",
+            "Titel": "Karten",
+            "Werte": [
+                "Zentriert",
+                "Links"
+            ],
+            "Hinweis": "Richtet kurze Kartenreihen im verfügbaren Platz aus."
+        },
+        {
+            "Id": "Colour",
+            "Titel": "Farben",
+            "Werte": [
+                "Automatisch",
+                "Monochrom"
+            ],
+            "Hinweis": "Ohne Farben stehen Klartext und Listen zur Verfügung."
+        },
+        {
+            "Id": "Theme",
+            "Titel": "Farbwelt",
+            "Werte": [
+                "Standard",
+                "Nacht",
+                "Kontrast"
+            ],
+            "Hinweis": "Die Vorschau zeigt Text und Auswahl. Das Werkstattarchiv behält seine Farben."
+        }
+    ],
+    "Bewegung": [
+        {
+            "Id": "Animations",
+            "Titel": "Animationen",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Schaltet alle bewegten Szenen und Kampfabläufe ein oder aus."
+        },
+        {
+            "Id": "Speed",
+            "Titel": "Tempo",
+            "Werte": [
+                "100 %",
+                "150 %",
+                "200 %",
+                "50 %"
+            ],
+            "Hinweis": "Ein höherer Wert verkürzt die Wiedergabe."
+        },
+        {
+            "Id": "Combat",
+            "Titel": "Kampfanimationen",
+            "Werte": [
+                "Voll",
+                "Kurz",
+                "Aus"
+            ],
+            "Hinweis": "Kurz zeigt einen kompakten Ausschnitt der Aktion."
+        },
+        {
+            "Id": "Scenery",
+            "Titel": "Abfahrt",
+            "Werte": [
+                "Bewegt",
+                "Ruhig",
+                "Aus"
+            ],
+            "Hinweis": "Bei ruhigem Hintergrund bewegt sich nur der Zug."
+        },
+        {
+            "Id": "Damage",
+            "Titel": "HP-Änderungen",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Zeigt die HP-Differenz beim animierten Lebensbalken."
+        },
+        {
+            "Id": "Reduced",
+            "Titel": "Bewegung reduzieren",
+            "Werte": [
+                "Aus",
+                "Ein"
+            ],
+            "Hinweis": "Unterdrückt fahrende Züge, Blitze und Übergänge. Andere Einstellungen bleiben gespeichert."
+        },
+        {
+            "Id": "Evolution",
+            "Titel": "EVO-Szene",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Zeigt nach einer erfolgreichen Zug-Evolution den neuen Zug."
+        }
+    ],
+    "Bedienung": [
+        {
+            "Id": "NavigationKeys",
+            "Titel": "Zusätzliche Tasten",
+            "Werte": [
+                "Keine",
+                "WASD",
+                "IJKL"
+            ],
+            "Hinweis": "Die Pfeiltasten bleiben immer verfügbar. Gilt ausserhalb von Texteingaben."
+        },
+        {
+            "Id": "Wrap",
+            "Titel": "Am Rand umlaufen",
+            "Werte": [
+                "Aus",
+                "Ein"
+            ],
+            "Hinweis": "Wechselt am Ende eines Kartenmenüs wieder zum Anfang."
+        },
+        {
+            "Id": "Remember",
+            "Titel": "Menüauswahl merken",
+            "Werte": [
+                "Aus",
+                "Ein"
+            ],
+            "Hinweis": "Merkt die Auswahl pro Menü in dieser Sitzung. Sicherheitsabfragen beginnen immer bei Nein."
+        },
+        {
+            "Id": "Top",
+            "Titel": "Erste Auswahl",
+            "Werte": [
+                "Seitenanfang",
+                "Fokus folgen"
+            ],
+            "Hinweis": "Zeigt bei der ersten Auswahl wieder den Seitenkopf, sofern die Karte Platz hat."
+        },
+        {
+            "Id": "Purchase",
+            "Titel": "Kauf bestätigen",
+            "Werte": [
+                "Ab CHF 100",
+                "Immer",
+                "Nie"
+            ],
+            "Hinweis": "Vor dem Kauf im Wagen- und Verbesserungsshop nachfragen."
+        },
+        {
+            "Id": "Retreat",
+            "Titel": "Rückzug bestätigen",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Verhindert ein versehentliches Aufgeben des Kampfs."
+        },
+        {
+            "Id": "Exit",
+            "Titel": "Beenden bestätigen",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Gilt am Titelbildschirm. Das Schliessen des Grafikfensters fragt immer nach."
+        },
+        {
+            "Id": "LongText",
+            "Titel": "Produktdetails",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Zeigt die Beschreibung und Wirkung der Artikel im Shop."
+        },
+        {
+            "Id": "Logs",
+            "Titel": "Meldungen pro Seite",
+            "Werte": [
+                "2",
+                "1",
+                "3",
+                "4"
+            ],
+            "Hinweis": "Anzahl der letzten Aktionen je Zug im Kampf."
+        }
+    ],
+    "Weltkarte": [
+        {
+            "Id": "Source",
+            "Titel": "Fahrplandaten",
+            "Werte": [
+                "API zuerst",
+                "Offline"
+            ],
+            "Hinweis": "Gilt für neue Fahrten. Lokale railML-Dateien können separat gewählt werden."
+        },
+        {
+            "Id": "Map",
+            "Titel": "Standardkarte",
+            "Werte": [
+                "Übersicht",
+                "Kantonsatlas",
+                "Zuletzt benutzt"
+            ],
+            "Hinweis": "Die nächste Planung öffnet die gewählte Ansicht. Detailhalte benötigen den Atlas."
+        },
+        {
+            "Id": "Terrain",
+            "Titel": "Relief",
+            "Werte": [
+                "Detail",
+                "Einfach"
+            ],
+            "Hinweis": "Einfach reduziert die Landschaft auf einen ruhigen Hintergrund."
+        },
+        {
+            "Id": "Labels",
+            "Titel": "Bahnhofsnamen",
+            "Werte": [
+                "Alle",
+                "Route und Fokus",
+                "Nur Fokus"
+            ],
+            "Hinweis": "Reduziert Beschriftungen in der Übersicht. Punkte bleiben erreichbar."
+        },
+        {
+            "Id": "Highlight",
+            "Titel": "Strecke hervorheben",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Markiert den gewählten Weg auf der Karte."
+        },
+        {
+            "Id": "Times",
+            "Titel": "Fahrplanzeiten",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Zeigt Ankunft und Abfahrt neben den Spielrunden."
+        },
+        {
+            "Id": "Countdown",
+            "Titel": "Restzeit",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Zeigt den Countdown zur nächsten Station im Fahrtenmenü."
+        },
+        {
+            "Id": "Timeout",
+            "Titel": "API-Wartezeit",
+            "Werte": [
+                "10 s",
+                "3 s",
+                "5 s",
+                "15 s",
+                "30 s"
+            ],
+            "Hinweis": "Danach verwendet die Planung das lokale Netz."
+        },
+        {
+            "Id": "Cache",
+            "Titel": "Fahrplan-Cache",
+            "Werte": [
+                "5 min",
+                "15 min",
+                "30 min",
+                "Aus"
+            ],
+            "Hinweis": "Speichert Abfragen nur während dieser Sitzung. Wechsel leert den Cache."
+        },
+        {
+            "Id": "Formation",
+            "Titel": "Zugformation",
+            "Werte": [
+                "Automatisch",
+                "Simuliert"
+            ],
+            "Hinweis": "Echte Wagenlisten benötigen den konfigurierten API-Zugang und eine Zugnummer."
+        }
+    ],
+    "System": [
+        {
+            "Id": "Backups",
+            "Titel": "Sicherungen je Spielstand",
+            "Werte": [
+                "3",
+                "5",
+                "10"
+            ],
+            "Hinweis": "Die letzten Speicherstände rotieren automatisch. Ältere Kopien bleiben bei einer Reduktion erhalten."
+        },
+        {
+            "Id": "LastSlot",
+            "Titel": "Letzten Spielstand merken",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Markiert den zuletzt geöffneten Spielstand in der Auswahl."
+        },
+        {
+            "Id": "Saved",
+            "Titel": "Speicheranzeige",
+            "Werte": [
+                "Ein",
+                "Aus"
+            ],
+            "Hinweis": "Zeigt die letzte erfolgreiche Speicherung in der Menüleiste."
+        },
+        {
+            "Id": "Stats",
+            "Titel": "Fensterdiagnose",
+            "Werte": [
+                "Aus",
+                "Ein"
+            ],
+            "Hinweis": "Zeigt Raster, Fenstergrösse und Skalierung im Grafikfenster."
+        },
+        {
+            "Id": "Log",
+            "Titel": "Diagnoseprotokoll",
+            "Werte": [
+                "Aus",
+                "Ein"
+            ],
+            "Hinweis": "Speichert Start, Renderer und Fehlercode lokal ohne API-Schlüssel."
+        }
+    ]
+}

@@ -5,7 +5,7 @@ function Start-GameFullscreen {
     if (-not $IsWindows -or $Host.Name -ne 'ConsoleHost' -or ('Windowed' -in @($EntryParameters.Keys))) { return $false }
     # Direkte Save-/API-/Test-Aufrufe bleiben im bestehenden Host.
     foreach ($parameterName in $EntryParameters.Keys) {
-        if ($parameterName -notin @('Offline','NewGame')) { return $false }
+        if ($parameterName -notin @('Offline','NewGame','Renderer')) { return $false }
     }
     try {
         if ([Console]::IsInputRedirected -or [Console]::IsOutputRedirected) { return $false }
@@ -18,6 +18,11 @@ function Start-GameFullscreen {
         $terminalArguments = @('-w','new','--fullscreen','new-tab','--startingDirectory',(Split-Path -Parent $EntryPath), (Join-Path $PSHOME 'pwsh.exe'),'-NoLogo','-NoProfile','-File',$EntryPath,'-Windowed')
         foreach ($terminalArgument in $terminalArguments) { $startInfo.ArgumentList.Add($terminalArgument) }
         foreach ($parameterName in $EntryParameters.Keys) {
+            if ($parameterName -eq 'Renderer') {
+                $startInfo.ArgumentList.Add('-Renderer')
+                $startInfo.ArgumentList.Add('PowerShell')
+                continue
+            }
             if ($EntryParameters[$parameterName]) { $startInfo.ArgumentList.Add('-' + $parameterName) }
         }
         $terminalProcess = [System.Diagnostics.Process]::Start($startInfo)

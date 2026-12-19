@@ -5,7 +5,9 @@ function Get-WorldMapArt {
     if ($null -eq $script:WorldMapArt) {
         $directory = Join-Path $PSScriptRoot '../../../Assets/Karten'
         $palette = Import-JrpgStaticData (Join-Path $directory 'Palette.json')
-        $terrain = if ($env:SBB_JRPG_CLASSIC_PIXELS -eq '1') {
+        $terrain = if ($script:Prefs.Terrain -eq 'Einfach') {
+            @('.' * 120) * 48
+        } elseif (($env:SBB_JRPG_CLASSIC_PIXELS -eq '1' -or $script:Prefs.Pixels -eq 'Klassisch')) {
             Get-Content -LiteralPath (Join-Path $directory 'Schweiz.txt') -Encoding utf8
         } else { Import-JrpgTerrain (Join-Path $directory 'Schweiz.tmx') }
         if ($terrain.Count -ne 48 -or @($terrain | Where-Object Length -ne 120).Count) {
@@ -126,7 +128,7 @@ function Format-WorldMapPixels {
     $fg = $Canvas.Art.Foreground
     $bg = $Canvas.Art.Background
     $overlay = @{}
-    if ($null -ne $Plan) {
+    if ($null -ne $Plan -and $script:Prefs.Highlight -eq 'Ein') {
         for ($i = 1; $i -lt $Plan.Path.Count; $i++) {
             $key = $Plan.Path[$i - 1] + '-' + $Plan.Path[$i]
             $tone = if ($i -le [int]$Plan.Passed) { 'i' } else { 'route' }
@@ -141,7 +143,7 @@ function Format-WorldMapPixels {
         $pen = 'label'
         $prefix = '  '
         if (-not $point.Open) { $node = '×'; $pen = 'muted' }
-        if ($Plan -and $id -in $Plan.Path) { $node = '◆'; $pen = 'route' }
+        if ($script:Prefs.Highlight -eq 'Ein' -and $Plan -and $id -in $Plan.Path) { $node = '◆'; $pen = 'route' }
         if ($id -eq $Start) { $node = '◆'; $paper = 'origin'; $pen = 'ink' }
         if ($id -eq $Focus) {
             $prefix = '▶ '
@@ -150,7 +152,10 @@ function Format-WorldMapPixels {
             if ($point.Open) { $node = '◉' }
         }
         $label = $prefix + $station.Name + ' '
-        $overlay[$Canvas.Labels[$id]] = @(($bg[$paper] + $fg[$pen] + $label), $label.Length)
+        if ($script:Prefs.Labels -eq 'Alle' -or $id -eq $Focus -or
+            ($script:Prefs.Labels -eq 'Route und Fokus' -and ($id -eq $Start -or $id -in $Plan.Path))) {
+            $overlay[$Canvas.Labels[$id]] = @(($bg[$paper] + $fg[$pen] + $label), $label.Length)
+        }
         $marker = if ($paper -eq 'ink') { $pen } else { $paper }
         $overlay[$point.Y * $width + $point.X] = @(($bg['ink'] + $fg[$marker] + $node), 1)
     }

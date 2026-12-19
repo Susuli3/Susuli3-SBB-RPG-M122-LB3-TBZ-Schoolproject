@@ -1,4 +1,4 @@
-# SBB JRPG v0.23 – Kantonsatlas und Bahnpost
+# SBB JRPG v0.24 – Alpenfenster und Einstellungen
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
@@ -6,8 +6,32 @@ Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen 
 
 - PowerShell 7.6 LTS oder neuer (`pwsh`), vollständigen ZIP-Inhalt entpacken.
 - Für Farben, Halbpixel und Pfeiltasten: interaktiver ConsoleHost mit ANSI/VT-Unterstützung, geeigneter Monospace-Schrift und genügend Platz. Windows Terminal empfohlen. Linux und macOS sind vorgesehen, nicht vollständig abgenommen.
-- Keine zusätzlichen Laufzeitbibliotheken, kein Python, kein C# und kein Webserver. Internet ist optional; Offline-Strecken sind enthalten.
+- Im Terminal genügt PowerShell. Offline-Strecken sind enthalten.
+- Für die grafische Ansicht sind die kompilierten Avalonia-Bibliotheken dabei. Windows und Linux nutzen die .NET-Laufzeit von PowerShell 7.6. Unter Linux wird ein grafischer Desktop mit X11 oder XWayland und den üblichen Systembibliotheken für Schriften und Grafik benötigt. Auf macOS wird zusätzlich die .NET-10-Laufzeit mit dem Befehl `dotnet` benötigt.
+- Das Paket enthält Windows und Linux (glibc) für x64 und ARM64 sowie die macOS-Bibliotheken. Das Spiel lädt beim Start keine Grafikpakete aus dem Netz.
 - Windows PowerShell 5.1 dient nur als Startbrücke zur installierten PS7.6. Keine automatische Installation und keine Änderung der Execution Policy.
+
+## Schnellstart
+
+Öffne im entpackten Projektordner PowerShell und starte `./SBB-JRPG-Main.ps1`. Automatisch versucht zuerst das Avalonia-Fenster. Das Terminal bleibt währenddessen geöffnet. Falls der Fensterstart scheitert, erscheint das Spiel dort mit einem Hinweis. Beende das Spiel über die Menüoption oder bestätige im Fenster mit J. Esc bricht das Schliessen ab.
+
+Für eine Vorführung im Modul M122 startest du mit `./SBB-JRPG-Main.ps1 -Renderer PowerShell -Offline`. Für die grafische Variante im Fenster wählst du `./SBB-JRPG-Main.ps1 -Renderer Avalonia -Windowed`. Startparameter überschreiben die Profilwahl nur für diesen Aufruf.
+
+[Vorschau des Titels](Dokumentation/Vorschau/Titel.png) · [Einstellungen](Dokumentation/Vorschau/Darstellung.png) · [Depot](Dokumentation/Vorschau/Depot.png) · [Shop](Dokumentation/Vorschau/Shop.png) · [Weltkarte](Dokumentation/Vorschau/Weltkarte.png)
+
+## Einstellungen in v0.24
+
+Wähle im Titelmenü **Einstellungen**. Mit ↑ und ↓ wechselst du die Zeile, mit ← und → den Wert. Enter und Leertaste wählen den nächsten Wert. Esc geht zurück. Das Profil speichert Änderungen direkt. Ein anderer Grafikmodus wirkt ab dem nächsten Start. Die Vorschau unter Darstellung zeigt den Zug bei ausreichender Höhe und aktiven Farben.
+
+- **Darstellung** steuert Fenster, Skalierung, Pixel, Zuggrösse, Abstände, Ausrichtung und Farben. Das Terminal behält die vom Host gesetzte Schriftgrösse. Im Grafikfenster passt sich das Raster an die Fenstergrösse an. 125 % vergrössert die Schrift und verringert die gleichzeitig sichtbaren Zeilen.
+- **Bewegung** steuert Abfahrt, Tempo, Kampfanimationen und die Anzeige von HP-Änderungen. Reduzierte Bewegung pausiert Animationen und bewahrt die übrigen Werte.
+- **Bedienung** ergänzt Pfeile auf Wunsch um WASD oder IJKL. Standardmässig fragt das Spiel ab CHF 100 vor einem Kauf nach. Bestätigungen für Rückzug und Spielende sind einzeln einstellbar.
+- **Weltkarte** steuert Startansicht, Landschaft, Beschriftungen, Routenmarkierung, Zeiten, Quelle, Wartezeit und Cache. Die zweite Karte bleibt direkt wählbar. Ein lokaler Halt kann den Atlas erfordern.
+- **System** steuert Sicherungen, Vorwahl des Spielstands, Speicherhinweis und Diagnose. Die Einführung lässt sich für den nächsten Depotbesuch erneut aktivieren.
+
+[Alle 40 Einstellungen mit Werten](Dokumentation/Einstellungen.md) · [Technische Details](Dokumentation/CODE-GUIDE.html#layout)
+
+Das Profil liegt unter `[Environment]::GetFolderPath('LocalApplicationData')` im Unterordner `SBB-JRPG` als `Einstellungen.json`. Unter Windows ist das normalerweise `%LOCALAPPDATA%\SBB-JRPG`. Die optionale Diagnose schreibt nur Zeit, Anzeige und Ereignis in `Diagnose.log`. Standardwerte zurücksetzen betrifft alle Einstellungen, deine Spielstände bleiben bestehen.
 
 ## Starten und testen
 
@@ -28,7 +52,8 @@ Mit `-VisualDemo` im Teststarter kannst du unter **Weltkarte · Fahrtverlauf ab 
 | Parameter | Funktion |
 | --- | --- |
 | `-Offline` | Fahrplan ohne Online-Abfrage |
-| `-Windowed` | Automatischen Windows-Terminal-Vollbildstart überspringen |
+| `-Renderer` | Automatisch, PowerShell oder Avalonia für diese Sitzung |
+| `-Windowed` | Grafikfenster im Fenstermodus starten oder Windows-Terminal-Vollbild überspringen |
 | `-NewGame` | Neuen Spielstand beim Öffnen anlegen; vorhandene Daten vorher sichern |
 | `-From`, `-To` | Abfrageorte, standardmässig Zürich HB und Bern |
 | `-SavePath` | Direkter Spielstandpfad, überspringt Titelauswahl |
@@ -53,7 +78,7 @@ Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, de
 - **Fahrten → Lokaler Fahrplan** liest Dateien aus `Daten/Import/`. Die fiktive Bahnpost von Zürich HB über Aarau nach Olten braucht elf Runden bis zum Ziel. Der reguläre Atlas verwendet bevorzugt die API.
 - **Fahrt fortsetzen** übernimmt bei einem frühen Sieg den Countdown und ein offenes Haltefenster. Wer eine andere Verbindung bestätigt, ersetzt die laufende Reise.
 
-Die [technische Übersicht](Dokumentation/CODE-GUIDE.html#layout) erklärt die XML-Ansichten. Das [Streckenregister](Dokumentation/Streckenregister.html) ist offline durchsuchbar. [Optionale Desktopfenster](Werkzeuge/Netzfenster/README.md) zeigen das lokale Netz ausserhalb des Spiels. Für Avalonia sind zusätzliche Pakete nötig.
+Die [technische Übersicht](Dokumentation/CODE-GUIDE.html#layout) erklärt die XML-Ansichten. Das [Streckenregister](Dokumentation/Streckenregister.html) ist offline durchsuchbar.
 
 ## Auf der Weltkarte fahren
 
@@ -64,7 +89,7 @@ Die [technische Übersicht](Dokumentation/CODE-GUIDE.html#layout) erklärt die X
 
 Acht von 15 Bahnhöfen sind anfangs offen. Wähle einen gesperrten Bahnhof an, um die Voraussetzungen zu sehen. Kleine Fenster und farblose Terminals zeigen eine Liste. Die [Kartenhilfe](Handbuch/FahrtenUndKampf/FortschrittUndBosszuege/Weltkarte.md) erklärt Freischaltungen und Halterunden.
 
-Die Karte nutzt 15 Bahnhöfe und 19 lokale Vorschauverbindungen. Nach der Zielwahl fragt sie die Transport API für das gewählte Bahnhofspaar ab; ein fünf Minuten gültiger Sitzungscache vermeidet Wiederholungsanfragen. Bei Offline-Modus oder Ausfall dient das XML-Netz als Ersatz. Echte Zwischenhalte sind im Fahrplan sichtbar, auch wenn sie nicht als Kartenmarkierungen vorliegen. Die API-Halte werden wieder mit dem früheren Zeitmassstab in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, ein bis acht Züge je Abschnitt. Haltefenster kosten eine zusätzliche Runde. Der Kampf endet durch Sieg oder Niederlage, nicht weil der Fahrplan abläuft. Der Kantonsatlas vergrössert Ausschnitte desselben schematischen Reliefs. Die Spielregionen bilden keine politischen Grenzen ab.
+Die Karte nutzt 15 Bahnhöfe und 19 lokale Vorschauverbindungen. Nach der Zielwahl fragt sie die Transport API für das gewählte Bahnhofspaar ab; ein standardmässig fünf Minuten gültiger Sitzungscache vermeidet Wiederholungsanfragen. Bei Offline-Modus oder Ausfall dient das XML-Netz als Ersatz. Echte Zwischenhalte sind im Fahrplan sichtbar, auch wenn sie nicht als Kartenmarkierungen vorliegen. Die API-Halte werden wieder mit dem früheren Zeitmassstab in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, ein bis acht Züge je Abschnitt. Haltefenster kosten eine zusätzliche Runde. Der Kampf endet durch Sieg oder Niederlage, nicht weil der Fahrplan abläuft. Der Kantonsatlas vergrössert Ausschnitte desselben schematischen Reliefs. Die Spielregionen bilden keine politischen Grenzen ab.
 
 ## Karriere und Wirtschaft
 
@@ -86,12 +111,15 @@ Das Fahrplanmodul versucht die konfigurierte Verbindung über transport.opendata
 
 ## Spielstände und Sicherungen
 
-Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/backups/` (bei Direktpfaden entsprechend neben dem Save). Drei Sicherungen werden verwaltet. `Version = 1` bleibt erhalten; fehlende Eigenschaften alter Saves werden ergänzt. Bereits gespeicherte Kampfphasen werden fortgesetzt. Bei sehr alten, mitten in einer Runde gespeicherten Kämpfen lässt sich die schon ausgeführte Aktion nicht sicher rekonstruieren. Vor Versionswechsel den gesamten Save-Ordner separat sichern. Beim Laden werden Hauptdatei und danach bis zu drei Sicherungen geprüft. Wenn keine lesbar ist, bricht das Laden ab, statt eine bestehende Datei zu überschreiben. Löschbestätigungen sind bewusst nicht als Ersatz für externe Sicherungen gedacht.
+Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/backups/` (bei Direktpfaden entsprechend neben dem Save). Drei, fünf oder zehn Sicherungen rotieren. Über die Spielstandauswahl lässt sich eine Sicherung als neue Datei kopieren. `Version = 1` bleibt erhalten; fehlende Eigenschaften alter Saves werden ergänzt. Bereits gespeicherte Kampfphasen werden fortgesetzt. Bei sehr alten, mitten in einer Runde gespeicherten Kämpfen lässt sich die schon ausgeführte Aktion nicht sicher rekonstruieren. Vor Versionswechsel den gesamten Save-Ordner separat sichern. Beim Laden werden Hauptdatei und danach bis zu zehn Sicherungen geprüft. Wenn keine lesbar ist, bricht das Laden ab, statt eine bestehende Datei zu überschreiben. Löschbestätigungen sind bewusst nicht als Ersatz für externe Sicherungen gedacht.
 
 ## Technische Orientierung
 
 | Pfad | Zweck |
 | --- | --- |
+| `Konfiguration`, `Module/Einstellungen` | Standardwerte, Optionskatalog, JSON-Schema, Profil und Fensterstart |
+| `Grafik`, `Werkzeuge/FensterStart` | AXAML-Fenster, Raster und Ladehilfe im Quellcode |
+| `Laufzeit` | Kompilierte Anzeige, Plattformbibliotheken und Lizenzhinweise |
 | `Module/System` | Startbrücke, Initialisierung und Sitzungskoordination |
 | `Module/Zug` | Wagen, Werte, Passagiere und HP |
 | `Module/Kampf/Regeln`, `Module/Kampf/Ablauf` | Mechaniken, Phasen, Aktionsresultate und Steuerung |
@@ -108,7 +136,7 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 
 ## Qualität, Signierung und Bereitstellung
 
-Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.23 liegt noch keine Laufzeitabnahme vor. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
+Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.24 wurden die Anzeige und mehrere Menüs unter Linux ohne Desktop gerendert. Die native Fensterbedienung auf den drei Systemen steht noch zur Abnahme aus. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
 
 ## Fehlerbehebung und Grenzen
 
@@ -116,8 +144,13 @@ Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -
 - Grafik unlesbar: grössere Terminalfläche, geeignete Schrift, klassischer Pixelmodus oder NO_COLOR verwenden.
 - API-Ausfall: Offline-Modus aktivieren.
 - Native Selbsttests mit Fehler: Meldung und Stacktrace sichern; alte Version und Save-Backup behalten.
-- Die Weltkarte folgt dem Streckennetz. Das Spiel nutzt weiterhin ein Terminal ohne WPF. Die Darstellung hängt vom Host ab. Das Betriebssystem kann Fenster-Schliessbefehle abfangen; nur die interne Esc-Bestätigung wird vom Spiel kontrolliert.
+- Die Weltkarte folgt dem Streckennetz. Terminal und Grafikfenster zeigen dieselben Strecken und Spielstände. Das Betriebssystem kann Fenster-Schliessbefehle abfangen; nur die interne Esc-Bestätigung wird vom Spiel kontrolliert.
 
 ## Mitwirkende
 
 Martim Lopes Mena und Loris Mariotti – ICT M122 LB3. Technische Umsetzung und Projektentwicklung mit KI-Unterstützung; die native Abnahme und schulische Verantwortung verbleiben beim Projektteam.
+
+
+## Neu bauen
+
+Zum Spielen genügt das entpackte Paket. Nur bei Änderungen an der Fensteransicht brauchst du das .NET-10-SDK und beim ersten Build eine Verbindung zu NuGet. Starte im Projektordner `./Werkzeuge/Build-Fenster.ps1`. Die kompilierte Ausgabe liegt in `Laufzeit/Avalonia`. `./Werkzeuge/Build-Daten.ps1` prüft die PowerShell-Syntax, lädt die Module, liest den Atlas und erzeugt die Einstellungsreferenz sowie das HTML-Streckenregister. Der Datenbuild benötigt kein SDK.

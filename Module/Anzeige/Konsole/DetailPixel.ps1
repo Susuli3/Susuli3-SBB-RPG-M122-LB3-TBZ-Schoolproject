@@ -60,7 +60,7 @@ function Format-DetailPixelRow {
 # Der Detailmodus benötigt unabhängige Vorder- und Hintergrundfarben; klassische Masken sichern einen lesbaren Fallback.
 function Format-DetailSprite {
     param([string[]]$Original, [string[]]$Detail, [string]$Role, [switch]$Styled)
-    if ($Styled -and (Test-CuiAnsiSupport) -and $env:SBB_JRPG_CLASSIC_PIXELS -ne '1') {
+    if ($Styled -and (Test-CuiAnsiSupport) -and $env:SBB_JRPG_CLASSIC_PIXELS -ne '1' -and $script:Prefs.Pixels -ne 'Klassisch') {
         for ($row = 0; $row -lt $Detail.Count; $row += 2) {
             Format-DetailPixelRow -Upper $Detail[$row] -Lower $Detail[$row + 1] -BodyRole $Role -Styled
         }

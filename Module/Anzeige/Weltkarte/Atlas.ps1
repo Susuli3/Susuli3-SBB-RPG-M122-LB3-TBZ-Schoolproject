@@ -24,7 +24,7 @@ function Format-AtlasRelief {
         }
     }
     $route = @{}
-    if ($Plan) {
+    if ($Plan -and $script:Prefs.Highlight -eq 'Ein') {
         for ($i = 1; $i -lt $Plan.Path.Count; $i++) {
             $route[$Plan.Path[$i - 1] + $Plan.Path[$i]] = $true
             $route[$Plan.Path[$i] + $Plan.Path[$i - 1]] = $true
@@ -125,14 +125,14 @@ function Read-AtlasStation {
                 $frame = [Text.StringBuilder]::new()
                 [void]$frame.Append("`e[H")
                 foreach ($line in $lines) { [void]$frame.Append("`e[2K$pad$line$($PSStyle.Reset)`r`n") }
-                [Console]::Write($frame.ToString() + "`e[J")
+                Write-JrpgRaw ($frame.ToString() + "`e[J")
             } else {
                 Clear-ScreenSafe
                 foreach ($line in $lines) { Write-GameMessage $line }
             }
-            if ($keyboard) { $key = [Console]::ReadKey($true).Key.ToString() }
+            if ($keyboard) { $key = (Read-JrpgKey).Key.ToString() }
             else {
-                $answer = Read-Host 'Auswahl (0 zurück)'
+                $answer = Read-JrpgText 'Auswahl (0 zurück)'
                 if ($answer -eq '0' -or -not $answer) { $key = 'Escape' }
                 else {
                     $choice = ConvertTo-SelectionIndex $answer $groups.Count

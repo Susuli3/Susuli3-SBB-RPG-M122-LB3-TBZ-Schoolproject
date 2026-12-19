@@ -98,7 +98,7 @@ function Get-FormationTypes(
 
         $response = Invoke-RestMethod -Uri $url -Headers @{
             Authorization = ('Bearer ' + $Key)
-        } -TimeoutSec 10 -Method Get -ErrorAction Stop
+        } -TimeoutSec ([int]($script:Prefs.Timeout -split ' ')[0]) -Method Get -ErrorAction Stop
 
         return @(Convert-FormationResponseToTypes $response)
     }

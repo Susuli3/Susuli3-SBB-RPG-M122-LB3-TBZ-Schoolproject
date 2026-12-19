@@ -1,7 +1,9 @@
 ﻿#requires -Version 7.6
 # Farben sind optional. Keine Steuerzeichen bei umgeleiteter Ausgabe oder NO_COLOR.
 function Test-CuiAnsiSupport {
+    if ($script:Prefs.Colour -eq 'Monochrom') { return $false }
     if ($env:NO_COLOR -or $env:SBB_JRPG_NO_COLOR -eq '1') { return $false }
+    if ($script:DisplaySession.Active -eq 'Avalonia') { return $true }
     try {
         return (-not [Console]::IsOutputRedirected -and $Host.UI.SupportsVirtualTerminal)
     }

@@ -6,6 +6,7 @@ $script:MenuPageLines = [System.Collections.Generic.List[string]]::new()
 
 # Nur echte interaktive Hosts können ReadKey verwenden; umgeleitete Ausgaben behalten deshalb die textbasierte Bedienung.
 function Test-KeyboardNavigation {
+    if ($script:DisplaySession.Active -eq 'Avalonia') { return $true }
     try { return (-not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected -and $Host.Name -eq 'ConsoleHost') }
     catch { return $false }
 }
@@ -24,10 +25,14 @@ function Get-NextMenuIndex {
     if ($Direction -in @('LeftArrow','RightArrow')) {
         $candidateIndex = if ($Direction -eq 'LeftArrow') { $Index - 1 } else { $Index + 1 }
         if ($candidateIndex -ge 0 -and $candidateIndex -lt $Entries.Count) { return $candidateIndex }
+        if ($script:Prefs.Wrap -eq 'Ein') { return (($candidateIndex + $Entries.Count) % $Entries.Count) }
         return $Index
     }
     $targetRows = @($Entries | Where-Object { if ($Direction -eq 'UpArrow') { $_.Row -lt $current.Row } else { $_.Row -gt $current.Row } } | Select-Object -ExpandProperty Row -Unique)
-    if ($targetRows.Count -eq 0) { return $Index }
+    if ($targetRows.Count -eq 0) {
+        if ($script:Prefs.Wrap -ne 'Ein') { return $Index }
+        $targetRows = @($Entries.Row)
+    }
     $targetRow = if ($Direction -eq 'UpArrow') { ($targetRows | Measure-Object -Maximum).Maximum } else { ($targetRows | Measure-Object -Minimum).Minimum }
     $bestIndex = $Index
     $bestDistance = [int]::MaxValue
@@ -106,6 +111,10 @@ function Show-KeyboardMenuViewport {
     if ($label.Length -gt $labelWidth) { $label = $label.Substring(0,$labelWidth) }
     $instructions = 'Pfeiltasten: wählen | Enter / Leertaste: bestätigen | Esc: zurück'
     $physicalWidth = Get-CuiPhysicalWidth
+    if ($script:Prefs.Saved -eq 'Ein' -and $script:DisplaySession.LastWrite) {
+        $saved = '   |   Gesichert ' + $script:DisplaySession.LastWrite
+        if (($instructions + $saved).Length -le $physicalWidth) { $instructions += $saved }
+    }
     if ($instructions.Length -gt $physicalWidth) { $instructions = '↑↓←→  Enter  Esc' }
     # Der Hinweis steht immer in der reservierten Fusszeile, nie im letzten Kartenrahmen.
     $scrollHint = if ($Start -gt 0 -and $End -lt $Page.Count) { '  |  ↑↓ Scrollen' } elseif ($End -lt $Page.Count) { '  |  ↓ Weitere Einträge' } elseif ($Start -gt 0) { '  |  ↑ Weitere Einträge' } else { '' }
@@ -113,7 +122,11 @@ function Show-KeyboardMenuViewport {
     $focusLine = Format-CuiPanelLine -Text ('▶ ' + $label) -Width (Get-DisplayWidth) -Role 'Auswahl'
     [void]$screen.Append("`e[$($visibleRows + 1);1H`e[2K" + $instructions)
     [void]$screen.Append("`e[$($visibleRows + 2);1H`e[2K" + (' ' * (Get-CuiMargin)) + $focusLine + $PSStyle.Reset)
-    [Console]::Write($screen.ToString())
+    if ($script:DisplaySession.Active -eq 'Avalonia') {
+        [void]$script:DisplaySession.Buffer.Clear()
+        Write-JrpgRaw "`e[2J"
+    }
+    Write-JrpgRaw ($screen.ToString())
 }
 
 function Read-KeyboardMenu {
@@ -123,12 +136,12 @@ function Read-KeyboardMenu {
     $page = $script:MenuPageLines.ToArray()
     $initialWidth = Get-CuiPhysicalWidth
     $initialHeight = Get-DisplayHeight
-    $useViewport = (Test-CuiAnsiSupport) -and $page.Count -gt 0 -and $initialHeight -ge 8
+    $useViewport = ((Test-CuiAnsiSupport) -or $script:DisplaySession.Active -eq 'Avalonia') -and $page.Count -gt 0 -and $initialHeight -ge 8
     $previousIndex = -1
     $viewportStart = 0
     $cursorHidden = $false
     try {
-        if ($useViewport) { [Console]::Write("`e[?25l"); $cursorHidden = $true }
+        if ($useViewport) { Write-JrpgRaw ("`e[?25l"); $cursorHidden = $true }
         else { Write-GameMessage 'Pfeiltasten: wählen | Enter / Leertaste: bestätigen | Esc: zurück' }
         while ($true) {
             if ($useViewport -and ((Get-CuiPhysicalWidth) -ne $initialWidth -or (Get-DisplayHeight) -ne $initialHeight)) {
@@ -136,13 +149,13 @@ function Read-KeyboardMenu {
                 # nächsten regulären Ansicht nur die sichere Fusszeile verwenden.
                 $useViewport = $false
                 $previousIndex = -1
-                [Console]::Write("`e[?25h")
+                Write-JrpgRaw ("`e[?25h")
                 $cursorHidden = $false
             }
             if ($previousIndex -ne $selectionIndex) {
                 $entry = $Entries[$selectionIndex]
                 if ($useViewport) {
-                    if ($selectionIndex -eq 0) { $viewportStart = 0 }
+                    if ($selectionIndex -eq 0 -and $script:Prefs.Top -eq 'Seitenanfang') { $viewportStart = 0 }
                     $range = Get-MenuViewportRange -Entries $Entries -Entry $entry -CurrentStart $viewportStart -VisibleRows ($initialHeight - 2) -PageLength $page.Count
                     $viewportStart = $range.Start
                     Show-KeyboardMenuViewport -Page $page -Entry $entry -Start $range.Start -End $range.End -Height $initialHeight
@@ -152,12 +165,12 @@ function Read-KeyboardMenu {
                     $label = $entry.Label
                     if ($label.Length -gt $labelWidth) { $label = $label.Substring(0,$labelWidth) }
                     $focusLine = Format-CuiPanelLine -Text ('▶ ' + $label) -Width (Get-DisplayWidth) -Role 'Auswahl'
-                    if (Test-CuiAnsiSupport) { [Console]::Write("`r`e[2K" + (' ' * (Get-CuiMargin)) + $focusLine + $PSStyle.Reset) }
+                    if (Test-CuiAnsiSupport) { Write-JrpgRaw ("`r`e[2K" + (' ' * (Get-CuiMargin)) + $focusLine + $PSStyle.Reset) }
                     else { Write-Host ('▶ ' + $label) }
                 }
                 $previousIndex = $selectionIndex
             }
-            $pressedKey = [Console]::ReadKey($true)
+            $pressedKey = (Read-JrpgKey)
             if ($AllowArchive -and (Test-ArchiveShortcut $pressedKey)) { return 'ARCHIVE' }
             switch ($pressedKey.Key.ToString()) {
                 'Enter' { return $Entries[$selectionIndex].Key }
@@ -179,9 +192,9 @@ function Read-KeyboardMenu {
         }
     }
     finally {
-        if (Test-CuiAnsiSupport) { [Console]::Write("`r`e[2K" + $PSStyle.Reset) }
-        if ($cursorHidden) { [Console]::Write("`e[?25h") }
-        Write-Host ''
+        if (Test-CuiAnsiSupport) { Write-JrpgRaw ("`r`e[2K" + $PSStyle.Reset) }
+        if ($cursorHidden) { Write-JrpgRaw ("`e[?25h") }
+        if ($script:DisplaySession.Active -ne 'Avalonia') { Write-Host '' }
     }
 }
 # Auswahldialoge nach einer Hauptmenüentscheidung, z.B. Wagen oder Spielstände.

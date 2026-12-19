@@ -14,7 +14,7 @@ function Add-ConfiguredFormation($Route) {
             $Route.FormationSource = 'BENUTZER-TESTFORMATION (simuliert)'
         }
     }
-    elseif (-not $script:OfflineMode -and $FormationKey -and $FormationTrainNumber) {
+    elseif (-not $script:OfflineMode -and $script:Prefs.Formation -ne 'Simuliert' -and $FormationKey -and $FormationTrainNumber) {
         $formationWagonTypes = @(Get-FormationTypes $FormationKey $FormationTrainNumber `
             $FormationEVU ([string]$Route.OperationDate))
         if ($formationWagonTypes.Count -gt 0) {
@@ -39,7 +39,10 @@ function Open-SaveSlot([string]$Path, [bool]$ForceNew = $false) {
     Set-SaveFile $Path
     $loaded = $null
     if (-not $ForceNew) { $loaded = Load-Game }
-    if ($null -ne $loaded) { return $loaded }
+    if ($null -ne $loaded) {
+        Save-LastSlot $Path
+        return $loaded
+    }
 
     # Ein beschädigter Spielstand darf nicht unbemerkt als neues Spiel
     # überschrieben werden. Bestehende Sicherungen bleiben unangetastet.
@@ -47,7 +50,7 @@ function Open-SaveSlot([string]$Path, [bool]$ForceNew = $false) {
         $backupDirectory = Join-Path (Split-Path -Parent $Path) 'backups'
         $name = [System.IO.Path]::GetFileNameWithoutExtension($Path)
         $hasExistingBackup = $false
-        for ($backupNumber = 1; $backupNumber -le 3; $backupNumber++) {
+        for ($backupNumber = 1; $backupNumber -le 10; $backupNumber++) {
             $backupPath = Join-Path $backupDirectory (
                 $name + '.backup' + $backupNumber + '.json'
             )
@@ -61,5 +64,14 @@ function Open-SaveSlot([string]$Path, [bool]$ForceNew = $false) {
                 (Get-GameText 'Hauptmenue.VorhandeneDateienUndBackupsWurdenNichtUberschrieben'))
         }
     }
-    return (New-ConfiguredGame)
+    $new = New-ConfiguredGame
+    Save-LastSlot $Path
+    return $new
+}
+
+function Save-LastSlot([string]$Path) {
+    if ($script:Prefs.LastSlot -eq 'Ein') {
+        $script:Prefs.LastFile = [IO.Path]::GetFileName($Path)
+        Save-JrpgPreferences
+    }
 }

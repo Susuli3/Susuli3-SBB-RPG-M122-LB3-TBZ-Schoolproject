@@ -149,7 +149,7 @@ function Read-BattleAction($Game) {
                 }
             }
             'Retreat' {
-                if (Read-SafeConfirmation 'Kampf wirklich ohne Belohnung aufgeben?') { return [pscustomobject]@{ Action = $action; WagonIndex = -1 } }
+                if ($script:Prefs.Retreat -eq 'Aus' -or (Read-SafeConfirmation 'Kampf wirklich ohne Belohnung aufgeben?')) { return [pscustomobject]@{ Action = $action; WagonIndex = -1 } }
             }
             default { return [pscustomobject]@{ Action = $action; WagonIndex = -1 } }
         }

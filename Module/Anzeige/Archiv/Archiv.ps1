@@ -58,10 +58,12 @@ Du wolltest fast das Spiel schliessen. Stattdessen hast du den Maschinenraum gef
             Show-CenteredLine (Format-CuiAccent 'WERKSTATT-OS / AKTENVERBINDUNG' 'Warnung')
             foreach ($row in @('Projektakte gelesen','Betriebsakten gelesen','Chronik gelesen')) {
                 Show-CenteredLine (Format-CuiAccent ('▪ ' + $row) 'Auswahl')
-                Start-Sleep -Milliseconds 120
+                if ($script:DisplaySession.Active -eq 'Avalonia') { Send-JrpgFrame 'Bild' }
+                Start-Sleep -Milliseconds ([int](12000 / [int]($script:Prefs.Speed -split ' ')[0]))
             }
             Show-CenteredLine (Format-CuiAccent 'ZUGANG GEWÄHRT' 'Warnung')
-            Start-Sleep -Milliseconds 180
+            if ($script:DisplaySession.Active -eq 'Avalonia') { Send-JrpgFrame 'Bild' }
+            Start-Sleep -Milliseconds ([int](18000 / [int]($script:Prefs.Speed -split ' ')[0]))
         }
         $selection = 0
         while ($true) {

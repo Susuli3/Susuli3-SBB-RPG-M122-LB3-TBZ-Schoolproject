@@ -8,6 +8,10 @@ Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 # Der gewählte Speicherpfad gehört NUR diesem Modul.
 $script:SaveFile = $null
 
+Import-Module (Join-Path $PSScriptRoot '../Einstellungen/Einstellungen.psd1') -ErrorAction Stop
+$script:DisplaySession = Get-JrpgSession
+$script:Prefs = $script:DisplaySession.Options
+
 Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -DisableNameChecking
 Import-Module (Join-Path $PSScriptRoot '../Anzeige/Anzeige.psd1') -ErrorAction Stop -DisableNameChecking
 Import-Module (Join-Path $PSScriptRoot '../Wirtschaft/Wirtschaft.psd1') -ErrorAction Stop -DisableNameChecking

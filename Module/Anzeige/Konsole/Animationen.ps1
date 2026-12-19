@@ -1,7 +1,8 @@
 ﻿#requires -Version 7.6
 # Animationen sind reine Ausgabe. Keine Spielwerte, keine Zufallszahlen.
 function Test-ConsoleAnimation {
-    if ($env:SBB_JRPG_ANIMATIONS -eq '0') { return $false }
+    if ($env:SBB_JRPG_ANIMATIONS -eq '0' -or $script:Prefs.Animations -eq 'Aus' -or $script:Prefs.Reduced -eq 'Ein') { return $false }
+    if ($script:DisplaySession.Active -eq 'Avalonia') { return (Test-CuiAnsiSupport) }
     try {
         return (-not [Console]::IsOutputRedirected -and -not [Console]::IsInputRedirected -and
             $Host.UI.SupportsVirtualTerminal -and (Get-DisplayWidth) -ge 35 -and (Get-DisplayHeight) -ge 12)
@@ -18,6 +19,7 @@ function Show-CuiAnimationFrames {
     $initialHeight = Get-DisplayHeight
     $rowCount = @($Frames[0].Lines).Count
     if ($rowCount -ge $initialHeight) { return }
+    $DurationMilliseconds = [int]($DurationMilliseconds * 100 / [int]($script:Prefs.Speed -split ' ')[0])
     $frameDelay = [Math]::Max(20,[int]($DurationMilliseconds / $Frames.Count))
     try {
         # Keine Cursor-Hide-Zustände, die bei Abbruch in der Konsole hängen bleiben.
@@ -33,7 +35,7 @@ function Show-CuiAnimationFrames {
                 $offset = Get-CuiMargin
                 [void]$frame.Append("`r`e[2K" + (' ' * $offset) + $line + "`n")
             }
-            [Console]::Write($frame.ToString())
+            Write-JrpgRaw ($frame.ToString()) -Frame
             Start-Sleep -Milliseconds $frameDelay
         }
     }
@@ -53,10 +55,10 @@ function Show-ConsolePulse([string]$Label = (Get-GameText 'Konsole.Aktion')) {
 
 function Show-HealthTransition {
     param([string]$Label, [int]$Previous, [int]$Current, [int]$Maximum)
-    if ($Previous -eq $Current -or -not (Test-ConsoleAnimation)) { return }
+    if ($script:Prefs.Combat -eq 'Aus' -or $Previous -eq $Current -or -not (Test-ConsoleAnimation)) { return }
     $difference = $Current - $Previous
     $role = if ($difference -gt 0) { 'Heilung' } else { 'Schaden' }
-    $deltaText = if ($difference -gt 0) { "+$difference HP" } else { "$difference HP" }
+    $deltaText = if ($script:Prefs.Damage -eq 'Aus') { '' } elseif ($difference -gt 0) { "+$difference HP" } else { "$difference HP" }
     $frames = @(for ($frameIndex = 0; $frameIndex -le 5; $frameIndex++) {
         $displayValue = [int][Math]::Round($Previous + $difference * $frameIndex / 5.0)
         [pscustomobject]@{ Lines = @((Format-CuiAccent "$Label  $deltaText" $role), (Format-HealthBar 'HP' $displayValue $Maximum -Styled)) }
@@ -68,6 +70,7 @@ function Show-HealthTransition {
 function Show-TrainActionAnimation {
     param($Train, [string]$Action = '1', [switch]$Enemy, [switch]$Derailment)
     if (-not (Test-ConsoleAnimation)) { return }
+    if ($script:Prefs.Combat -eq 'Aus') { return }
     $animationName = if ($Derailment) { 'Entgleisung' } elseif ($Enemy) { 'Gegner' } else {
         switch ($Action) {
             'Attack' { 'Angriff' }; 'Inspect' { 'Kontrolle' }; 'Eat' { 'Heilung' }
@@ -91,5 +94,10 @@ function Show-TrainActionAnimation {
         foreach ($artLine in $artLines) { $frameLines += (' ' * $offset) + $artLine }
         [pscustomobject]@{ Lines = $frameLines }
     })
-    Show-CuiAnimationFrames $frames ([int]$definition.DauerMillisekunden)
+    $duration = [int]$definition.DauerMillisekunden
+    if ($script:Prefs.Combat -eq 'Kurz' -and $frames.Count -gt 2) {
+        $frames = @($frames[0], $frames[[int][Math]::Floor($frames.Count / 2)], $frames[-1])
+        $duration = [int]($duration / 2)
+    }
+    Show-CuiAnimationFrames $frames $duration
 }

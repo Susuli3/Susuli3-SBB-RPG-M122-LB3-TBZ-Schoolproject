@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>SBB JRPG – Technisches Handbuch v0.23</title>
+        <title>SBB JRPG – Technisches Handbuch v0.24</title>
         <!-- Lokale Gestaltung: gleicher Ordner, auch offline verfügbar. -->
         <link rel="stylesheet" href="CODE-GUIDE.css"/>
     </head>
@@ -11,7 +11,7 @@
         <!-- Titel und Umschalter für das Farbschema. -->
         <header>
             <h1>SBB JRPG / Technical Reference</h1>
-            <p>ICT M122 LB3 · v0.23 · Native PowerShell 7.6 · Technisches Handbuch</p>
+            <p>ICT M122 LB3 · v0.24 · Native PowerShell 7.6 · Technisches Handbuch</p>
             <button id="theme" type="button" aria-pressed="false">Hell / Dunkel</button>
             <noscript>Suche und Farbumschaltung benötigen JavaScript. Alle Kapitel bleiben lesbar.</noscript>
         </header>
@@ -49,13 +49,13 @@
                     <p>
                         SBB JRPG ist ein rundenbasiertes Eisenbahnspiel im ICT-Modul M122 LB3. Das Team zeigt native
                         PowerShell-Programmierung, strukturierte Zustände, Datenhaltung und Bedienbarkeit. Die
-                        Entwicklungsversion v0.23 ist kein finaler Release.
+                        Entwicklungsversion v0.24 ist kein finaler Release.
                     </p>
                     <h3>Abgrenzung</h3>
                     <p>
                         Die zwei Startskripte bilden die öffentliche Bedienoberfläche; die eigentliche Laufzeit ist
-                        PowerShell Core ab 7.6. Eine interaktive Terminaloberfläche (TUI) verwendet ANSI und Unicode,
-                        nicht WPF oder eine externe Spiele-Engine. Der Browser ist ausschliesslich für die externe
+                        PowerShell Core ab 7.6. Das Terminal und das optionale Avalonia-Fenster verwenden dieselben
+                        PowerShell-Funktionen für Spielzustand und Menüs. Der Browser ist für die externe
                         Dokumentation zuständig.
                     </p>
                     <h3>Implementierungsstellen</h3>
@@ -85,7 +85,7 @@
                     </p>
                     <h3>Modulgrenzen</h3>
                     <p>
-                        Acht echte PowerShell-Module besitzen je ein Manifest und eine RootModule-Datei. Interne
+                        Neun PowerShell-Module besitzen je ein Manifest und eine RootModule-Datei. Interne
                         PS1-Dateien werden per Dot-Sourcing in den Modul-Scope geladen. Die Manifestliste
                         FunctionsToExport ist die öffentliche Schnittstelle; ältere Namen bleiben über AliasesToExport
                         verfügbar. Gemeinsam und System sind Hilfsordner, keine zusätzlichen Module.
@@ -175,7 +175,7 @@
                     <h3>Terminal</h3>
                     <p>
                         VollbildStart.ps1 versucht den Windows-Terminal-Start; Windowed überspringt ihn. Initialisierung
-                        setzt UTF-8 und importiert die acht Manifeste. Die Testdatei lädt die identischen Module.
+                        setzt UTF-8 und importiert acht Spielmodule. Das neunte Modul Einstellungen wird schon vor der Fensterwahl geladen. Der Teststarter arbeitet mit Standardwerten.
                     </p>
                     <h3>Beispiel</h3>
                     <pre><code>.\SBB-JRPG-Main.ps1 -Offline -Windowed
@@ -453,7 +453,7 @@ $wege.BE.Turns</code></pre>
                     <h3>API und Fallback</h3>
                     <p>
                         Get-TimetableJourney verwendet transport.opendata.ch/v1/connections mit den ausgewählten Endpunkten.
-                        Der fünfminütige Sitzungscache liefert unabhängige Kopien. Nur Zugverbindungen mit exakt passenden
+                        Der Sitzungscache liefert unabhängige Kopien. Er kann 5, 15 oder 30 Minuten gelten oder ganz entfallen. Nur Zugverbindungen mit exakt passenden
                         Endpunkten werden übernommen; sonst bleibt die XML-Route als Fallback.
                         Convert-ConnectionToJourneyRoute baut ein internes Routenmodell aus Abschnitten und Halten. Bei
                         Fehlern oder ForceOffline wird New-OfflineJourneyRoute verwendet. Die Ansicht zeigt die Quelle.
@@ -519,7 +519,7 @@ $wege.BE.Turns</code></pre>
                     <p>
                         Save-Game serialisiert mit Tiefe 24, liest die Daten zurück und validiert
                         Test-SaveGameStructure. Eine temporäre GUID-Datei im Zielordner wird geschrieben und geprüft.
-                        Ein gültiger vorheriger Save wird rotiert. Windows nutzt File.Replace mit temporärer Sicherung,
+                        Ein gültiger vorheriger Save rotiert durch drei, fünf oder zehn Sicherungen. Beim Laden werden alle zehn möglichen Positionen geprüft. Die manuelle Wiederherstellung legt eine separate Datei an. Windows nutzt File.Replace mit temporärer Sicherung,
                         Unix File.Move mit Überschreiben im selben Ordner. Temporäre Dateien werden im finally-Block
                         aufgeräumt.
                     </p>
@@ -815,6 +815,51 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                 <!-- 11 / Bildschirmgeometrie und Animation -->
                 <section id="layout" data-archive-title="AKTE 11 – Gleisplan">
                     <h2>11 / Bildschirmgeometrie und Animation</h2>
+                    <!-- Fenster und Terminal teilen sich die PowerShell-Ausgabe. -->
+                    <h3>Vom Startskript zum Fenster</h3>
+                    <p>
+                        Start-JrpgDisplay startet für Avalonia einen separaten Prozess. Windows und Linux nutzen
+                        die .NET-Laufzeit von pwsh. Unter macOS startet dotnet die Anwendung auf dem Hauptthread.
+                        Erst die Antwort BEREIT aktiviert die Fensterausgabe. Fehlt sie nach zwölf Sekunden,
+                        setzt das Spiel den Start im Terminal fort. Der Parameter -Renderer PowerShell überspringt
+                        den Fensterstart vollständig.
+                    </p>
+                    <h3>Ein Bild, zwei Ausgaben</h3>
+                    <p>
+                        Write-JrpgRaw schreibt in die Konsole oder in einen StringBuilder. Beim Warten auf eine
+                        Eingabe sendet Send-JrpgFrame die gesammelten Zeilen als JSON über die Standardeingabe
+                        des Kindes. Bewegte Szenen schicken jedes Bild sofort. Das Fenster meldet Tastencode und
+                        Modifikatoren zurück. Texteingaben reisen als UTF-8 in Base64, damit Zeilenumbrüche das
+                        Protokoll nicht zerlegen. Base64 ist keine Verschlüsselung.
+                    </p>
+                    <p>
+                        Spiel.axaml beschreibt Fenster und Dialog. Spiel.axaml.cs empfängt die Nachrichten
+                        ausserhalb des UI-Threads und übergibt Änderungen an den Dispatcher. Raster.cs interpretiert
+                        Cursorbewegungen, RGB-Farben und Halbpixel. Bei der Skalierung 100 % stehen 156 Spalten
+                        und 44 Zeilen zur Verfügung. Die verfügbare Fläche bestimmt die Zellgrösse.
+                        Spielregeln und Eingabefolgen sind in PowerShell definiert.
+                    </p>
+                    <figure>
+                        <img src="Vorschau/Darstellung.png" alt="Einstellungen mit Zugvorschau und aktiver Auswahl" width="960" style="max-width:100%;height:auto" />
+                        <figcaption>Die Vorschau verwendet dieselben Zugmasken wie das Depot. Aufnahme mit Avalonia und Skia ohne Desktop.</figcaption>
+                    </figure>
+                    <h3>Persistente Einstellungen</h3>
+                    <p>
+                        Standard.json enthält die Vorgaben. Optionen.json beschreibt Gruppen, Werte und Hilfetexte.
+                        Einstellungen.schema.json prüft die gespeicherten Werte. Die Sitzung teilt das Profil
+                        zwischen den Modulen. Eine temporäre Datei im selben Verzeichnis schützt den bisherigen
+                        Stand beim Schreiben. Ungültige Profile werden vor dem nächsten Speichern separat gesichert.
+                        Ein Wechsel der Grafikbibliothek greift beim nächsten Start, Änderungen am Raster sofort.
+                    </p>
+                    <ul>
+                        <li><a href="../Module/Einstellungen/Profil.ps1">Profil laden, prüfen und speichern</a></li>
+                        <li><a href="../Module/Einstellungen/Fenster.ps1">Prozessstart und Rückkehr zum Terminal</a></li>
+                        <li><a href="../Module/Anzeige/Konsole/Optionen.ps1">Auswahl und Live-Vorschau</a></li>
+                        <li><a href="../Module/Anzeige/Konsole/Ausgabe.ps1">Nachrichten zwischen Spiel und Anzeige</a></li>
+                        <li><a href="../Grafik/Spiel.axaml">Fensterlayout</a></li>
+                        <li><a href="../Grafik/Raster.cs">Zeichenraster und Farben</a></li>
+                        <li><a href="Einstellungen.md">Vollständige Einstellungsreferenz</a></li>
+                    </ul>
                     <h3>Layout</h3>
                     <p>
                         Get-CuiPhysicalWidth reserviert eine Zelle; Get-DisplayWidth begrenzt den Inhaltsbereich auf
@@ -1153,7 +1198,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     </p>
                     <h3>Bewusst nicht umgesetzt</h3>
                     <p>
-                        Die Weltkarte bleibt an die Gleise gebunden. Die optionalen Netzfenster für WPF und Avalonia sind separate Werkzeuge. Das Hauptspiel rendert im Terminal.
+                        Die Weltkarte bleibt an die Gleise gebunden. Das integrierte Avalonia-Fenster ersetzt die separaten Netzfenster. Die Terminalansicht bleibt eigenständig spielbar.
                         Energie und direkte Entgleisungsaktionen wurden entfernt. Die neue Detailgrafik verbessert die
                         vertikale Auflösung, nicht die Terminal-Zellgrösse. Legacy-Felder bleiben für Kompatibilität
                         erhalten.
@@ -1198,7 +1243,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <p>
                         Für Spielbedienung README und Spielhandbuch nutzen; für historische Details den
                         Änderungsverlauf; für Fehler die relevanten Tests und den Teststatus. Diese Datei beschreibt die
-                        aktuelle Architektur v0.23.
+                        aktuelle Architektur v0.24.
                     </p>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
                     <aside data-view="archive">Für alle, die sich gefragt haben, warum Züge kämpfen: Die Werkstatt übernimmt keine Verantwortung für verspätete Fantasie-Fahrpläne. Danke fürs Spielen und fürs genaue Hinschauen.</aside>

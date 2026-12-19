@@ -2,20 +2,26 @@
 # Einmal pro Anzeige-Modul laden. Zeichnungen und Farben bleiben editierbare Daten.
 $visualAssetDirectory = Join-Path $PSScriptRoot '../../../Assets'
 $script:VisualTheme = Import-JrpgStaticData (Join-Path $visualAssetDirectory 'Themes/Standard.json')
-# Klassische Darstellung behält die bisherigen JSON-Sequenzen.
-if ($env:SBB_JRPG_CLASSIC_PIXELS -eq '1') {
-    $script:VisualAnimations = Import-JrpgStaticData (Join-Path $visualAssetDirectory 'Animationen/Kampf.json')
-} else {
-    $script:VisualAnimations = @{}
-    $timelines = Read-JrpgXml (Join-Path $visualAssetDirectory 'Animationen/Kampf.xml') (Join-Path $visualAssetDirectory 'Animationen/Kampf.xsd')
-    foreach ($action in $timelines.SelectNodes('/Animationen/Aktion')) {
-        $script:VisualAnimations[$action.id] = @{
-            DauerMillisekunden = [int]$action.dauer
-            Bewegung = @($action.Bild | ForEach-Object { [int]$_.versatz })
-            Effekt = @($action.Bild | ForEach-Object { $_.GetAttribute('effekt') })
+$script:NormalTheme = $script:VisualTheme
+Update-JrpgStyle
+function Import-AnimationTimeline {
+    $visualAssetDirectory = Join-Path $PSScriptRoot '../../../Assets'
+    # Klassische Darstellung behält die bisherigen JSON-Sequenzen.
+    if (($env:SBB_JRPG_CLASSIC_PIXELS -eq '1' -or $script:Prefs.Pixels -eq 'Klassisch')) {
+        $script:VisualAnimations = Import-JrpgStaticData (Join-Path $visualAssetDirectory 'Animationen/Kampf.json')
+    } else {
+        $script:VisualAnimations = @{}
+        $timelines = Read-JrpgXml (Join-Path $visualAssetDirectory 'Animationen/Kampf.xml') (Join-Path $visualAssetDirectory 'Animationen/Kampf.xsd')
+        foreach ($action in $timelines.SelectNodes('/Animationen/Aktion')) {
+            $script:VisualAnimations[$action.id] = @{
+                DauerMillisekunden = [int]$action.dauer
+                Bewegung = @($action.Bild | ForEach-Object { [int]$_.versatz })
+                Effekt = @($action.Bild | ForEach-Object { $_.GetAttribute('effekt') })
+            }
         }
     }
 }
+Import-AnimationTimeline
 $script:VisualSprites = @{}
 $script:VisualMicroSprites = @{}
 $script:VisualMiniSprites = @{}
@@ -48,7 +54,7 @@ $script:VisualLogo = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory
 
 $script:VisualProductIcons = @{}
 # Semantische IDs halten die Produktgrafiken auch ausserhalb des Shops lesbar.
-$productSprites = [ordered]@{
+$script:productSprites = [ordered]@{
     '[4]' = 'Doppelstockwagen'
     '[5]' = 'Billetkontrolle'
     '[6]' = 'BahnhofJoker'

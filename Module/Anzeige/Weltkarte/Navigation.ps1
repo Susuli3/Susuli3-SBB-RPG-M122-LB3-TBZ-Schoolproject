@@ -43,7 +43,7 @@ function Read-WorldMapStation {
     $clear = $true
     $lastSize = ''
     try {
-        if ($ansi) { [Console]::Write("`e[?25l") }
+        if ($ansi) { Write-JrpgRaw ("`e[?25l") }
         while ($true) {
             $height = Get-DisplayHeight
             $width = Get-DisplayWidth
@@ -76,18 +76,18 @@ function Read-WorldMapStation {
                     [void]$frame.Append("`e[$top;1H`e[2K" + $indent + $line + $PSStyle.Reset)
                     $top++
                 }
-                [Console]::Write($frame.ToString())
+                Write-JrpgRaw ($frame.ToString())
             }
             else { foreach ($line in $lines) { Write-GameMessage $line } }
 
             if ($keyboard) {
-                $pressed = [Console]::ReadKey($true)
+                $pressed = (Read-JrpgKey)
                 $key = $pressed.Key.ToString()
                 if ($key -eq 'Tab' -and ($pressed.Modifiers -band [ConsoleModifiers]::Shift)) { $key = 'BackTab' }
             }
             else {
                 $prompt = if ($confirm) { Get-GameText 'Weltkarte.JaNein' } else { Get-GameText 'Weltkarte.Auswahl' }
-                $answer = ([string](Read-Host $prompt)).Trim()
+                $answer = ([string](Read-JrpgText $prompt)).Trim()
                 if ($answer -eq 'H') { $key = 'H' }
                 elseif (-not $answer -or $answer -eq '0') { $key = 'Escape' }
                 elseif ($confirm) { $key = if ($answer -in @('J','Ja')) { 'Enter' } else { 'Escape' } }
@@ -103,9 +103,9 @@ function Read-WorldMapStation {
                 return ''
             }
             if ($key -eq 'H') {
-                if ($ansi) { [Console]::Write("`e[?25h") }
+                if ($ansi) { Write-JrpgRaw ("`e[?25h") }
                 Show-GameHelp 'Weltkarte'
-                if ($ansi) { [Console]::Write("`e[?25l") }
+                if ($ansi) { Write-JrpgRaw ("`e[?25l") }
                 $clear = $true
                 continue
             }
@@ -121,6 +121,6 @@ function Read-WorldMapStation {
         }
     }
     finally {
-        if ($ansi) { [Console]::Write("`e[?25h" + $PSStyle.Reset) }
+        if ($ansi) { Write-JrpgRaw ("`e[?25h" + $PSStyle.Reset) }
     }
 }

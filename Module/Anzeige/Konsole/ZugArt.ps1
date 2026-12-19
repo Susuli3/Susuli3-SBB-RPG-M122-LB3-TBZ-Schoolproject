@@ -64,6 +64,14 @@ function Format-TrainArt {
     $orderedSegments = @($segments.ToArray())
     if ($FacingRight) { [array]::Reverse($orderedSegments) }
     # Kleinere Pixelmasken statt ASCII-Kurzform. Lange Züge umbrechen vollständig.
+    switch ($script:Prefs.Size) {
+        'Klein' { $Compact = $true }
+        'Mittel' { $Mini = $true }
+        'Adaptiv' {
+            $Mini = $segments.Count * 16 -gt $MaxWidth
+            $Compact = $Compact -or $segments.Count * 10 -gt $MaxWidth
+        }
+    }
     $useMicro = $Compact -or $MaxWidth -lt 16
     $useMini = -not $useMicro -and $Mini
     $spriteWidth = if ($useMicro) { 6 } elseif ($useMini) { 9 } else { 15 }
@@ -126,7 +134,9 @@ function Show-GameTitleScreen([System.Collections.IDictionary]$Options) {
     Show-JrpgScreen 'Titel' @{
         Large = $showLargeLogo
         Subtitle = Get-GameText 'Visual.TitelUnterzeile'
-        Version = Format-CuiAccent 'v0.23   •   PowerShell 7.6 LTS' 'NebenText'
+        Version = Format-CuiAccent $(if ($script:DisplaySession.Active -eq 'Avalonia') {
+            'v0.24   •   PowerShell 7.6 LTS   •   Avalonia'
+        } else { 'v0.24   •   PowerShell 7.6 LTS   •   Terminal' }) 'NebenText'
         Options = @(foreach ($key in $Options.Keys) {
             [pscustomobject]@{ Key = $key; Label = $Options[$key] }
         })

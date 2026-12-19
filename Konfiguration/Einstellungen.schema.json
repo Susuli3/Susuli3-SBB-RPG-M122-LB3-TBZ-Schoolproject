@@ -1,0 +1,375 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "Renderer": {
+            "type": "string",
+            "enum": [
+                "Automatisch",
+                "PowerShell",
+                "Avalonia"
+            ]
+        },
+        "Window": {
+            "type": "string",
+            "enum": [
+                "Vollbild",
+                "Fenster",
+                "Rahmenlos"
+            ]
+        },
+        "Scale": {
+            "type": "string",
+            "enum": [
+                "Auto",
+                "75 %",
+                "100 %",
+                "125 %",
+                "150 %",
+                "175 %",
+                "200 %"
+            ]
+        },
+        "Pixels": {
+            "type": "string",
+            "enum": [
+                "Detail",
+                "Klassisch"
+            ]
+        },
+        "Size": {
+            "type": "string",
+            "enum": [
+                "Gross",
+                "Adaptiv",
+                "Mittel",
+                "Klein"
+            ]
+        },
+        "Density": {
+            "type": "string",
+            "enum": [
+                "Automatisch",
+                "Kompakt",
+                "Luftig"
+            ]
+        },
+        "Align": {
+            "type": "string",
+            "enum": [
+                "Zentriert",
+                "Links"
+            ]
+        },
+        "Colour": {
+            "type": "string",
+            "enum": [
+                "Automatisch",
+                "Monochrom"
+            ]
+        },
+        "Theme": {
+            "type": "string",
+            "enum": [
+                "Standard",
+                "Nacht",
+                "Kontrast"
+            ]
+        },
+        "Animations": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "Speed": {
+            "type": "string",
+            "enum": [
+                "100 %",
+                "150 %",
+                "200 %",
+                "50 %"
+            ]
+        },
+        "Combat": {
+            "type": "string",
+            "enum": [
+                "Voll",
+                "Kurz",
+                "Aus"
+            ]
+        },
+        "Scenery": {
+            "type": "string",
+            "enum": [
+                "Bewegt",
+                "Ruhig",
+                "Aus"
+            ]
+        },
+        "Damage": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "Reduced": {
+            "type": "string",
+            "enum": [
+                "Aus",
+                "Ein"
+            ]
+        },
+        "Evolution": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "NavigationKeys": {
+            "type": "string",
+            "enum": [
+                "Keine",
+                "WASD",
+                "IJKL"
+            ]
+        },
+        "Wrap": {
+            "type": "string",
+            "enum": [
+                "Aus",
+                "Ein"
+            ]
+        },
+        "Remember": {
+            "type": "string",
+            "enum": [
+                "Aus",
+                "Ein"
+            ]
+        },
+        "Top": {
+            "type": "string",
+            "enum": [
+                "Seitenanfang",
+                "Fokus folgen"
+            ]
+        },
+        "Purchase": {
+            "type": "string",
+            "enum": [
+                "Ab CHF 100",
+                "Immer",
+                "Nie"
+            ]
+        },
+        "Retreat": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "Exit": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "LongText": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "Logs": {
+            "type": "string",
+            "enum": [
+                "2",
+                "1",
+                "3",
+                "4"
+            ]
+        },
+        "Source": {
+            "type": "string",
+            "enum": [
+                "API zuerst",
+                "Offline"
+            ]
+        },
+        "Map": {
+            "type": "string",
+            "enum": [
+                "Übersicht",
+                "Kantonsatlas",
+                "Zuletzt benutzt"
+            ]
+        },
+        "Terrain": {
+            "type": "string",
+            "enum": [
+                "Detail",
+                "Einfach"
+            ]
+        },
+        "Labels": {
+            "type": "string",
+            "enum": [
+                "Alle",
+                "Route und Fokus",
+                "Nur Fokus"
+            ]
+        },
+        "Highlight": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "Times": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "Countdown": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "Timeout": {
+            "type": "string",
+            "enum": [
+                "10 s",
+                "3 s",
+                "5 s",
+                "15 s",
+                "30 s"
+            ]
+        },
+        "Cache": {
+            "type": "string",
+            "enum": [
+                "5 min",
+                "15 min",
+                "30 min",
+                "Aus"
+            ]
+        },
+        "Formation": {
+            "type": "string",
+            "enum": [
+                "Automatisch",
+                "Simuliert"
+            ]
+        },
+        "Backups": {
+            "type": "string",
+            "enum": [
+                "3",
+                "5",
+                "10"
+            ]
+        },
+        "LastSlot": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "Saved": {
+            "type": "string",
+            "enum": [
+                "Ein",
+                "Aus"
+            ]
+        },
+        "Stats": {
+            "type": "string",
+            "enum": [
+                "Aus",
+                "Ein"
+            ]
+        },
+        "Log": {
+            "type": "string",
+            "enum": [
+                "Aus",
+                "Ein"
+            ]
+        },
+        "Version": {
+            "const": 1
+        },
+        "LastFile": {
+            "type": "string"
+        },
+        "LastMap": {
+            "enum": [
+                "Übersicht",
+                "Kantonsatlas"
+            ]
+        },
+        "Replay": {
+            "type": "boolean"
+        }
+    },
+    "additionalProperties": false,
+    "required": [
+        "Renderer",
+        "Window",
+        "Scale",
+        "Pixels",
+        "Size",
+        "Density",
+        "Align",
+        "Colour",
+        "Theme",
+        "Animations",
+        "Speed",
+        "Combat",
+        "Scenery",
+        "Damage",
+        "Reduced",
+        "Evolution",
+        "NavigationKeys",
+        "Wrap",
+        "Remember",
+        "Top",
+        "Purchase",
+        "Retreat",
+        "Exit",
+        "LongText",
+        "Logs",
+        "Source",
+        "Map",
+        "Terrain",
+        "Labels",
+        "Highlight",
+        "Times",
+        "Countdown",
+        "Timeout",
+        "Cache",
+        "Formation",
+        "Backups",
+        "LastSlot",
+        "Saved",
+        "Stats",
+        "Log",
+        "Version",
+        "LastFile",
+        "LastMap",
+        "Replay"
+    ]
+}

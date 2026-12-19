@@ -1,6 +1,6 @@
 ﻿@{
     RootModule = 'Wirtschaft.psm1'
-    ModuleVersion     = '0.23.0'
+    ModuleVersion     = '0.24.0'
     GUID = 'b177de12-9d6a-4458-8209-0b61115a450c'
     Author = 'SBB-JRPG Team'
     Description = 'Dynamische Preise, Marktbestand, Auftraege, Ruf und Kampfabrechnung.'

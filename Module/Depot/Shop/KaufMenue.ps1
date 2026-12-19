@@ -59,6 +59,15 @@ function Start-ShopLoop($Game) {
         if ($choice -eq 'M') { Show-ShopMarketMenu $Game; continue }
         if ($choice -eq 'K') { Show-ShopContractMenu $Game; continue }
         if ($choice -match '^[1-8]$') {
+            $priceKey = if ($choice -in @('1','2','3')) { $script:ShopDefinition.Wagen[$choice] }
+                else { @('Doppelstock','Compliance','BahnhofJoker','ZugEvolution','Traktion')[[int]$choice - 4] }
+            $amount = $prices.$priceKey
+            $ask = $script:Prefs.Purchase -eq 'Immer' -or ($script:Prefs.Purchase -eq 'Ab CHF 100' -and $amount -ge 100)
+            if ($ask -and $amount -gt 0 -and $player.Money -ge $amount) {
+                Clear-ScreenSafe
+                $article = ($wagonOptions + $upgradeOptions)[[int]$choice - 1]
+                if (-not (Read-SafeConfirmation ("$($article.Artikel) für CHF $amount kaufen?"))) { continue }
+            }
             $wagonIndex = -1
             if ($choice -eq '4') {
                 Show-Train $player
@@ -71,6 +80,11 @@ function Start-ShopLoop($Game) {
             if ($purchaseResult.Success) {
                 Add-GameLog $Game $message
                 Save-Game $Game
+                if ($choice -eq '7' -and $script:Prefs.Evolution -eq 'Ein') {
+                    Clear-ScreenSafe
+                    Show-DepartureScene $player
+                    Show-TrainArt $player
+                }
             }
             Write-GameMessage $message
             Wait-GameConfirmation (Get-GameText 'DepotMenue.ZuruckZumShopEnter')

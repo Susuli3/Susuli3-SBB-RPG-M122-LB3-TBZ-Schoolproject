@@ -38,8 +38,8 @@ function Show-BattleLogs($Game) {
     if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
         $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
     }
-    $playerEntries = @(if ($null -ne $Game.Battle -and $null -ne $Game.Battle.PSObject.Properties['BattleLog']) { $Game.Battle.BattleLog | Select-Object -First 2 })
-    $enemyEntries = @($Game.EnemyEventLog | Select-Object -First 2)
+    $playerEntries = @(if ($null -ne $Game.Battle -and $null -ne $Game.Battle.PSObject.Properties['BattleLog']) { $Game.Battle.BattleLog | Select-Object -First ([int]$script:Prefs.Logs) })
+    $enemyEntries = @($Game.EnemyEventLog | Select-Object -First ([int]$script:Prefs.Logs))
     if ($playerEntries.Count -eq 0) { $playerEntries = @((Get-GameText 'Kampfmenue.KeineKampfmeldungen')) }
     if ($enemyEntries.Count -eq 0) { $enemyEntries = @((Get-GameText 'Kampfmenue.KeineKampfmeldungen')) }
     $leftLines = @( (Format-CuiAccent (Get-GameText 'Meldungen.LetzteMeldungenDeinZug') 'Auswahl'); foreach ($entry in $playerEntries) { '- ' + [string]$entry } )

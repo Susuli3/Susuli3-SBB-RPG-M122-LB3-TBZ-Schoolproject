@@ -52,13 +52,13 @@ function Show-ArchiveRecord($Record) {
         $hint = if ($width -ge 65) { '↑ ↓ Zeile  |  Bild ↑ ↓ Seite  |  Enter Weiter  |  Esc Zurück' } else { '↑↓ Bild↑↓ Enter Esc' }
         Show-ArchiveFrame -Label $Record.Title -Body $body -Status $status -Hint $hint -Width $width
         if (-not (Test-KeyboardNavigation)) {
-            $key = Read-Host 'N: weiter / P: zurück / Q: schliessen'
+            $key = Read-JrpgText 'N: weiter / P: zurück / Q: schliessen'
             if ($key -eq 'N') { if ($end -ge $lines.Count) { return }; $firstLine += $pageSize }
             elseif ($key -eq 'P') { $firstLine = [Math]::Max(0,$firstLine-$pageSize) }
             else { return }
             continue
         }
-        $pressed = [Console]::ReadKey($true)
+        $pressed = (Read-JrpgKey)
         switch ($pressed.Key.ToString()) {
             'Escape' { return }
             'UpArrow' { $firstLine = [Math]::Max(0,$firstLine-1) }

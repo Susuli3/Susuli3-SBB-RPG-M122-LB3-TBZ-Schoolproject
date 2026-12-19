@@ -42,7 +42,7 @@ function Read-SaveGameFile([string]$Path) {
 }
 
 
-# Load-Game: Versucht zuerst den aktuellen Spielstand, dann backup1 bis backup3.
+# Load-Game: Versucht zuerst den aktuellen Spielstand, dann backup1 bis backup10.
 # Ein Backup wird nur in den Speicher geladen. Erst der naechste reguläre
 # Save-Game-Aufruf schreibt wieder in die Hauptdatei.
 function Load-Game {
@@ -55,7 +55,7 @@ function Load-Game {
     $extension = [System.IO.Path]::GetExtension($script:SaveFile)
 
     $candidateSavePaths = @($script:SaveFile)
-    for ($backupNumber = 1; $backupNumber -le 3; $backupNumber++) {
+    for ($backupNumber = 1; $backupNumber -le 10; $backupNumber++) {
         $backupFile = Join-Path $backupDirectory ($baseName + '.backup' + $backupNumber + $extension)
         $candidateSavePaths += $backupFile
     }

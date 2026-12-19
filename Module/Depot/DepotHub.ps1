@@ -14,7 +14,10 @@ Die Rueckgabe von Start-DepotLoop steuert den Launcher:
 # Das Depot ist die zentrale Rückkehrschleife. Fahrt- und Speicherwechsel bleiben Aufgaben der Sitzungskoordination.
 function Start-DepotLoop($Game) {
     [void](Update-SaveSchema $Game)
-    if (-not $Game.TutorialSeen) { Show-FirstJourneyGuide $Game }
+    if (-not $Game.TutorialSeen -or $script:Prefs.Replay) {
+        Show-FirstJourneyGuide $Game
+        if ($script:Prefs.Replay) { $script:Prefs.Replay = $false; Save-JrpgPreferences }
+    }
     while ($true) {
         [void](Update-SaveSchema $Game)
         Clear-ScreenSafe

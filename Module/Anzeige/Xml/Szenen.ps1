@@ -10,7 +10,8 @@ function Show-DepartureScene($Train) {
 
 function Show-JrpgDepartureFrames($Train) {
     if (-not (Test-ConsoleAnimation) -or -not (Test-CuiAnsiSupport)) { return }
-    if ($env:SBB_JRPG_CLASSIC_PIXELS -eq '1' -or (Get-DisplayHeight) -lt 14) { return }
+    if (($env:SBB_JRPG_CLASSIC_PIXELS -eq '1' -or $script:Prefs.Pixels -eq 'Klassisch') -or (Get-DisplayHeight) -lt 14) { return }
+    if ($script:Prefs.Scenery -eq 'Aus') { return }
     $base = Join-Path $script:UiRoot 'Assets/Szenen'
     $scene = (Read-JrpgXml (Join-Path $base 'Abfahrt.xml') (Join-Path $base 'Abfahrt.xsd')).DocumentElement
     $width = [Math]::Min((Get-DisplayWidth), 110)
@@ -37,11 +38,12 @@ function Show-JrpgDepartureFrames($Train) {
                 }
                 continue
             }
+            $offset = if ($script:Prefs.Scenery -eq 'Ruhig') { 0 } else { $tick * [int]$part.speed }
             $rows = $sprites[$part.sprite]
             for ($y = 0; $y -lt $rows.Count -and ($y0 + $y) -lt 20; $y++) {
                 $mask = $rows[$y]
                 for ($x = 0; $x -lt $width; $x++) {
-                    $pixel = $mask[($x + $tick * [int]$part.speed) % $mask.Length]
+                    $pixel = $mask[($x + $offset) % $mask.Length]
                     if ($pixel -ne '.') { $buffer[($y0 + $y) * $width + $x] = $pixel }
                 }
             }

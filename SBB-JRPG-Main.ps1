@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v0.23 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
+SBB JRPG v0.24 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -19,6 +19,8 @@ Beispiele:
 param(
     [switch]$Offline,
     [switch]$Windowed,
+    [ValidateSet('Automatisch','PowerShell','Avalonia')]
+    [string]$Renderer,
     [switch]$NewGame,
     [string]$From = 'Zürich HB',
     [string]$To = 'Bern',
@@ -38,26 +40,34 @@ if ($version.Major -lt 7 -or ($version.Major -eq 7 -and $version.Minor -lt 6)) {
     exit $LASTEXITCODE
 }
 
-. (Join-Path $PSScriptRoot 'Module/System/VollbildStart.ps1')
-if (Start-GameFullscreen -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters) { return }
-
 $ErrorActionPreference = 'Stop'
-$script:OfflineMode = [bool]$Offline
-$script:SelectedSavePath = ''
-$script:GameProjectRoot = $PSScriptRoot
-# Gemeinsame Initialisierung: UTF-8 und Spielmodule.
-. (Join-Path $PSScriptRoot 'Module/System/Initialisierung.ps1')
-Set-RouteEndpoints $From $To
-
-# Interne Spielabläufe im selben Skript-Scope laden.
-. (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielstandAuswahl.ps1')
-. (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielstandStart.ps1')
-. (Join-Path $PSScriptRoot 'Module/System/Spielstart/Einstellungen.ps1')
-. (Join-Path $PSScriptRoot 'Module/System/Spielstart/Weltkarte.ps1')
-. (Join-Path $PSScriptRoot 'Module/System/Spielstart/FahrtenMenue.ps1')
-. (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielSchleife.ps1')
+Import-Module (Join-Path $PSScriptRoot 'Module/Einstellungen/Einstellungen.psd1') -ErrorAction Stop
+$script:DisplaySession = Initialize-JrpgPreferences
+$script:Prefs = $script:DisplaySession.Options
+$script:ForceOffline = [bool]$Offline
+$script:OfflineMode = $script:ForceOffline -or $script:Prefs.Source -eq 'Offline'
+if (-not $Renderer) { $Renderer = $script:Prefs.Renderer }
 
 try {
+    Start-JrpgDisplay $Renderer ([bool]$Windowed)
+    if ($Renderer -eq 'PowerShell' -and $script:Prefs.Window -eq 'Vollbild') {
+        . (Join-Path $PSScriptRoot 'Module/System/VollbildStart.ps1')
+        if (Start-GameFullscreen -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters) { return }
+    }
+    Write-JrpgDiagnostic 'Spielstart'
+    $script:SelectedSavePath = ''
+    $script:GameProjectRoot = $PSScriptRoot
+    # Gemeinsame Initialisierung: UTF-8 und Spielmodule.
+    . (Join-Path $PSScriptRoot 'Module/System/Initialisierung.ps1')
+    Set-RouteEndpoints $From $To
+    
+    # Interne Spielabläufe im selben Skript-Scope laden.
+    . (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielstandAuswahl.ps1')
+    . (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielstandStart.ps1')
+    . (Join-Path $PSScriptRoot 'Module/System/Spielstart/Einstellungen.ps1')
+    . (Join-Path $PSScriptRoot 'Module/System/Spielstart/Weltkarte.ps1')
+    . (Join-Path $PSScriptRoot 'Module/System/Spielstart/FahrtenMenue.ps1')
+    . (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielSchleife.ps1')
     # Ein expliziter SavePath bleibt als praktischer Direktstart fuer Tests erhalten.
     # Ohne SavePath beginnt der Spieler im richtigen Titelbildschirm.
     if (-not [string]::IsNullOrWhiteSpace($SavePath)) {
@@ -75,6 +85,7 @@ try {
             '0' = (Get-GameText 'Hauptmenue.SpielBeenden')
         })
         Write-GameMessage ''
+        if ($script:DisplaySession.Notice) { Write-GameMessage $script:DisplaySession.Notice }
         $choice = Read-Choice (Get-GameText 'Hauptmenue.Hauptmenu') -AllowArchive
         switch ($choice) {
             'ARCHIVE' { Show-DeveloperArchive }
@@ -90,7 +101,7 @@ try {
             'H' { Show-GameHelp 'Start' }
             '0' {
                 # Escape und die Menüoption Beenden verwenden dieselbe sichere Abfrage.
-                # Nur eine ausdrücklich bestätigte Auswahl darf das Spiel schliessen.
+                if ($script:Prefs.Exit -eq 'Aus') { return }
                 Clear-ScreenSafe
                 Show-Section (Get-GameText 'Hauptmenue.SpielBeenden')
                 $exitOptions = [ordered]@{
@@ -107,8 +118,11 @@ try {
         }
     }
 }
+catch [OperationCanceledException] { return }
 catch {
-    Write-Host ((Get-GameText 'Hauptmenue.Fehler') + $_.Exception.Message) -ForegroundColor Red
-    Write-Host ((Get-GameText 'Hauptmenue.Ort') + $_.ScriptStackTrace) -ForegroundColor DarkGray
+    Write-JrpgDiagnostic $_.Exception.GetType().Name
+    Write-Host ('Fehler · ' + $_.Exception.Message) -ForegroundColor Red
+    Write-Host $_.ScriptStackTrace -ForegroundColor DarkGray
     exit 1
 }
+finally { Stop-JrpgDisplay }

@@ -80,10 +80,10 @@ function Read-ArchiveIndex {
         $hint = if ($width -ge 65) { '↑ ↓ Auswahl  |  Bild ↑ ↓ Blättern  |  Enter Öffnen  |  Esc Zurück' } else { '↑↓ Enter Esc' }
         Show-ArchiveFrame -Label $Title -Body $body -Status $status -Hint $hint -Width $width
         if (-not (Test-KeyboardNavigation)) {
-            $inputText = Read-Host 'Akte (Nummer) / 0 zurück'
+            $inputText = Read-JrpgText 'Akte (Nummer) / 0 zurück'
             return (ConvertTo-SelectionIndex -Text $inputText -Count $Records.Count)
         }
-        switch ([Console]::ReadKey($true).Key.ToString()) {
+        switch ((Read-JrpgKey).Key.ToString()) {
             'Escape' { return -1 }
             'UpArrow' { $selection=[Math]::Max(0,$selection-1) }
             'DownArrow' { $selection=[Math]::Min($Records.Count-1,$selection+1) }

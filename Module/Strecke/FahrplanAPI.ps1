@@ -155,7 +155,11 @@ function Convert-ConnectionToJourneyRoute($Connection) {
 $script:TimetableCache = @{}
 function Get-TimetableJourney {
     param([string]$From,[string]$To)
-    $key = "$From|$To"
+    if ($script:CacheRevision -ne $script:DisplaySession.CacheRevision) {
+        $script:TimetableCache.Clear()
+        $script:CacheRevision = $script:DisplaySession.CacheRevision
+    }
+    $key = "$From|$To" 
     if ($script:TimetableCache.ContainsKey($key)) {
         $entry = $script:TimetableCache[$key]
         if ((Get-Date) -lt $entry.Expires) {
@@ -167,7 +171,7 @@ function Get-TimetableJourney {
     }
     $url = 'https://transport.opendata.ch/v1/connections?from=' +
         [uri]::EscapeDataString($From) + '&to=' + [uri]::EscapeDataString($To) + '&limit=3'
-    $response = Invoke-RestMethod -Uri $url -Method Get -TimeoutSec 10 -ErrorAction Stop
+    $response = Invoke-RestMethod -Uri $url -Method Get -TimeoutSec ([int]($script:Prefs.Timeout -split ' ')[0]) -ErrorAction Stop
     foreach ($connection in @($response.connections)) {
         try {
             # Die API kann Busse und Fusswege liefern. Die Karte erlaubt Zugfahrten.
@@ -175,7 +179,13 @@ function Get-TimetableJourney {
             if (@($legs | Where-Object { $null -eq $_.journey -or [string]$_.journey.category -notmatch '^(S|R|RE|IR|IC|EC|ICE|TGV)' }).Count) { continue }
             $route = Convert-ConnectionToJourneyRoute $connection
             if ($route.JourneyStops[0].Name -ne $From -or $route.JourneyStops[-1].Name -ne $To) { continue }
-            $script:TimetableCache[$key] = @{ Expires=(Get-Date).AddMinutes(5); Route=($route | ConvertTo-Json -Depth 24 | ConvertFrom-Json -DateKind String) }
+            if ($script:Prefs.Cache -ne 'Aus') {
+                $minutes = [int]($script:Prefs.Cache -split ' ')[0]
+                $script:TimetableCache[$key] = @{
+                    Expires = (Get-Date).AddMinutes($minutes)
+                    Route = ($route | ConvertTo-Json -Depth 24 | ConvertFrom-Json -DateKind String)
+                }
+            }
             return $route
         }
         catch { continue }

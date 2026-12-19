@@ -6,13 +6,18 @@ function Start-JourneyLoop($Game) {
         Clear-ScreenSafe
 
         $progress = $Game.Route.JourneyProgress
+        # Die bevorzugte Karte steht zuerst. Die andere bleibt erreichbar.
+        $preferredMap = if ($script:Prefs.Map -eq 'Zuletzt benutzt') { $script:Prefs.LastMap } else { $script:Prefs.Map }
+        $preferAtlas = $preferredMap -eq 'Kantonsatlas'
+        $overviewLabel = Get-GameText 'Weltkarte.Menue'
+        $atlasLabel = 'Kantonsatlas · Städte und Bahnhöfe'
         $importDirectory = Join-Path $PSScriptRoot '../../../Daten/Import'
         $imports = @(Get-ChildItem -LiteralPath $importDirectory -Filter '*.railml' -File)
         Show-JrpgScreen 'Fahrten' @{
             Title = Get-GameText 'Hauptmenue.FahrtenUndKampfe'
             Player = $Game.Player
             Game = $Game
-            Progress = if ($progress) {
+            Progress = if ($progress -and $script:Prefs.Countdown -eq 'Ein') {
                 $next = $Game.Route.JourneyStops[$progress.NextStopIndex].Name
                 if ($progress.StationWindowTurn) { "Bahnhofhalt · danach Richtung $next" }
                 else { "Weiter nach $next · noch $($progress.TurnsToNextStop) Runden bis zum Halt" }
@@ -20,8 +25,8 @@ function Start-JourneyLoop($Game) {
             Continue = if ($Game.RouteCompleted) { 'Nächste Fahrt planen' }
                 elseif ($progress) { 'Fahrt fortsetzen · nächste Zugbegegnung' }
                 else { Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen' }
-            Map = Get-GameText 'Weltkarte.Menue'
-            Atlas = 'Kantonsatlas · Städte und Bahnhöfe'
+            Map = if ($preferAtlas) { $atlasLabel } else { $overviewLabel }
+            Atlas = if ($preferAtlas) { $overviewLabel } else { $atlasLabel }
             Missions = 'Fahrtenbuch · Bahnpost'
             Random = Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline'
             Stops = Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen'
@@ -57,7 +62,7 @@ function Start-JourneyLoop($Game) {
                 return
             }
             'W' { Show-WorldMapPlanner $Game }
-            'A' { Show-WorldMapPlanner $Game -Atlas }
+            'A' { Show-WorldMapPlanner $Game -Atlas:(-not $preferAtlas) }
             'M' { Show-JourneyLetters $Game }
             'R' { if ($imports.Count) { Show-LocalTimetable $Game $imports } }
             '2' { Show-WorldMapPlanner $Game -Random }

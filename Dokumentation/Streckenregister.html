@@ -1,421 +1,257 @@
-<!DOCTYPE html>
-<html lang="de-CH">
-    <head>
-        <meta charset="utf-8">
-        <title>SBB JRPG · Streckenregister</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="CODE-GUIDE.css">
-        <link rel="stylesheet" href="Streckenregister.css">
-    </head>
-    <body>
-        <header>
-            <h1>Streckenregister</h1>
-            <p>39 Bahnhöfe · 56 Verbindungen · lokale Spielrunden</p>
-        </header>
-        <main>
-            <a href="CODE-GUIDE.html#strecke">Zum technischen Handbuch</a>
-            <p>Die Zahlen geben die Fahrzeit zum nächsten Halt an. Bei Zwischenhalten kommt eine Halterunde dazu. Live-Zeiten können abweichen.</p>
-            <label for="filter">Bahnhof, Kanton oder Region</label>
-            <input id="filter" type="search" placeholder="z. B. Tessin">
-            <span id="count" aria-live="polite"></span>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Kanton</th>
-                        <th>Bahnhof</th>
-                        <th>Region</th>
-                        <th>Direkte Ziele · Runden</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr id="AG">
-                        <td>Aargau</td>
-                        <th scope="row">Aarau</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#OL">Olten · 3</a>
-                            <a href="#ZA">Zürich Altstetten · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="AR">
-                        <td>Appenzell Ausserrhoden</td>
-                        <th scope="row">Herisau</th>
-                        <td>Ostschweiz</td>
-                        <td>
-                            <a href="#SG">St. Gallen · 3</a>
-                            <a href="#AI">Appenzell · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="AI">
-                        <td>Appenzell Innerrhoden</td>
-                        <th scope="row">Appenzell</th>
-                        <td>Ostschweiz</td>
-                        <td>
-                            <a href="#SG">St. Gallen · 8</a>
-                            <a href="#AR">Herisau · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="BL">
-                        <td>Basel-Landschaft</td>
-                        <th scope="row">Liestal</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#BS">Basel SBB · 3</a>
-                            <a href="#OL">Olten · 4</a>
-                        </td>
-                    </tr>
-                    <tr id="BA">
-                        <td>Basel-Stadt</td>
-                        <th scope="row">Basel Bad Bf</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#BS">Basel SBB · 2</a>
-                        </td>
-                    </tr>
-                    <tr id="BS">
-                        <td>Basel-Stadt</td>
-                        <th scope="row">Basel SBB</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#OL">Olten · 2</a>
-                            <a href="#BL">Liestal · 3</a>
-                            <a href="#JU">Delémont · 6</a>
-                            <a href="#BA">Basel Bad Bf · 2</a>
-                        </td>
-                    </tr>
-                    <tr id="BE">
-                        <td>Bern</td>
-                        <th scope="row">Bern</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#OL">Olten · 3</a>
-                            <a href="#NE">Neuchâtel · 2</a>
-                            <a href="#LS">Lausanne · 4</a>
-                            <a href="#IO">Interlaken Ost · 3</a>
-                            <a href="#FR">Fribourg · 6</a>
-                            <a href="#TH">Thun · 5</a>
-                            <a href="#BI">Biel/Bienne · 7</a>
-                            <a href="#BW">Bern Wankdorf · 2</a>
-                        </td>
-                    </tr>
-                    <tr id="BW">
-                        <td>Bern</td>
-                        <th scope="row">Bern Wankdorf</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#BE">Bern · 2</a>
-                            <a href="#TH">Thun · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="BI">
-                        <td>Bern</td>
-                        <th scope="row">Biel/Bienne</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#BE">Bern · 7</a>
-                            <a href="#NE">Neuchâtel · 5</a>
-                            <a href="#SO">Solothurn · 4</a>
-                        </td>
-                    </tr>
-                    <tr id="IO">
-                        <td>Bern</td>
-                        <th scope="row">Interlaken Ost</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#BE">Bern · 3</a>
-                            <a href="#LU">Luzern · 4</a>
-                            <a href="#BR">Brig · 3</a>
-                            <a href="#TH">Thun · 7</a>
-                        </td>
-                    </tr>
-                    <tr id="TH">
-                        <td>Bern</td>
-                        <th scope="row">Thun</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#BE">Bern · 5</a>
-                            <a href="#IO">Interlaken Ost · 7</a>
-                            <a href="#BW">Bern Wankdorf · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="FR">
-                        <td>Freiburg</td>
-                        <th scope="row">Fribourg</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#BE">Bern · 6</a>
-                            <a href="#LS">Lausanne · 8</a>
-                        </td>
-                    </tr>
-                    <tr id="GE">
-                        <td>Genf</td>
-                        <th scope="row">Genève</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#LS">Lausanne · 2</a>
-                        </td>
-                    </tr>
-                    <tr id="GL">
-                        <td>Glarus</td>
-                        <th scope="row">Glarus</th>
-                        <td>Ostschweiz</td>
-                        <td>
-                            <a href="#CH">Chur · 8</a>
-                        </td>
-                    </tr>
-                    <tr id="CH">
-                        <td>Graubünden</td>
-                        <th scope="row">Chur</th>
-                        <td>Ostschweiz</td>
-                        <td>
-                            <a href="#SG">St. Gallen · 5</a>
-                            <a href="#ZH">Zürich HB · 5</a>
-                            <a href="#GL">Glarus · 8</a>
-                        </td>
-                    </tr>
-                    <tr id="JU">
-                        <td>Jura</td>
-                        <th scope="row">Delémont</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#BS">Basel SBB · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="LU">
-                        <td>Luzern</td>
-                        <th scope="row">Luzern</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#ZH">Zürich HB · 3</a>
-                            <a href="#OL">Olten · 3</a>
-                            <a href="#IO">Interlaken Ost · 4</a>
-                            <a href="#BZ">Bellinzona · 5</a>
-                            <a href="#NW">Stans · 5</a>
-                            <a href="#OW">Sarnen · 6</a>
-                            <a href="#UR">Altdorf UR · 8</a>
-                            <a href="#SZ">Schwyz · 7</a>
-                            <a href="#ZG">Zug · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="NE">
-                        <td>Neuenburg</td>
-                        <th scope="row">Neuchâtel</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#BE">Bern · 2</a>
-                            <a href="#LS">Lausanne · 3</a>
-                            <a href="#BI">Biel/Bienne · 5</a>
-                        </td>
-                    </tr>
-                    <tr id="NW">
-                        <td>Nidwalden</td>
-                        <th scope="row">Stans</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#LU">Luzern · 5</a>
-                        </td>
-                    </tr>
-                    <tr id="OW">
-                        <td>Obwalden</td>
-                        <th scope="row">Sarnen</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#LU">Luzern · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="SH">
-                        <td>Schaffhausen</td>
-                        <th scope="row">Schaffhausen</th>
-                        <td>Ostschweiz</td>
-                        <td>
-                            <a href="#ZH">Zürich HB · 8</a>
-                            <a href="#WI">Winterthur · 8</a>
-                        </td>
-                    </tr>
-                    <tr id="SZ">
-                        <td>Schwyz</td>
-                        <th scope="row">Schwyz</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#LU">Luzern · 7</a>
-                            <a href="#UR">Altdorf UR · 5</a>
-                        </td>
-                    </tr>
-                    <tr id="OL">
-                        <td>Solothurn</td>
-                        <th scope="row">Olten</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#ZH">Zürich HB · 3</a>
-                            <a href="#BS">Basel SBB · 2</a>
-                            <a href="#BE">Bern · 3</a>
-                            <a href="#LU">Luzern · 3</a>
-                            <a href="#AG">Aarau · 3</a>
-                            <a href="#SO">Solothurn · 6</a>
-                            <a href="#BL">Liestal · 4</a>
-                        </td>
-                    </tr>
-                    <tr id="SO">
-                        <td>Solothurn</td>
-                        <th scope="row">Solothurn</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#OL">Olten · 6</a>
-                            <a href="#BI">Biel/Bienne · 4</a>
-                        </td>
-                    </tr>
-                    <tr id="SG">
-                        <td>St. Gallen</td>
-                        <th scope="row">St. Gallen</th>
-                        <td>Ostschweiz</td>
-                        <td>
-                            <a href="#WI">Winterthur · 3</a>
-                            <a href="#CH">Chur · 5</a>
-                            <a href="#AR">Herisau · 3</a>
-                            <a href="#AI">Appenzell · 8</a>
-                        </td>
-                    </tr>
-                    <tr id="BZ">
-                        <td>Tessin</td>
-                        <th scope="row">Bellinzona</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#LU">Luzern · 5</a>
-                            <a href="#LG">Lugano · 2</a>
-                            <a href="#LO">Locarno · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="LO">
-                        <td>Tessin</td>
-                        <th scope="row">Locarno</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#BZ">Bellinzona · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="LG">
-                        <td>Tessin</td>
-                        <th scope="row">Lugano</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#BZ">Bellinzona · 2</a>
-                        </td>
-                    </tr>
-                    <tr id="TG">
-                        <td>Thurgau</td>
-                        <th scope="row">Frauenfeld</th>
-                        <td>Ostschweiz</td>
-                        <td>
-                            <a href="#WI">Winterthur · 4</a>
-                        </td>
-                    </tr>
-                    <tr id="UR">
-                        <td>Uri</td>
-                        <th scope="row">Altdorf UR</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#LU">Luzern · 8</a>
-                            <a href="#SZ">Schwyz · 5</a>
-                        </td>
-                    </tr>
-                    <tr id="LS">
-                        <td>Waadt</td>
-                        <th scope="row">Lausanne</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#NE">Neuchâtel · 3</a>
-                            <a href="#BE">Bern · 4</a>
-                            <a href="#GE">Genève · 2</a>
-                            <a href="#BR">Brig · 5</a>
-                            <a href="#MO">Montreux · 6</a>
-                            <a href="#FR">Fribourg · 8</a>
-                        </td>
-                    </tr>
-                    <tr id="MO">
-                        <td>Waadt</td>
-                        <th scope="row">Montreux</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#LS">Lausanne · 6</a>
-                            <a href="#BR">Brig · 8</a>
-                        </td>
-                    </tr>
-                    <tr id="BR">
-                        <td>Wallis</td>
-                        <th scope="row">Brig</th>
-                        <td>Alpenraum</td>
-                        <td>
-                            <a href="#IO">Interlaken Ost · 3</a>
-                            <a href="#LS">Lausanne · 5</a>
-                            <a href="#MO">Montreux · 8</a>
-                        </td>
-                    </tr>
-                    <tr id="ZG">
-                        <td>Zug</td>
-                        <th scope="row">Zug</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#ZH">Zürich HB · 6</a>
-                            <a href="#LU">Luzern · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="US">
-                        <td>Zürich</td>
-                        <th scope="row">Uster</th>
-                        <td>Ostschweiz</td>
-                        <td>
-                            <a href="#ZH">Zürich HB · 4</a>
-                        </td>
-                    </tr>
-                    <tr id="WI">
-                        <td>Zürich</td>
-                        <th scope="row">Winterthur</th>
-                        <td>Ostschweiz</td>
-                        <td>
-                            <a href="#ZH">Zürich HB · 2</a>
-                            <a href="#SG">St. Gallen · 3</a>
-                            <a href="#TG">Frauenfeld · 4</a>
-                            <a href="#OE">Zürich Oerlikon · 5</a>
-                            <a href="#SH">Schaffhausen · 8</a>
-                        </td>
-                    </tr>
-                    <tr id="ZA">
-                        <td>Zürich</td>
-                        <th scope="row">Zürich Altstetten</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#ZH">Zürich HB · 2</a>
-                            <a href="#AG">Aarau · 6</a>
-                        </td>
-                    </tr>
-                    <tr id="ZH">
-                        <td>Zürich</td>
-                        <th scope="row">Zürich HB</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#OL">Olten · 3</a>
-                            <a href="#LU">Luzern · 3</a>
-                            <a href="#WI">Winterthur · 2</a>
-                            <a href="#CH">Chur · 5</a>
-                            <a href="#ZG">Zug · 6</a>
-                            <a href="#SH">Schaffhausen · 8</a>
-                            <a href="#OE">Zürich Oerlikon · 2</a>
-                            <a href="#ZA">Zürich Altstetten · 2</a>
-                            <a href="#US">Uster · 4</a>
-                        </td>
-                    </tr>
-                    <tr id="OE">
-                        <td>Zürich</td>
-                        <th scope="row">Zürich Oerlikon</th>
-                        <td>Mittelland</td>
-                        <td>
-                            <a href="#ZH">Zürich HB · 2</a>
-                            <a href="#WI">Winterthur · 5</a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </main>
-        <script src="Streckenregister.js"></script>
-    </body>
+﻿<html lang="de-CH">
+  <head>
+    <META http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <title>SBB JRPG · Streckenregister</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="CODE-GUIDE.css">
+    <link rel="stylesheet" href="Streckenregister.css">
+  </head>
+  <body><header><h1>Streckenregister</h1>
+      <p>39 Bahnhöfe · 56 Verbindungen · lokale Spielrunden</p></header><main><a href="CODE-GUIDE.html#strecke">Zum technischen Handbuch</a><p>Die Zahlen geben die Fahrzeit zum nächsten Halt an. Bei Zwischenhalten kommt eine Halterunde dazu. Live-Zeiten können abweichen.</p><label for="filter">Bahnhof, Kanton oder Region</label><input id="filter" type="search" placeholder="z. B. Tessin"><span id="count" aria-live="polite"></span><table>
+        <thead>
+          <tr>
+            <th>Kanton</th>
+            <th>Bahnhof</th>
+            <th>Region</th>
+            <th>Direkte Ziele · Runden</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="AG">
+            <td>Aargau</td>
+            <th scope="row">Aarau</th>
+            <td>Mittelland</td>
+            <td><a href="#OL">Olten · 3</a><a href="#ZA">Zürich Altstetten · 6</a></td>
+          </tr>
+          <tr id="AR">
+            <td>Appenzell Ausserrhoden</td>
+            <th scope="row">Herisau</th>
+            <td>Ostschweiz</td>
+            <td><a href="#SG">St. Gallen · 3</a><a href="#AI">Appenzell · 6</a></td>
+          </tr>
+          <tr id="AI">
+            <td>Appenzell Innerrhoden</td>
+            <th scope="row">Appenzell</th>
+            <td>Ostschweiz</td>
+            <td><a href="#SG">St. Gallen · 8</a><a href="#AR">Herisau · 6</a></td>
+          </tr>
+          <tr id="BL">
+            <td>Basel-Landschaft</td>
+            <th scope="row">Liestal</th>
+            <td>Mittelland</td>
+            <td><a href="#BS">Basel SBB · 3</a><a href="#OL">Olten · 4</a></td>
+          </tr>
+          <tr id="BA">
+            <td>Basel-Stadt</td>
+            <th scope="row">Basel Bad Bf</th>
+            <td>Mittelland</td>
+            <td><a href="#BS">Basel SBB · 2</a></td>
+          </tr>
+          <tr id="BS">
+            <td>Basel-Stadt</td>
+            <th scope="row">Basel SBB</th>
+            <td>Mittelland</td>
+            <td><a href="#OL">Olten · 2</a><a href="#BL">Liestal · 3</a><a href="#JU">Delémont · 6</a><a href="#BA">Basel Bad Bf · 2</a></td>
+          </tr>
+          <tr id="BE">
+            <td>Bern</td>
+            <th scope="row">Bern</th>
+            <td>Mittelland</td>
+            <td><a href="#OL">Olten · 3</a><a href="#NE">Neuchâtel · 2</a><a href="#LS">Lausanne · 4</a><a href="#IO">Interlaken Ost · 3</a><a href="#FR">Fribourg · 6</a><a href="#TH">Thun · 5</a><a href="#BI">Biel/Bienne · 7</a><a href="#BW">Bern Wankdorf · 2</a></td>
+          </tr>
+          <tr id="BW">
+            <td>Bern</td>
+            <th scope="row">Bern Wankdorf</th>
+            <td>Mittelland</td>
+            <td><a href="#BE">Bern · 2</a><a href="#TH">Thun · 6</a></td>
+          </tr>
+          <tr id="BI">
+            <td>Bern</td>
+            <th scope="row">Biel/Bienne</th>
+            <td>Mittelland</td>
+            <td><a href="#BE">Bern · 7</a><a href="#NE">Neuchâtel · 5</a><a href="#SO">Solothurn · 4</a></td>
+          </tr>
+          <tr id="IO">
+            <td>Bern</td>
+            <th scope="row">Interlaken Ost</th>
+            <td>Alpenraum</td>
+            <td><a href="#BE">Bern · 3</a><a href="#LU">Luzern · 4</a><a href="#BR">Brig · 3</a><a href="#TH">Thun · 7</a></td>
+          </tr>
+          <tr id="TH">
+            <td>Bern</td>
+            <th scope="row">Thun</th>
+            <td>Alpenraum</td>
+            <td><a href="#BE">Bern · 5</a><a href="#IO">Interlaken Ost · 7</a><a href="#BW">Bern Wankdorf · 6</a></td>
+          </tr>
+          <tr id="FR">
+            <td>Freiburg</td>
+            <th scope="row">Fribourg</th>
+            <td>Mittelland</td>
+            <td><a href="#BE">Bern · 6</a><a href="#LS">Lausanne · 8</a></td>
+          </tr>
+          <tr id="GE">
+            <td>Genf</td>
+            <th scope="row">Genève</th>
+            <td>Mittelland</td>
+            <td><a href="#LS">Lausanne · 2</a></td>
+          </tr>
+          <tr id="GL">
+            <td>Glarus</td>
+            <th scope="row">Glarus</th>
+            <td>Ostschweiz</td>
+            <td><a href="#CH">Chur · 8</a></td>
+          </tr>
+          <tr id="CH">
+            <td>Graubünden</td>
+            <th scope="row">Chur</th>
+            <td>Ostschweiz</td>
+            <td><a href="#SG">St. Gallen · 5</a><a href="#ZH">Zürich HB · 5</a><a href="#GL">Glarus · 8</a></td>
+          </tr>
+          <tr id="JU">
+            <td>Jura</td>
+            <th scope="row">Delémont</th>
+            <td>Mittelland</td>
+            <td><a href="#BS">Basel SBB · 6</a></td>
+          </tr>
+          <tr id="LU">
+            <td>Luzern</td>
+            <th scope="row">Luzern</th>
+            <td>Mittelland</td>
+            <td><a href="#ZH">Zürich HB · 3</a><a href="#OL">Olten · 3</a><a href="#IO">Interlaken Ost · 4</a><a href="#BZ">Bellinzona · 5</a><a href="#NW">Stans · 5</a><a href="#OW">Sarnen · 6</a><a href="#UR">Altdorf UR · 8</a><a href="#SZ">Schwyz · 7</a><a href="#ZG">Zug · 6</a></td>
+          </tr>
+          <tr id="NE">
+            <td>Neuenburg</td>
+            <th scope="row">Neuchâtel</th>
+            <td>Mittelland</td>
+            <td><a href="#BE">Bern · 2</a><a href="#LS">Lausanne · 3</a><a href="#BI">Biel/Bienne · 5</a></td>
+          </tr>
+          <tr id="NW">
+            <td>Nidwalden</td>
+            <th scope="row">Stans</th>
+            <td>Alpenraum</td>
+            <td><a href="#LU">Luzern · 5</a></td>
+          </tr>
+          <tr id="OW">
+            <td>Obwalden</td>
+            <th scope="row">Sarnen</th>
+            <td>Alpenraum</td>
+            <td><a href="#LU">Luzern · 6</a></td>
+          </tr>
+          <tr id="SH">
+            <td>Schaffhausen</td>
+            <th scope="row">Schaffhausen</th>
+            <td>Ostschweiz</td>
+            <td><a href="#ZH">Zürich HB · 8</a><a href="#WI">Winterthur · 8</a></td>
+          </tr>
+          <tr id="SZ">
+            <td>Schwyz</td>
+            <th scope="row">Schwyz</th>
+            <td>Alpenraum</td>
+            <td><a href="#LU">Luzern · 7</a><a href="#UR">Altdorf UR · 5</a></td>
+          </tr>
+          <tr id="OL">
+            <td>Solothurn</td>
+            <th scope="row">Olten</th>
+            <td>Mittelland</td>
+            <td><a href="#ZH">Zürich HB · 3</a><a href="#BS">Basel SBB · 2</a><a href="#BE">Bern · 3</a><a href="#LU">Luzern · 3</a><a href="#AG">Aarau · 3</a><a href="#SO">Solothurn · 6</a><a href="#BL">Liestal · 4</a></td>
+          </tr>
+          <tr id="SO">
+            <td>Solothurn</td>
+            <th scope="row">Solothurn</th>
+            <td>Mittelland</td>
+            <td><a href="#OL">Olten · 6</a><a href="#BI">Biel/Bienne · 4</a></td>
+          </tr>
+          <tr id="SG">
+            <td>St. Gallen</td>
+            <th scope="row">St. Gallen</th>
+            <td>Ostschweiz</td>
+            <td><a href="#WI">Winterthur · 3</a><a href="#CH">Chur · 5</a><a href="#AR">Herisau · 3</a><a href="#AI">Appenzell · 8</a></td>
+          </tr>
+          <tr id="BZ">
+            <td>Tessin</td>
+            <th scope="row">Bellinzona</th>
+            <td>Alpenraum</td>
+            <td><a href="#LU">Luzern · 5</a><a href="#LG">Lugano · 2</a><a href="#LO">Locarno · 6</a></td>
+          </tr>
+          <tr id="LO">
+            <td>Tessin</td>
+            <th scope="row">Locarno</th>
+            <td>Alpenraum</td>
+            <td><a href="#BZ">Bellinzona · 6</a></td>
+          </tr>
+          <tr id="LG">
+            <td>Tessin</td>
+            <th scope="row">Lugano</th>
+            <td>Alpenraum</td>
+            <td><a href="#BZ">Bellinzona · 2</a></td>
+          </tr>
+          <tr id="TG">
+            <td>Thurgau</td>
+            <th scope="row">Frauenfeld</th>
+            <td>Ostschweiz</td>
+            <td><a href="#WI">Winterthur · 4</a></td>
+          </tr>
+          <tr id="UR">
+            <td>Uri</td>
+            <th scope="row">Altdorf UR</th>
+            <td>Alpenraum</td>
+            <td><a href="#LU">Luzern · 8</a><a href="#SZ">Schwyz · 5</a></td>
+          </tr>
+          <tr id="LS">
+            <td>Waadt</td>
+            <th scope="row">Lausanne</th>
+            <td>Mittelland</td>
+            <td><a href="#NE">Neuchâtel · 3</a><a href="#BE">Bern · 4</a><a href="#GE">Genève · 2</a><a href="#BR">Brig · 5</a><a href="#MO">Montreux · 6</a><a href="#FR">Fribourg · 8</a></td>
+          </tr>
+          <tr id="MO">
+            <td>Waadt</td>
+            <th scope="row">Montreux</th>
+            <td>Mittelland</td>
+            <td><a href="#LS">Lausanne · 6</a><a href="#BR">Brig · 8</a></td>
+          </tr>
+          <tr id="BR">
+            <td>Wallis</td>
+            <th scope="row">Brig</th>
+            <td>Alpenraum</td>
+            <td><a href="#IO">Interlaken Ost · 3</a><a href="#LS">Lausanne · 5</a><a href="#MO">Montreux · 8</a></td>
+          </tr>
+          <tr id="ZG">
+            <td>Zug</td>
+            <th scope="row">Zug</th>
+            <td>Mittelland</td>
+            <td><a href="#ZH">Zürich HB · 6</a><a href="#LU">Luzern · 6</a></td>
+          </tr>
+          <tr id="US">
+            <td>Zürich</td>
+            <th scope="row">Uster</th>
+            <td>Ostschweiz</td>
+            <td><a href="#ZH">Zürich HB · 4</a></td>
+          </tr>
+          <tr id="WI">
+            <td>Zürich</td>
+            <th scope="row">Winterthur</th>
+            <td>Ostschweiz</td>
+            <td><a href="#ZH">Zürich HB · 2</a><a href="#SG">St. Gallen · 3</a><a href="#TG">Frauenfeld · 4</a><a href="#OE">Zürich Oerlikon · 5</a><a href="#SH">Schaffhausen · 8</a></td>
+          </tr>
+          <tr id="ZA">
+            <td>Zürich</td>
+            <th scope="row">Zürich Altstetten</th>
+            <td>Mittelland</td>
+            <td><a href="#ZH">Zürich HB · 2</a><a href="#AG">Aarau · 6</a></td>
+          </tr>
+          <tr id="ZH">
+            <td>Zürich</td>
+            <th scope="row">Zürich HB</th>
+            <td>Mittelland</td>
+            <td><a href="#OL">Olten · 3</a><a href="#LU">Luzern · 3</a><a href="#WI">Winterthur · 2</a><a href="#CH">Chur · 5</a><a href="#ZG">Zug · 6</a><a href="#SH">Schaffhausen · 8</a><a href="#OE">Zürich Oerlikon · 2</a><a href="#ZA">Zürich Altstetten · 2</a><a href="#US">Uster · 4</a></td>
+          </tr>
+          <tr id="OE">
+            <td>Zürich</td>
+            <th scope="row">Zürich Oerlikon</th>
+            <td>Mittelland</td>
+            <td><a href="#ZH">Zürich HB · 2</a><a href="#WI">Winterthur · 5</a></td>
+          </tr>
+        </tbody>
+      </table></main><script src="Streckenregister.js"></script></body>
 </html>
