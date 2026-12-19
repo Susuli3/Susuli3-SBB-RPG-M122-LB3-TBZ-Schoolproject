@@ -16,13 +16,25 @@ Esc geht einen Schritt zurück. So kannst du Ziele vergleichen oder die Planung 
 
 ## Wie zählen die Züge?
 
-Jede Fahrt hat ein Budget von zwei bis sechs Kampfrunden. Zwischenhalte werden proportional verteilt. Die Vorschau zeigt lokale Halte; die bestätigte API-Fahrt kann abweichen. Ein früherer Sieg schliesst die Fahrt direkt ab.
+Der Fahrplan läuft über mehrere Begegnungen. Bei einem frühen Sieg nimmst du die Belohnung mit. Wähle Fahrt fortsetzen, damit der nächste Gegner am gespeicherten Streckenpunkt einsteigt. Erst nach dem letzten Halt und einem Sieg zählt das Ziel.
+
+Ein Abschnitt dauert etwa eine Runde pro vier Fahrplanminuten, aufgerundet auf eine bis acht Runden. Bei fehlenden Zeiten gelten drei. Jeder Zwischenhalt kostet eine Halterunde. Der lokale Fahrplan verwendet hinterlegte Spielwerte.
+
+## Kantonsatlas und Bahnpost
+
+Öffne im Fahrtenmenü den Kantonsatlas. Mit oben und unten wechselst du die Auswahl. Rechts, Enter oder Leertaste öffnet die nächste Ebene. Links oder Esc geht zurück. Wähle etwa Zürich, dann die Stadt Zürich und schliesslich Zürich Oerlikon. Das goldene Kreuz zeigt die Auswahl, die goldene Linie den lokalen Weg. Die Karte ist schematisch. Die Region eines Bahnhofs bestimmt, welche EVO du brauchst.
+
+Im Fahrtenbuch liegt der erste Brief für Olten. Nur eine abgeschlossene Fahrt mit diesem Ziel liefert ihn aus. Bei der Zustellung öffnet sich der nächste Brief. Ein Durchgangshalt zählt nicht. Die vier Prämien sind einmalig pro Spielstand.
+
+## Eine vorbereitete Verbindung spielen
+
+Ab Zürich HB kannst du unter Lokaler Fahrplan das Beispiel Bahnpost öffnen. Sieben Runden nach Aarau, eine Runde Halt und drei Runden nach Olten ergeben elf Runden bis zur Ankunft. Der Kampf kann länger dauern. Erst deine Bestätigung ersetzt die bisherige Fahrt.
 
 Der Planer sucht lokal den kürzesten offenen Weg. Erst die Zielauswahl fragt die API ab. Offline bleibt die Vorschau die tatsächliche Fahrt.
 
 ## Weitere Bahnhöfe öffnen
 
-- Mittelland ist deine Startregion mit acht Bahnhöfen.
+- In der Übersicht sind anfangs acht Bahnhöfe offen. Der Atlas zeigt weitere Halte.
 - Alpenraum braucht RE, Stufe 3, Ruf 8 und einen Sieg über den Boss des Mittellands.
 - Ostschweiz braucht IR, Stufe 6, Ruf 18 und einen Sieg über den Boss des Alpenraums.
 

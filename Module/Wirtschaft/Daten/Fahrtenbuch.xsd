@@ -1,0 +1,21 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="Fahrtenbuch">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Auftrag" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Brief" type="xs:string"/>
+                            <xs:element name="Antwort" type="xs:string"/>
+                        </xs:sequence>
+                        <xs:attribute name="id" type="xs:ID" use="required"/>
+                        <xs:attribute name="ereignis" type="xs:token" use="required"/>
+                        <xs:attribute name="chf" type="xs:unsignedByte" use="required"/>
+                        <xs:attribute name="titel" type="xs:string" use="required"/>
+                        <xs:attribute name="ziel" type="xs:string" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

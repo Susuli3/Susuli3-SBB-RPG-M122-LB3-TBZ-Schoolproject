@@ -9,6 +9,7 @@ Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -Dis
 
 . (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
+. (Join-Path $PSScriptRoot '../Gemeinsam/XmlDaten.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/MarkdownDaten.ps1')
 . (Join-Path $PSScriptRoot 'Konsole.ps1')
 . (Join-Path $PSScriptRoot 'Konsole/DetailPixel.ps1')
@@ -47,3 +48,11 @@ Set-Alias -Name 'Person-ItemDescription' -Value 'Get-PersonItemDescription'
 . (Join-Path $PSScriptRoot 'Archiv/Aktenfenster.ps1')
 . (Join-Path $PSScriptRoot 'Archiv/Lesemodus.ps1')
 . (Join-Path $PSScriptRoot 'Archiv/Archiv.ps1')
+
+. (Join-Path $PSScriptRoot 'Xml/Layout.ps1')
+
+. (Join-Path $PSScriptRoot 'Xml/Szenen.ps1')
+
+. (Join-Path $PSScriptRoot 'Weltkarte/Kacheln.ps1')
+
+. (Join-Path $PSScriptRoot 'Weltkarte/Atlas.ps1')

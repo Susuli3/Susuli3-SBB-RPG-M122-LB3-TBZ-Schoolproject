@@ -4,7 +4,7 @@
 function Show-WagonCatalogue {
     param([object[]]$Products)
     $width = Get-DisplayWidth
-    $columnCount = [Math]::Min($Products.Count, [Math]::Max(1,[int][Math]::Floor(($width + 3) / 35)))
+    $columnCount = Get-JrpgColumns 'Wagen' $width $Products.Count
     if ($columnCount -eq 0) { return }
     $columnWidth = [int][Math]::Floor(($width - 3 * ($columnCount - 1)) / $columnCount)
     $cards = @(foreach ($product in $Products) {
@@ -22,13 +22,13 @@ function Show-WagonCatalogue {
         $lines += @(Split-DisplayText -Text $product.Wirkung -Width ($columnWidth - 4))
         [pscustomobject]@{ Key = $product.Taste.Trim([char[]]'[]'); Label = ($product.Artikel + ' | ' + $product.Preis); Lines = $lines }
     })
-    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 43) -Centered
+    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt [int]$script:Grids['Wagen'].compactBelow) -Centered
 }
 
 # Fünf Verbesserungen passen auf breite Displays in eine Reihe. Bei weniger
 # Platz vermeiden drei oder zwei Spalten die isolierte fünfte Karte.
 function Get-ProductColumnCount([int]$Width, [int]$Count) {
-    $columns = if ($Width -ge 162) { 5 } elseif ($Width -ge 96) { 3 } elseif ($Width -ge 63) { 2 } else { 1 }
+    $columns = Get-JrpgColumns 'Produkte' $Width $Count
     return [Math]::Min($Count,$columns)
 }
 # Icon und Text teilen eine Karte. Die Innenbreite berücksichtigt den Rahmen, Fokus und den festen Icon-Bereich.
@@ -57,7 +57,7 @@ function Show-ProductCards([object[]]$Products) {
         }
         [pscustomobject]@{ Key = $product.Taste.Trim([char[]]'[]'); Label = ($product.Artikel + ' | ' + $product.Preis); Lines = $lines }
     })
-    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 43) -Centered
+    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt [int]$script:Grids['Produkte'].compactBelow) -Centered
 }
 function Show-WagonInventory([object[]]$Wagons) {
     if ($Wagons.Count -eq 0) { return }

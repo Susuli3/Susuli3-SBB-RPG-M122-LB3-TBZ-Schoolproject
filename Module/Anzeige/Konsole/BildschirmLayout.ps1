@@ -32,7 +32,7 @@ function Format-CuiColumns {
 function Show-MenuGrid {
     param([System.Collections.IDictionary]$Options, [int]$MaxWidth = 0, [switch]$Centered)
     if ($MaxWidth -le 0) { $MaxWidth = Get-DisplayWidth }
-    $columnCount = if ($MaxWidth -ge 138 -and $Options.Count -ge 6) { 3 } elseif ($MaxWidth -ge 68 -and $Options.Count -ge 4) { 2 } else { 1 }
+    $columnCount = Get-JrpgColumns 'Menue' $MaxWidth $Options.Count
     $columnWidth = [int][Math]::Floor(($MaxWidth - 3 * ($columnCount - 1)) / $columnCount)
     $cards = @(foreach ($key in $Options.Keys) {
         if (Test-KeyboardNavigation) {
@@ -45,7 +45,7 @@ function Show-MenuGrid {
         })
         [pscustomobject]@{ Lines = $styledLines }
     })
-    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 38) -Centered:$Centered
+    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt [int]$script:Grids['Menue'].compactBelow) -Centered:$Centered
 }
 
 # Inhalt zuerst auf die verfügbare Innenbreite umbrechen. Zwei Spalten sind

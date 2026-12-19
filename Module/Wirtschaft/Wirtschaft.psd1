@@ -1,12 +1,14 @@
 ﻿@{
     RootModule = 'Wirtschaft.psm1'
-    ModuleVersion     = '0.22.0'
+    ModuleVersion     = '0.23.0'
     GUID = 'b177de12-9d6a-4458-8209-0b61115a450c'
     Author = 'SBB-JRPG Team'
     Description = 'Dynamische Preise, Marktbestand, Auftraege, Ruf und Kampfabrechnung.'
     PowerShellVersion = '7.6'
     CompatiblePSEditions = @('Core')
     FunctionsToExport = @(
+        'Get-JourneyLetters'
+        'Complete-JourneyLetter'
         'Initialize-EconomyState', 'Get-ShopPrice', 'Get-ShopStock',
         'Complete-MarketPurchase', 'Complete-WagonResale', 'Complete-BattleMarketCycle',
         'Use-MarketCooling', 'Roll-MarketLoot', 'Get-UpgradePrice',
@@ -19,6 +21,10 @@
     VariablesToExport = @()
     AliasesToExport = @()
     FileList = @(
+        'Daten/Fahrtenbuch.xml'
+        'Daten/Fahrtenbuch.xsd'
+        'Daten/Fahrtenbuch.scxml'
+        'Logik/Fahrtenbuch.ps1'
         'Daten/Wirtschaft.json'
         'Daten/Wirtschaft.schema.json'
         'Logik/Auftraege.ps1'

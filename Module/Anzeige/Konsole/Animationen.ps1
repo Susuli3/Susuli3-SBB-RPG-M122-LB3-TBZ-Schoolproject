@@ -26,8 +26,14 @@ function Show-CuiAnimationFrames {
             $lines = @($Frames[$frameIndex].Lines)
             if ($lines.Count -ne $rowCount) { break }
             if (@($lines | Where-Object { (Get-CuiTextWidth $_) -gt $initialWidth }).Count -gt 0) { break }
-            if ($frameIndex -gt 0) { [Console]::Write("`e[${rowCount}A") }
-            foreach ($line in $lines) { [Console]::Write("`r`e[2K" + (' ' * (Get-CuiMargin)) + $line + "`n") }
+            # Erst nach der Komposition schreiben. Keine halben Bilder beim Neuaufbau.
+            $frame = [Text.StringBuilder]::new()
+            if ($frameIndex -gt 0) { [void]$frame.Append("`e[${rowCount}A") }
+            foreach ($line in $lines) {
+                $offset = Get-CuiMargin
+                [void]$frame.Append("`r`e[2K" + (' ' * $offset) + $line + "`n")
+            }
+            [Console]::Write($frame.ToString())
             Start-Sleep -Milliseconds $frameDelay
         }
     }

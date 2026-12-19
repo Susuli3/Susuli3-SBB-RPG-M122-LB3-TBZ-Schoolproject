@@ -67,10 +67,16 @@ function Set-WorldMapJourney {
     return $message
 }
 
-function Show-WorldMapPlanner($Game, [switch]$Random) {
+function Show-WorldMapPlanner($Game, [switch]$Random, [switch]$Atlas) {
     try {
         if ($null -ne $Game.Battle) { throw (Get-GameText 'Weltkarte.Blockiert') }
-        $network = Get-WorldMapNetwork
+        $network = Get-WorldMapNetwork -Atlas:$Atlas
+        # Bei einem lokalen Bahnhof darf der Wechsel zur Übersicht den Zug
+        # nicht unbemerkt versetzen. Auch Zufallsfahrten beginnen am Standort.
+        if (-not $Atlas -and $Game.CurrentStation -and $Game.CurrentStation -notin $network.Stations.Values.Name) {
+            $network = Get-WorldMapNetwork -Atlas
+            $Atlas = $true
+        }
         $access = Get-WorldMapAccess $Game
         $current = @($Game.Route.JourneyStops)
         $origin = 'ZH'
@@ -86,7 +92,8 @@ function Show-WorldMapPlanner($Game, [switch]$Random) {
         if ($location.Count) { $origin = $location[0].Id }
         while ($true) {
             if (-not $location.Count -and -not $Random) {
-                $origin = Read-WorldMapStation -Network $network -Access $access -Focus $origin
+                $origin = if ($Atlas) { Read-AtlasStation $network $access $origin }
+                    else { Read-WorldMapStation -Network $network -Access $access -Focus $origin }
                 if (-not $origin) { return }
             }
             $plans = Get-WorldMapPlans $network $origin $access.Open
@@ -96,6 +103,7 @@ function Show-WorldMapPlanner($Game, [switch]$Random) {
                     Where-Object { $plans.ContainsKey($_) } | Select-Object -First 1
             }
             $selection = if ($Random) { @($plans.Keys) | Get-Random }
+                elseif ($Atlas) { Read-AtlasStation $network $access $target $origin $plans }
                 else { Read-WorldMapStation -Network $network -Access $access -Focus $target -Start $origin -Plans $plans -PickOnly }
             if (-not $selection) { if ($location.Count) { return }; continue }
             Clear-ScreenSafe
@@ -107,6 +115,7 @@ function Show-WorldMapPlanner($Game, [switch]$Random) {
             Write-GameMessage ('Fahrtdauer · ' + (Get-RouteDuration $confirmed) + ' Spielrunden gemäss Fahrplan')
             if (-not (Read-SafeConfirmation 'Diese Fahrt und Zielregion übernehmen?')) { if ($Random) { return }; continue }
             $message = Set-WorldMapJourney $Game $network $origin $selection $confirmed
+            Show-DepartureScene $Game.Player
             Clear-ScreenSafe
             Show-Section (Get-GameText 'Weltkarte.Titel')
             Write-GameMessage $message
@@ -120,4 +129,35 @@ function Show-WorldMapPlanner($Game, [switch]$Random) {
         Write-GameMessage $_.Exception.Message
         Wait-GameConfirmation
     }
+}
+
+
+function Show-LocalTimetable($Game, $Files) {
+    try {
+        if ($Game.Battle) { throw (Get-GameText 'Weltkarte.Blockiert') }
+        $options = [ordered]@{}
+        for ($i = 0; $i -lt $Files.Count; $i++) { $options[[string]($i + 1)] = $Files[$i].BaseName }
+        $options['0'] = 'Zurück'
+        Clear-ScreenSafe
+        $key = Read-MenuSelection $options 'Lokale Fahrpläne · railML 2.x'
+        $index = ConvertTo-SelectionIndex $key $Files.Count
+        if ($index -lt 0) { return }
+        $network = Get-WorldMapNetwork -Atlas
+        $access = Get-WorldMapAccess $Game
+        $trip = Import-JrpgTimetable $Files[$index].FullName $network $access.Open
+        $first = $network.Stations[$trip.Start].Name
+        if ($Game.CurrentStation -and $Game.CurrentStation -ne $first) {
+            throw "Die importierte Fahrt beginnt in $first. Dein Standort ist $($Game.CurrentStation)."
+        }
+        Clear-ScreenSafe
+        Show-Section ('LOKAL · ' + $Files[$index].BaseName)
+        Show-JourneyStopList $trip.Route
+        Write-GameMessage ('Fahrtdauer · ' + (Get-RouteDuration $trip.Route) + ' Spielrunden')
+        if (-not (Read-SafeConfirmation 'Aktuelle Fahrt durch den lokalen Fahrplan ersetzen?')) { return }
+        $message = Set-WorldMapJourney $Game $network $trip.Start $trip.Destination $trip.Route
+        Show-DepartureScene $Game.Player
+        Write-GameMessage $message
+    }
+    catch { Write-GameMessage $_.Exception.Message }
+    Wait-GameConfirmation
 }

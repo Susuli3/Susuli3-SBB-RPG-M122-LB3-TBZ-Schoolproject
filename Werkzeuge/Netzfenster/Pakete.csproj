@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Reines Paketprojekt. Die Fenstersteuerung liegt in PowerShell. -->
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <EnableDefaultItems>false</EnableDefaultItems>
+        <EnableDefaultAvaloniaItems>false</EnableDefaultAvaloniaItems>
+        <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Avalonia.Desktop" Version="11.3.8" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.8" />
+        <PackageReference Include="Avalonia.Markup.Xaml.Loader" Version="11.3.8" />
+        <AvaloniaXaml Remove="**/*.axaml" />
+    </ItemGroup>
+</Project>

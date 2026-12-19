@@ -1,0 +1,19 @@
+<!-- Der Ereignisname verbindet einen Auftrag mit dem Zustandsplan. -->
+<Fahrtenbuch>
+    <Auftrag id="Post" ereignis="ziel.OL" chf="9" titel="Der letzte Postsack" ziel="Olten">
+        <Brief>Gleis 7, kurz vor Feierabend. Im Gepäcknetz liegt ein Postsack nach Olten. Bring ihn bis zum Zielbahnhof. Durchfahren genügt nicht.</Brief>
+        <Antwort>Der Briefträger war schon auf dem Heimweg. Du hast ihn gerade noch erwischt.</Antwort>
+    </Auftrag>
+    <Auftrag id="Uhr" ereignis="ziel.BE" chf="12" titel="Eine Minute für Bern" ziel="Bern">
+        <Brief>Die Bahnhofsuhr in Bern geht nach. Im Postsack lag das Ersatzteil. Liefere es in Bern ab und warte auf das Zeichen der Leitstelle.</Brief>
+        <Antwort>Die rote Kelle springt auf zwölf. Für einen Moment laufen alle Uhren gleich.</Antwort>
+    </Auftrag>
+    <Auftrag id="Pass" ereignis="ziel.BR" chf="18" titel="Hinter dem letzten Tunnel" ziel="Brig">
+        <Brief>In Brig wartet die Nachtschicht auf den neuen Dienstplan. Öffne zuerst den Alpenraum mit der passenden EVO und dem Regionalboss.</Brief>
+        <Antwort>Eine Thermoskanne steht auf dem Stellpult. Auf dem Deckel steht dein Zugname.</Antwort>
+    </Auftrag>
+    <Auftrag id="See" ereignis="ziel.SG" chf="24" titel="Die erste Frühschicht" ziel="St. Gallen">
+        <Brief>Der letzte Umschlag ist für das Ostschweizer Team. Schliesse eine Fahrt nach St. Gallen ab.</Brief>
+        <Antwort>Die Frühschicht übernimmt. Im Fahrtenbuch steht jetzt dein erster vollständiger Umlauf.</Antwort>
+    </Auftrag>
+</Fahrtenbuch>

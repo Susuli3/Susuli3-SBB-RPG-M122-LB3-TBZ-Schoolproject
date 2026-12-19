@@ -15,6 +15,7 @@ Import-Module (Join-Path $PSScriptRoot '../Anzeige/Anzeige.psd1') -ErrorAction S
 # Offline-Strecke und Gegner-Vorlagen sind reine Daten, keine HTTP-Abfragen.
 . (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
+. (Join-Path $PSScriptRoot '../Gemeinsam/XmlDaten.ps1')
 $script:OfflineTrackDefinition = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/OfflineStrecken.json') -LegacyHashtable
 $script:EnemyFormations = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/Gegnerformationen.json') -LegacyHashtable
 
@@ -30,3 +31,5 @@ $script:EnemyFormations = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/
 
 # Kompatibilität für ältere Funktionsaufrufe; neuer Code benutzt Verb-Noun.
 Set-Alias -Name 'Offline-Route' -Value 'Get-OfflineRoute'
+
+. (Join-Path $PSScriptRoot 'RailML.ps1')

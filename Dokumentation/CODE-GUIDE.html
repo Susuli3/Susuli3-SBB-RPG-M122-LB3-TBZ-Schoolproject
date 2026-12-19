@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>SBB JRPG – Technisches Handbuch v0.22</title>
+        <title>SBB JRPG – Technisches Handbuch v0.23</title>
         <!-- Lokale Gestaltung: gleicher Ordner, auch offline verfügbar. -->
         <link rel="stylesheet" href="CODE-GUIDE.css"/>
     </head>
@@ -11,7 +11,7 @@
         <!-- Titel und Umschalter für das Farbschema. -->
         <header>
             <h1>SBB JRPG / Technical Reference</h1>
-            <p>ICT M122 LB3 · v0.22 · Native PowerShell 7.6 · Technisches Handbuch</p>
+            <p>ICT M122 LB3 · v0.23 · Native PowerShell 7.6 · Technisches Handbuch</p>
             <button id="theme" type="button" aria-pressed="false">Hell / Dunkel</button>
             <noscript>Suche und Farbumschaltung benötigen JavaScript. Alle Kapitel bleiben lesbar.</noscript>
         </header>
@@ -49,7 +49,7 @@
                     <p>
                         SBB JRPG ist ein rundenbasiertes Eisenbahnspiel im ICT-Modul M122 LB3. Das Team zeigt native
                         PowerShell-Programmierung, strukturierte Zustände, Datenhaltung und Bedienbarkeit. Die
-                        Entwicklungsversion v0.22 ist kein finaler Release.
+                        Entwicklungsversion v0.23 ist kein finaler Release.
                     </p>
                     <h3>Abgrenzung</h3>
                     <p>
@@ -388,8 +388,9 @@ Tod nach Aktion -&gt; Completed</code></pre>
                     <h2>08 / Fahrplan und Formationen</h2>
                     <h3>Weltkarte und Streckennetz</h3>
                     <p>
-                        Die Karte plant Fahrten für die Transport API mit lokalem Fallback. Schweiz.xml beschreibt 15 Bahnhöfe, ihre
-                        Positionen im Relief und 19 beidseitig befahrbare Gleise. Get-WorldMapNetwork lädt die
+                        Die Karte plant Fahrten für die Transport API mit lokalem Fallback. Schweiz.xml beschreibt 39 Bahnhöfe und 56 Gleise in 26 Kantonen.
+                        Die Übersicht filtert auf 15 Bahnhöfe und 19 Gleise. Im Atlas öffnet die Tastatur
+                        nacheinander Kanton, Stadt und Bahnhof. Der Ausschnitt folgt dem gewählten Punkt. Get-WorldMapNetwork lädt die
                         Daten mit XmlReader. Das lokale Schema Schweiz.xsd prüft Kennungen, Verweise und Fahrzeiten.
                         Externe XML-Ressourcen sind gesperrt. Die PowerShell-Funktion ergänzt die Gegenrichtung.
                     </p>
@@ -397,9 +398,11 @@ Tod nach Aktion -&gt; Completed</code></pre>
                     <p>
                         Test-RegionAccess liefert dieselbe Freigabe wie im Regionenmenü. Get-WorldMapPlans sucht
                         mit Dijkstras Algorithmus vom gewählten Start aus die schnellsten freigegebenen Wege.
-                        Lokale Intervallwerte werden komprimiert. New-JourneyRoute berechnet ein Budget von zwei bis sechs
-                        Kampfrunden. New-BattleJourney verteilt alle Halte proportional auf dieses Budget. Ein Sieg
-                        schliesst die Fahrt auch dann ab, wenn noch kein letzter Halt erreicht wurde.
+                        Lokale Werte sind Spielrunden. Bei API-Zeiten teilt Get-StopTurnInterval die Minuten durch vier,
+                        rundet auf und begrenzt jeden Abschnitt auf eine bis acht Runden. Fehlen Zeiten, gelten drei.
+                        Get-RouteDuration ergänzt eine Runde je Zwischenhalt. Ein Sieg vor dem Ziel speichert
+                        JourneyProgress. Der letzte Spielerzug zählt auch dann, wenn die Phase RoundEnd entfällt.
+                        Am Ziel schliesst ein Sieg die Reise ab.
                     </p>
                     <pre><code>$netz = Get-WorldMapNetwork
 $wege = Get-WorldMapPlans $netz 'ZH' @('Mittelland')
@@ -423,6 +426,30 @@ $wege.BE.Turns</code></pre>
                         Fundstück aus dem Stellwerk. Fahrplanminuten bleiben Fahrplanminuten; Kampfrunden bleiben Kampfrunden.
                         Zeit für einen Kaffee.
                     </aside>
+                    <h3>Atlas, Import und Bahnpost</h3>
+                    <p>
+                        Schweiz.tmx liefert zwei CSV-Ebenen mit gemeinsamer Farbtabelle. Die Kamera schneidet das Relief aus.
+                        SVG-Rechtecke zeichnen das Schweizerkreuz in der fertigen Bildgrösse. Das Netz liefert die
+                        Gleise und der Spielstand die Freigaben. Der Atlas zeigt keine amtlichen Kantonsgrenzen.
+                    </p>
+                    <p>
+                        Der <a href="Streckenregister.html">Stationsindex</a> entsteht mit
+                        <a href="../Werkzeuge/Export-Streckenregister.ps1">Export-Streckenregister.ps1</a>
+                        aus Schweiz.xml und einer XSLT-Vorlage. Nach Änderungen am Netz erneut erzeugen.
+                    </p>
+                    <p>
+                        Import-JrpgTimetable liest ein Teilprofil von railML 2.x. Ein trainPart verweist über ocpRef
+                        auf bekannte Halte. Das Spiel liest scheduled-Zeiten im Format HH:mm:ss, bei Bedarf mit
+                        arrivalDay und departureDay. Es überspringt Durchfahrten und prüft die Freigabe der Halte.
+                        Das <a href="../Daten/Import/Bahnpost.railml">Beispiel</a> ist fiktiv. Infrastruktur und
+                        Rollmaterial werden nicht in die Spielwelt importiert.
+                    </p>
+                    <p>
+                        Fahrtenbuch.xml enthält Briefe und Prämien. Fahrtenbuch.scxml ordnet jedem Zustand genau
+                        einen Folgezustand zu. Complete-JourneyLetter prüft nach der Ankunft das Ziel und setzt
+                        JournalState vor dem Autosave. Frühere Spielstände beginnen mit dem ersten Brief.
+                        Skripte, parallele Zustände und allgemeine SCXML-Ausdrücke gehören nicht zum Teilprofil.
+                    </p>
                     <h3>API und Fallback</h3>
                     <p>
                         Get-TimetableJourney verwendet transport.opendata.ch/v1/connections mit den ausgewählten Endpunkten.
@@ -801,7 +828,30 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                         allgemein berechnet; die verwendeten Pixelzeichen sollen eine Monospace-Zelle belegen.
                         Format-CuiCardGrid passt Text an die Innenbreite an und erzeugt gleich hohe Rahmen je Reihe.
                     </p>
+                    <h3>Ein Bildschirm aus XML</h3>
+                    <p>
+                        Show-JrpgScreen lädt Titel, Einstieg, Fahrten und Fahrtenbuch aus Oberflaeche.
+                        Ansicht.xsd legt die erlaubten Komponenten fest. PowerShell liefert die Werte als Hashtabelle.
+                        source nennt den Schlüssel, when blendet einen Teil abhängig vom Wert ein.
+                        Repeat erzeugt je Eintrag eine Karte. Der Renderer übergibt die fertige Auswahl an Show-MenuGrid.
+                    </p>
+                    <pre><code>&lt;Grid&gt;
+    &lt;Repeat source="Entries"/&gt;
+    &lt;Card key="0" source="Back"/&gt;
+&lt;/Grid&gt;</code></pre>
+                    <p>
+                        In Raster.xml gilt die letzte passende Regel. Ab 162 Spalten und fünf Artikeln
+                        erscheinen fünf Produktkarten nebeneinander. Die Auswahlrahmen und Pfeile
+                        bleiben Aufgabe der PowerShell-Anzeige. Der Shop verwendet die Rasterregeln,
+                        seine Produktdaten und Kaufaktionen bleiben im Depotmodul.
+                    </p>
                     <h3>Animation</h3>
+                    <p>
+                        In Abfahrt.xml legt die Reihenfolge die Überdeckung fest. Die Ebenen laufen mit
+                        einem, zwei und vier Pixeln pro Bild. Die Lok und ein Wagen liegen vor dem Wald.
+                        Show-DepartureScene kombiniert erst die Pixel und schreibt dann je zwei Zeilen als Halbpixel.
+                        Kampf.xml definiert die Bewegungen im Detailmodus. Der klassische Modus liest Kampf.json.
+                    </p>
                     <p>
                         Show-CuiAnimationFrames überschreibt nur den Framebereich, bricht bei Grössenänderungen ab und
                         ignoriert reine Anzeigefehler. Aktionen werden anhand ihrer Resultate animiert, nicht anhand
@@ -1103,7 +1153,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     </p>
                     <h3>Bewusst nicht umgesetzt</h3>
                     <p>
-                        Die Weltkarte bleibt an die Gleise gebunden. WPF und allgemeines HTML-Rendering sind nicht integriert.
+                        Die Weltkarte bleibt an die Gleise gebunden. Die optionalen Netzfenster für WPF und Avalonia sind separate Werkzeuge. Das Hauptspiel rendert im Terminal.
                         Energie und direkte Entgleisungsaktionen wurden entfernt. Die neue Detailgrafik verbessert die
                         vertikale Auflösung, nicht die Terminal-Zellgrösse. Legacy-Felder bleiben für Kompatibilität
                         erhalten.
@@ -1148,7 +1198,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <p>
                         Für Spielbedienung README und Spielhandbuch nutzen; für historische Details den
                         Änderungsverlauf; für Fehler die relevanten Tests und den Teststatus. Diese Datei beschreibt die
-                        aktuelle Architektur v0.22.
+                        aktuelle Architektur v0.23.
                     </p>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
                     <aside data-view="archive">Für alle, die sich gefragt haben, warum Züge kämpfen: Die Werkstatt übernimmt keine Verantwortung für verspätete Fantasie-Fahrpläne. Danke fürs Spielen und fürs genaue Hinschauen.</aside>

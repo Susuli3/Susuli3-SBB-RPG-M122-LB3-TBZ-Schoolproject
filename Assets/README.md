@@ -1,10 +1,10 @@
-# Assets – v0.22
+# Assets – v0.23
 
 `Sprites/Detail/` spiegelt 35 Originalmasken in doppelter vertikaler Auflösung. Standardzüge wurden neu gestaltet; kleine Zugvarianten behalten ihre Silhouette. Produkt-Icons sind neu 8 × 8 Bildpunkte (8 × 4 Zellen), Szenen und Titel/Logo sind individuell verfeinert. Die klassische Grafik bleibt unverändert. Die ursprünglichen Masken bleiben als Fallback erhalten. `Sprites/Archiv/Terminal.txt` ist eine bewusst niedrig aufgelöste Werkstatt-OS-Grafik. Kein Bildformat oder externer Renderer erforderlich.
 
 ## Schweizer Weltkarte
 
-`Karten/Schweiz.txt` enthält das Relief mit 120 × 48 Farbfeldern. `Karten/Palette.json` ordnet die Zeichen RGB-Farben zu. Änderungen am Relief beeinflussen weder die Strecken noch die Spielzeit. Die Bahnhöfe und Gleise stehen in `Module/Strecke/Daten/Schweiz.xml`.
+`Karten/Schweiz.tmx` enthält zwei CSV-Schichten. `Karten/Farben.svg` zeigt die Kacheln im Editor. Die drei Rechtecke in `Karten/Schweizerkreuz.svg` liefern die Flagge. `Karten/Schweiz.txt` enthält das klassische Relief mit 120 × 48 Farbfeldern. `Karten/Palette.json` ordnet die Zeichen RGB-Farben zu. Änderungen am Relief beeinflussen weder die Strecken noch die Spielzeit. Die Bahnhöfe und Gleise stehen in `Module/Strecke/Daten/Schweiz.xml`.
 
 PowerShell skaliert zuerst die Landschaft, legt die Gleise und danach die gewählte Route darüber. Bahnhofsschilder werden zuletzt auf freien Zellen platziert. Eine Terminalzelle zeigt zwei Farbfelder übereinander. Die Kartenpalette ist unabhängig vom Werkstattarchiv.
 

@@ -1,6 +1,15 @@
 # SBB JRPG – Änderungsverlauf
 
-Aktuelle Entwicklungsversion: **v0.22**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+Aktuelle Entwicklungsversion: **v0.23**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+
+## v0.23 – Kantonsatlas und Bahnpost
+
+- Titel, Einführung, Fahrten und Fahrtenbuch beziehen ihre Elemente aus XML. Dieselben Rasterregeln steuern Menükarten und Shopspalten.
+- Der Atlas ergänzt die Schnellübersicht um 24 Halte. Schichten aus TMX, ein SVG-Kreuz und ein bewegter Ausschnitt bilden die Karte. Die Steuerung bleibt auf der Tastatur.
+- Die Abfahrt bewegt Berge, Wald und Gleise mit verschiedenen Geschwindigkeiten. Das Spiel setzt die Bilder vor der Ausgabe zusammen.
+- Vier Briefe mit einmaligen Prämien. Ein kleiner SCXML-Automat schaltet den Folgeauftrag bei der Zustellung frei.
+- Lokale railML-Fahrten, ein aus XSLT erzeugtes Stationsregister und zwei optionale Desktopansichten.
+- Repariert wurden die Fahrtdauer im Menü, die letzte Runde beim Sieg und die Übernahme offener Haltefenster. Der Spielstand bleibt im JSON-Format der Version 1.
 
 ## v0.22 – Karriere und Balance
 
@@ -8,7 +17,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 
 - Start bei CHF 0, überarbeitete Preise und Aufstieg S → RE → IR → IC mit Stufe, Ruf, besuchten Zielen und Regionalbossen. Standort und abgeschlossene Fahrten werden gespeichert.
 - Kartenwahl verwendet die Transport API (Sitzungscache, lokaler XML-Fallback); bestätigte Fahrplan-Snapshots bleiben offline spielbar.
-- Fahrten komprimieren die Halte auf 2–6 Kampfrunden; früherer Sieg schliesst die Reise ab. Keine verpflichtende zusätzliche Wartezeit.
+- Die ursprüngliche Verkürzung auf zwei bis sechs Runden wurde zurückgenommen. Ein früher Sieg speichert den Fortschritt bis zur nächsten Begegnung.
 - Regionale Gegnergrenzen, Schutz und Vorbereitung, stärkere Klassenfähigkeiten, Heilungsabklingzeit, Langkampfdruck, angepasste Belohnungen und Wiederholungsabschlag.
 - Native Balance-Simulation mit 1650 festen Fällen und sechs Karriere-Läufen. Vollständige CSV und Grenzen im Teststatus.
 - Klassische Teststrecken bleiben im Testprogramm; keine zusätzliche Karriere-Abkürzung.

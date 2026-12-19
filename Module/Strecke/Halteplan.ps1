@@ -58,7 +58,7 @@ function Get-RouteDuration($Route) {
     return $intervals + [Math]::Max(0,$stops.Count - 2)
 }
 
-# Ein durchgehender Kampf entlang einer Fahrplan-Snapshot-Route.
+# Ein Fahrplan bleibt über mehrere Begegnungen erhalten.
 # Die bisherigen drei Etappen des klassischen Offline-Tests bleiben getrennt.
 function New-JourneyRoute(
     [string]$Source,

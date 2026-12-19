@@ -1,0 +1,20 @@
+<Screen scene="Fahrten">
+    <Header source="Title"/>
+    <Train source="Player"/>
+    <Stage source="Game"/>
+    <Text source="Progress" when="Progress"/>
+    <Space/>
+    <Grid>
+        <Card key="1" source="Continue"/>
+        <Card key="W" source="Map"/>
+        <Card key="A" source="Atlas"/>
+        <Card key="M" source="Missions"/>
+        <Card key="2" source="Random"/>
+        <Card key="4" source="Stops"/>
+        <Card key="5" source="Region"/>
+        <Card key="6" source="Boss"/>
+        <Card key="R" source="Import" when="HasImport"/>
+        <Card key="H" source="Help"/>
+        <Card key="0" source="Back"/>
+    </Grid>
+</Screen>

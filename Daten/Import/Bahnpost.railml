@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fiktive Beispieldaten für das unterstützte Teilprofil. Kein Live-Fahrplan. -->
+<railml xmlns="https://www.railml.org/schemas/2.4" version="2.4">
+    <infrastructure id="net">
+        <operationControlPoints>
+            <ocp id="zh" name="Zürich HB"/>
+            <ocp id="ag" name="Aarau"/>
+            <ocp id="ol" name="Olten"/>
+        </operationControlPoints>
+    </infrastructure>
+    <timetable id="post">
+        <trainParts>
+            <trainPart id="tp1">
+                <ocpsTT>
+                    <ocpTT ocpRef="zh" ocpType="stop" sequence="1">
+                        <times scope="scheduled" departure="18:12:00"/>
+                    </ocpTT>
+                    <ocpTT ocpRef="ag" ocpType="stop" sequence="2">
+                        <times scope="scheduled" arrival="18:40:00" departure="18:42:00"/>
+                    </ocpTT>
+                    <ocpTT ocpRef="ol" ocpType="stop" sequence="3">
+                        <times scope="scheduled" arrival="18:54:00"/>
+                    </ocpTT>
+                </ocpsTT>
+            </trainPart>
+        </trainParts>
+    </timetable>
+</railml>

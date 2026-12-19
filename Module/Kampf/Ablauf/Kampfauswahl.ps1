@@ -97,7 +97,11 @@ function Read-BattleAction($Game) {
                     $open = @(foreach ($region in Get-RegionCatalog) {
                         if (Test-RegionAccess $Game $region.Id) { $region.Id }
                     })
-                    Show-WorldMapProgress $Game (Get-WorldMapNetwork) $open
+                    $map = Get-WorldMapNetwork
+                    if (@($Game.Route.JourneyStops.Name | Where-Object { $_ -notin $map.Stations.Values.Name }).Count) {
+                        $map = Get-WorldMapNetwork -Atlas
+                    }
+                    Show-WorldMapProgress $Game $map $open
                 }
                 catch {
                     Clear-ScreenSafe

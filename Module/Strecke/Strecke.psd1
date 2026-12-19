@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Strecke.psm1'
-    ModuleVersion     = '0.22.0'
+    ModuleVersion     = '0.23.0'
     GUID              = '216db411-b469-516a-b996-77919e8e51e7'
     Author            = 'SBB-JRPG Team'
     Description       = 'Schweizer Weltkarte, Streckenplanung, Fahrplan-API, Offline-Fallback und Gegnerformationen.'
@@ -11,12 +11,14 @@
     # Oeffentliche Funktionen sind explizit aufgelistet.
     # Einzige öffentliche Exportliste: die .psm1 wiederholt sie nicht.
     FunctionsToExport = @(
+        'Import-JrpgTimetable'
         'Get-WorldMapNetwork'
         'Get-WorldMapPlans'
         'New-WorldMapJourney'
         'New-Stage'
         'New-JourneyStop'
         'Get-StopTurnInterval'
+        'Get-RouteDuration'
         'New-JourneyRoute'
         'New-OfflineJourneyRoute'
         'Convert-ConnectionToJourneyRoute'
@@ -36,6 +38,7 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
+        'RailML.ps1'
         'Daten/Gegnerformationen.json'
         'Daten/Gegnerformationen.schema.json'
         'Daten/OfflineStrecken.json'

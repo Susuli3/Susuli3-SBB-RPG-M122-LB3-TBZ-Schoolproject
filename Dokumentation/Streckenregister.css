@@ -1,0 +1,37 @@
+main {
+    margin: 0 auto;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    text-align: left;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #cbdbe8;
+}
+
+thead {
+    color: white;
+    background: #173651;
+}
+
+tr:target {
+    background: #fff2c5;
+}
+
+td a {
+    display: inline-block;
+    margin-right: 14px;
+}
+
+input {
+    padding: 10px;
+    margin: 8px 14px 18px;
+    border: 1px solid #7794ae;
+    border-radius: 5px;
+}

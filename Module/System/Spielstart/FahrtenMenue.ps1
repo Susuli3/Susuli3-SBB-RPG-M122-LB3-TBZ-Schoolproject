@@ -4,21 +4,34 @@
 function Start-JourneyLoop($Game) {
     while ($true) {
         Clear-ScreenSafe
-        Show-SceneHeader (Get-GameText 'Hauptmenue.FahrtenUndKampfe') 'Fahrten'
-        Show-QuickTrainSummary $Game.Player
-        Show-Stage $Game
-        Write-GameMessage ''
-        Show-MenuGrid ([ordered]@{
-            '1' = (if ($Game.Route.JourneyProgress) { 'Fahrt fortsetzen · nächste Zugbegegnung' } else { Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen' })
-            'W' = (Get-GameText 'Weltkarte.Menue')
-            '2' = (Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline')
-            '4' = (Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen')
-            '5' = ((Get-GameText 'Hauptmenue.RegionalerFortschritt') + $Game.Region)
-            '6' = (Get-GameText 'Hauptmenue.BosszugAufAktuellerStreckeHerausfordern')
-            'H' = (Get-GameText 'Hauptmenue.SpielhandbuchFahrten')
-            '0' = (Get-GameText 'Hauptmenue.ZuruckZumDepot')
-        })
-        Write-GameMessage ''
+
+        $progress = $Game.Route.JourneyProgress
+        $importDirectory = Join-Path $PSScriptRoot '../../../Daten/Import'
+        $imports = @(Get-ChildItem -LiteralPath $importDirectory -Filter '*.railml' -File)
+        Show-JrpgScreen 'Fahrten' @{
+            Title = Get-GameText 'Hauptmenue.FahrtenUndKampfe'
+            Player = $Game.Player
+            Game = $Game
+            Progress = if ($progress) {
+                $next = $Game.Route.JourneyStops[$progress.NextStopIndex].Name
+                if ($progress.StationWindowTurn) { "Bahnhofhalt · danach Richtung $next" }
+                else { "Weiter nach $next · noch $($progress.TurnsToNextStop) Runden bis zum Halt" }
+            }
+            Continue = if ($Game.RouteCompleted) { 'Nächste Fahrt planen' }
+                elseif ($progress) { 'Fahrt fortsetzen · nächste Zugbegegnung' }
+                else { Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen' }
+            Map = Get-GameText 'Weltkarte.Menue'
+            Atlas = 'Kantonsatlas · Städte und Bahnhöfe'
+            Missions = 'Fahrtenbuch · Bahnpost'
+            Random = Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline'
+            Stops = Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen'
+            Region = (Get-GameText 'Hauptmenue.RegionalerFortschritt') + $Game.Region
+            Boss = Get-GameText 'Hauptmenue.BosszugAufAktuellerStreckeHerausfordern'
+            HasImport = $imports.Count
+            Import = 'Lokaler Fahrplan · railML'
+            Help = Get-GameText 'Hauptmenue.SpielhandbuchFahrten'
+            Back = Get-GameText 'Hauptmenue.ZuruckZumDepot'
+        }
         $choice = Read-Choice (Get-GameText 'Hauptmenue.Fahrt')
         switch ($choice) {
             '1' {
@@ -44,6 +57,9 @@ function Start-JourneyLoop($Game) {
                 return
             }
             'W' { Show-WorldMapPlanner $Game }
+            'A' { Show-WorldMapPlanner $Game -Atlas }
+            'M' { Show-JourneyLetters $Game }
+            'R' { if ($imports.Count) { Show-LocalTimetable $Game $imports } }
             '2' { Show-WorldMapPlanner $Game -Random }
             '4' {
                 Clear-ScreenSafe
@@ -111,5 +127,25 @@ function Start-JourneyLoop($Game) {
             '0' { return }
             default { Write-GameMessage (Get-GameText 'Hauptmenue.UngultigeEingabe'); Wait-GameConfirmation }
         }
+    }
+}
+
+
+function Show-JourneyLetters($Game) {
+    $letters = @(Get-JourneyLetters $Game)
+    $active = $letters | Where-Object Active | Select-Object -First 1
+    $message = if ($active) { $active.Text } else { 'Alle vier Briefe sind zugestellt. Danke für deinen Einsatz!' }
+    while ($true) {
+        Clear-ScreenSafe
+        Show-JrpgScreen 'Fahrtenbuch' @{
+            Title = 'BAHNPOST · FAHRTENBUCH'
+            Letter = $message
+            Entries = $letters
+            Back = 'Zurück zu den Fahrten'
+        }
+        $key = Read-Choice 'Brief öffnen'
+        if ($key -eq '0') { return }
+        $selected = $letters | Where-Object Key -eq $key | Select-Object -First 1
+        if ($selected) { $message = $selected.Text }
     }
 }

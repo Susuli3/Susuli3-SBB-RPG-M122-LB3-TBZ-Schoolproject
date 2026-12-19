@@ -1,0 +1,13 @@
+<Screen scene="Titel">
+    <Logo source="Large"/>
+    <Space/>
+    <TitleArt/>
+    <Space/>
+    <Caption source="Subtitle"/>
+    <Caption source="Version"/>
+    <Space/>
+    <Grid maxWidth="82">
+        <Repeat source="Options"/>
+    </Grid>
+    <Space/>
+</Screen>

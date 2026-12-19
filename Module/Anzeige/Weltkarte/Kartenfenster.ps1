@@ -158,7 +158,22 @@ function Show-WorldMapProgress {
     Clear-ScreenSafe
     $width = Get-DisplayWidth
     $height = Get-DisplayHeight
-    if ($known -and (Test-CuiAnsiSupport) -and $width -ge 70 -and $height -ge 21) {
+    if ($Network.Stations.Values.Detail -contains $true -and (Test-CuiAnsiSupport) -and $width -ge 52 -and $height -ge 18) {
+        $anchor = $index
+        while ($anchor -gt 0 -and -not $byName[$stops[$anchor].Name]) { $anchor-- }
+        $point = if ($byName[$stops[$anchor].Name]) { $Network.Stations[$byName[$stops[$anchor].Name]] }
+        $knownPath = @($path | Where-Object { $_ })
+        Show-Section ('Fahrtverlauf · ' + $position)
+        if ($point) {
+            $rows = [Math]::Min(22, $height - 9)
+            $miniPlan = @{ Path = $knownPath }
+            foreach ($row in (Format-AtlasRelief $Network $point 1 ([Math]::Min(116,$width)) $rows $miniPlan $OpenRegions)) {
+                Show-CenteredLine $row
+            }
+            if ($anchor -ne $index) { Write-GameMessage ('Letzter Kartenpunkt · ' + $point.Name) }
+        }
+    }
+    elseif ($known -and (Test-CuiAnsiSupport) -and $width -ge 70 -and $height -ge 21) {
         $rows = [Math]::Min(30, [Math]::Min($height - 7, [int][Math]::Floor($width / 4.2)))
         $mapWidth = [Math]::Min($width, [Math]::Min(148, 6 * $rows))
         $canvas = New-WorldMapCanvas $Network $OpenRegions $mapWidth $rows

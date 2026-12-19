@@ -15,6 +15,9 @@
                                 <xs:complexType>
                                     <xs:attribute name="id" type="Kennung" use="required"/>
                                     <xs:attribute name="name" type="xs:string" use="required"/>
+                                    <xs:attribute name="kanton" type="xs:string" use="required"/>
+                                    <xs:attribute name="stadt" type="xs:string" use="required"/>
+                                    <xs:attribute name="detail" type="xs:boolean"/>
                                     <xs:attribute name="region" type="xs:string" use="required"/>
                                     <xs:attribute name="x" type="xs:unsignedByte" use="required"/>
                                     <xs:attribute name="y" type="xs:unsignedByte" use="required"/>

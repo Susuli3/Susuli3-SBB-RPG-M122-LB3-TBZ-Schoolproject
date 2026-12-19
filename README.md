@@ -1,4 +1,4 @@
-# SBB JRPG v0.22 – Karriere und Balance
+# SBB JRPG v0.23 – Kantonsatlas und Bahnpost
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
@@ -46,6 +46,15 @@ Die Detailgrafik nutzt zwei vertikale Farbpixel pro Terminalzelle. Die Standardg
 
 Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, den Zug zusammenstellen und bei Bedarf den kostenlosen Service nutzen. Eine Fahrt starten, einen Gegner bekämpfen und mit Belohnungen die Formation verbessern. Gekaufte Wagen liegen zunächst im Bestand und werden im Builder montiert. Wagen umpositionieren zeigt die montierte Formation bei beiden Schritten; das bisherige Ziel ist vorausgewählt. Normale HP-Schäden senken den Angriff nicht direkt; Passagierverlust oder Entgleisung können dies tun. Bahnhof-Joker und Depot erlauben Wiederherstellung. Für sämtliche Details die kontextbezogene Option Spielhandbuch öffnen. Direkte Entgleisungsangriffe und Energieaktionen sind seit v0.18 entfernt.
 
+## Neu in v0.23
+
+- **Fahrten → Kantonsatlas** öffnet 26 Kantone und 39 Bahnhöfe. Oben und unten wählen, rechts oder Enter vergrössert den Ausschnitt, links oder Esc geht eine Ebene zurück. Die Übersicht mit 15 Halten bleibt verfügbar.
+- **Fahrten → Fahrtenbuch** zeigt vier zusammenhängende Briefaufträge. Der erste geht nach Olten. Das Spiel schreibt die Prämie erst beim Abschluss am Ziel gut.
+- **Fahrten → Lokaler Fahrplan** liest Dateien aus `Daten/Import/`. Die fiktive Bahnpost von Zürich HB über Aarau nach Olten braucht elf Runden bis zum Ziel. Der reguläre Atlas verwendet bevorzugt die API.
+- **Fahrt fortsetzen** übernimmt bei einem frühen Sieg den Countdown und ein offenes Haltefenster. Wer eine andere Verbindung bestätigt, ersetzt die laufende Reise.
+
+Die [technische Übersicht](Dokumentation/CODE-GUIDE.html#layout) erklärt die XML-Ansichten. Das [Streckenregister](Dokumentation/Streckenregister.html) ist offline durchsuchbar. [Optionale Desktopfenster](Werkzeuge/Netzfenster/README.md) zeigen das lokale Netz ausserhalb des Spiels. Für Avalonia sind zusätzliche Pakete nötig.
+
 ## Auf der Weltkarte fahren
 
 1. Öffne im Depot **Fahrt starten / Kampf fortsetzen** und wähle **Weltkarte · Strecke planen**.
@@ -55,7 +64,7 @@ Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, de
 
 Acht von 15 Bahnhöfen sind anfangs offen. Wähle einen gesperrten Bahnhof an, um die Voraussetzungen zu sehen. Kleine Fenster und farblose Terminals zeigen eine Liste. Die [Kartenhilfe](Handbuch/FahrtenUndKampf/FortschrittUndBosszuege/Weltkarte.md) erklärt Freischaltungen und Halterunden.
 
-Die Karte nutzt 15 Bahnhöfe und 19 lokale Vorschauverbindungen. Nach der Zielwahl fragt sie die Transport API für das gewählte Bahnhofspaar ab; ein fünf Minuten gültiger Sitzungscache vermeidet Wiederholungsanfragen. Bei Offline-Modus oder Ausfall dient das XML-Netz als Ersatz. Echte Zwischenhalte sind im Fahrplan sichtbar, auch wenn sie nicht als Kartenmarkierungen vorliegen. Die API-Halte werden wieder mit dem früheren Zeitmassstab in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, ein bis acht Züge je Abschnitt. Haltefenster kosten eine zusätzliche Runde. Der Kampf endet durch Sieg oder Niederlage, nicht weil der Fahrplan abläuft. Die geografische Ansicht bleibt schematisch (kein Kantonszoom).
+Die Karte nutzt 15 Bahnhöfe und 19 lokale Vorschauverbindungen. Nach der Zielwahl fragt sie die Transport API für das gewählte Bahnhofspaar ab; ein fünf Minuten gültiger Sitzungscache vermeidet Wiederholungsanfragen. Bei Offline-Modus oder Ausfall dient das XML-Netz als Ersatz. Echte Zwischenhalte sind im Fahrplan sichtbar, auch wenn sie nicht als Kartenmarkierungen vorliegen. Die API-Halte werden wieder mit dem früheren Zeitmassstab in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, ein bis acht Züge je Abschnitt. Haltefenster kosten eine zusätzliche Runde. Der Kampf endet durch Sieg oder Niederlage, nicht weil der Fahrplan abläuft. Der Kantonsatlas vergrössert Ausschnitte desselben schematischen Reliefs. Die Spielregionen bilden keine politischen Grenzen ab.
 
 ## Karriere und Wirtschaft
 
@@ -99,7 +108,7 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 
 ## Qualität, Signierung und Bereitstellung
 
-Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.22.md) beschreibt die ausgeführten PowerShell-Tests und die noch offene Prüfung unter Windows. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
+Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.23 liegt noch keine Laufzeitabnahme vor. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
 
 ## Fehlerbehebung und Grenzen
 

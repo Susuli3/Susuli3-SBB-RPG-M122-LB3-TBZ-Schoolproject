@@ -15,7 +15,7 @@ function New-BattleJourney($Route) {
     # eine lange Fahrt. Der nächste Kampf setzt den gespeicherten Countdown fort.
     if ($null -ne $Route.PSObject.Properties['JourneyProgress'] -and $Route.JourneyProgress) {
         $resume = $Route.JourneyProgress.PSObject.Copy()
-        $resume.StationWindowTurn = 0
+        $resume.StationWindowTurn = [int]($resume.TurnsToNextStop -le 0)
         $resume.Finished = $false
         return $resume
     }

@@ -17,23 +17,29 @@ function Show-FirstJourneyGuide($Game) {
         while ($tutorialIndex -lt $script:TutorialDefinition.Schritte.Count) {
             $tutorialStep = $script:TutorialDefinition.Schritte[$tutorialIndex]
             Clear-ScreenSafe
-            Show-Section (Get-GameText $tutorialStep.Titel)
-            Show-QuickTrainSummary $Game.Player
-            Write-GameMessage ''
             $projectRoot = Join-Path $PSScriptRoot '../../..'
             $tutorialText = Get-Content -LiteralPath (Join-Path $projectRoot $tutorialStep.Datei) -Raw -Encoding utf8
             # Der Seitentitel steht bereits in der Kopfzeile.
             $tutorialBody = ($tutorialText -split '\r?\n',2)[1]
-            Show-JrpgMarkdownText $tutorialBody
             $tutorialOptions = [ordered]@{ '1' = (Get-GameText 'Visual.TutorialWeiter') }
             if ($tutorialIndex -gt 0) { $tutorialOptions['0'] = Get-GameText 'Visual.TutorialZurueck' }
             $tutorialOptions['H'] = Get-GameText 'Hauptmenue.Spielhandbuch'
             $tutorialOptions['Q'] = Get-GameText 'Visual.TutorialUeberspringen'
-            Show-MenuGrid $tutorialOptions
+            Show-JrpgScreen 'Einstieg' @{
+                Title = Get-GameText $tutorialStep.Titel
+                Player = $Game.Player
+                Body = $tutorialBody
+                Options = @(foreach ($key in $tutorialOptions.Keys) {
+                    [pscustomobject]@{ Key = $key; Label = $tutorialOptions[$key] }
+                })
+            }
             $tutorialChoice = Read-Choice (Get-GameText 'DepotHub.Start')
             switch ($tutorialChoice) {
                 '1' { $tutorialIndex++ }
-                '0' { $tutorialIndex = [Math]::Max(0,$tutorialIndex - 1) }
+                '0' {
+                    if ($tutorialIndex -eq 0) { $tutorialIndex = $script:TutorialDefinition.Schritte.Count }
+                    else { $tutorialIndex-- }
+                }
                 'H' { Show-GameHelp 'Start' }
                 'Q' { $tutorialIndex = $script:TutorialDefinition.Schritte.Count }
             }

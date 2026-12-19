@@ -1,0 +1,8 @@
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" initial="Post">
+    <!-- Flacher Automat. Pro Ankunft wird genau ein Ereignis verarbeitet. -->
+    <state id="Post"><transition event="ziel.OL" target="Uhr"/></state>
+    <state id="Uhr"><transition event="ziel.BE" target="Pass"/></state>
+    <state id="Pass"><transition event="ziel.BR" target="See"/></state>
+    <state id="See"><transition event="ziel.SG" target="Erledigt"/></state>
+    <final id="Erledigt"/>
+</scxml>

@@ -5,9 +5,11 @@ function Get-WorldMapArt {
     if ($null -eq $script:WorldMapArt) {
         $directory = Join-Path $PSScriptRoot '../../../Assets/Karten'
         $palette = Import-JrpgStaticData (Join-Path $directory 'Palette.json')
-        $terrain = @(Get-Content -LiteralPath (Join-Path $directory 'Schweiz.txt') -Encoding utf8)
+        $terrain = if ($env:SBB_JRPG_CLASSIC_PIXELS -eq '1') {
+            Get-Content -LiteralPath (Join-Path $directory 'Schweiz.txt') -Encoding utf8
+        } else { Import-JrpgTerrain (Join-Path $directory 'Schweiz.tmx') }
         if ($terrain.Count -ne 48 -or @($terrain | Where-Object Length -ne 120).Count) {
-            throw 'Schweiz.txt muss 120 × 48 Pixel enthalten.'
+            throw 'Schweiz.tmx muss 120 × 48 Pixel enthalten.'
         }
         # Separate, typisierte Schlüssel für Vorder- und Hintergrundfarben.
         $fg = [hashtable]::new([StringComparer]::Ordinal)
@@ -39,6 +41,7 @@ function New-WorldMapCanvas {
             $pixels[$y * $Width + $x] = [string]$source[[int][Math]::Round(119 * $x / ($Width - 1))]
         }
     }
+    Set-JrpgFlag $pixels $Width $Rows
     foreach ($station in $Network.Stations.Values) {
         $points[$station.Id] = [pscustomobject]@{
             X = [int][Math]::Round($station.X * ($Width - 1) / 119)

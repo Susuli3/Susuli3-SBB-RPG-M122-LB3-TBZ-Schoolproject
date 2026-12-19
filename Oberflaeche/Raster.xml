@@ -1,0 +1,19 @@
+<!-- Die letzte passende Regel bestimmt die Spaltenzahl. Breite in Terminalzellen. -->
+<Layouts>
+    <Grid id="Menue" compactBelow="38">
+        <Rule width="1" items="1" columns="1"/>
+        <Rule width="68" items="4" columns="2"/>
+        <Rule width="138" items="6" columns="3"/>
+    </Grid>
+    <Grid id="Produkte" compactBelow="43">
+        <Rule width="1" items="1" columns="1"/>
+        <Rule width="63" items="2" columns="2"/>
+        <Rule width="96" items="3" columns="3"/>
+        <Rule width="162" items="5" columns="5"/>
+    </Grid>
+    <Grid id="Wagen" compactBelow="43">
+        <Rule width="1" items="1" columns="1"/>
+        <Rule width="67" items="2" columns="2"/>
+        <Rule width="102" items="3" columns="3"/>
+    </Grid>
+</Layouts>

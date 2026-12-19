@@ -2,7 +2,7 @@
 # Ein lokaler Spielplan mit zwei Richtungen pro Gleis. Es wird weder eine
 # API abgefragt noch eine XML-Anweisung als PowerShell ausgeführt.
 function Get-WorldMapNetwork {
-    param([string]$Path = (Join-Path $PSScriptRoot 'Daten/Schweiz.xml'))
+    param([string]$Path = (Join-Path $PSScriptRoot 'Daten/Schweiz.xml'), [switch]$Atlas)
 
     # Ein Lesefehler darf kein teilweise geladenes Netz zurückgeben.
     $ErrorActionPreference = 'Stop'
@@ -25,6 +25,7 @@ function Get-WorldMapNetwork {
     $names = @{}
     $coordinates = @{}
     foreach ($node in $document.SelectNodes('/Schweiz/Bahnhoefe/Halt')) {
+        if (-not $Atlas -and $node.detail -eq 'true') { continue }
         $name = $node.GetAttribute('name')
         # Die Gleiskontur braucht auch bei der kleinsten Darstellung einen Rand.
         $position = '{0},{1}' -f [int]$node.x, [int]$node.y
@@ -33,7 +34,7 @@ function Get-WorldMapNetwork {
         }
         $names[$name] = $true
         $coordinates[$position] = $true
-        if ($name -notmatch '^[\p{L}][\p{L} .-]{0,15}$' -or
+        if ($name -notmatch '^[\p{L}][\p{L} ./-]{0,25}$' -or
             [int]$node.x -lt 2 -or [int]$node.x -gt 117 -or
             [int]$node.y -lt 2 -or [int]$node.y -gt 45) {
             throw "Ungültiger Bahnhof oder Position ausserhalb des Reliefs: $name"
@@ -45,6 +46,9 @@ function Get-WorldMapNetwork {
             Y = [int]$node.y
             Label = $node.label
             Region = $node.region
+            Canton = $node.kanton
+            City = $node.stadt
+            Detail = ($node.detail -eq 'true')
             Neighbours = [ordered]@{}
         }
     }
@@ -52,6 +56,7 @@ function Get-WorldMapNetwork {
     $edges = foreach ($edge in $document.SelectNodes('/Schweiz/Strecken/Gleis')) {
         $a = $stations[$edge.von]
         $b = $stations[$edge.nach]
+        if (-not $a -or -not $b) { continue }
         if ($a.Id -eq $b.Id -or $a.Neighbours.Contains($b.Id)) {
             throw "Ungültige oder doppelte Verbindung: $($a.Name) – $($b.Name)"
         }

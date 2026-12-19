@@ -123,17 +123,14 @@ function Show-GameTitleScreen([System.Collections.IDictionary]$Options) {
     $estimatedHeight = if ($showLargeLogo) { 34 } elseif ($height -ge 36 -and (Get-DisplayWidth) -ge $script:VisualTitle[0].Length) { 27 } else { 17 }
     $topMargin = [Math]::Max(0,[int][Math]::Floor(($height - $estimatedHeight) / 2))
     for ($rowIndex = 0; $rowIndex -lt $topMargin; $rowIndex++) { Write-GameMessage '' }
-    if ($showLargeLogo) {
-        foreach ($logoRow in @(Format-DetailSprite -Original $script:VisualLogo -Detail $script:VisualDetail.Umgebung.Logo -Role 'Spieler' -Styled)) { Show-CenteredLine $logoRow }
-    } else { Show-CenteredLine (Format-CuiAccent 'S B B   J R P G' 'Titel') }
-    Write-GameMessage ''
-    Show-TitleArt
-    Write-GameMessage ''
-    Show-CenteredLine (Get-GameText 'Visual.TitelUnterzeile')
-    Show-CenteredLine (Format-CuiAccent 'v0.22   •   PowerShell 7.6 LTS' 'NebenText')
-    Write-GameMessage ''
-    Show-MenuGrid -Options $Options -MaxWidth ([Math]::Min(82,(Get-DisplayWidth))) -Centered
-    Write-GameMessage ''
+    Show-JrpgScreen 'Titel' @{
+        Large = $showLargeLogo
+        Subtitle = Get-GameText 'Visual.TitelUnterzeile'
+        Version = Format-CuiAccent 'v0.23   •   PowerShell 7.6 LTS' 'NebenText'
+        Options = @(foreach ($key in $Options.Keys) {
+            [pscustomobject]@{ Key = $key; Label = $Options[$key] }
+        })
+    }
 }
 
 # Ein kleines Szenenbild neben der Überschrift; bei wenig Platz bleibt die farbige Kopfzeile.

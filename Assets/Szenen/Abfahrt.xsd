@@ -1,0 +1,30 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:simpleType name="Bildzahl">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:minInclusive value="2"/>
+            <xs:maxInclusive value="60"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:element name="Scene">
+        <xs:complexType>
+            <xs:choice minOccurs="2" maxOccurs="10">
+                <xs:element name="Layer">
+                    <xs:complexType>
+                        <xs:attribute name="sprite" type="xs:NCName" use="required"/>
+                        <xs:attribute name="speed" type="xs:unsignedByte" use="required"/>
+                        <xs:attribute name="top" type="xs:unsignedByte" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="Train">
+                    <xs:complexType>
+                        <xs:attribute name="top" type="xs:unsignedByte" use="required"/>
+                        <xs:attribute name="start" type="xs:unsignedByte" use="required"/>
+                        <xs:attribute name="end" type="xs:unsignedByte" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:choice>
+            <xs:attribute name="frames" type="Bildzahl" use="required"/>
+            <xs:attribute name="duration" type="xs:positiveInteger" use="required"/>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

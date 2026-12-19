@@ -1,0 +1,21 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="Layouts">
+        <xs:complexType><xs:sequence>
+            <xs:element name="Grid" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="Rule" maxOccurs="unbounded">
+                            <xs:complexType>
+                                <xs:attribute name="width" type="xs:positiveInteger" use="required"/>
+                                <xs:attribute name="items" type="xs:positiveInteger" use="required"/>
+                                <xs:attribute name="columns" type="xs:positiveInteger" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                    <xs:attribute name="id" type="xs:ID" use="required"/>
+                    <xs:attribute name="compactBelow" type="xs:positiveInteger" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence></xs:complexType>
+    </xs:element>
+</xs:schema>

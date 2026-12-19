@@ -1,0 +1,70 @@
+<Animationen>
+    <Aktion id="Angriff" dauer="1050">
+        <Bild versatz="0" effekt="■"/>
+        <Bild versatz="1" effekt="■■"/>
+        <Bild versatz="2" effekt="■■■"/>
+        <Bild versatz="3" effekt="■■■ ■"/>
+        <Bild versatz="3" effekt="■"/>
+        <Bild versatz="2" effekt="■■"/>
+        <Bild versatz="1" effekt="■"/>
+        <Bild versatz="0" effekt=""/>
+    </Aktion>
+    <Aktion id="Heilung" dauer="850">
+        <Bild versatz="0" effekt="■"/>
+        <Bild versatz="0" effekt="■ ■"/>
+        <Bild versatz="0" effekt="■ ■ ■"/>
+        <Bild versatz="0" effekt="■ ■ ■ ■"/>
+        <Bild versatz="0" effekt="■ ■"/>
+        <Bild versatz="0" effekt="■"/>
+    </Aktion>
+    <Aktion id="Verteidigung" dauer="700">
+        <Bild versatz="0" effekt="■ ■"/>
+        <Bild versatz="0" effekt="■■■"/>
+        <Bild versatz="0" effekt="■■■■"/>
+        <Bild versatz="0" effekt="■■■■■"/>
+        <Bild versatz="0" effekt="■■■■"/>
+        <Bild versatz="0" effekt="■■■"/>
+    </Aktion>
+    <Aktion id="Entgleisung" dauer="1050">
+        <Bild versatz="0" effekt="■"/>
+        <Bild versatz="1" effekt="■■"/>
+        <Bild versatz="2" effekt="■■"/>
+        <Bild versatz="1" effekt="■"/>
+        <Bild versatz="0" effekt="■"/>
+        <Bild versatz="0" effekt=""/>
+    </Aktion>
+    <Aktion id="Kontrolle" dauer="700">
+        <Bild versatz="0" effekt="■ ■"/>
+        <Bild versatz="0" effekt="■■■"/>
+        <Bild versatz="0" effekt="■■■■"/>
+        <Bild versatz="0" effekt="■■■■■"/>
+        <Bild versatz="0" effekt="■■■■"/>
+        <Bild versatz="0" effekt="■■■"/>
+    </Aktion>
+    <Aktion id="Bahnhof" dauer="800">
+        <Bild versatz="0" effekt="■"/>
+        <Bild versatz="1" effekt="■■"/>
+        <Bild versatz="2" effekt="■■■"/>
+        <Bild versatz="3" effekt="■■■■■"/>
+        <Bild versatz="2" effekt="■■■"/>
+        <Bild versatz="1" effekt="■■"/>
+        <Bild versatz="0" effekt="■"/>
+    </Aktion>
+    <Aktion id="Faehigkeit" dauer="850">
+        <Bild versatz="0" effekt="■"/>
+        <Bild versatz="0" effekt="■ ■"/>
+        <Bild versatz="1" effekt="■ ■ ■"/>
+        <Bild versatz="2" effekt="■ ■ ■ ■"/>
+        <Bild versatz="1" effekt="■ ■"/>
+        <Bild versatz="0" effekt="■"/>
+    </Aktion>
+    <Aktion id="Gegner" dauer="1050">
+        <Bild versatz="0" effekt="■"/>
+        <Bild versatz="1" effekt="■■"/>
+        <Bild versatz="2" effekt="■■■"/>
+        <Bild versatz="3" effekt="■■■"/>
+        <Bild versatz="2" effekt="■■"/>
+        <Bild versatz="1" effekt="■"/>
+        <Bild versatz="0" effekt=""/>
+    </Aktion>
+</Animationen>

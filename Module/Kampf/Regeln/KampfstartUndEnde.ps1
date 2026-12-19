@@ -99,11 +99,17 @@ function Complete-Battle {
         if ($loot) { Add-GameLog $Game ((Get-GameText 'KampfstartUndEnde.Marktbeute') + $loot) }
         Restore-Wagons $player
         $journey = $Game.Battle.Journey
+        # Ein Sieg überspringt die Phase RoundEnd. Auch der letzte ausgeführte
+        # Spielerzug zählt für die Fahrt, sonst kämen kurze Kämpfe nie voran.
+        if ($journey -and -not $journey.Finished -and $Game.Battle.TurnStarted -eq $Game.Battle.Turn) {
+            $arrival = Update-JourneyTurn $Game
+            if ($arrival) { $presentationMessages += $arrival }
+        }
         if ($null -ne $journey -and -not $journey.Finished) {
-            # Fight win settles normally; route travel only advances during
-            # rounds. Save the stop index/countdown for the next encounter.
+            # Abrechnung je Begegnung. Der nächste Gegner übernimmt die Reststrecke.
             $Game.Route | Add-Member -NotePropertyName JourneyProgress -NotePropertyValue $journey.PSObject.Copy() -Force
-            $Game.Route.JourneyProgress.StationWindowTurn = 0
+            # Ein offenes Haltefenster wird im nächsten Kampf zu Runde eins.
+            $Game.Route.JourneyProgress.StationWindowTurn = [int]($journey.TurnsToNextStop -le 0)
             $Game.StageIndex = 0
             $Game.InRun = $true
             $Game.Ending = 'SIEG: Fahrt geht weiter.'
@@ -115,6 +121,13 @@ function Complete-Battle {
             $Game.StageIndex = [int]$Game.StageIndex + 1
             if ($Game.StageIndex -ge @($Game.Route.Stages).Count) {
                 Complete-CareerJourney $Game
+                if ($Game.RouteCompleted) {
+                    $letter = Complete-JourneyLetter $Game
+                    if ($letter) {
+                        $presentationMessages += $letter
+                        Add-GameLog $Game $letter
+                    }
+                }
                 $Game.Ending = 'SIEG: Strecke abgeschlossen!'
                 if ($Game.CurrentStation) { $presentationMessages += ('Ankunft · ' + $Game.CurrentStation) }
                 $Game.InRun = $false

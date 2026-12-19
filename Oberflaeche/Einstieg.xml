@@ -1,0 +1,9 @@
+<Screen scene="Depot">
+    <Heading source="Title"/>
+    <Train source="Player"/>
+    <Space/>
+    <Markdown source="Body"/>
+    <Grid>
+        <Repeat source="Options"/>
+    </Grid>
+</Screen>

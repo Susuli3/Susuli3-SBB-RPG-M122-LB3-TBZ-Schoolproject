@@ -1,0 +1,39 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:complexType name="Binding">
+        <xs:attribute name="source" type="xs:NCName" use="required"/>
+        <xs:attribute name="when" type="xs:NCName"/>
+    </xs:complexType>
+    <xs:element name="Screen">
+        <xs:complexType>
+            <xs:choice maxOccurs="unbounded">
+                <xs:element name="Logo" type="Binding"/>
+                <xs:element name="TitleArt"><xs:complexType/></xs:element>
+                <xs:element name="Caption" type="Binding"/>
+                <xs:element name="Heading" type="Binding"/>
+                <xs:element name="Markdown" type="Binding"/>
+                <xs:element name="Header" type="Binding"/>
+                <xs:element name="Train" type="Binding"/>
+                <xs:element name="Text" type="Binding"/>
+                <xs:element name="Dialog" type="Binding"/>
+                <xs:element name="Stage" type="Binding"/>
+                <xs:element name="Space"><xs:complexType/></xs:element>
+                <xs:element name="Grid">
+                    <xs:complexType>
+                        <xs:choice maxOccurs="unbounded">
+                            <xs:element name="Card">
+                                <xs:complexType>
+                                    <xs:attribute name="key" type="xs:token" use="required"/>
+                                    <xs:attribute name="source" type="xs:NCName" use="required"/>
+                                    <xs:attribute name="when" type="xs:NCName"/>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="Repeat" type="Binding"/>
+                        </xs:choice>
+                        <xs:attribute name="maxWidth" type="xs:positiveInteger"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:choice>
+            <xs:attribute name="scene" type="xs:NCName" use="required"/>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

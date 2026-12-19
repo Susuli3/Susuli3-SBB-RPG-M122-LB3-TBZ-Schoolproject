@@ -1,0 +1,9 @@
+<Screen scene="Bahnhof">
+    <Header source="Title"/>
+    <Dialog source="Letter"/>
+    <Space/>
+    <Grid>
+        <Repeat source="Entries"/>
+        <Card key="0" source="Back"/>
+    </Grid>
+</Screen>

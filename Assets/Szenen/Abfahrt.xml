@@ -1,0 +1,7 @@
+<!-- Geschwindigkeit in Pixeln pro Bild. Die vorderste Ebene bewegt sich am schnellsten. -->
+<Scene frames="14" duration="1120">
+    <Layer sprite="Bergkamm" speed="1" top="0"/>
+    <Layer sprite="Tannen" speed="2" top="4"/>
+    <Train top="7" start="1" end="13"/>
+    <Layer sprite="Schienen" speed="4" top="17"/>
+</Scene>

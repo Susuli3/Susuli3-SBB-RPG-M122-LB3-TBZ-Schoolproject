@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        Title="SBB JRPG  ·  Streckenregister" Width="790" Height="610"
+        MinWidth="530" MinHeight="370" Background="#0D1B2A"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="24">
+        <StackPanel DockPanel.Dock="Top">
+            <Border Background="#DE4051" Width="58" Height="6" HorizontalAlignment="Left"/>
+            <TextBlock Text="Streckenregister" FontSize="29" FontWeight="Bold"
+                       Foreground="#F1F7FC" Margin="0,12,0,4"/>
+            <TextBlock Text="Kanton   /   Bahnhof   /   Spielregion   /   direkte Ziele"
+                       Foreground="#6DDFD1" Margin="0,0,0,18"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Bottom" Text="↑ ↓   Blättern       Esc   Schliessen       ·       Lokales Netz"
+                   Foreground="#ACC2D8" Margin="0,14,0,0"/>
+        <ListBox Name="Stations" Background="#172B40" Foreground="#EAF2FA"
+                 FontSize="15" SelectedIndex="0"/>
+    </DockPanel>
+</Window>

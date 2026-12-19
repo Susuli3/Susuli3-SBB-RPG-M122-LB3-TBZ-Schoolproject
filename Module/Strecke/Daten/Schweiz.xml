@@ -1,23 +1,45 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Schematische Spielwelt. Positionen beziehen sich auf das 120 × 48 Pixel grosse Relief.
-     Eine Kante gilt in beide Richtungen. Dauer in Spielzügen, keine Fahrplanminuten. -->
+<!-- Übersichtsnetz und Detailhalte des Atlas. zuege sind lokale Spielwerte. -->
 <Schweiz>
     <Bahnhoefe>
-        <Halt id="ZH" name="Zürich HB"      region="Mittelland" x="69"  y="11" label="oben"/>
-        <Halt id="BS" name="Basel SBB"      region="Mittelland" x="40"  y="5"  label="oben"/>
-        <Halt id="OL" name="Olten"          region="Mittelland" x="49"  y="13" label="oben"/>
-        <Halt id="BE" name="Bern"           region="Mittelland" x="35"  y="21" label="oben"/>
-        <Halt id="NE" name="Neuchâtel"      region="Mittelland" x="21"  y="18" label="oben"/>
-        <Halt id="LS" name="Lausanne"       region="Mittelland" x="17"  y="29" label="oben"/>
-        <Halt id="GE" name="Genève"         region="Mittelland" x="6"   y="40" label="unten"/>
-        <Halt id="LU" name="Luzern"         region="Mittelland" x="62"  y="21" label="unten"/>
-        <Halt id="IO" name="Interlaken Ost" region="Alpenraum"  x="44"  y="29" label="unten"/>
-        <Halt id="BR" name="Brig"           region="Alpenraum"  x="49"  y="40" label="unten"/>
-        <Halt id="BZ" name="Bellinzona"     region="Alpenraum"  x="77"  y="34" label="oben"/>
-        <Halt id="LG" name="Lugano"         region="Alpenraum"  x="79"  y="43" label="unten"/>
-        <Halt id="WI" name="Winterthur"     region="Ostschweiz" x="84"  y="6"  label="oben"/>
-        <Halt id="SG" name="St. Gallen"     region="Ostschweiz" x="103" y="11" label="oben"/>
-        <Halt id="CH" name="Chur"           region="Ostschweiz" x="98"  y="26" label="unten"/>
+        <Halt id="ZH" name="Zürich HB" region="Mittelland" x="69" y="11" label="oben" kanton="Zürich" stadt="Zürich"/>
+        <Halt id="BS" name="Basel SBB" region="Mittelland" x="40" y="5" label="oben" kanton="Basel-Stadt" stadt="Basel"/>
+        <Halt id="OL" name="Olten" region="Mittelland" x="49" y="13" label="oben" kanton="Solothurn" stadt="Olten"/>
+        <Halt id="BE" name="Bern" region="Mittelland" x="35" y="21" label="oben" kanton="Bern" stadt="Bern"/>
+        <Halt id="NE" name="Neuchâtel" region="Mittelland" x="21" y="18" label="oben" kanton="Neuenburg" stadt="Neuchâtel"/>
+        <Halt id="LS" name="Lausanne" region="Mittelland" x="17" y="29" label="oben" kanton="Waadt" stadt="Lausanne"/>
+        <Halt id="GE" name="Genève" region="Mittelland" x="6" y="40" label="unten" kanton="Genf" stadt="Genève"/>
+        <Halt id="LU" name="Luzern" region="Mittelland" x="62" y="21" label="unten" kanton="Luzern" stadt="Luzern"/>
+        <Halt id="IO" name="Interlaken Ost" region="Alpenraum" x="44" y="29" label="unten" kanton="Bern" stadt="Interlaken"/>
+        <Halt id="BR" name="Brig" region="Alpenraum" x="49" y="40" label="unten" kanton="Wallis" stadt="Brig"/>
+        <Halt id="BZ" name="Bellinzona" region="Alpenraum" x="77" y="34" label="oben" kanton="Tessin" stadt="Bellinzona"/>
+        <Halt id="LG" name="Lugano" region="Alpenraum" x="79" y="43" label="unten" kanton="Tessin" stadt="Lugano"/>
+        <Halt id="WI" name="Winterthur" region="Ostschweiz" x="84" y="6" label="oben" kanton="Zürich" stadt="Winterthur"/>
+        <Halt id="SG" name="St. Gallen" region="Ostschweiz" x="103" y="11" label="oben" kanton="St. Gallen" stadt="St. Gallen"/>
+        <Halt id="CH" name="Chur" region="Ostschweiz" x="98" y="26" label="unten" kanton="Graubünden" stadt="Chur"/>
+        <Halt id="AG" name="Aarau" region="Mittelland" x="56" y="11" label="oben" kanton="Aargau" stadt="Aarau" detail="true"/>
+        <Halt id="BL" name="Liestal" region="Mittelland" x="43" y="9" label="oben" kanton="Basel-Landschaft" stadt="Liestal" detail="true"/>
+        <Halt id="JU" name="Delémont" region="Mittelland" x="31" y="11" label="oben" kanton="Jura" stadt="Delémont" detail="true"/>
+        <Halt id="FR" name="Fribourg" region="Mittelland" x="29" y="25" label="oben" kanton="Freiburg" stadt="Fribourg" detail="true"/>
+        <Halt id="ZG" name="Zug" region="Mittelland" x="70" y="17" label="oben" kanton="Zug" stadt="Zug" detail="true"/>
+        <Halt id="SH" name="Schaffhausen" region="Ostschweiz" x="77" y="3" label="oben" kanton="Schaffhausen" stadt="Schaffhausen" detail="true"/>
+        <Halt id="NW" name="Stans" region="Alpenraum" x="65" y="25" label="oben" kanton="Nidwalden" stadt="Stans" detail="true"/>
+        <Halt id="OW" name="Sarnen" region="Alpenraum" x="59" y="26" label="oben" kanton="Obwalden" stadt="Sarnen" detail="true"/>
+        <Halt id="UR" name="Altdorf UR" region="Alpenraum" x="72" y="28" label="oben" kanton="Uri" stadt="Altdorf" detail="true"/>
+        <Halt id="SZ" name="Schwyz" region="Alpenraum" x="74" y="22" label="oben" kanton="Schwyz" stadt="Schwyz" detail="true"/>
+        <Halt id="GL" name="Glarus" region="Ostschweiz" x="87" y="20" label="oben" kanton="Glarus" stadt="Glarus" detail="true"/>
+        <Halt id="TG" name="Frauenfeld" region="Ostschweiz" x="91" y="4" label="oben" kanton="Thurgau" stadt="Frauenfeld" detail="true"/>
+        <Halt id="AR" name="Herisau" region="Ostschweiz" x="99" y="13" label="oben" kanton="Appenzell Ausserrhoden" stadt="Herisau" detail="true"/>
+        <Halt id="AI" name="Appenzell" region="Ostschweiz" x="103" y="16" label="oben" kanton="Appenzell Innerrhoden" stadt="Appenzell" detail="true"/>
+        <Halt id="OE" name="Zürich Oerlikon" region="Mittelland" x="70" y="9" label="oben" kanton="Zürich" stadt="Zürich" detail="true"/>
+        <Halt id="ZA" name="Zürich Altstetten" region="Mittelland" x="66" y="11" label="oben" kanton="Zürich" stadt="Zürich" detail="true"/>
+        <Halt id="US" name="Uster" region="Ostschweiz" x="76" y="13" label="oben" kanton="Zürich" stadt="Uster" detail="true"/>
+        <Halt id="TH" name="Thun" region="Alpenraum" x="39" y="26" label="oben" kanton="Bern" stadt="Thun" detail="true"/>
+        <Halt id="BI" name="Biel/Bienne" region="Mittelland" x="30" y="16" label="oben" kanton="Bern" stadt="Biel/Bienne" detail="true"/>
+        <Halt id="SO" name="Solothurn" region="Mittelland" x="40" y="15" label="oben" kanton="Solothurn" stadt="Solothurn" detail="true"/>
+        <Halt id="MO" name="Montreux" region="Mittelland" x="24" y="34" label="oben" kanton="Waadt" stadt="Montreux" detail="true"/>
+        <Halt id="LO" name="Locarno" region="Alpenraum" x="72" y="36" label="oben" kanton="Tessin" stadt="Locarno" detail="true"/>
+        <Halt id="BA" name="Basel Bad Bf" region="Mittelland" x="42" y="4" label="oben" kanton="Basel-Stadt" stadt="Basel" detail="true"/>
+        <Halt id="BW" name="Bern Wankdorf" region="Mittelland" x="37" y="20" label="oben" kanton="Bern" stadt="Bern" detail="true"/>
     </Bahnhoefe>
     <Strecken>
         <!-- Mittelland und Westschweiz bilden das Startnetz. -->
@@ -42,5 +64,42 @@
         <Gleis von="WI" nach="SG" zuege="3"/>
         <Gleis von="SG" nach="CH" zuege="5"/>
         <Gleis von="ZH" nach="CH" zuege="5"/>
+        <Gleis von="OL" nach="AG" zuege="3"/>
+        <Gleis von="BS" nach="BL" zuege="3"/>
+        <Gleis von="BS" nach="JU" zuege="6"/>
+        <Gleis von="BE" nach="FR" zuege="6"/>
+        <Gleis von="ZH" nach="ZG" zuege="6"/>
+        <Gleis von="ZH" nach="SH" zuege="8"/>
+        <Gleis von="LU" nach="NW" zuege="5"/>
+        <Gleis von="LU" nach="OW" zuege="6"/>
+        <Gleis von="LU" nach="UR" zuege="8"/>
+        <Gleis von="LU" nach="SZ" zuege="7"/>
+        <Gleis von="CH" nach="GL" zuege="8"/>
+        <Gleis von="WI" nach="TG" zuege="4"/>
+        <Gleis von="SG" nach="AR" zuege="3"/>
+        <Gleis von="SG" nach="AI" zuege="8"/>
+        <Gleis von="ZH" nach="OE" zuege="2"/>
+        <Gleis von="ZH" nach="ZA" zuege="2"/>
+        <Gleis von="ZH" nach="US" zuege="4"/>
+        <Gleis von="BE" nach="TH" zuege="5"/>
+        <Gleis von="BE" nach="BI" zuege="7"/>
+        <Gleis von="OL" nach="SO" zuege="6"/>
+        <Gleis von="LS" nach="MO" zuege="6"/>
+        <Gleis von="BZ" nach="LO" zuege="6"/>
+        <Gleis von="BS" nach="BA" zuege="2"/>
+        <Gleis von="BE" nach="BW" zuege="2"/>
+        <Gleis von="AG" nach="ZA" zuege="6"/>
+        <Gleis von="BL" nach="OL" zuege="4"/>
+        <Gleis von="FR" nach="LS" zuege="8"/>
+        <Gleis von="ZG" nach="LU" zuege="6"/>
+        <Gleis von="OE" nach="WI" zuege="5"/>
+        <Gleis von="TH" nach="IO" zuege="7"/>
+        <Gleis von="SH" nach="WI" zuege="8"/>
+        <Gleis von="BI" nach="NE" zuege="5"/>
+        <Gleis von="AR" nach="AI" zuege="6"/>
+        <Gleis von="UR" nach="SZ" zuege="5"/>
+        <Gleis von="SO" nach="BI" zuege="4"/>
+        <Gleis von="BW" nach="TH" zuege="6"/>
+        <Gleis von="MO" nach="BR" zuege="8"/>
     </Strecken>
 </Schweiz>
