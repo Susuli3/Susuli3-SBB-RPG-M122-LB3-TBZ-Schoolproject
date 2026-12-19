@@ -1,123 +1,98 @@
-# SBB JRPG – PowerShell M122 Proof of Concept
+# SBB JRPG – PowerShell-Projekt (M122)
 
-**PowerShell 5.1 project files:**
+Dieses Projekt ist ein kleines, spielbares **CLI-Prototyp-Spiel in PowerShell 5.1**. Die Regeln sind in kommentierte Dateien gegliedert, damit ihr sie in der Schule nachvollziehen und erklären könnt.
 
-| File | Responsibility |
-|---|---|
-| `SBB-JRPG-Main.ps1` | Starts the interactive game; handles CLI parameters and main menu. |
-| `SBB-JRPG-Core.ps1` | Shared game logic: trains, wagons, combat, Depot, station joker, APIs and savefiles. |
-| `SBB-JRPG-Tests.ps1` | **Only tests and demo**: loads the same game functions and checks their behaviour automatically. |
+## Dateistruktur
 
-**Keep all three `.ps1` files in the same folder.** The game does not run without `SBB-JRPG-Core.ps1`. Your partner's draw.io mockup can later define its GUI.
+```text
+SBB-JRPG/
+├── SBB-JRPG-Main.ps1         # Startmenü, Save-Auswahl, Startparameter
+├── SBB-JRPG-Core.ps1         # Lädt die sieben Core-Module
+├── SBB-JRPG-Tests.ps1        # Unabhängige Tests + Demo (ohne Clear-Host)
+├── Core/
+│   ├── 01-KonsolenUI.ps1     # Texte, Menüs, Zug- und Statusanzeigen
+│   ├── 02-ZugUndPassagiere.ps1 # Wagen, Kapazitäten, HP/Angriff
+│   ├── 03-StreckenUndAPI.ps1 # Fahrplan, Formationen, Gegner
+│   ├── 04-Spielstand.ps1     # JSON-Saves, Backups, Startspiel
+│   ├── 05-Kampfregeln.ps1    # Angriffe, Kontrollen, Joker, Sieg/Niederlage
+│   ├── 06-Kampfablauf.ps1    # Interaktive Kampfschleife
+│   └── 07-Depot.ps1          # Shop, Einkäufe und Evolutionen
+└── CODE-GUIDE.md             # Lernhilfe: Funktionen und Datenfluss
+```
 
-## Unter Windows starten
+**Wichtig:** Die beiden Startskripte brauchen `SBB-JRPG-Core.ps1` **und** den gesamten `Core`-Ordner. Keine der Dateien in `Core/` muss direkt gestartet werden.
 
-Open **PowerShell** in the folder containing all three scripts:
+## Starten
+
+PowerShell im Projektordner öffnen:
 
 ```powershell
-# First run: play completely offline (recommended for initial tests)
-.\SBB-JRPG-Main.ps1 -Offline -NewGame
-
-# Show mechanics without interactive input (writes a separate demo save)
-.\SBB-JRPG-Tests.ps1 -Demo
-
-# Run logical self-checks in the SEPARATE test script (temporary test save)
-.\SBB-JRPG-Tests.ps1 -SelfTest
-
-# Optional shorthand for exactly the same self-tests
-.\SBB-JRPG-Tests.ps1
-
-# Attempt Swiss public timetable lookup; falls back to offline route
-.\SBB-JRPG-Main.ps1 -NewGame -From 'Zürich HB' -To 'Bern'
-
-# Load your existing saved game (default: SBB-JRPG-save.json)
+# Spiel starten, Spielstand auswählen (Offline-Modus zum Testen)
 .\SBB-JRPG-Main.ps1 -Offline
 
-# Test a specific procedural enemy composition
-.\SBB-JRPG-Main.ps1 -Offline -NewGame -EnemyFormation 'First,Second,Restaurant'
+# Bewusst einen neuen Spielstand anlegen/überschreiben:
+.\SBB-JRPG-Main.ps1 -Offline -NewGame
+
+# Gleiche Tests wie vorher (Tests und Demo löschen die Konsole NICHT)
+.\SBB-JRPG-Tests.ps1 -SelfTest
+.\SBB-JRPG-Tests.ps1 -Demo
+
+# Live-Fahrplan ausprobieren (wechselt bei Fehler auf Offline)
+.\SBB-JRPG-Main.ps1 -From 'Zürich HB' -To 'Bern'
 ```
 
-If Windows' execution policy blocks local scripts, run the script from a separate PowerShell process with a **process-only** override (does not permanently change policy):
+**Achtung:** `-NewGame` ersetzt den Inhalt des ausgewählten Save-Slots. Wenn du deinen bisherigen Spielstand behalten willst, starte ohne `-NewGame` oder wähle einen anderen Slot.
 
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\SBB-JRPG-Main.ps1 -Offline
-```
+## Was wurde angepasst?
 
-Do not use `-NewGame` if you wish to retain an existing save at the same `-SavePath`.
+- **Niederlage:** Beim Rücktransport ins Depot werden die HP wieder auf den *aktuellen* Maximalwert gesetzt, **bevor** das Ergebnis automatisch gespeichert wird. Andere Ressourcen werden nicht pauschal zurückgesetzt.
+- **Wichtige Unterscheidung:** HP-Schaden verändert den Angriff nicht. Werden Passagiere entfernt, sinken HP-Obergrenze und möglicherweise Angriff.
+- **Gut lesbare Begriffe:** In der Anzeige steht ausgeschrieben **Passagiere**.
+- **Module:** Regeln, Benutzeroberfläche, API, Speichern und Depot sind getrennte Dateien.
+- **Kommentare:** Jede Funktion ist mit ihrer Aufgabe dokumentiert; komplizierte Regeln sind auch im Funktionskörper erklärt.
+- **Tests:** Ein neuer Test prüft, dass eine Niederlage volle HP erzeugt **und dass der Zustand im JSON gespeichert ist**.
+- **Keine Bildschirm-Löschung in Tests:** Die Konsole wird nur in der spielbaren CLI geleert.
 
-## Test-Checkliste
+## Spielregeln (der derzeitige Prototyp)
 
-1. Open the **Depot**. Start with CHF 120. Purchase `[6]` Station-Joker for CHF 50. Optionally buy `[5]` compliance upgrade or `[9]`/`[A]` passenger-group items.
-2. Start a battle from the main menu. Normal attacks `[1]` reduce HP without reducing the passenger-derived ATK statistic.
-3. Use inspector `[3]`. Ticket checks use a game-generated **invalid-ticket count per wagon**, then have a chance of *no effect*, a fine, passenger ejection, or both. Ejection reduces passenger count, HP and attack; fines may give a temporary attack penalty.
-4. Use shunting attack `[2]` to attempt to derail an **enemy** wagon. Active wagons confer effects; derailed wagons do not. The enemy AI can also derail your wagons.
-5. A restaurant wagon produces food on each of your turns, unless derailed. Eating `[4]` heals HP, without magically creating new passengers.
-6. When at a stage labelled as a **Bahnhof**, use Joker `[5]`: `[P]` refill 12 passengers, `[E]` refill energy, or `[R]` reattach a derailed wagon. You must activate `[R]` **twice** with at least one other action between activations. On open track, the station is unavailable.
-7. In the Depot, buy `[4]` single-deck → double-deck evolution or `[7]` S-Bahn → InterRegio → InterCity class evolution. Upgrades persist in JSON saves.
-8. Buy special passenger-group items in the Depot, then use battle `[9]` to board groups into appropriate wagons. Capacity above 100% is allowed up to 125% and causes an overcrowding penalty.
-9. Win all three track-stage battles to see a victory ending; losing yields a defeat ending. Battles can be resumed from the auto-save.
-
-## Technical scope and confirmed distinctions
-
-- **Passengers** provide HP and ATK through wagon-class multipliers. HP damage **does not** directly change attack. Ejecting passengers can reduce **both**. Passenger classes are aggregated, not simulated individually.
-- **Wagons** are train equipment, and class type changes stats. The Restaurant generates food. Derailment suppresses **all wagon effects** and reattachment restores them; derailments are not permanent across battles.
-- **Ticket inspector** is a **personnel item/ability**, not a carriage. Invalid tickets are tracked as aggregate per-wagon counters (not real records or individual passenger objects). Checks are chance-based and deliberately modest. Compliance upgrades reduce invalid-ticket counts and detection odds.
-- **Depot** is the permanent base/shop. **Station** is a track-dependent unlockable ability **inside combat** consuming a turn; consecutive station turns are blocked.
-- **Energy** is an abstract optional fuel analogue (SBB electric trains don't generally need diesel). Real fuel categories are not simulated.
-- **Enemies** are generated from the route's train category by default; their wagon order comes from a fictional template. You can override it with `-EnemyFormation`.
-
-## APIs – what is really implemented?
-
-| Source | Current status |
+| Mechanik | Bedeutung |
 |---|---|
-| [Swiss Transport API](https://transport.opendata.ch/docs.html) | **Implemented**: fetch connection, train category, station names, coarse occupancy indicator and departure delay; falls back to offline route on errors. Fetched once per new route. |
-| [Train Formation Service v2](https://opentransportdata.swiss/en/cookbook/realtime-prediction-cookbook/formationsdaten/) | **Experimental adapter**: requires a token **and a genuine train number**. Parses only confidently recognisable class/restaurant labels; otherwise uses fictional enemy formations. The public timetable API's `journey.number` may be a line number and is **not automatically passed** as a train number. |
-| [GTFS-RT Service Alerts](https://opentransportdata.swiss/en/cookbook/event-cookbook/gtfs-sa/) | **Not yet connected**: construction in the offline example is deliberately **simulated**, not falsely labelled as a live alert. Official feed needs authentication and route-aware matching. |
-| Occupancy forecast | Public `capacity1st/2nd` levels are **coarse** and sometimes missing. These are **not exact passenger counts**. Player/enemy passenger counts are generated in the game. |
+| 2. Klasse | 40 Plätze pro Stock; je Passagier 2 MaxHP und 0.35 Angriffsbeitrag |
+| 1. Klasse | 24 Plätze pro Stock; je Passagier 1.3 MaxHP und 1.05 Angriffsbeitrag |
+| Restaurant | 0 Plätze, produziert bei aktivem Wagen 1 Essen/Runde |
+| Normale Attacke | Reduziert gegnerische HP; ohne Passagierverlust |
+| Ticket-Kontrolle | Chance auf Busse, kurzzeitigen Angriffsmalus oder Fahrgastentfernung |
+| Rangiermanöver | Kostet 2 Energie; zurzeit 60% Wahrscheinlichkeit, Zielwagen zu entgleisen |
+| Entgleister Wagen | Trägt keine Werte/Effekte mehr bei, bis er wieder angehängt wird |
+| Bahnhof-Joker | Nur mit Upgrade und auf Bahnhof-Stages; nicht in zwei eigenen Zügen nacheinander |
+| Wiederanhängen | 2 erfolgreiche Joker-Nutzungen, die nicht aufeinanderfolgen dürfen |
+| Doppeldecker | Verdoppelt die Kapazität eines 1.-/2.-Klasse-Wagens |
+| Zug-Evolution | S -> IR: CHF 90; IR -> IC: CHF 140; im PoC vor allem Kategorie/Name |
+| Niederlage | CHF 10 Strafe, zurück ins Depot, alle Wagen wieder aktiv, HP voll |
 
-Optional formation service parameters (requires a legitimate train number and access token):
+Wagen besitzen **noch keine einzelnen HP-Leisten**. Die Entgleisung folgt derzeit aus dem Spezialangriff und nicht aus einem individuellen „Wagen stirbt“-Ereignis.
+
+## Spielstände und Backups
+
+- Interaktiv können mehrere Slots im Ordner `saves/` gewählt/erstellt werden.
+- Autosave erfolgt nach Kämpfen und den wichtigen Änderungen an Zug/Depot/Runde.
+- Bestehende Save-Versionen werden im Unterordner `backups/` als `*.backup1.json` bis `*.backup3.json` rotiert.
+- Die JSON-Struktur bleibt **Version 1**, damit bestehende Spielstände weiter lesbar sind.
+- Man kann `-SavePath` benutzen, um eine bestimmte Datei direkt anzugeben.
+
+## Was ist echt und was ist simuliert?
+
+- **Echt, sofern API erreichbar:** Abfrage von Fahrplan-/Haltestelleninformationen über die Swiss Transport API.
+- **Experimentell:** Formations-Adapter mit optionalem Schlüssel und Zugnummer; unbekannte Merkmale werden nicht geraten.
+- **Simuliert:** Fahrkarten-Gültigkeit, Kampfschaden, Baustellen auf der Offline-Route, Gegnerformationen als Fallback, alle RPG-Balancing-Werte.
+- Der **GTFS-RT-Service-Alerts-Feed** für echte Baustellen ist noch nicht eingebunden.
+
+## Prüfen
 
 ```powershell
-.\SBB-JRPG-Main.ps1 -NewGame -FormationKey 'YOUR_TOKEN' -FormationTrainNumber '2806' -FormationEVU 'SBBP'
+.\SBB-JRPG-Tests.ps1 -SelfTest
 ```
 
-The token is **not saved in the game JSON**. Avoid sharing tokens or embedding them in source control; environment variable `$env:ODP_API_KEY` is also supported. The formation endpoint accepts current operating dates; it may have no data for a specific number, or fields needed to identify classes may be unavailable.
+Die Tests prüfen die wichtigsten Einzelregeln und die neue Niederlagen-Regeneration. Sie ersetzen **keinen vollständigen spielerischen Test**. Bei Problemen bitte die Fehlermeldung mitsamt Funktionsname angeben.
 
-## Bekannte Grenzen des Prototyps
-
-- No GUI yet; no live multiplayer (enemy AI only). No pathfinding, full timetable simulation, or animations.
-- Timetable stops are simplified into **three** stages for a short demo. Intermediate geography is not simulated.
-- Live alert/construction matching is not yet implemented, and the automatic formation mapping is deliberately conservative.
-- Combat values, item prices, probabilities, station costs, passenger numbers, leveling and progression are **placeholder balancing**. The API does not supply fantasy RPG values or ticket validity.
-- Starting inspector is already equipped to allow quick testing. On another version, personnel can be purchased or assigned explicitly.
-- The original monolithic script passed its built-in self-test on the user's Windows PC. This split version has been statically inspected, but the refactored files have not been run in a PowerShell interpreter here. **Run `SBB-JRPG-Tests.ps1 -SelfTest` on Windows to verify the split.**
-
-## Nächster Schritt im Team
-
-Use the draw.io mockup to define the major screens (main menu, Depot, battle, wagon selection, station submenu), then keep the underlying train/battle state separate from the future GUI. The game functions are already extracted into `SBB-JRPG-Core.ps1`, ready to reuse for a future GUI.
-
-## Warum drei getrennte Dateien?
-
-- **Read gameplay entry:** open `SBB-JRPG-Main.ps1` for launch and menus; the functions live in `SBB-JRPG-Core.ps1`.
-- **Read tests:** open `SBB-JRPG-Tests.ps1` for `Assert-True`, `Run-SelfTest`, and `Run-Demo`.
-- **Maintain one set of game rules:** both game and tests dot-source the same core; tests do not contain a second implementation of combat.
-- **Test save isolation:** automated checks use `SBB-JRPG-selftest.json` and delete it after success. Demo uses `SBB-JRPG-demo.json`. Neither uses `SBB-JRPG-save.json` unless you deliberately override `-SavePath`.
-
-The self-test switch is supported by the separate test script: run `SBB-JRPG-Tests.ps1 -SelfTest` (or simply `SBB-JRPG-Tests.ps1`). Run `SBB-JRPG-Tests.ps1 -Demo` for the demonstration. The game launcher is dedicated to gameplay.
-
-## Konsolendarstellung und Zeichencodierung
-
-- Hauptmenü, Depot, Kampfaktionen und Bahnhof-Joker sind jetzt als **getrennte, untereinander stehende Menüpunkte** dargestellt; Zugwerte und Wagen stehen in eigenen Abschnitten.
-- Deutsche Bildschirmausgaben verwenden **ä, ö, ü** statt `ae`, `oe`, `ue` (Schweizer Schreibweise ohne `ß`). Technische Bezeichner und Spielstand-Feldnamen bleiben unverändert.
-- Alle `.ps1`-Dateien sind **UTF-8 mit BOM**, damit die Umlaute auch in **Windows PowerShell 5.1** korrekt interpretiert werden. Die Konsole sollte eine Schriftart mit Umlaut-Unterstützung verwenden.
-- Diese Überarbeitung ändert die Darstellung und Formulierungen, **nicht** die Kampfregeln, Testbedingungen oder die CLI-Parameter (`-SelfTest`, `-Demo`, `-Offline` usw.).
-
-
-## UX-Update
-
-- Autosave nach Änderungen und Kämpfen, mit rotierenden Backups im Ordner `backups`.
-- Savefile-Auswahl beim Start (wenn kein `-SavePath` übergeben wird).
-- Bahnhof/Depot/Battle-Ansichten räumen den Bildschirm beim Wechsel auf.
-- `SBB-JRPG-Tests.ps1 -SelfTest` bleibt gültig.
-
-- Die Tests und die Demo löschen **nicht** die Konsole. Bildschirmwechsel werden ausschliesslich in der spielbaren CLI verwendet.
+**Ausführung:** Die Dateien sind für Windows PowerShell 5.1 als UTF-8 mit BOM gespeichert. Das Refactoring wurde statisch geprüft; eine echte Ausführung ist in dieser Umgebung nicht möglich. Vor der Abgabe muss der Selbsttest auf deinem Windows-PC laufen.

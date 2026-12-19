@@ -4,7 +4,8 @@ SBB JRPG - Game launcher (M122, PowerShell 5.1)
 
 Starts the CLI game and loads the shared functions from SBB-JRPG-Core.ps1.
 Automated tests and the demonstration have been moved to SBB-JRPG-Tests.ps1.
-Keep all three .ps1 files together in the same folder.
+Die Hauptdateien liegen nebeneinander. Der Unterordner Core/ ist zwingend.
+Core.ps1 ist der Loader; dort liegt kein zweiter spielbarer Modus.
 
 Examples:
     .\SBB-JRPG-Main.ps1 -Offline -NewGame
@@ -29,6 +30,8 @@ $script:To = $To
 # Dot-sourcing makes the game functions available without starting a second game.
 . (Join-Path $PSScriptRoot 'SBB-JRPG-Core.ps1')
 
+# Zeigt bestehende Spielstände und erlaubt eine neue Slot-Datei.
+# Rückgabe ist immer ein JSON-Pfad; mit Q beendet man das Programm.
 function Select-SaveSlot {
     $saveDir = Join-Path $PSScriptRoot 'saves'
     if (-not (Test-Path $saveDir)) { New-Item -ItemType Directory -Path $saveDir -Force | Out-Null }
@@ -73,6 +76,7 @@ try {
     Clear-ScreenSafe
     Show-Section 'SBB JRPG - M122 (CLI-Prototyp)'
     $game = $null
+    # Ohne -NewGame laden wir den gewählten Spielstand, falls vorhanden.
     if (-not $NewGame) { $game = Load-Game }
     if ($null -eq $game) {
         $route = Get-Route ([bool]$Offline)
@@ -88,6 +92,7 @@ try {
         Save-Game $game
     }
     Say ('Spielstand: ' + $script:SaveFile)
+    # Hauptmenü-Schleife. Ein gespeicherter Kampf wird direkt fortgesetzt.
     while ($true) {
         if ($null -ne $game.Battle) { Battle-Loop $game; continue }
         Clear-ScreenSafe
@@ -115,6 +120,7 @@ try {
             '2' { Depot-Loop $game }
             '3' { Clear-ScreenSafe; Show-Section 'ZUGSTATUS UND STRECKE'; Show-Train $game.Player; Show-Stage $game; Pause-Info }
             '4' {
+                # Aktuellen Spielstand zuerst sichern, dann erst den Slot wechseln.
                 Save-Game $game
                 $selected = Select-SaveSlot
                 if ($selected) {

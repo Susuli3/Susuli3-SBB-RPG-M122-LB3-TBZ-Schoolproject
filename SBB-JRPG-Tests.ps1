@@ -9,7 +9,7 @@ Run:
 
 All tests call the REAL functions from SBB-JRPG-Core.ps1.
 Default test/demo saves are separate from the normal game save.
-Keep this file next to SBB-JRPG-Core.ps1.
+Core/ muss ebenfalls im Projektordner liegen.
 #>
 [CmdletBinding()]
 param(
@@ -38,16 +38,20 @@ function Run-SelfTest {
     Say ''
     $route = Offline-Route
     $g = New-Game $route
+    # TEST 1: HP-Verlust darf den Angriff NICHT verändern.
     $oldAtk = (Get-Stats $g.Player).Attack
     [void](Deal-Damage $g.Player 10)
     Assert-True ((Get-Stats $g.Player).Attack -eq $oldAtk) 'Normal HP damage does NOT reduce ATK'
-    $pax0 = (Get-Stats $g.Player).Passengers
+    # TEST 2: Entfernte Fahrgäste ändern Personenzahl UND Angriff.
+    $passengerCountBefore = (Get-Stats $g.Player).Passengers
     $atk0 = (Get-Stats $g.Player).Attack
     [void](Eject-Passengers $g.Player 5)
-    Assert-True (((Get-Stats $g.Player).Passengers -lt $pax0) -and ((Get-Stats $g.Player).Attack -lt $atk0)) 'Ejection reduces passengers and ATK'
+    Assert-True (((Get-Stats $g.Player).Passengers -lt $passengerCountBefore) -and ((Get-Stats $g.Player).Attack -lt $atk0)) 'Ejection reduces passengers and ATK'
     $g.Player.HP = (Get-Stats $g.Player).MaxHP
+    # TEST 3: Entgleisung deaktiviert Werte eines Wagens.
     Assert-True (Derail-Wagon $g.Player 0) 'Wagon can derail'
     Assert-True ((Get-Stats $g.Player).Attack -lt $atk0) 'Derailed wagon loses its effects'
+    # TEST 4-6: Station nicht zweimal in Folge; Reparatur kostet zwei Nutzungen.
     $g.StationUnlocked = $true
     $g.Battle = [pscustomobject]@{ Enemy = (New-Enemy $g); Turn = 1; BattleLog = @() }
     $r = Use-Station $g 'R' 0
@@ -58,15 +62,37 @@ function Run-SelfTest {
     $g.Battle.Turn = 3
     $r = Use-Station $g 'R' 0
     Assert-True (($r -like 'Bahnhof:*') -and -not $g.Player.Wagons[0].Derailed) 'Non-consecutive second reattachment works'
+    # TEST 7: Der Bahnhof-Joker ist vom aktuellen Streckenabschnitt abhängig.
     $g.StageIndex = 1
     $g.Battle.Turn = 5
     Assert-True ((Can-Use-Station $g) -like 'Keine Station*') 'Station disabled on track without a stop'
     $g.StageIndex = 0
+    # TEST 8: Spielstand als JSON speichern und wieder laden.
     Save-Game $g
     $h = Load-Game
     Assert-True (($null -ne $h) -and $h.StationUnlocked) 'JSON save/load roundtrip'
+
+    # TEST 9: Nach einer Niederlage MUSS die HP-Leiste im Depot wieder voll sein.
+    # Dieser Test reproduziert den gemeldeten Fehler; der neue Code behebt ihn.
+    $verlust = New-Game (Offline-Route)
+    $verlust.Battle = [pscustomobject]@{ Enemy = (New-Enemy $verlust); Turn = 1; TurnStarted = 1; BattleLog = @() }
+    $verlust.Player.HP = 0
+    End-Battle $verlust
+    Assert-True (($verlust.Player.HP -eq (Get-Stats $verlust.Player).MaxHP) -and
+        ($verlust.Losses -eq 1) -and ($null -eq $verlust.Battle)) 'Niederlage: HP vollständig restauriert, Kampf beendet'
+    $verlustGeladen = Load-Game
+    Assert-True (($verlustGeladen.Player.HP -eq (Get-Stats $verlustGeladen.Player).MaxHP) -and
+        ($verlustGeladen.Losses -eq 1)) 'Niederlage: reparierter Zustand wird gespeichert'
+
     Say ''; Say '    ALLE SELBSTTESTS BESTANDEN'
     if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }
+    # Eigene Test-Backups aufräumen, niemals die normalen Spieler-Saves.
+    $testBackupOrdner = Join-Path (Split-Path -Parent $script:SaveFile) 'backups'
+    if (Test-Path $testBackupOrdner) {
+        $saveName = [System.IO.Path]::GetFileNameWithoutExtension($script:SaveFile)
+        Get-ChildItem -LiteralPath $testBackupOrdner -Filter ($saveName + '.backup*.json') -File |
+            Remove-Item -Force
+    }
 }
 
 # ---------- Noninteractive mechanic demonstration ----------
