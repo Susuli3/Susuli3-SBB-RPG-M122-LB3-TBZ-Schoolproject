@@ -2,7 +2,7 @@
 # Menüschlüssel sind interne IDs. Der Spieler wählt mit der Tastatur.
 $script:MenuEntries = [System.Collections.Generic.List[object]]::new()
 $script:MenuGroup = 0
-$script:MenuScreenRows = 0
+$script:MenuPageLines = [System.Collections.Generic.List[string]]::new()
 
 function Test-KeyboardNavigation {
     try { return (-not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected -and $Host.Name -eq 'ConsoleHost') }
@@ -13,8 +13,8 @@ function Reset-MenuNavigation {
     $script:MenuGroup = 0
 }
 function Add-MenuEntry {
-    param([string]$Key, [string]$Label, [int]$Column = 0, [int]$Row = 0, [int]$Left = -1, [int]$Top = -1, [int]$Width = 0, [int]$Height = 0)
-    $script:MenuEntries.Add([pscustomobject]@{ Key = $Key; Label = (Remove-CuiStyle $Label); Column = $Column; Row = $Row; Left = $Left; Top = $Top; Width = $Width; Height = $Height })
+    param([string]$Key, [string]$Label, [int]$Column = 0, [int]$Row = 0, [int]$PageRow = -1, $Layout, [int]$Height = 0)
+    $script:MenuEntries.Add([pscustomobject]@{ Key = $Key; Label = (Remove-CuiStyle $Label); Column = $Column; Row = $Row; PageRow = $PageRow; Layout = $Layout; Height = $Height })
 }
 # Geometrische Navigation: vertikal zur nächstgelegenen Spalte, horizontal innerhalb der Zeile.
 function Get-NextMenuIndex {
@@ -37,48 +37,91 @@ function Get-NextMenuIndex {
     }
     return $bestIndex
 }
-# Fokuszeichen in der vorhandenen Karte; bei gescrollten Ansichten bleibt die Fusszeile lesbar.
-function Set-MenuFocusMarker {
-    param($Entry, [bool]$Selected)
-    if ($Entry.Left -lt 0 -or $Entry.Top -lt 0 -or $Entry.Width -le 1 -or $Entry.Height -le 0) { return }
-    try {
-        $originalLeft = [Console]::CursorLeft
-        $originalTop = [Console]::CursorTop
-        if ($Entry.Top -lt [Console]::WindowTop -or $Entry.Top -ge ([Console]::WindowTop + [Console]::WindowHeight) -or $Entry.Left -ge [Console]::BufferWidth - 1) { return }
-        $borderRole = if ($Selected) { 'Auswahl' } else { 'Linie' }
-        for ($rowOffset = 0; $rowOffset -lt $Entry.Height; $rowOffset++) {
-            [Console]::SetCursorPosition($Entry.Left,$Entry.Top + $rowOffset)
-            [Console]::Write((Format-CuiBorderCharacter '│' $borderRole))
-            [Console]::SetCursorPosition($Entry.Left + $Entry.Width - 1,$Entry.Top + $rowOffset)
-            [Console]::Write((Format-CuiBorderCharacter '│' $borderRole))
-        }
-        [Console]::SetCursorPosition($originalLeft,$originalTop)
+# Sichtfenster folgt dem Fokus. Die Kartenposition ist relativ zum Seitenmodell,
+# nicht zur Cursorposition eines eventuell bereits gescrollten Terminals.
+function Get-MenuViewportStart {
+    param([int]$CurrentStart, [int]$CardTop, [int]$CardHeight, [int]$VisibleRows, [int]$PageLength)
+    $start = $CurrentStart
+    if ($CardTop -lt $start) { $start = $CardTop }
+    elseif (($CardTop + $CardHeight) -gt ($start + $VisibleRows)) {
+        $start = if ($CardHeight -gt $VisibleRows) { $CardTop } else { $CardTop + $CardHeight - $VisibleRows }
     }
-    catch { Write-Verbose $_.Exception.Message }
+    return [Math]::Max(0,[Math]::Min($start,[Math]::Max(0,$PageLength - $VisibleRows)))
 }
+
+function Get-FocusedMenuPage {
+    param([string[]]$Page, $Entry, [int]$Margin)
+    $result = [string[]]$Page.Clone()
+    $layout = $Entry.Layout
+    if ($null -eq $layout -or $Entry.PageRow -lt 0) { return $result }
+    $focusedLines = @(Format-CuiCardGrid -Cards $layout.Cards -ColumnWidth $layout.Width -ColumnCount $layout.Columns -Compact:$layout.Compact -Centered:$layout.Centered -MaxWidth $layout.MaxWidth -SelectedIndex $Entry.Column)
+    for ($rowIndex = 0; $rowIndex -lt $focusedLines.Count; $rowIndex++) {
+        $pageIndex = $Entry.PageRow + $rowIndex
+        if ($pageIndex -ge $result.Count) { break }
+        $result[$pageIndex] = if ($focusedLines[$rowIndex].Length -eq 0) { '' } else { (' ' * $Margin) + $focusedLines[$rowIndex] }
+    }
+    return $result
+}
+
+function Show-KeyboardMenuViewport {
+    param([string[]]$Page, $Entry, [int]$Start, [int]$Height)
+    $visibleRows = [Math]::Max(1,$Height - 2)
+    $focusedPage = @(Get-FocusedMenuPage -Page $Page -Entry $Entry -Margin (Get-CuiMargin))
+    $screen = [System.Text.StringBuilder]::new()
+    for ($rowIndex = 0; $rowIndex -lt $visibleRows; $rowIndex++) {
+        $pageIndex = $Start + $rowIndex
+        $line = if ($pageIndex -lt $focusedPage.Count) { $focusedPage[$pageIndex] } else { '' }
+        [void]$screen.Append("`e[$($rowIndex + 1);1H`e[2K" + $line + $PSStyle.Reset)
+    }
+    $labelWidth = [Math]::Max(1,(Get-DisplayWidth) - 4)
+    $label = $Entry.Label
+    if ($label.Length -gt $labelWidth) { $label = $label.Substring(0,$labelWidth) }
+    $instructions = 'Pfeiltasten: wählen | Enter / Leertaste: bestätigen | Esc: zurück'
+    $physicalWidth = Get-CuiPhysicalWidth
+    if ($instructions.Length -gt $physicalWidth) { $instructions = '↑↓←→  Enter  Esc' }
+    $focusLine = Format-CuiPanelLine -Text ('▶ ' + $label) -Width (Get-DisplayWidth) -Role 'Auswahl'
+    [void]$screen.Append("`e[$($visibleRows + 1);1H`e[2K" + $instructions)
+    [void]$screen.Append("`e[$($visibleRows + 2);1H`e[2K" + (' ' * (Get-CuiMargin)) + $focusLine + $PSStyle.Reset)
+    [Console]::Write($screen.ToString())
+}
+
 function Read-KeyboardMenu {
     param([object[]]$Entries, [string]$CancelKey = '0', [int]$InitialIndex = 0, [switch]$AllowPaging)
     if ($Entries.Count -eq 0) { return $CancelKey }
     $selectionIndex = [Math]::Max(0,[Math]::Min($InitialIndex,$Entries.Count - 1))
+    $page = $script:MenuPageLines.ToArray()
     $initialWidth = Get-CuiPhysicalWidth
     $initialHeight = Get-DisplayHeight
-    Write-GameMessage 'Pfeiltasten: wählen  |  Enter / Leertaste: bestätigen  |  Esc: zurück'
-    $canMarkCards = $script:MenuScreenRows + 2 -lt $initialHeight
+    $useViewport = (Test-CuiAnsiSupport) -and $page.Count -gt 0 -and $initialHeight -ge 8
     $previousIndex = -1
-    $lastDisplayWidth = $initialWidth
+    $viewportStart = 0
+    $cursorHidden = $false
     try {
+        if ($useViewport) { [Console]::Write("`e[?25l"); $cursorHidden = $true }
+        else { Write-GameMessage 'Pfeiltasten: wählen | Enter / Leertaste: bestätigen | Esc: zurück' }
         while ($true) {
-            $currentDisplayWidth = Get-CuiPhysicalWidth
-            if ($currentDisplayWidth -ne $lastDisplayWidth) { $canMarkCards = $false; $previousIndex = -1; $lastDisplayWidth = $currentDisplayWidth }
+            if ($useViewport -and ((Get-CuiPhysicalWidth) -ne $initialWidth -or (Get-DisplayHeight) -ne $initialHeight)) {
+                # Die gespeicherte Seite gehört zur alten Fenstergrösse. Bis zur
+                # nächsten regulären Ansicht nur die sichere Fusszeile verwenden.
+                $useViewport = $false
+                $previousIndex = -1
+                [Console]::Write("`e[?25h")
+                $cursorHidden = $false
+            }
             if ($previousIndex -ne $selectionIndex) {
-                if ($canMarkCards -and $previousIndex -ge 0 -and (Get-CuiPhysicalWidth) -eq $initialWidth -and (Get-DisplayHeight) -eq $initialHeight) { Set-MenuFocusMarker $Entries[$previousIndex] $false }
-                if ($canMarkCards -and (Get-CuiPhysicalWidth) -eq $initialWidth -and (Get-DisplayHeight) -eq $initialHeight) { Set-MenuFocusMarker $Entries[$selectionIndex] $true }
-                $labelWidth = [Math]::Max(1,(Get-DisplayWidth) - 4)
-                $label = $Entries[$selectionIndex].Label
-                if ($label.Length -gt $labelWidth) { $label = $label.Substring(0,$labelWidth) }
-                $focusLine = Format-CuiPanelLine -Text ('▶ ' + $label) -Width (Get-DisplayWidth) -Role 'Auswahl'
-                if (Test-CuiAnsiSupport) { [Console]::Write("`r`e[2K" + (' ' * (Get-CuiMargin)) + $focusLine + $PSStyle.Reset) }
-                else { Write-Host ('Auswahl: ' + $label) }
+                $entry = $Entries[$selectionIndex]
+                if ($useViewport) {
+                    $viewportStart = Get-MenuViewportStart -CurrentStart $viewportStart -CardTop $entry.PageRow -CardHeight $entry.Height -VisibleRows ($initialHeight - 2) -PageLength $page.Count
+                    Show-KeyboardMenuViewport -Page $page -Entry $entry -Start $viewportStart -Height $initialHeight
+                }
+                else {
+                    $labelWidth = [Math]::Max(1,(Get-DisplayWidth) - 4)
+                    $label = $entry.Label
+                    if ($label.Length -gt $labelWidth) { $label = $label.Substring(0,$labelWidth) }
+                    $focusLine = Format-CuiPanelLine -Text ('▶ ' + $label) -Width (Get-DisplayWidth) -Role 'Auswahl'
+                    if (Test-CuiAnsiSupport) { [Console]::Write("`r`e[2K" + (' ' * (Get-CuiMargin)) + $focusLine + $PSStyle.Reset) }
+                    else { Write-Host ('▶ ' + $label) }
+                }
                 $previousIndex = $selectionIndex
             }
             $pressedKey = [Console]::ReadKey($true)
@@ -97,8 +140,8 @@ function Read-KeyboardMenu {
         }
     }
     finally {
-        if ($canMarkCards -and $previousIndex -ge 0 -and (Get-CuiPhysicalWidth) -eq $initialWidth -and (Get-DisplayHeight) -eq $initialHeight) { Set-MenuFocusMarker $Entries[$previousIndex] $false }
-        if (Test-CuiAnsiSupport) { [Console]::Write("`r`e[2K") }
+        if (Test-CuiAnsiSupport) { [Console]::Write("`r`e[2K" + $PSStyle.Reset) }
+        if ($cursorHidden) { [Console]::Write("`e[?25h") }
         Write-Host ''
     }
 }
@@ -131,9 +174,9 @@ function Read-WagonSelection {
         if ($DerailedOnly -and -not $wagon.Derailed) { continue }
         $visual = Get-WagonVisual $wagon
         $label = ('Wagen {0}: {1}' -f ($wagonIndex + 1),(Get-WagonLabel $wagon))
-        $lines = @(Split-DisplayText -Text $label -Width ($columnWidth - 2) | ForEach-Object { '  ' + $_ })
+        $lines = @(Split-DisplayText -Text $label -Width ($columnWidth - 4))
         $lines += ''
-        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini:($columnWidth -lt 17))
+        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini:($columnWidth -lt 19))
         $lines += ''
         $lines += ('HP {0}/{1} | P {2}/{3}' -f $wagon.HP,(Get-WagonMaximumHP $wagon),$wagon.Passengers,$wagon.Capacity)
         [pscustomobject]@{ Key = [string]($wagonIndex + 1); Label = $label; Lines = $lines }

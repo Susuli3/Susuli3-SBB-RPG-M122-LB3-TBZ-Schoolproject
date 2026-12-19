@@ -49,7 +49,7 @@ function Run-VisualTests {
     $plainLine = [regex]::Replace($columns[0], '\x1b\[[0-9;]*m','')
     Assert-True ($columns.Count -eq 1 -and $plainLine.Length -le 100 -and $plainLine -match 'Spieler.*Gegner') 'ANSI zählt nicht zur Spaltenbreite'
     Assert-True (@(Get-ChildItem -LiteralPath $projectRoot -Recurse -File -Filter '*.cs').Count -eq 0) 'Keine eigene C#-Implementierung'
-    # Drei Spalten, unterschiedliche Kartenhöhen: kein farbiger Leerbereich rechts.
+    # Geschlossene Rahmen benötigen zwei zusätzliche Zeilen. Die Breite bleibt exakt.
     $displayModule = Get-Module -Name Anzeige | Select-Object -First 1
     $cardResults = & $displayModule {
         $cards = @(
@@ -58,14 +58,33 @@ function Run-VisualTests {
             [pscustomobject]@{ Lines = @('Dritte Karte') }
         )
         $lines = @(Format-CuiCardGrid -Cards $cards -ColumnWidth 20 -ColumnCount 3 -MaxWidth 66 -Compact)
+        $selected = @(Format-CuiCardGrid -Cards $cards -ColumnWidth 20 -ColumnCount 3 -MaxWidth 66 -Compact -SelectedIndex 2)
+        $plain = @($lines | ForEach-Object { Remove-CuiStyle $_ })
+        $focused = @($selected | ForEach-Object { Remove-CuiStyle $_ })
+        $layout = [pscustomobject]@{ Cards = $cards; Width = 20; Columns = 3; Compact = $true; Centered = $false; MaxWidth = 66 }
+        $entry = [pscustomobject]@{ Layout = $layout; PageRow = 1; Column = 2; Height = 4 }
+        $page = @('Kopf') + $lines + @('Fuss')
+        $focusedPage = @(Get-FocusedMenuPage -Page $page -Entry $entry -Margin 0)
+        $smallCard = @([pscustomobject]@{ Lines = @('Ein langer Menütext') })
+        $smallLines = @(Format-CuiCardGrid -Cards $smallCard -ColumnWidth 16 -ColumnCount 1 -MaxWidth 16 -Compact -SelectedIndex 0)
+        $smallPlain = @($smallLines | ForEach-Object { Remove-CuiStyle $_ })
         [pscustomobject]@{
-            Widths = @(foreach ($line in $lines) { Get-CuiTextWidth $line })
-            LastCell = (Remove-CuiStyle $lines[1]).Substring(46)
-            EmptyCellUnstyled = $lines[1].EndsWith(' ' * 20)
+            SmallCardCorrect = ($smallPlain.Count -eq 4 -and $smallPlain[1].StartsWith('║▶ ') -and $smallPlain[2].StartsWith('║  ') -and @($smallPlain | Where-Object { $_.Length -ne 16 }).Count -eq 0)
+            Widths = @(foreach ($line in ($lines + $selected)) { Get-CuiTextWidth $line })
+            RowCount = $lines.Count
+            LastCell = $plain[2].Substring(46)
+            FocusCorrect = ($focused[0].Substring(46) -eq ('╔' + ('═' * 18) + '╗') -and $focused[1].Substring(46).StartsWith('║▶ ') -and $focused[3].Substring(46) -eq ('╚' + ('═' * 18) + '╝'))
+            OtherCardsUnchanged = ($plain[1].Substring(0,46) -ceq $focused[1].Substring(0,46))
+            PageCorrect = ($focusedPage.Count -eq $page.Count -and $focusedPage[0] -eq 'Kopf' -and $focusedPage[-1] -eq 'Fuss' -and (Remove-CuiStyle $focusedPage[2]) -eq $focused[1])
+            ScrollDown = Get-MenuViewportStart -CurrentStart 0 -CardTop 40 -CardHeight 5 -VisibleRows 20 -PageLength 60
+            ScrollUp = Get-MenuViewportStart -CurrentStart 25 -CardTop 2 -CardHeight 5 -VisibleRows 20 -PageLength 60
         }
     }
-    Assert-True ($cardResults.Widths.Count -eq 2 -and @($cardResults.Widths | Where-Object { $_ -ne 66 }).Count -eq 0) 'Kartenbreite bleibt in jeder Zeile gleich'
-    Assert-True ($cardResults.LastCell -eq (' ' * 20) -and $cardResults.EmptyCellUnstyled) 'Leere Kartenfortsetzung erhält keinen Hintergrund'
+    Assert-True ($cardResults.RowCount -eq 4 -and $cardResults.Widths.Count -eq 8 -and @($cardResults.Widths | Where-Object { $_ -ne 66 }).Count -eq 0) 'Kartenbreite bleibt in jeder Zeile gleich, inklusive Rahmen'
+    Assert-True ($cardResults.LastCell -eq ('│' + (' ' * 18) + '│')) 'Kurze Karte bleibt bis zum gemeinsamen unteren Rahmen geschlossen'
+    Assert-True ($cardResults.FocusCorrect -and $cardResults.OtherCardsUnchanged) 'Doppelrahmen UND Pfeil markieren nur die ausgewählte Karte'
+    Assert-True $cardResults.SmallCardCorrect 'Kleine Karte: Pfeil, geschlossener Rahmen und Textumbruch'
+    Assert-True ($cardResults.PageCorrect -and $cardResults.ScrollDown -eq 25 -and $cardResults.ScrollUp -eq 2) 'Seitenmodell erhält Inhalt und scrollt zur Auswahl'
 
     $battleModule = Get-Module -Name Ablauf | Select-Object -First 1
     $sampleGame.Player.Inspector = $false

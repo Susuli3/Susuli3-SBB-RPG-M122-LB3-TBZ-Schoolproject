@@ -30,17 +30,27 @@ function Format-CuiAccent([string]$Text, [string]$Tone = 'Heading') {
 }
 
 
-function Format-CuiBorderCharacter([string]$Character, [string]$BorderRole = 'Linie') {
-    return (Format-VisualColor $Character $BorderRole)
+# Ein normaler Rahmen und ein deutlich sichtbarer Doppelrahmen für den Fokus.
+function Format-CuiBorderCharacter([string]$Character, [bool]$Selected = $false) {
+    $role = if ($Selected) { 'Auswahl' } else { 'Linie' }
+    return (Format-VisualColor $Character $role)
+}
+
+function Format-CuiBorderLine {
+    param([int]$Width, [switch]$Bottom, [bool]$Selected = $false)
+    $left = if ($Selected) { if ($Bottom) { '╚' } else { '╔' } } else { if ($Bottom) { '└' } else { '┌' } }
+    $right = if ($Selected) { if ($Bottom) { '╝' } else { '╗' } } else { if ($Bottom) { '┘' } else { '┐' } }
+    $horizontal = if ($Selected) { '═' } else { '─' }
+    return (Format-CuiBorderCharacter ($left + ($horizontal * ($Width - 2)) + $right) $Selected)
 }
 
 function Format-CuiBorderedPanelLine {
-    param([string]$Text, [int]$Width, [string]$Role = 'Text', [string]$BorderRole = 'Linie')
-    if ($Width -lt 2) { return (Format-CuiPanelLine -Text $Text -Width $Width -Role $Role) }
-    $leftBorder = Format-CuiBorderCharacter '│' $BorderRole
-    $rightBorder = Format-CuiBorderCharacter '│' $BorderRole
-    $innerPanel = Format-CuiPanelLine -Text $Text -Width ([Math]::Max(0,$Width - 2)) -Role $Role
-    return ($leftBorder + $innerPanel + $rightBorder)
+    param([string]$Text, [int]$Width, [bool]$Selected = $false, [switch]$First)
+    $vertical = if ($Selected) { '║' } else { '│' }
+    $border = Format-CuiBorderCharacter $vertical $Selected
+    $marker = if ($Selected -and $First) { Format-VisualColor '▶ ' 'Auswahl' } else { '  ' }
+    $innerPanel = Format-CuiPanelLine -Text ($marker + $Text) -Width ($Width - 2)
+    return ($border + $innerPanel + $border)
 }
 
 function Remove-CuiStyle([string]$Text) {

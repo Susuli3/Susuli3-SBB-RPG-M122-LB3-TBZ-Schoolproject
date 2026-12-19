@@ -10,27 +10,25 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 # Write-GameMessage: Gibt eine Textzeile aus; gemeinsame Ausgabestelle für alle Spielbereiche.
 function Write-GameMessage([string]$Message) {
     $margin = ' ' * (Get-CuiMargin)
+    $physicalWidth = Get-CuiPhysicalWidth
     foreach ($line in ($Message -split '\r?\n')) {
-        $script:MenuScreenRows += [Math]::Max(1,[int][Math]::Ceiling((Get-CuiTextWidth $line) / [double](Get-CuiPhysicalWidth)))
-        if ($line.Length -eq 0) { Write-Host ''; continue }
-        # Sehr lange Fremdtexte bleiben lesbar und erhalten keinen zusätzlichen Rand.
-        if ((Get-CuiTextWidth $line) -gt (Get-DisplayWidth)) { Write-Host $line }
-        else {
-            $outputLine = $margin + $line
-            # Ein neutrales Zeichen hinter farbigen Panels verhindert Hintergrundfarbe
-            # bis zum Terminalrand (auch wenn ein Host Leerzeichen beim Zeilenende behandelt).
-            if ((Test-CuiAnsiSupport) -and $line.Contains("`e[")) {
-                $outputLine += $PSStyle.Reset
-                if ((Get-CuiTextWidth $outputLine) -lt (Get-CuiPhysicalWidth)) { $outputLine += ' ' }
-            }
-            Write-Host $outputLine
+        $outputLine = if ($line.Length -eq 0) { '' } elseif ((Get-CuiTextWidth $line) -gt (Get-DisplayWidth)) { $line } else { $margin + $line }
+        if (Test-KeyboardNavigation) {
+            if ((Get-CuiTextWidth $outputLine) -gt $physicalWidth) {
+                foreach ($wrappedLine in @(Split-DisplayText -Text (Remove-CuiStyle $outputLine) -Width $physicalWidth)) { $script:MenuPageLines.Add($wrappedLine) }
+            } else { $script:MenuPageLines.Add([string]$outputLine) }
         }
+        if ((Test-CuiAnsiSupport) -and $outputLine.Contains("`e[")) {
+            $outputLine += $PSStyle.Reset
+            if ((Get-CuiTextWidth $outputLine) -lt $physicalWidth) { $outputLine += ' ' }
+        }
+        Write-Host $outputLine
     }
 }
 
 
 # Clear-ScreenSafe: Räumt das Terminal. try/catch verhindert Absturz in nicht-interaktiven Hosts.
-function Clear-ScreenSafe { Reset-MenuNavigation; $script:MenuScreenRows = 0; try { Clear-Host } catch { Write-Verbose ('Konsolenfunktion nicht verfügbar: ' + $_.Exception.Message) } }
+function Clear-ScreenSafe { Reset-MenuNavigation; $script:MenuPageLines.Clear(); try { Clear-Host } catch { Write-Verbose ('Konsolenfunktion nicht verfügbar: ' + $_.Exception.Message) } }
 
 
 # Get-DisplayWidth: Eine Stelle fuer die Fensterbreite aller Spielansichten.
@@ -86,7 +84,7 @@ function Show-Subsection([string]$Title) {
 function Show-MenuOption([string]$Key, [string]$Description) {
     $panelWidth = [Math]::Min(104,(Get-DisplayWidth))
     if (Test-KeyboardNavigation) {
-        $lines = @(Split-DisplayText -Text $Description -Width ($panelWidth - 4) | ForEach-Object { '  ' + $_ })
+        $lines = @(Split-DisplayText -Text $Description -Width ($panelWidth - 4))
         Show-CuiCardGrid -Cards @([pscustomobject]@{ Key = $Key; Label = $Description; Lines = $lines }) -ColumnWidth $panelWidth -ColumnCount 1 -Compact
     }
     else {

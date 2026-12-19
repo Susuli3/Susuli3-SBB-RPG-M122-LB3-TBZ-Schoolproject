@@ -1,4 +1,4 @@
-# SBB JRPG v0.19.2 – Sicherheitsabfrage beim Beenden
+# SBB JRPG v0.19.4 – Sichtbarer Auswahlfokus
 
 Ein rundenbasiertes Eisenbahn-JRPG mit farbiger Pixel-CUI. Die Spiellogik und die Darstellung bleiben vollständig in PowerShell 7.6 LTS.
 
@@ -48,3 +48,7 @@ Pfeiltasten, Enter/Leertaste, Esc. Die Fokuszeile zeigt die gewählte Aktion auc
 ## v0.19.2 – Beenden
 
 Esc im Hauptmenü und Spiel beenden öffnen dieselbe Sicherheitsabfrage. Nein ist vorausgewählt. Nur Ja beendet das Spiel; Esc bricht die Abfrage ab.
+
+## Auswahlrahmen
+
+Der aktive Menüpunkt hat einen cyanfarbenen Doppelrahmen und einen Pfeil im Inneren. Bei langen Seiten folgt das Sichtfenster der Auswahl. Nach einer Änderung der Fenstergrösse gilt bis zum nächsten Bildschirmaufbau die Fusszeile als Auswahlhilfe.

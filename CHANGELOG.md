@@ -1,3 +1,9 @@
+# v0.19.4 – Sichtbarer Auswahlfokus
+
+- Geschlossene Rahmen, cyanfarbener Doppelrahmen und Pfeil gemeinsam.
+- Sichtfenster folgt der Auswahl; keine Änderungen an Spielmechaniken.
+- Selbsttests prüfen die neue Rahmengeometrie und das Seitenmodell.
+
 # v0.19.2 – Sicherheitsabfrage beim Beenden
 
 - Esc und Spiel beenden im Hauptmenü verlangen eine ausdrückliche Bestätigung.
