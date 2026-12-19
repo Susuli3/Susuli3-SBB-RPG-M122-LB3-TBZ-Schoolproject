@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>SBB JRPG – Technisches Handbuch v0.20.2.1</title>
+        <title>SBB JRPG – Technisches Handbuch v0.21</title>
         <!-- Lokale Gestaltung: gleicher Ordner, auch offline verfügbar. -->
         <link rel="stylesheet" href="CODE-GUIDE.css"/>
     </head>
@@ -11,7 +11,7 @@
         <!-- Titel und Umschalter für das Farbschema. -->
         <header>
             <h1>SBB JRPG / Technical Reference</h1>
-            <p>ICT M122 LB3 · v0.20.2.1 · Native PowerShell 7.6 · Technisches Handbuch</p>
+            <p>ICT M122 LB3 · v0.21 · Native PowerShell 7.6 · Technisches Handbuch</p>
             <button id="theme" type="button" aria-pressed="false">Hell / Dunkel</button>
             <noscript>Suche und Farbumschaltung benötigen JavaScript. Alle Kapitel bleiben lesbar.</noscript>
         </header>
@@ -49,7 +49,7 @@
                     <p>
                         SBB JRPG ist ein rundenbasiertes Eisenbahnspiel im ICT-Modul M122 LB3. Das Team zeigt native
                         PowerShell-Programmierung, strukturierte Zustände, Datenhaltung und Bedienbarkeit. Die
-                        Entwicklungsversion v0.20.2.1 ist kein finaler Release.
+                        Entwicklungsversion v0.21 ist kein finaler Release.
                     </p>
                     <h3>Abgrenzung</h3>
                     <p>
@@ -382,11 +382,47 @@ Tod nach Aktion -&gt; Completed</code></pre>
                 <!-- 08 / Fahrplan und Formationen -->
                 <section id="strecke" data-archive-title="AKTE 08 – Leitstelle">
                     <h2>08 / Fahrplan und Formationen</h2>
+                    <h3>Weltkarte und Streckennetz</h3>
+                    <p>
+                        Die Karte bietet eine dritte Streckenquelle. Schweiz.xml beschreibt 15 Bahnhöfe, ihre
+                        Positionen im Relief und 19 beidseitig befahrbare Gleise. Get-WorldMapNetwork lädt die
+                        Daten mit XmlReader. Das lokale Schema Schweiz.xsd prüft Kennungen, Verweise und Fahrzeiten.
+                        Externe XML-Ressourcen sind gesperrt. Die PowerShell-Funktion ergänzt die Gegenrichtung.
+                    </p>
+                    <h3>Wie lange dauert die Fahrt?</h3>
+                    <p>
+                        Test-RegionAccess liefert dieselbe Freigabe wie im Regionenmenü. Get-WorldMapPlans sucht
+                        mit Dijkstras Algorithmus vom gewählten Start aus die schnellsten freigegebenen Wege.
+                        Bei jeder Weiterfahrt ab einem Zwischenhalt kostet die Abfahrt einen zusätzlichen Zug.
+                        Zürich HB bis Bern ergibt drei Züge bis Olten, einen Halt und drei weitere Züge bis Bern.
+                    </p>
+                    <pre><code>$netz = Get-WorldMapNetwork
+$wege = Get-WorldMapPlans $netz 'ZH' @('Mittelland')
+$wege.BE.Path -join ' → '
+$wege.BE.Turns</code></pre>
+                    <h3>Von der Vorschau in den Kampf</h3>
+                    <p>
+                        Die Navigation gibt nur die ausgewählten Kennungen zurück. Set-WorldMapJourney prüft
+                        die Freigabe erneut und speichert die neue Route zusammen mit der Zielregion. Erst nach
+                        erfolgreichem Speichern übernimmt die Sitzung die Änderungen. Die Kampflogik liest die
+                        gespeicherten Halte wie bei jeder anderen Fahrt. Das Pausenmenü zeigt den letzten Halt
+                        und den Countdown aus Battle.Journey. Der Blick auf die Karte verbraucht keinen Zug.
+                    </p>
+                    <p>
+                        New-WorldMapCanvas skaliert die Landschaft und berechnet die Gleise einmal pro Fenstergrösse.
+                        Format-WorldMapPixels zeichnet bei jeder Auswahl den Weg und die Stationsnamen darüber.
+                        Ohne Farbausgabe oder bei weniger als 70 nutzbaren Spalten oder 21 Zeilen erscheint die Liste.
+                        Alle drei Darstellungen von Strecke, Karte und Liste verwenden dieselben Halte.
+                    </p>
+                    <aside data-view="archive">
+                        Fundstück aus dem Stellwerk. Wer von Zürich nach Bern sechs Züge zählt,
+                        hat die Pause in Olten vergessen. Zeit für einen Kaffee.
+                    </aside>
                     <h3>API und Fallback</h3>
                     <p>
                         Get-Route verwendet transport.opendata.ch/v1/connections mit den eingestellten Endpunkten.
                         Convert-ConnectionToJourneyRoute baut ein internes Routenmodell aus Abschnitten und Halten. Bei
-                        Fehlern oder ForceOffline wird Get-OfflineRoute verwendet. Quelle wird in der Ansicht angezeigt.
+                        Fehlern oder ForceOffline wird New-OfflineJourneyRoute verwendet. Die Ansicht zeigt die Quelle.
                     </p>
                     <h3>Formationen</h3>
                     <p>
@@ -401,6 +437,30 @@ Tod nach Aktion -&gt; Completed</code></pre>
                     </p>
                     <h3>Implementierungsstellen</h3>
                     <ul>
+                        <li>
+                            <a href="../Module/Strecke/Daten/Schweiz.xml">Module/Strecke/Daten/Schweiz.xml</a>
+                        </li>
+                        <li>
+                            <a href="../Module/Strecke/Daten/Schweiz.xsd">Module/Strecke/Daten/Schweiz.xsd</a>
+                        </li>
+                        <li>
+                            <a href="../Module/Strecke/Weltkarte.ps1">Module/Strecke/Weltkarte.ps1</a>
+                        </li>
+                        <li>
+                            <a href="../Module/System/Spielstart/Weltkarte.ps1">Module/System/Spielstart/Weltkarte.ps1</a>
+                        </li>
+                        <li>
+                            <a href="../Module/Anzeige/Weltkarte/Relief.ps1">Module/Anzeige/Weltkarte/Relief.ps1</a>
+                        </li>
+                        <li>
+                            <a href="../Module/Anzeige/Weltkarte/Kartenfenster.ps1">Module/Anzeige/Weltkarte/Kartenfenster.ps1</a>
+                        </li>
+                        <li>
+                            <a href="../Module/Anzeige/Weltkarte/Navigation.ps1">Module/Anzeige/Weltkarte/Navigation.ps1</a>
+                        </li>
+                        <li>
+                            <a href="../Assets/Karten/Palette.json">Assets/Karten/Palette.json</a>
+                        </li>
                         <li>
                             <a href="../Module/Strecke/FahrplanAPI.ps1">Module/Strecke/FahrplanAPI.ps1</a>
                         </li>
@@ -924,7 +984,8 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     </p>
                     <h3>Neue Prüfungen</h3>
                     <p>
-                        Dokumentation.ps1 prüft die HTML-Akten, eindeutige IDs, lokale Dateiverweise, Markdown-Quellen,
+                        Weltkarte.ps1 prüft alle 210 gerichteten Bahnhofspaare, Sperren, Haltezeiten, Speichern,
+                        Laden und Fenstergrenzen. Dokumentation.ps1 prüft die HTML-Akten, eindeutige IDs, lokale Dateiverweise, Markdown-Quellen,
                         Archivshortcut, Detailmasken sowie die Trennung von HTML, CSS und JavaScript. Visuelle Tests behalten bisherige Geometrie- und
                         Fokusprüfungen. Farblose Tests prüfen Zeichenbreiten; native interaktive Darstellung erfordert
                         zusätzlich manuelle Sichtprüfung.
@@ -948,6 +1009,9 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                             <a href="../Tests/Visualisierung.ps1">Tests/Visualisierung.ps1</a>
                         </li>
                         <li>
+                            <a href="../Tests/Weltkarte.ps1">Tests/Weltkarte.ps1</a>
+                        </li>
+                        <li>
                             <a href="../Tests/Dokumentation.ps1">Tests/Dokumentation.ps1</a>
                         </li>
                         <li>
@@ -957,7 +1021,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                             <a href="../Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a>
                         </li>
                         <li>
-                            <a href="../Tests/TESTSTATUS-v0.20.2.1.md">Tests/TESTSTATUS-v0.20.2.1.md</a>
+                            <a href="../Tests/TESTSTATUS-v0.21.md">Tests/TESTSTATUS-v0.21.md</a>
                         </li>
                     </ul>
                 </section>
@@ -1015,11 +1079,12 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                         Frühe Versionen nutzten nummerierte Menüs. v0.7 brachte Builder und segmentierte HP, v0.12
                         PS7.6, v0.13 die Handbuchbibliothek, v0.15 JSON-Datenorganisation, v0.17 native Pixelgrafik,
                         v0.19 persistierte Phasen, v0.19.1 Pfeiltasten, v0.19.4 robuste Rahmen und v0.19.5 die
-                        wiederhergestellte Wagenansicht. Historische Versionen bleiben unter Versions.
+                        wiederhergestellte Wagenansicht. v0.20 ergänzte das Werkstattarchiv und v0.21 die Schweizer
+                        Weltkarte. Historische Versionen bleiben unter Versions.
                     </p>
                     <h3>Bewusst nicht umgesetzt</h3>
                     <p>
-                        Keine frei begehbare Weltkarte, keine native WPF-GUI und kein allgemeines HTML-Rendering.
+                        Die Weltkarte bleibt an die Gleise gebunden. WPF und allgemeines HTML-Rendering sind nicht integriert.
                         Energie und direkte Entgleisungsaktionen wurden entfernt. Die neue Detailgrafik verbessert die
                         vertikale Auflösung, nicht die Terminal-Zellgrösse. Legacy-Felder bleiben für Kompatibilität
                         erhalten.
@@ -1064,7 +1129,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <p>
                         Für Spielbedienung README und Spielhandbuch nutzen; für historische Details den
                         Änderungsverlauf; für Fehler die relevanten Tests und den Teststatus. Diese Datei beschreibt die
-                        aktuelle Architektur v0.20.2.1.
+                        aktuelle Architektur v0.21.
                     </p>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
                     <aside data-view="archive">Für alle, die sich gefragt haben, warum Züge kämpfen: Die Werkstatt übernimmt keine Verantwortung für verspätete Fantasie-Fahrpläne. Danke fürs Spielen und fürs genaue Hinschauen.</aside>

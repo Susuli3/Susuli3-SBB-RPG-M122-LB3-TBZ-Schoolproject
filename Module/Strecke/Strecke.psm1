@@ -20,6 +20,7 @@ $script:EnemyFormations = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/
 
 . (Join-Path $PSScriptRoot 'Streckenmodelle.ps1')
 . (Join-Path $PSScriptRoot 'Halteplan.ps1')
+. (Join-Path $PSScriptRoot 'Weltkarte.ps1')
 . (Join-Path $PSScriptRoot 'OfflineStrecken.ps1')
 . (Join-Path $PSScriptRoot 'FahrplanAPI.ps1')
 . (Join-Path $PSScriptRoot 'Zugformationen.ps1')

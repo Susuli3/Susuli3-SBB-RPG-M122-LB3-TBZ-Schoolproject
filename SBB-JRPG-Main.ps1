@@ -1,14 +1,14 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v0.20.2.1 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
+SBB JRPG v0.21 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
 Builder, Shop, Service, Inventar und die Fahrten verfuegbar.
 
 Der CLI-Kampf und das bestehende Streckensystem bleiben unveraendert erreichbar.
-Eine grafische WPF-Oberflaeche und eine frei begehbare Weltkarte sind noch
-nicht Teil dieser Version.
+Die Weltkarte im Fahrtenmenue plant Offline-Fahrten mit echten Spielzuegen.
+Im laufenden Kartenkampf zeigt das Pausenmenue den Fahrtverlauf.
 
 Beispiele:
   .\SBB-JRPG-Main.ps1
@@ -53,6 +53,7 @@ Set-RouteEndpoints $From $To
 . (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielstandAuswahl.ps1')
 . (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielstandStart.ps1')
 . (Join-Path $PSScriptRoot 'Module/System/Spielstart/Einstellungen.ps1')
+. (Join-Path $PSScriptRoot 'Module/System/Spielstart/Weltkarte.ps1')
 . (Join-Path $PSScriptRoot 'Module/System/Spielstart/FahrtenMenue.ps1')
 . (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielSchleife.ps1')
 

@@ -1,16 +1,19 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Strecke.psm1'
-    ModuleVersion     = '0.20.2.1'
+    ModuleVersion     = '0.21.0'
     GUID              = '216db411-b469-516a-b996-77919e8e51e7'
     Author            = 'SBB-JRPG Team'
-    Description       = 'Schweizer Fahrplan-API, Offline-Fallback und Gegnerformationen.'
+    Description       = 'Schweizer Weltkarte, Streckenplanung, Fahrplan-API, Offline-Fallback und Gegnerformationen.'
     PowerShellVersion = '7.6'
     CompatiblePSEditions = @('Core')
 
     # Oeffentliche Funktionen sind explizit aufgelistet.
     # Einzige öffentliche Exportliste: die .psm1 wiederholt sie nicht.
     FunctionsToExport = @(
+        'Get-WorldMapNetwork'
+        'Get-WorldMapPlans'
+        'New-WorldMapJourney'
         'New-Stage'
         'New-JourneyStop'
         'Get-StopTurnInterval'
@@ -36,6 +39,9 @@
         'Daten/Gegnerformationen.schema.json'
         'Daten/OfflineStrecken.json'
         'Daten/OfflineStrecken.schema.json'
+        'Daten/Schweiz.xml'
+        'Daten/Schweiz.xsd'
+        'Weltkarte.ps1'
         'FahrplanAPI.ps1'
         'Halteplan.ps1'
         'OfflineStrecken.ps1'

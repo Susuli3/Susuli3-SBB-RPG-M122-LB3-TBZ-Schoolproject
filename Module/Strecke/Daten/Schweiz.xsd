@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:simpleType name="Kennung">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:element name="Schweiz">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Bahnhoefe">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Halt" minOccurs="2" maxOccurs="100">
+                                <xs:complexType>
+                                    <xs:attribute name="id" type="Kennung" use="required"/>
+                                    <xs:attribute name="name" type="xs:string" use="required"/>
+                                    <xs:attribute name="region" type="xs:string" use="required"/>
+                                    <xs:attribute name="x" type="xs:unsignedByte" use="required"/>
+                                    <xs:attribute name="y" type="xs:unsignedByte" use="required"/>
+                                    <xs:attribute name="label" use="required">
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:string">
+                                                <xs:enumeration value="oben"/>
+                                                <xs:enumeration value="unten"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:attribute>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="Strecken">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Gleis" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:attribute name="von" type="Kennung" use="required"/>
+                                    <xs:attribute name="nach" type="Kennung" use="required"/>
+                                    <xs:attribute name="zuege" use="required">
+                                        <xs:simpleType>
+                                            <xs:restriction base="xs:positiveInteger">
+                                                <xs:maxInclusive value="8"/>
+                                            </xs:restriction>
+                                        </xs:simpleType>
+                                    </xs:attribute>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+        <xs:key name="Station">
+            <xs:selector xpath="Bahnhoefe/Halt"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:keyref name="Start" refer="Station">
+            <xs:selector xpath="Strecken/Gleis"/>
+            <xs:field xpath="@von"/>
+        </xs:keyref>
+        <xs:keyref name="Ziel" refer="Station">
+            <xs:selector xpath="Strecken/Gleis"/>
+            <xs:field xpath="@nach"/>
+        </xs:keyref>
+    </xs:element>
+</xs:schema>

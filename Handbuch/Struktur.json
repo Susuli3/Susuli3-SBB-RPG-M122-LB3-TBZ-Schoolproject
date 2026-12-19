@@ -171,6 +171,7 @@
         "Fahrten": {
             "Kinder": [
                 "Streckenwahl",
+                "Weltkarte",
                 "Halteplan"
             ],
             "Datei": "FahrtenUndKampf/FahrtenUndFahrplan/Kapitel.md"
@@ -298,6 +299,7 @@
         "Upgrades": "Bibliothek/Depotbuch/Shop/Upgrades",
         "Markt": "Bibliothek/Depotbuch/Markt",
         "Vertraege": "Bibliothek/Depotbuch/Vertraege",
-        "Regionen": "Bibliothek/Kampfbuch/Fortschritt/Regionen"
+        "Regionen": "Bibliothek/Kampfbuch/Fortschritt/Regionen",
+        "Weltkarte": "Bibliothek/Kampfbuch/Fortschritt/Weltkarte"
     }
 }

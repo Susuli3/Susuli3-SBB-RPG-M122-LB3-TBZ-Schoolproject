@@ -52,7 +52,7 @@
                 "0AbStufe1Ruf2",
                 "NeueRegionenBenotigenStufeReputationUndDen",
                 "DieAuswahlVerandertZunachstNurRegionaleBegegnungen",
-                "EineGeografischeWeltkarteWirdSpaterEingebaut",
+                "WeltkarteHinweis",
                 "RegionWahlen",
                 "RegionFreigeschaltet",
                 "RegionNochGesperrtOderUngultigeEingabe",
@@ -249,7 +249,7 @@
                     "type": "string",
                     "minLength": 1
                 },
-                "EineGeografischeWeltkarteWirdSpaterEingebaut": {
+                "WeltkarteHinweis": {
                     "type": "string",
                     "minLength": 1
                 },

@@ -323,6 +323,7 @@ function Run-SelfTest {
     Run-ProjectStructureTests
     Run-VisualTests
     Run-BattlePhaseTests
+    Run-WorldMapTests
     Run-DocumentationTests
 
     Write-GameMessage ''

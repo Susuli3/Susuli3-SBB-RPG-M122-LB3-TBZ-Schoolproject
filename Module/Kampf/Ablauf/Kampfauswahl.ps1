@@ -82,7 +82,29 @@ function Read-BattleAction($Game) {
         $selection = Read-Choice -Prompt (Get-GameText 'Kampfmenue.Aktion') -CancelKey 'ESC'
         if ($selection -eq 'ESC') {
             if ($menuMode -ne 'Basic') { $menuMode = if ($menuMode -eq 'Station') { 'Special' } else { 'Basic' }; continue }
-            $pauseChoice = Read-MenuSelection -Options ([ordered]@{ '0' = 'Kampf fortsetzen'; '6' = (Get-GameText 'Kampfmenue.KampfSpeichernUndVerlassen'); 'R' = (Get-GameText 'Kampfmenue.RuckzugKampfAufgeben') }) -Prompt 'Pause'
+            $pauseOptions = [ordered]@{ '0' = (Get-GameText 'Weltkarte.Fortsetzen') }
+            if ($Game.Route.Source -eq 'OFFLINE / WELTKARTE' -and $null -ne $Game.Battle.Journey) {
+                $pauseOptions['W'] = Get-GameText 'Weltkarte.Standort'
+            }
+            $pauseOptions['6'] = Get-GameText 'Kampfmenue.KampfSpeichernUndVerlassen'
+            $pauseOptions['R'] = Get-GameText 'Kampfmenue.RuckzugKampfAufgeben'
+            $pauseChoice = Read-MenuSelection -Options $pauseOptions -Prompt 'Pause'
+            if ($pauseChoice -eq 'W' -and $pauseOptions.Contains('W')) {
+                # Lesemodus ohne Zugverbrauch, Routenwechsel oder erneuten API-Aufruf.
+                try {
+                    $open = @(foreach ($region in Get-RegionCatalog) {
+                        if (Test-RegionAccess $Game $region.Id) { $region.Id }
+                    })
+                    Show-WorldMapProgress $Game (Get-WorldMapNetwork) $open
+                }
+                catch {
+                    Clear-ScreenSafe
+                    Write-GameMessage (Get-GameText 'Weltkarte.Fehler')
+                    Show-JourneyStopList $Game.Route
+                    Wait-GameConfirmation
+                }
+                continue
+            }
             if ($pauseChoice -eq '0') { continue }
             $selection = if ($pauseChoice -eq 'R') { '0' } else { $pauseChoice }
         }

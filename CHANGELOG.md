@@ -1,6 +1,13 @@
 # SBB JRPG – Änderungsverlauf
 
-Aktuelle Entwicklungsversion: **v0.20.2.1**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+Aktuelle Entwicklungsversion: **v0.21**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+
+## v0.21 – Schweizer Weltkarte
+
+- Im Fahrtenmenü lassen sich Start und Ziel auf einer Pixelkarte mit 15 Bahnhöfen und 19 Verbindungen wählen. Die Karte berücksichtigt Freischaltungen und Halterunden.
+- Vor dem Speichern zeigt die Vorschau den Weg, die Dauer und die Zielregion. Im Kampf zeigt das Pausenmenü bei Kartenfahrten den Fahrtverlauf ohne Zugverbrauch.
+- Das lokale XML-Netz wird gegen ein XSD-Schema geprüft. Planung, Anzeige und Eingabe laufen in PowerShell 7.6. Bei wenig Platz und ohne Farben steht eine Liste zur Verfügung.
+- Handbuch, Einstieg, technische Dokumentation und Tests erweitert. Das Speicherformat bleibt bei Version 1. Bisherige Fahrplanquellen bleiben verfügbar.
 
 ## v0.20.2.1 – Dokumentationstrennung
 

@@ -10,6 +10,7 @@ function Start-JourneyLoop($Game) {
         Write-GameMessage ''
         Show-MenuGrid ([ordered]@{
             '1' = (Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen')
+            'W' = (Get-GameText 'Weltkarte.Menue')
             '2' = (Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline')
             '3' = (Get-GameText 'Hauptmenue.OfflineTeststreckeLaden')
             '4' = (Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen')
@@ -42,6 +43,7 @@ function Start-JourneyLoop($Game) {
                 }
                 return
             }
+            'W' { Show-WorldMapPlanner $Game }
             '2' {
                 $Game.Route = Add-ConfiguredFormation (Get-Route ([bool]$script:OfflineMode))
                 $Game.StageIndex = 0
@@ -83,7 +85,7 @@ function Start-JourneyLoop($Game) {
                     }
                     Write-GameMessage (Get-GameText 'Hauptmenue.NeueRegionenBenotigenStufeReputationUndDen')
                     Write-GameMessage (Get-GameText 'Hauptmenue.DieAuswahlVerandertZunachstNurRegionaleBegegnungen')
-                    Write-GameMessage (Get-GameText 'Hauptmenue.EineGeografischeWeltkarteWirdSpaterEingebaut')
+                    Write-GameMessage (Get-GameText 'Hauptmenue.WeltkarteHinweis')
                     Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
                     Show-MenuOption '0' 'Zurück'
                     $answer = Read-Choice (Get-GameText 'Hauptmenue.RegionWahlen')

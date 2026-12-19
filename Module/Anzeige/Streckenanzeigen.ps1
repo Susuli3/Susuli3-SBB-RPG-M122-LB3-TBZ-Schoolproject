@@ -9,6 +9,7 @@ function Get-RouteSourceLabel($Route) {
 
     $source = [string]$Route.Source
 
+    if ($source -eq 'OFFLINE / WELTKARTE') { return (Get-GameText 'Weltkarte.Quelle') }
     if ($source -like 'ECHT:*') {
         return (Get-GameText 'Zuganzeigen.LiveApiFahrplan')
     }

@@ -55,7 +55,8 @@
                 "Upgrades",
                 "Markt",
                 "Vertraege",
-                "Regionen"
+                "Regionen",
+                "Weltkarte"
             ],
             "propertyNames": {
                 "type": "string",

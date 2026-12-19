@@ -1,6 +1,6 @@
 ﻿@{
     RootModule = 'Wirtschaft.psm1'
-    ModuleVersion     = '0.20.2.1'
+    ModuleVersion     = '0.21.0'
     GUID = 'b177de12-9d6a-4458-8209-0b61115a450c'
     Author = 'SBB-JRPG Team'
     Description = 'Dynamische Preise, Marktbestand, Auftraege, Ruf und Kampfabrechnung.'
@@ -11,7 +11,7 @@
         'Complete-MarketPurchase', 'Complete-WagonResale', 'Complete-BattleMarketCycle',
         'Use-MarketCooling', 'Roll-MarketLoot', 'Get-UpgradePrice',
         'Get-UpgradeMaximum', 'Get-ContractCatalog', 'Start-SupplierContract',
-        'Update-SupplierContract', 'Get-RegionCatalog', 'Select-GameRegion',
+        'Update-SupplierContract', 'Get-RegionCatalog', 'Test-RegionAccess', 'Select-GameRegion',
         'Get-BossUnlocked', 'New-PerformanceRecord', 'Get-BattleSettlement',
         'Apply-BattleSettlement', 'Get-InspectionFine'
     )

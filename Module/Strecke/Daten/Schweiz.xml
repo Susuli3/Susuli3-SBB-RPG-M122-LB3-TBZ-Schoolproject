@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Schematische Spielwelt. Positionen beziehen sich auf das 120 × 48 Pixel grosse Relief.
+     Eine Kante gilt in beide Richtungen. Dauer in Spielzügen, keine Fahrplanminuten. -->
+<Schweiz>
+    <Bahnhoefe>
+        <Halt id="ZH" name="Zürich HB"      region="Mittelland" x="69"  y="11" label="oben"/>
+        <Halt id="BS" name="Basel SBB"      region="Mittelland" x="40"  y="5"  label="oben"/>
+        <Halt id="OL" name="Olten"          region="Mittelland" x="49"  y="13" label="oben"/>
+        <Halt id="BE" name="Bern"           region="Mittelland" x="35"  y="21" label="oben"/>
+        <Halt id="NE" name="Neuchâtel"      region="Mittelland" x="21"  y="18" label="oben"/>
+        <Halt id="LS" name="Lausanne"       region="Mittelland" x="17"  y="29" label="oben"/>
+        <Halt id="GE" name="Genève"         region="Mittelland" x="6"   y="40" label="unten"/>
+        <Halt id="LU" name="Luzern"         region="Mittelland" x="62"  y="21" label="unten"/>
+        <Halt id="IO" name="Interlaken Ost" region="Alpenraum"  x="44"  y="29" label="unten"/>
+        <Halt id="BR" name="Brig"           region="Alpenraum"  x="49"  y="40" label="unten"/>
+        <Halt id="BZ" name="Bellinzona"     region="Alpenraum"  x="77"  y="34" label="oben"/>
+        <Halt id="LG" name="Lugano"         region="Alpenraum"  x="79"  y="43" label="unten"/>
+        <Halt id="WI" name="Winterthur"     region="Ostschweiz" x="84"  y="6"  label="oben"/>
+        <Halt id="SG" name="St. Gallen"     region="Ostschweiz" x="103" y="11" label="oben"/>
+        <Halt id="CH" name="Chur"           region="Ostschweiz" x="98"  y="26" label="unten"/>
+    </Bahnhoefe>
+    <Strecken>
+        <!-- Mittelland und Westschweiz bilden das Startnetz. -->
+        <Gleis von="ZH" nach="OL" zuege="3"/>
+        <Gleis von="ZH" nach="LU" zuege="3"/>
+        <Gleis von="BS" nach="OL" zuege="2"/>
+        <Gleis von="OL" nach="BE" zuege="3"/>
+        <Gleis von="OL" nach="LU" zuege="3"/>
+        <Gleis von="BE" nach="NE" zuege="2"/>
+        <Gleis von="NE" nach="LS" zuege="3"/>
+        <Gleis von="BE" nach="LS" zuege="4"/>
+        <Gleis von="LS" nach="GE" zuege="2"/>
+        <!-- Alpenquerungen -->
+        <Gleis von="BE" nach="IO" zuege="3"/>
+        <Gleis von="IO" nach="LU" zuege="4"/>
+        <Gleis von="IO" nach="BR" zuege="3"/>
+        <Gleis von="BR" nach="LS" zuege="5"/>
+        <Gleis von="LU" nach="BZ" zuege="5"/>
+        <Gleis von="BZ" nach="LG" zuege="2"/>
+        <!-- Ostschweiz -->
+        <Gleis von="ZH" nach="WI" zuege="2"/>
+        <Gleis von="WI" nach="SG" zuege="3"/>
+        <Gleis von="SG" nach="CH" zuege="5"/>
+        <Gleis von="ZH" nach="CH" zuege="5"/>
+    </Strecken>
+</Schweiz>

@@ -67,7 +67,7 @@ function Run-DocumentationTests {
             SeparationCorrect=$separationCorrect
             ProjectSections=$project.Count
             HistorySections=$history.Count
-            HasLatest=(@($history | Where-Object Title -like 'v0.20.2.1 *').Count -eq 1)
+            HasLatest=(@($history | Where-Object Title -like 'v0.21 *').Count -eq 1)
             Shortcut=(Test-ArchiveShortcut $shortcut)
             RejectsOtherKeys=((-not (Test-ArchiveShortcut $unsafe)) -and (-not (Test-ArchiveShortcut $plain)) -and (-not (Test-ArchiveShortcut $wrongModifier)))
             DetailCount=$detailCount

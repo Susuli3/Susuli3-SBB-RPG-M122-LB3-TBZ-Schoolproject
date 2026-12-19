@@ -4,7 +4,8 @@
     "required": [
         "Zugformationen",
         "FahrplanAPI",
-        "Halteplan"
+        "Halteplan",
+        "Weltkarte"
     ],
     "properties": {
         "Zugformationen": {
@@ -60,6 +61,234 @@
             ],
             "properties": {
                 "EineFahrtBenotigtMindestensStartUndZiel": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Weltkarte": {
+            "type": "object",
+            "required": [
+                "Menue",
+                "Titel",
+                "Status",
+                "Quelle",
+                "Start",
+                "Ziel",
+                "Pruefen",
+                "Offen",
+                "Zu",
+                "Route",
+                "Fokus",
+                "Spielstand",
+                "Bedienung",
+                "Kompakt",
+                "Liste",
+                "Bestaetigen",
+                "Uebernehmen",
+                "Vorschau",
+                "Zug",
+                "Anschluss",
+                "GleicherHalt",
+                "Gesperrt",
+                "Voraussetzung",
+                "FahrtErsetzen",
+                "Auswahl",
+                "JaNein",
+                "Gespeichert",
+                "Blockiert",
+                "Fehler",
+                "LetzteFahrt",
+                "Kurz",
+                "KurzWahl",
+                "KurzZiel",
+                "Einsteigen",
+                "ErsterHalt",
+                "Standort",
+                "Fortsetzen",
+                "Erreicht",
+                "Ankunft",
+                "Angekommen",
+                "WeiterEinZug",
+                "Weiter",
+                "Position",
+                "Fortschritt"
+            ],
+            "properties": {
+                "Menue": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Titel": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Status": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Quelle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Start": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Ziel": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Pruefen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Offen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Zu": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Route": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fokus": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Spielstand": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Bedienung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Kompakt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Liste": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Bestaetigen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Uebernehmen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Vorschau": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Zug": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Anschluss": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "GleicherHalt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gesperrt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Voraussetzung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FahrtErsetzen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Auswahl": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "JaNein": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gespeichert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Blockiert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fehler": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LetzteFahrt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Kurz": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KurzWahl": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KurzZiel": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Einsteigen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ErsterHalt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Standort": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fortsetzen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Erreicht": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Ankunft": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Angekommen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WeiterEinZug": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Weiter": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Position": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fortschritt": {
                     "type": "string",
                     "minLength": 1
                 }

@@ -1,4 +1,4 @@
-# SBB JRPG v0.20.2.1 – Dokumentationstrennung
+# SBB JRPG v0.21 – Schweizer Weltkarte
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
@@ -20,6 +20,8 @@ Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen 
 ```
 
 Unter Linux/macOS: `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Offline`. Ohne Parameter führt Tests den Selbsttest aus; explizites `-SelfTest` ist für automatisierte Aufrufe vorgesehen. Demo und Selbsttest verwenden eigene Dateien, nicht den normalen Spielstand. `-Archive` im Teststarter öffnet die technische Bibliothek für die manuelle Abnahme (siehe Code Guide).
+
+Mit `-VisualDemo` im Teststarter kannst du unter **Weltkarte · Fahrtverlauf ab Olten** die Kartenansicht ohne Spielstand ansehen.
 
 ## Startparameter
 
@@ -44,6 +46,17 @@ Die Detailgrafik nutzt zwei vertikale Farbpixel pro Terminalzelle. Die Standardg
 
 Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, den Zug zusammenstellen und bei Bedarf den kostenlosen Service nutzen. Eine Fahrt starten, einen Gegner bekämpfen und mit Belohnungen die Formation verbessern. Gekaufte Wagen liegen zunächst im Bestand und werden im Builder montiert. Wagen umpositionieren zeigt die montierte Formation bei beiden Schritten; das bisherige Ziel ist vorausgewählt. Normale HP-Schäden senken den Angriff nicht direkt; Passagierverlust oder Entgleisung können dies tun. Bahnhof-Joker und Depot erlauben Wiederherstellung. Für sämtliche Details die kontextbezogene Option Spielhandbuch öffnen. Direkte Entgleisungsangriffe und Energieaktionen sind seit v0.18 entfernt.
 
+## Auf der Weltkarte fahren
+
+1. Öffne im Depot **Fahrt starten / Kampf fortsetzen** und wähle **Weltkarte · Strecke planen**.
+2. Wähle mit Pfeiltasten oder Tab einen Startbahnhof. Enter oder Leertaste bestätigt. Wähle danach das Ziel. Die goldene Linie zeigt den schnellsten offenen Weg in Spielzügen.
+3. Prüfe Halte, Dauer und Zielregion. Erst die letzte Bestätigung ersetzt und speichert die Strecke, setzt die Etappe zurück und wählt die Zielregion. Esc geht jeweils einen Schritt zurück. H öffnet die Kartenhilfe.
+4. Starte im Fahrtenmenü den Kampf über **Aktuelle Strecke**. Öffne während des Kampfs mit Esc **Weltkarte · Fahrtverlauf**, um ohne Zugverbrauch den nächsten Halt zu prüfen.
+
+Acht von 15 Bahnhöfen sind anfangs offen. Wähle einen gesperrten Bahnhof an, um die Voraussetzungen zu sehen. Kleine Fenster und farblose Terminals zeigen eine Liste. Die [Kartenhilfe](Handbuch/FahrtenUndKampf/FortschrittUndBosszuege/Weltkarte.md) erklärt Freischaltungen und Halterunden.
+
+Die Karte simuliert ein vereinfachtes Schweizer Bahnnetz mit 19 Verbindungen. Fahrten auf der Karte laufen immer lokal. Die Zeitangaben sind Spielzüge und das Netz dient ausschliesslich dem Spiel.
+
 ## Online und offline
 
 Das Fahrplanmodul versucht die konfigurierte Verbindung über transport.opendata.ch; bei Fehlern oder im Offline-Modus wird eine lokale Route verwendet. Formationsdaten sind optional; die lokale Gegnerformation funktioniert ohne Schlüssel. Angezeigte Fahrplandaten sind keine Garantie für aktuelle reale Verbindungen. API-Schlüssel nicht im Code oder im Release ablegen.
@@ -61,6 +74,8 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 | `Module/Kampf/Regeln`, `Module/Kampf/Ablauf` | Mechaniken, Phasen, Aktionsresultate und Steuerung |
 | `Module/Depot`, `Module/Wirtschaft` | Builder, Shop, Markt, Verträge und Fortschritt |
 | `Module/Speicher`, `Module/Strecke` | JSON-Saves, Fahrplan, Formationen und Offline-Daten |
+| `Module/Strecke/Daten/Schweiz.xml`, `Schweiz.xsd` | Stationsnetz und Prüfregeln für die Weltkarte |
+| `Module/Anzeige/Weltkarte`, `Assets/Karten` | Tastatur, Kartenfenster, Relief und Farben |
 | `Module/Anzeige` | Native Darstellung, Navigation, Handbuch und Archiv |
 | `Assets`, `Sprache`, `Handbuch` | Pixelmasken, Daten, Texte und Spielerbibliothek |
 | `Dokumentation` | Technisches Handbuch, Gestaltung und Browserinteraktion |
@@ -70,7 +85,7 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 
 ## Qualität, Signierung und Bereitstellung
 
-Native Selbsttests verwenden die echten Spielmodule. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.20.2.1.md) unterscheidet statische Prüfungen und noch offene native Ausführung. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
+Native Selbsttests verwenden die echten Spielmodule. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.21.md) beschreibt die ausgeführten PowerShell-Tests und die noch offene Prüfung unter Windows. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
 
 ## Fehlerbehebung und Grenzen
 
@@ -78,7 +93,7 @@ Native Selbsttests verwenden die echten Spielmodule. Optionale Werkzeuge: [Entwi
 - Grafik unlesbar: grössere Terminalfläche, geeignete Schrift, klassischer Pixelmodus oder NO_COLOR verwenden.
 - API-Ausfall: Offline-Modus aktivieren.
 - Native Selbsttests mit Fehler: Meldung und Stacktrace sichern; alte Version und Save-Backup behalten.
-- Kein WPF-Fenster, keine frei begehbare Weltkarte, keine garantierte Darstellung in jedem Host. Das Betriebssystem kann Fenster-Schliessbefehle abfangen; nur die interne Esc-Bestätigung wird vom Spiel kontrolliert.
+- Die Weltkarte folgt dem Streckennetz. Das Spiel nutzt weiterhin ein Terminal ohne WPF. Die Darstellung hängt vom Host ab. Das Betriebssystem kann Fenster-Schliessbefehle abfangen; nur die interne Esc-Bestätigung wird vom Spiel kontrolliert.
 
 ## Mitwirkende
 

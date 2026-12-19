@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Anzeige.psm1'
-    ModuleVersion     = '0.20.2.1'
+    ModuleVersion     = '0.21.0'
     GUID              = '13bfec30-79bf-5152-9578-059e35918969'
     Author            = 'SBB-JRPG Team'
     Description       = 'Konsolenausgabe, Zugansichten und getrennte Kampfmeldungen.'
@@ -67,6 +67,8 @@
         'Show-Train'
         'Show-Stage'
         'Show-JourneyStopList'
+        'Read-WorldMapStation'
+        'Show-WorldMapProgress'
         'Get-RouteSourceLabel'
     )
     CmdletsToExport   = @()
@@ -104,6 +106,9 @@
         'Meldungen.ps1'
         'Raster.ps1'
         'Streckenanzeigen.ps1'
+        'Weltkarte/Relief.ps1'
+        'Weltkarte/Kartenfenster.ps1'
+        'Weltkarte/Navigation.ps1'
         'WagenRaster.ps1'
         'Zuganzeigen.ps1'
     )

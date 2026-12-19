@@ -3,24 +3,24 @@
 
 function Get-RegionCatalog {
     return @(
-        [pscustomobject]@{ Id = 'Mittelland'; Name = 'Mittelland'; MinimumLevel = 1; MinimumReputation = 0 }
-        [pscustomobject]@{ Id = 'Alpenraum'; Name = 'Alpenraum'; MinimumLevel = 3; MinimumReputation = 10 }
-        [pscustomobject]@{ Id = 'Ostschweiz'; Name = 'Ostschweiz'; MinimumLevel = 5; MinimumReputation = 25 }
+        [pscustomobject]@{ Id = 'Mittelland'; Name = 'Mittelland'; MinimumLevel = 1; MinimumReputation = 0; RequiredBoss = '' }
+        [pscustomobject]@{ Id = 'Alpenraum'; Name = 'Alpenraum'; MinimumLevel = 3; MinimumReputation = 10; RequiredBoss = 'Mittelland' }
+        [pscustomobject]@{ Id = 'Ostschweiz'; Name = 'Ostschweiz'; MinimumLevel = 5; MinimumReputation = 25; RequiredBoss = 'Alpenraum' }
     )
 }
 
-# Regionale Voraussetzungen werden in der Regel geprüft, auch wenn die Menüoption bereits gesperrt erscheint.
+# Eine gemeinsame, rein lesende Prüfung für Weltkarte und bisheriges Menü.
+function Test-RegionAccess($Game, [string]$Id) {
+    $region = Get-RegionCatalog | Where-Object Id -eq $Id | Select-Object -First 1
+    if ($null -eq $region) { return $false }
+    return ([int]$Game.Level -ge $region.MinimumLevel -and
+        [int]$Game.Reputation -ge $region.MinimumReputation -and
+        (-not $region.RequiredBoss -or $region.RequiredBoss -in @($Game.Economy.DefeatedBossRegions)))
+}
+
 function Select-GameRegion($Game, [string]$Id) {
     [void](Initialize-EconomyState $Game)
-    $matches = @(Get-RegionCatalog | Where-Object { $_.Id -eq $Id } | Select-Object -First 1)
-    if ($matches.Count -ne 1) { return $false }
-    if ([int]$Game.Level -lt [int]$matches[0].MinimumLevel -or
-        [int]$Game.Reputation -lt [int]$matches[0].MinimumReputation) { return $false }
-    # Jede neue Region setzt den Sieg über den Boss der vorigen voraus.
-    $requiredBoss = ''
-    if ($Id -eq 'Alpenraum') { $requiredBoss = 'Mittelland' }
-    if ($Id -eq 'Ostschweiz') { $requiredBoss = 'Alpenraum' }
-    if ($requiredBoss -and $requiredBoss -notin @($Game.Economy.DefeatedBossRegions)) { return $false }
+    if (-not (Test-RegionAccess $Game $Id)) { return $false }
     $Game.Region = $Id
     return $true
 }
