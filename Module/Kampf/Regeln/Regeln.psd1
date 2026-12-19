@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Regeln.psm1'
-    ModuleVersion     = '0.20.0'
+    ModuleVersion     = '0.20.1'
     GUID              = 'ed931541-5df1-5a87-9e03-c88b1963023f'
     Author            = 'SBB-JRPG Team'
     Description       = 'Kampfregeln, Schaden, Spezialaktionen und Kampfergebnis.'

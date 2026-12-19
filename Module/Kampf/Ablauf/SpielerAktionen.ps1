@@ -1,6 +1,7 @@
 ﻿#requires -Version 7.6
 # Übersetzt eine geprüfte Aktions-ID in die bestehenden Kampfregeln.
 # Keine Eingabe, keine Animation, keine Speicherung in dieser Funktion.
+# Die Regeln liefern ein einheitliches Resultat; die Phasensteuerung entscheidet anschliessend über Speicherung und Gegnerzug.
 function Invoke-PlayerBattleAction {
     [CmdletBinding()]
     param (

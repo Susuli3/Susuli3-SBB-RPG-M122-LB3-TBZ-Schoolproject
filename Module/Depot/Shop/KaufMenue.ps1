@@ -1,6 +1,7 @@
 ﻿#requires -Version 7.6
 # Gesamtes Sortiment, Preise und Kaufaktionen auf einer Seite.
 
+# Jede Wiederholung liest Preise und Bestand neu, damit ein vorheriger Kauf sofort im nächsten Bildschirm erscheint.
 function Start-ShopLoop($Game) {
     while ($true) {
         [void](Update-SaveSchema $Game)

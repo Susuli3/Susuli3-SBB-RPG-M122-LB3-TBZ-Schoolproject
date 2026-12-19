@@ -1,5 +1,6 @@
 ﻿#requires -Version 7.6
 # Produktkarten sind Anzeigeobjekte, keine Kaufaktionen.
+# Verfügbarkeit und Preis kommen vom Shopmodell. Die Darstellung darf keinen Kauf auslösen.
 function Show-WagonCatalogue {
     param([object[]]$Products)
     $width = Get-DisplayWidth
@@ -24,13 +25,20 @@ function Show-WagonCatalogue {
     Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 43) -Centered
 }
 
+# Fünf Verbesserungen passen auf breite Displays in eine Reihe. Bei weniger
+# Platz vermeiden drei oder zwei Spalten die isolierte fünfte Karte.
+function Get-ProductColumnCount([int]$Width, [int]$Count) {
+    $columns = if ($Width -ge 162) { 5 } elseif ($Width -ge 96) { 3 } elseif ($Width -ge 63) { 2 } else { 1 }
+    return [Math]::Min($Count,$columns)
+}
+# Icon und Text teilen eine Karte. Die Innenbreite berücksichtigt den Rahmen, Fokus und den festen Icon-Bereich.
 function Show-ProductCards([object[]]$Products) {
     if ($Products.Count -eq 0) { return }
     $width = Get-DisplayWidth
-    $columnCount = [Math]::Min($Products.Count,[Math]::Max(1,[int][Math]::Floor(($width + 3) / 40)))
+    $columnCount = Get-ProductColumnCount -Width $width -Count $Products.Count
     $columnWidth = [int][Math]::Floor(($width - 3 * ($columnCount - 1)) / $columnCount)
     $useIcons = $columnWidth -ge 30
-    $textWidth = if ($useIcons) { $columnWidth - 13 } else { $columnWidth - 5 }
+    $textWidth = if ($useIcons) { $columnWidth - 15 } else { $columnWidth - 5 }
     $cards = @(foreach ($product in $Products) {
         $lines = @(foreach ($heading in @(Split-DisplayText -Text $(if (Test-KeyboardNavigation) { $product.Artikel } else { $product.Taste + ' ' + $product.Artikel }) -Width $textWidth)) {
             Format-CuiAccent (' ' + $heading) 'Auswahl'
@@ -41,7 +49,7 @@ function Show-ProductCards([object[]]$Products) {
             $iconKey = $product.Taste.Trim([char[]]'[]')
             $iconRows = @(Format-DetailSprite -Original $script:VisualProductIcons[$product.Taste] -Detail $script:VisualDetail.Produkte[$iconKey] -Role 'Spieler' -Styled)
             $combined = @(for ($rowIndex = 0; $rowIndex -lt [Math]::Max($lines.Count,$iconRows.Count); $rowIndex++) {
-                $pixelRow = if ($rowIndex -lt $iconRows.Count) { $iconRows[$rowIndex] } else { '      ' }
+                $pixelRow = if ($rowIndex -lt $iconRows.Count) { $iconRows[$rowIndex] + (' ' * [Math]::Max(0,8-(Get-CuiTextWidth $iconRows[$rowIndex]))) } else { '        ' }
                 $textRow = if ($rowIndex -lt $lines.Count) { $lines[$rowIndex] } else { '' }
                 ' ' + $pixelRow + ' ' + $textRow
             })
@@ -49,7 +57,7 @@ function Show-ProductCards([object[]]$Products) {
         }
         [pscustomobject]@{ Key = $product.Taste.Trim([char[]]'[]'); Label = ($product.Artikel + ' | ' + $product.Preis); Lines = $lines }
     })
-    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 43)
+    Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 43) -Centered
 }
 function Show-WagonInventory([object[]]$Wagons) {
     if ($Wagons.Count -eq 0) { return }

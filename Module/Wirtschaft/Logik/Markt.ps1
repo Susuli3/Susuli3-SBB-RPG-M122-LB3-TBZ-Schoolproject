@@ -10,6 +10,7 @@ function Add-EconomyField($Object, [string]$Name, $Default) {
     }
 }
 
+# Fehlende Wirtschaftsattribute werden ergänzt, damit alte Spielstände nicht neu angefangen werden müssen.
 function Initialize-EconomyState($Game) {
     if ($null -eq $Game.PSObject.Properties['Economy'] -or $null -eq $Game.Economy) {
         $Game | Add-Member -NotePropertyName Economy -NotePropertyValue ([pscustomobject]@{}) -Force
@@ -38,6 +39,7 @@ function Initialize-EconomyState($Game) {
     return $Game
 }
 
+# Die Bestandsabfrage trennt den Händlervorrat von den bereits gekauften Wagen des Spielers.
 function Get-ShopStock($Game, [string]$Id) {
     [void](Initialize-EconomyState $Game)
     if ($null -eq $Game.Economy.Stock.PSObject.Properties[$Id]) { return -1 }
@@ -65,6 +67,7 @@ function Get-ShopPrice($Game, [string]$Id, [int]$BasePrice, [int]$UpgradeLevel =
     return [Math]::Max(1, $regular)
 }
 
+# Die Kosten werden aus dem Upgradezustand abgeleitet und nicht aus einer sichtbaren Produktkarte.
 function Get-UpgradePrice($Game, [string]$Id, [int]$CurrentLevel) {
     if (-not $script:EconomyRules.Upgrades.ContainsKey($Id)) { throw (Get-GameText 'Markt.UnbekanntesUpgrade') }
     $base = [int]$script:EconomyRules.Upgrades[$Id].BasePrice

@@ -8,6 +8,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
 # Get-StationBlockReason: Prüft Joker-Freischaltung, Bahnhof in Stage und nicht-aufeinanderfolgende Aktionen.
+# Bahnhofaktionen hängen vom Streckensegment und den Freischaltungen ab, nicht vom angezeigten Menütext.
 function Get-StationBlockReason($Game) {
     if (-not $Game.StationUnlocked) {
         return (Get-GameText 'BahnhofJoker.BahnhofJokerNochNichtFreigeschaltet')

@@ -13,6 +13,7 @@ Regeln:
 - Im Kampf kann nur der Bahnhof-Joker einen Wagen wieder anhaengen.
 #>
 
+# Das Maximum wird aus den aktuellen Eigenschaften berechnet, nicht aus dem möglicherweise beschädigten Istwert.
 function Get-WagonMaximumHP($Wagon) {
     $definition = Get-WagonDefinition ([string]$Wagon.Kind)
     if ($null -eq $definition) { return 0 }
@@ -38,6 +39,7 @@ function Initialize-WagonHealth($Wagon) {
     if ($Wagon.Derailed) { $Wagon.HP = 0 }
 }
 
+# Die segmentierten Wagen-HP sind die Grundlage des Gesamtwertes; gemeinsam synchronisieren vermeidet widersprüchliche Anzeigen.
 function Sync-TrainHealth($Train) {
     $total = 0
     foreach ($wagon in @($Train.Wagons)) {

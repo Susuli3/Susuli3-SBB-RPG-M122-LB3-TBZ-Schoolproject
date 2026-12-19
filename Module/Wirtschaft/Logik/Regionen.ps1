@@ -9,6 +9,7 @@ function Get-RegionCatalog {
     )
 }
 
+# Regionale Voraussetzungen werden in der Regel geprüft, auch wenn die Menüoption bereits gesperrt erscheint.
 function Select-GameRegion($Game, [string]$Id) {
     [void](Initialize-EconomyState $Game)
     $matches = @(Get-RegionCatalog | Where-Object { $_.Id -eq $Id } | Select-Object -First 1)
@@ -24,6 +25,7 @@ function Select-GameRegion($Game, [string]$Id) {
     return $true
 }
 
+# Freischaltung ist eine Berechnung aus dem Fortschritt; die Oberfläche kann sie ohne Zustandsänderung abfragen.
 function Get-BossUnlocked($Game) {
     [void](Initialize-EconomyState $Game)
     return ([int]$Game.Level -ge 2 -and [int]$Game.Wins -ge 3 -and

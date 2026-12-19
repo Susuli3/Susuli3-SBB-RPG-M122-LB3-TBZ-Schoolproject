@@ -1,5 +1,6 @@
 ﻿#requires -Version 7.6
 # Kaufregeln: keine Benutzereingabe, keine Darstellung, keine Speicherung.
+# Kaufregeln gehören nicht zur Anzeige. Die Rückmeldung muss Erfolg oder Scheitern eindeutig ausweisen.
 function Invoke-ShopPurchase {
     [CmdletBinding()]
     param (

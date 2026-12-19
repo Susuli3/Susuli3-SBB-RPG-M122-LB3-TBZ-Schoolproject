@@ -33,6 +33,7 @@ function New-ConfiguredGame {
     return $newGame
 }
 
+# Ein beschädigter bestehender Save darf nicht durch ein neues Spiel ersetzt werden. Erst Hauptdatei und Sicherungen prüfen.
 function Open-SaveSlot([string]$Path, [bool]$ForceNew = $false) {
     $script:SelectedSavePath = $Path
     Set-SaveFile $Path

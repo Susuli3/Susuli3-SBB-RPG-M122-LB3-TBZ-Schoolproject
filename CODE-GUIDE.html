@@ -1,183 +1,1359 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>SBB JRPG – Technisches Handbuch v0.20</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f2f5f9;color:#182b40;font:16px/1.65 system-ui,sans-serif}header{background:#12243a;color:#fff;padding:28px 36px;border-bottom:5px solid #d7494e}header h1{margin:0;font-size:30px;letter-spacing:-.6px}header p{margin:5px 0;color:#b9c9dc} .shell{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1500px;margin:auto}nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:24px;background:#e7edf5}nav a{display:block;color:#294764;text-decoration:none;padding:6px 5px;font-size:14px;border-bottom:1px solid #cbd5e1}nav a:hover{color:#b52531}nav input{width:100%;padding:10px;border:1px solid #b1c3d6;border-radius:4px;font:inherit}main{padding:24px 40px;max-width:1040px}section{background:#fff;border:1px solid #d8e0e9;border-radius:9px;padding:28px;margin-bottom:22px}h2{font-size:24px;margin:0 0 16px;color:#183652;border-bottom:2px solid #e0e7ef;padding-bottom:12px}h3{font-size:17px;margin:22px 0 6px;color:#234e70}p{margin:8px 0 14px}a{color:#14578b;overflow-wrap:anywhere}pre{background:#14283c;color:#d9f0f7;padding:16px;overflow:auto;border-radius:5px;font-size:14px}figure{margin:24px 0}figcaption{font-size:13px;color:#64748b;margin-top:8px}.dark figcaption{color:#a4b5c8}aside[data-view="archive"]{display:none}footer{padding:16px 36px;color:#53667b;font-size:14px}button{padding:8px 12px;border:1px solid #aebbd0;border-radius:4px;background:#fff;color:#17334d;cursor:pointer} .dark{background:#101824;color:#dbe5ef}.dark nav{background:#192a3b}.dark nav a{color:#b8d2eb;border-color:#35475b}.dark section{background:#1b2939;border-color:#42556a}.dark h2,.dark h3,.dark a{color:#b4d9f4}.dark footer{color:#b4c3d2} @media(max-width:760px){.shell{display:block}nav{position:static;max-height:240px}main{padding:12px}section{padding:18px}} @media print{nav,button{display:none}.shell{display:block}main{max-width:none;padding:0}section{border:none;break-inside:auto}header{background:white;color:black}header p{color:black}pre{white-space:pre-wrap;color:black;background:white}}</style></head><body><header><h1>SBB JRPG / Technical Reference</h1>
-<p>ICT M122 LB3 · v0.20 · Native PowerShell 7.6 · Technisches Handbuch</p><button id="theme" type="button">Hell / Dunkel</button></header><div class="shell"><nav aria-label="Kapitel"><label for="search">Dokumentation durchsuchen</label><input id="search" type="search" placeholder="Begriff oder Funktion" /><p id="status">18 / 18 Kapitel</p><a href="#projekt">01 / Projekt und Anforderungen</a><a href="#architektur">02 / Architektur und Modulgrenzen</a><a href="#start">03 / Laufzeit und Start</a><a href="#daten">04 / Daten und Zustandsmodell</a><a href="#kampf">05 / Kampfregeln</a><a href="#phasen">06 / Persistierte Kampfphasen</a><a href="#depot">07 / Depot, Builder und Handel</a><a href="#strecke">08 / Fahrplan und Formationen</a><a href="#speicher">09 / Persistenz und Migration</a><a href="#pixel">10 / Pixel-Engine und Farbmasken</a><a href="#layout">11 / Bildschirmgeometrie und Animation</a><a href="#navigation">12 / Tastatur, Fokus und Sicherheit</a><a href="#handbuch">13 / Sprache und Spielerhandbuch</a><a href="#archiv">14 / Technisches Archiv und Dokumentationsadapter</a><a href="#tests">15 / Tests und Diagnose</a><a href="#entwicklung">16 / Weiterentwicklung und Release</a><a href="#entscheidungen">17 / Entwurfsentscheidungen und Grenzen</a><a href="#mitwirkende">18 / Mitwirkende und Glossar</a></nav><main>
-<section id="projekt" data-archive-title="AKTE 01 – Projekt Helvetia"><h2>01 / Projekt und Anforderungen</h2>
-<h3>Ziel</h3>
-<p>SBB JRPG ist ein rundenbasiertes Eisenbahnspiel im ICT-Modul M122 LB3. Das Team zeigt native PowerShell-Programmierung, strukturierte Zustände, Datenhaltung und Bedienbarkeit. Die Entwicklungsversion v0.20 ist kein finaler Release.</p>
-<h3>Abgrenzung</h3>
-<p>Die zwei Startskripte bilden die öffentliche Bedienoberfläche; die eigentliche Laufzeit ist PowerShell Core ab 7.6. Eine interaktive Terminaloberfläche (TUI) verwendet ANSI und Unicode, nicht WPF oder eine externe Spiele-Engine. Der Browser ist ausschliesslich für die externe Dokumentation zuständig.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="SBB-JRPG-Main.ps1">SBB-JRPG-Main.ps1</a></li><li><a href="SBB-JRPG-Tests.ps1">SBB-JRPG-Tests.ps1</a></li><li><a href="README.md">README.md</a></li></ul><aside data-view="archive">Die Idee war ein PowerShell-Spiel. Die Züge haben inzwischen eine eigene Rendering-Engine. Der ursprüngliche Auftrag ist weiterhin erkennbar.</aside>
-</section>
-<section id="architektur" data-archive-title="AKTE 02 – Schaltplan"><h2>02 / Architektur und Modulgrenzen</h2>
-<h3>Schichten</h3>
-<p>System koordiniert Start, Save-Auswahl und Spielschleifen. Anzeige rendert und liest Eingaben. Regeln und Zug berechnen die Mechanik. Ablauf koordiniert Kampfphasen. Speicher verwaltet Persistenz; Strecke stellt Routendaten bereit. Wirtschaft und Depot behandeln Fortschritt, Handel und Zugumbau.</p>
-<h3>Modulgrenzen</h3>
-<p>Acht echte PowerShell-Module besitzen je ein Manifest und eine RootModule-Datei. Interne PS1-Dateien werden per Dot-Sourcing in den Modul-Scope geladen. Die Manifestliste FunctionsToExport ist die öffentliche Schnittstelle; ältere Namen bleiben über AliasesToExport verfügbar. Gemeinsam und System sind Hilfsordner, keine zusätzlichen Module.</p>
-<h3>Datenfluss</h3>
-<p>Eingabe → interne Aktions-ID → Controller → Regeln → validierter Spielzustand → Speicherung → Darstellung. Die Darstellung darf keine Kampfwerte verändern. Import-Reihenfolge und explizite Modulimporte stehen in den PSM1-Dateien und Initialisierung.ps1; Abhängigkeiten sind nicht allein an der Verzeichnisstruktur erkennbar.</p>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" role="img" aria-label="Datenfluss der Spielarchitektur" width="100%"><g fill="#e7edf5" stroke="#9cb0c7"><rect x="8" y="36" width="124" height="66" rx="7"/><rect x="153" y="36" width="124" height="66" rx="7"/><rect x="298" y="36" width="124" height="66" rx="7"/><rect x="443" y="36" width="124" height="66" rx="7"/><rect x="588" y="36" width="124" height="66" rx="7"/></g><g fill="#234460" font-family="system-ui" font-size="15" text-anchor="middle"><text x="70" y="64">Eingabe</text><text x="70" y="84" font-size="12">Anzeige</text><text x="215" y="64">Controller</text><text x="215" y="84" font-size="12">Ablauf / Depot</text><text x="360" y="64">Regeln</text><text x="360" y="84" font-size="12">Zug / Kampf</text><text x="505" y="64">Commit</text><text x="505" y="84" font-size="12">Speicher</text><text x="650" y="64">Ausgabe</text><text x="650" y="84" font-size="12">Anzeige</text></g><g stroke="#d7494e" stroke-width="2.5" fill="none"><path d="M132 69h18l-5-5m5 5-5 5M277 69h18l-5-5m5 5-5 5M422 69h18l-5-5m5 5-5 5M567 69h18l-5-5m5 5-5 5"/><path d="M650 103v35H70v-33l-5 6m5-6 5 6"/></g><text x="360" y="157" text-anchor="middle" fill="#73869b" font-family="system-ui" font-size="12">Nächste Aktion / nächste Phase</text></svg><figcaption>Abb. 1 — Eingabe, Regelverarbeitung, Speicherung und anschliessende Ausgabe als vereinfachter Aktionsfluss.</figcaption></figure>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/System/Initialisierung.ps1">Module/System/Initialisierung.ps1</a></li><li><a href="Module/Anzeige/Anzeige.psd1">Module/Anzeige/Anzeige.psd1</a></li><li><a href="Module/Kampf/Ablauf/Ablauf.psm1">Module/Kampf/Ablauf/Ablauf.psm1</a></li><li><a href="Module/Kampf/Regeln/Regeln.psm1">Module/Kampf/Regeln/Regeln.psm1</a></li><li><a href="Module/Depot/Depot.psm1">Module/Depot/Depot.psm1</a></li><li><a href="Module/Speicher/Speicher.psm1">Module/Speicher/Speicher.psm1</a></li><li><a href="Module/Strecke/Strecke.psm1">Module/Strecke/Strecke.psm1</a></li><li><a href="Module/Zug/Zug.psm1">Module/Zug/Zug.psm1</a></li><li><a href="Module/Wirtschaft/Wirtschaft.psm1">Module/Wirtschaft/Wirtschaft.psm1</a></li></ul>
-</section>
-<section id="start" data-archive-title="AKTE 03 – Zündung"><h2>03 / Laufzeit und Start</h2>
-<h3>Bootstrap</h3>
-<p>Main und Tests sind mit Windows PowerShell 5.1 parsbar. Sie prüfen Major und Minor und delegieren an PowerShellStart.ps1, falls die installierte Laufzeit zu alt ist. Erst danach wird die 7.6-Initialisierung geladen. Die Startbrücke verändert die Execution Policy nicht.</p>
-<h3>Sitzung</h3>
-<p>Main setzt OfflineMode und Route-Endpunkte. Ein expliziter SavePath überspringt den Titel. Start-GameSession setzt einen gespeicherten Kampf vor dem Depot fort; ansonsten wechselt die Sitzung zwischen Depot, Fahrten und Spielstandauswahl.</p>
-<h3>Terminal</h3>
-<p>VollbildStart.ps1 versucht den Windows-Terminal-Start; Windowed überspringt ihn. Initialisierung setzt UTF-8 und importiert die acht Manifeste. Die Testdatei lädt die identischen Module.</p>
-<h3>Beispiel</h3><pre><code>.\SBB-JRPG-Main.ps1 -Offline -Windowed
+<html lang="de-CH">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <title>SBB JRPG – Technisches Handbuch v0.20.1</title>
+        <!-- Gestaltung: bewusst eingebettet für eine vollständig offline nutzbare Einzeldatei. -->
+        <style>
+            /* Grundlayout und Typografie */
+            * {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 24px;
+            }
+
+            body {
+                margin: 0;
+                background: #f2f5f9;
+                color: #182b40;
+                font: 16px/1.65 system-ui,sans-serif;
+            }
+
+            /* Kopfbereich */
+            header {
+                background: #12243a;
+                color: #fff;
+                padding: 28px 36px;
+                border-bottom: 5px solid #d7494e;
+            }
+
+            header h1 {
+                margin: 0;
+                font-size: 30px;
+                letter-spacing: -.6px;
+            }
+
+            header p {
+                margin: 5px 0;
+                color: #b9c9dc;
+            }
+
+            /* Zweispaltiges Layout */
+            .shell {
+                display: grid;
+                grid-template-columns: 280px minmax(0,1fr);
+                max-width: 1500px;
+                margin: auto;
+            }
+
+            /* Kapitelnavigation und Suche */
+            nav {
+                position: sticky;
+                top: 0;
+                max-height: 100vh;
+                overflow: auto;
+                padding: 24px;
+                background: #e7edf5;
+            }
+
+            nav a {
+                display: block;
+                color: #294764;
+                text-decoration: none;
+                padding: 6px 5px;
+                font-size: 14px;
+                border-bottom: 1px solid #cbd5e1;
+            }
+
+            nav a:hover {
+                color: #b52531;
+            }
+
+            nav input {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #b1c3d6;
+                border-radius: 4px;
+                font: inherit;
+            }
+
+            /* Lesebereich */
+            main {
+                padding: 24px 40px;
+                max-width: 1040px;
+            }
+
+            section {
+                background: #fff;
+                border: 1px solid #d8e0e9;
+                border-radius: 9px;
+                padding: 28px;
+                margin-bottom: 22px;
+            }
+
+            h2 {
+                font-size: 24px;
+                margin: 0 0 16px;
+                color: #183652;
+                border-bottom: 2px solid #e0e7ef;
+                padding-bottom: 12px;
+            }
+
+            h3 {
+                font-size: 17px;
+                margin: 22px 0 6px;
+                color: #234e70;
+            }
+
+            p {
+                margin: 8px 0 14px;
+            }
+
+            a {
+                color: #14578b;
+                overflow-wrap: anywhere;
+            }
+
+            /* Code und Schaubilder */
+            pre {
+                background: #14283c;
+                color: #d9f0f7;
+                padding: 16px;
+                overflow: auto;
+                border-radius: 5px;
+                font-size: 14px;
+            }
+
+            figure {
+                margin: 24px 0;
+            }
+
+            figcaption {
+                font-size: 13px;
+                color: #64748b;
+                margin-top: 8px;
+            }
+
+            .dark figcaption {
+                color: #a4b5c8;
+            }
+
+            /* Archivnotizen: nur in der Spielansicht sichtbar */
+            aside[data-view="archive"] {
+                display: none;
+            }
+
+            footer {
+                padding: 16px 36px;
+                color: #53667b;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 8px 12px;
+                border: 1px solid #aebbd0;
+                border-radius: 4px;
+                background: #fff;
+                color: #17334d;
+                cursor: pointer;
+            }
+
+            /* Dunkles Farbschema */
+            .dark {
+                background: #101824;
+                color: #dbe5ef;
+            }
+
+            .dark nav {
+                background: #192a3b;
+            }
+
+            .dark nav a {
+                color: #b8d2eb;
+                border-color: #35475b;
+            }
+
+            .dark section {
+                background: #1b2939;
+                border-color: #42556a;
+            }
+
+            .dark h2,.dark h3,.dark a {
+                color: #b4d9f4;
+            }
+
+            .dark footer {
+                color: #b4c3d2;
+            }
+
+            /* Kleine Fenster */
+            @media(max-width:760px) {
+                /* Zweispaltiges Layout */
+                .shell {
+                    display: block;
+                }
+
+                /* Kapitelnavigation und Suche */
+                nav {
+                    position: static;
+                    max-height: 240px;
+                }
+
+                /* Lesebereich */
+                main {
+                    padding: 12px;
+                }
+
+                section {
+                    padding: 18px;
+                }
+
+            }
+
+            /* Druckdarstellung */
+            @media print {
+                nav,button {
+                    display: none;
+                }
+
+                /* Zweispaltiges Layout */
+                .shell {
+                    display: block;
+                }
+
+                /* Lesebereich */
+                main {
+                    max-width: none;
+                    padding: 0;
+                }
+
+                section {
+                    border: none;
+                    break-inside: auto;
+                }
+
+                /* Kopfbereich */
+                header {
+                    background: white;
+                    color: black;
+                }
+
+                header p {
+                    color: black;
+                }
+
+                /* Code und Schaubilder */
+                pre {
+                    white-space: pre-wrap;
+                    color: black;
+                    background: white;
+                }
+
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Titel und Umschalter für das Farbschema. -->
+        <header>
+            <h1>SBB JRPG / Technical Reference</h1>
+            <p>ICT M122 LB3 · v0.20.1 · Native PowerShell 7.6 · Technisches Handbuch</p>
+            <button id="theme" type="button">Hell / Dunkel</button>
+        </header>
+        <div class="shell">
+            <!-- Kapitelverweise entsprechen exakt den IDs der folgenden Abschnitte. -->
+            <nav aria-label="Kapitel">
+                <label for="search">Dokumentation durchsuchen</label>
+                <input id="search" type="search" placeholder="Begriff oder Funktion"/>
+                <p id="status">18 / 18 Kapitel</p>
+                <a href="#projekt">01 / Projekt und Anforderungen</a>
+                <a href="#architektur">02 / Architektur und Modulgrenzen</a>
+                <a href="#start">03 / Laufzeit und Start</a>
+                <a href="#daten">04 / Daten und Zustandsmodell</a>
+                <a href="#kampf">05 / Kampfregeln</a>
+                <a href="#phasen">06 / Persistierte Kampfphasen</a>
+                <a href="#depot">07 / Depot, Builder und Handel</a>
+                <a href="#strecke">08 / Fahrplan und Formationen</a>
+                <a href="#speicher">09 / Persistenz und Migration</a>
+                <a href="#pixel">10 / Pixel-Engine und Farbmasken</a>
+                <a href="#layout">11 / Bildschirmgeometrie und Animation</a>
+                <a href="#navigation">12 / Tastatur, Fokus und Sicherheit</a>
+                <a href="#handbuch">13 / Sprache und Spielerhandbuch</a>
+                <a href="#archiv">14 / Technisches Archiv und Dokumentationsadapter</a>
+                <a href="#tests">15 / Tests und Diagnose</a>
+                <a href="#entwicklung">16 / Weiterentwicklung und Release</a>
+                <a href="#entscheidungen">17 / Entwurfsentscheidungen und Grenzen</a>
+                <a href="#mitwirkende">18 / Mitwirkende und Glossar</a>
+            </nav>
+            <!-- Kanonische Fachtexte. Der PowerShell-Adapter liest die direkten section-Elemente. -->
+            <main>
+                <!-- 01 / Projekt und Anforderungen -->
+                <section id="projekt" data-archive-title="AKTE 01 – Projekt Helvetia">
+                    <h2>01 / Projekt und Anforderungen</h2>
+                    <h3>Ziel</h3>
+                    <p>
+                        SBB JRPG ist ein rundenbasiertes Eisenbahnspiel im ICT-Modul M122 LB3. Das Team zeigt native
+                        PowerShell-Programmierung, strukturierte Zustände, Datenhaltung und Bedienbarkeit. Die
+                        Entwicklungsversion v0.20.1 ist kein finaler Release.
+                    </p>
+                    <h3>Abgrenzung</h3>
+                    <p>
+                        Die zwei Startskripte bilden die öffentliche Bedienoberfläche; die eigentliche Laufzeit ist
+                        PowerShell Core ab 7.6. Eine interaktive Terminaloberfläche (TUI) verwendet ANSI und Unicode,
+                        nicht WPF oder eine externe Spiele-Engine. Der Browser ist ausschliesslich für die externe
+                        Dokumentation zuständig.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="SBB-JRPG-Main.ps1">SBB-JRPG-Main.ps1</a>
+                        </li>
+                        <li>
+                            <a href="SBB-JRPG-Tests.ps1">SBB-JRPG-Tests.ps1</a>
+                        </li>
+                        <li>
+                            <a href="README.md">README.md</a>
+                        </li>
+                    </ul>
+                    <!-- Nur im Werkstattarchiv sichtbar. -->
+                    <aside data-view="archive">Die Idee war ein PowerShell-Spiel. Die Züge haben inzwischen eine eigene Rendering-Engine. Der ursprüngliche Auftrag ist weiterhin erkennbar.</aside>
+                </section>
+                <!-- 02 / Architektur und Modulgrenzen -->
+                <section id="architektur" data-archive-title="AKTE 02 – Schaltplan">
+                    <h2>02 / Architektur und Modulgrenzen</h2>
+                    <h3>Schichten</h3>
+                    <p>
+                        System koordiniert Start, Save-Auswahl und Spielschleifen. Anzeige rendert und liest Eingaben.
+                        Regeln und Zug berechnen die Mechanik. Ablauf koordiniert Kampfphasen. Speicher verwaltet
+                        Persistenz; Strecke stellt Routendaten bereit. Wirtschaft und Depot behandeln Fortschritt,
+                        Handel und Zugumbau.
+                    </p>
+                    <h3>Modulgrenzen</h3>
+                    <p>
+                        Acht echte PowerShell-Module besitzen je ein Manifest und eine RootModule-Datei. Interne
+                        PS1-Dateien werden per Dot-Sourcing in den Modul-Scope geladen. Die Manifestliste
+                        FunctionsToExport ist die öffentliche Schnittstelle; ältere Namen bleiben über AliasesToExport
+                        verfügbar. Gemeinsam und System sind Hilfsordner, keine zusätzlichen Module.
+                    </p>
+                    <h3>Datenfluss</h3>
+                    <p>
+                        Eingabe → interne Aktions-ID → Controller → Regeln → validierter Spielzustand → Speicherung →
+                        Darstellung. Die Darstellung darf keine Kampfwerte verändern. Import-Reihenfolge und explizite
+                        Modulimporte stehen in den PSM1-Dateien und Initialisierung.ps1; Abhängigkeiten sind nicht
+                        allein an der Verzeichnisstruktur erkennbar.
+                    </p>
+                    <figure>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" role="img" aria-label="Datenfluss der Spielarchitektur" width="100%">
+                            <g fill="#e7edf5" stroke="#9cb0c7">
+                                <rect x="8" y="36" width="124" height="66" rx="7"/>
+                                <rect x="153" y="36" width="124" height="66" rx="7"/>
+                                <rect x="298" y="36" width="124" height="66" rx="7"/>
+                                <rect x="443" y="36" width="124" height="66" rx="7"/>
+                                <rect x="588" y="36" width="124" height="66" rx="7"/>
+                            </g>
+                            <g fill="#234460" font-family="system-ui" font-size="15" text-anchor="middle">
+                                <text x="70" y="64">Eingabe</text>
+                                <text x="70" y="84" font-size="12">Anzeige</text>
+                                <text x="215" y="64">Controller</text>
+                                <text x="215" y="84" font-size="12">Ablauf / Depot</text>
+                                <text x="360" y="64">Regeln</text>
+                                <text x="360" y="84" font-size="12">Zug / Kampf</text>
+                                <text x="505" y="64">Commit</text>
+                                <text x="505" y="84" font-size="12">Speicher</text>
+                                <text x="650" y="64">Ausgabe</text>
+                                <text x="650" y="84" font-size="12">Anzeige</text>
+                            </g>
+                            <g stroke="#d7494e" stroke-width="2.5" fill="none">
+                                <path d="M132 69h18l-5-5m5 5-5 5M277 69h18l-5-5m5 5-5 5M422 69h18l-5-5m5 5-5 5M567 69h18l-5-5m5 5-5 5"/>
+                                <path d="M650 103v35H70v-33l-5 6m5-6 5 6"/>
+                            </g>
+                            <text x="360" y="157" text-anchor="middle" fill="#73869b" font-family="system-ui" font-size="12">Nächste Aktion / nächste Phase</text>
+                        </svg>
+                        <figcaption>Abb. 1 — Eingabe, Regelverarbeitung, Speicherung und anschliessende Ausgabe als vereinfachter Aktionsfluss.</figcaption>
+                    </figure>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/System/Initialisierung.ps1">Module/System/Initialisierung.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Anzeige.psd1">Module/Anzeige/Anzeige.psd1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Kampf/Ablauf/Ablauf.psm1">Module/Kampf/Ablauf/Ablauf.psm1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Kampf/Regeln/Regeln.psm1">Module/Kampf/Regeln/Regeln.psm1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Depot/Depot.psm1">Module/Depot/Depot.psm1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Speicher/Speicher.psm1">Module/Speicher/Speicher.psm1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Strecke/Strecke.psm1">Module/Strecke/Strecke.psm1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Zug/Zug.psm1">Module/Zug/Zug.psm1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Wirtschaft/Wirtschaft.psm1">Module/Wirtschaft/Wirtschaft.psm1</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 03 / Laufzeit und Start -->
+                <section id="start" data-archive-title="AKTE 03 – Zündung">
+                    <h2>03 / Laufzeit und Start</h2>
+                    <h3>Bootstrap</h3>
+                    <p>
+                        Main und Tests sind mit Windows PowerShell 5.1 parsbar. Sie prüfen Major und Minor und
+                        delegieren an PowerShellStart.ps1, falls die installierte Laufzeit zu alt ist. Erst danach wird
+                        die 7.6-Initialisierung geladen. Die Startbrücke verändert die Execution Policy nicht.
+                    </p>
+                    <h3>Sitzung</h3>
+                    <p>
+                        Main setzt OfflineMode und Route-Endpunkte. Ein expliziter SavePath überspringt den Titel.
+                        Start-GameSession setzt einen gespeicherten Kampf vor dem Depot fort; ansonsten wechselt die
+                        Sitzung zwischen Depot, Fahrten und Spielstandauswahl.
+                    </p>
+                    <h3>Terminal</h3>
+                    <p>
+                        VollbildStart.ps1 versucht den Windows-Terminal-Start; Windowed überspringt ihn. Initialisierung
+                        setzt UTF-8 und importiert die acht Manifeste. Die Testdatei lädt die identischen Module.
+                    </p>
+                    <h3>Beispiel</h3>
+                    <pre><code>.\SBB-JRPG-Main.ps1 -Offline -Windowed
 .\SBB-JRPG-Tests.ps1 -SelfTest</code></pre>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/System/PowerShellStart.ps1">Module/System/PowerShellStart.ps1</a></li><li><a href="Module/System/VollbildStart.ps1">Module/System/VollbildStart.ps1</a></li><li><a href="Module/System/Initialisierung.ps1">Module/System/Initialisierung.ps1</a></li><li><a href="Module/System/Spielstart/SpielSchleife.ps1">Module/System/Spielstart/SpielSchleife.ps1</a></li></ul>
-</section>
-<section id="daten" data-archive-title="AKTE 04 – Wagenregister"><h2>04 / Daten und Zustandsmodell</h2>
-<h3>Spielzustand</h3>
-<p>New-Game erzeugt Version 1, Player, Route, StageIndex, InRun, Battle, StationUnlocked, Level, XP, Wins, Losses, Ending, Logs, ReturnToDepot und TutorialSeen; Initialize-EconomyState ergänzt Wirtschaftsattribute. Startzug: S-Bahn Helvetia mit drei Wagen, 120 CHF.</p>
-<h3>Objekte</h3>
-<p>Züge und Saves sind PSCustomObject-Objekte. Wagons ist die aktive Formation, OwnedWagons der separate Bestand. Wagen tragen Passagiere, Kapazität, HP, Derailed und RepairProgress. Get-Stats leitet Werte aus aktiven Wagen ab; entgleiste Wagen zählen nicht.</p>
-<h3>Statische Daten</h3>
-<p>JSON-Ressourcen besitzen Schema-Dateien. Import-JrpgStaticData validiert vor ConvertFrom-Json -AsHashtable und löst @Text:-Schlüssel auf. Manifeste bleiben PSD1; sie sind keine Spieldatentabellen. Datumstexte bleiben durch DateKind String unverändert.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Speicher/NeuesSpiel.ps1">Module/Speicher/NeuesSpiel.ps1</a></li><li><a href="Module/Zug/Wagen.ps1">Module/Zug/Wagen.ps1</a></li><li><a href="Module/Zug/Werte.ps1">Module/Zug/Werte.ps1</a></li><li><a href="Module/Gemeinsam/JsonDaten.ps1">Module/Gemeinsam/JsonDaten.ps1</a></li><li><a href="Module/Zug/Daten/Wagentypen.json">Module/Zug/Daten/Wagentypen.json</a></li></ul>
-</section>
-<section id="kampf" data-archive-title="AKTE 05 – Kontrollierte Kollision"><h2>05 / Kampfregeln</h2>
-<h3>Angriff</h3>
-<p>Get-Stats summiert Passagier-Angriff der aktiven ersten und zweiten Klasse. Überfüllung multipliziert ihn mit 0.75, laufende Bussen mit 0.85, Traktion mit 1 + 0.05 je Stufe. Restaurantwagen greifen nicht an. Normaler HP-Schaden verändert die Passagieranzahl nicht.</p>
-<h3>Schaden</h3>
-<p>Invoke-TrainAttack berücksichtigt Klassenfähigkeiten, Gegner-Skalierung, Baustelle (0.85) und Verspätung ab 3 (0.90). Ein Zufallsfaktor 65–95 Prozent wird angewendet, mindestens zwei Schaden vor Schutz. Add-TrainDamage halbiert bei aktivem Guard den nächsten Treffer (aufgerundet), entfernt Guard und erhöht bei Überfüllung Schaden um 15 Prozent. Add-WagonDamage übernimmt die Wagenverteilung.</p>
-<h3>Spezialaktionen</h3>
-<p>Essen verbraucht eine Einheit und heilt 20 HP bis zur Grenze. VIP transferiert 20 Prozent der ersten Klasse bei freien Plätzen in die zweite; die nächsten zwei Angriffe erhalten 30 Prozent Zusatz auf deren Anteil. Klassenchaos invalidiert 15 Prozent eigener Zweitklasse-Billette und reduziert zwei gegnerische Erstklasse-Angriffe. Beide Fähigkeiten besitzen Cooldown und Belegungsvoraussetzungen. Billetkontrolle und Bahnhofaktionen werden separat validiert.</p>
-<h3>Entgleisung</h3>
-<p>Ein Wagen bei null HP kann nicht mehr beitragen; Wiederanhängen erfordert Bahnhofaktionen oder Depotservice. Direkte Entgleisung als Aktion und Energieverbrauch sind seit v0.18 entfernt. Rückzug setzt Fahrt zurück und zahlt keine Belohnung.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Zug/Werte.ps1">Module/Zug/Werte.ps1</a></li><li><a href="Module/Zug/Gesundheit.ps1">Module/Zug/Gesundheit.ps1</a></li><li><a href="Module/Kampf/Regeln/SchadenUndAktionen.ps1">Module/Kampf/Regeln/SchadenUndAktionen.ps1</a></li><li><a href="Module/Kampf/Regeln/Wagenfaehigkeiten.ps1">Module/Kampf/Regeln/Wagenfaehigkeiten.ps1</a></li></ul><aside data-view="archive">Das Energiesystem wurde nach mehreren Versionen aus dem aktiven Spiel entfernt. Technische Schulden erfolgreich entgleist.</aside>
-</section>
-<section id="phasen" data-archive-title="AKTE 06 – Stellwerk"><h2>06 / Persistierte Kampfphasen</h2>
-<h3>Zustandsautomat</h3>
-<p>RoundStart → AwaitingPlayer → EnemyPending → RoundEnd → RoundStart. Bei Tod führt eine verarbeitete Aktion nach Completed. Initialize-BattleRound führt Rundenbeginn nur einmal aus (TurnStarted), setzt AwaitingPlayer und speichert. Submit-BattlePlayerAction speichert nur verbrauchende Aktionen. Invoke-PendingEnemyTurn setzt nach dem Gegnerzug RoundEnd oder Completed; Complete-BattleRound aktualisiert die Fahrt und erhöht Turn.</p>
-<h3>Fehler und Wiederaufnahme</h3>
-<p>Assert-BattlePhase verhindert doppelte oder falsch sequenzierte Aktionen. Ein erfolgreicher Save enthält Zustand und nächste Phase zusammen. Ein Abbruch vor dem Commit kann den letzten nicht gespeicherten Schritt erneut ausführen; eine exakt reproduzierbare Zufallsfolge ist nicht garantiert. Abschlussabrechnung erfolgt im Kampfcontroller; alte Saves werden ergänzt.</p>
-<h3>Resultat</h3>
-<p>New-BattleActionResult liefert Action, Actor, Success, ConsumesTurn, Message, Before, After und Events. Show-BattleActionResult spielt nur die tatsächliche Rückmeldung ab. Resultatobjekte sind nicht Teil des Saves.</p>
-<h3>Beispiel</h3><pre><code>RoundStart -&gt; AwaitingPlayer -&gt; EnemyPending
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/System/PowerShellStart.ps1">Module/System/PowerShellStart.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/System/VollbildStart.ps1">Module/System/VollbildStart.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/System/Initialisierung.ps1">Module/System/Initialisierung.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/System/Spielstart/SpielSchleife.ps1">Module/System/Spielstart/SpielSchleife.ps1</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 04 / Daten und Zustandsmodell -->
+                <section id="daten" data-archive-title="AKTE 04 – Wagenregister">
+                    <h2>04 / Daten und Zustandsmodell</h2>
+                    <h3>Spielzustand</h3>
+                    <p>
+                        New-Game erzeugt Version 1, Player, Route, StageIndex, InRun, Battle, StationUnlocked, Level,
+                        XP, Wins, Losses, Ending, Logs, ReturnToDepot und TutorialSeen; Initialize-EconomyState ergänzt
+                        Wirtschaftsattribute. Startzug: S-Bahn Helvetia mit drei Wagen, 120 CHF.
+                    </p>
+                    <h3>Objekte</h3>
+                    <p>
+                        Züge und Saves sind PSCustomObject-Objekte. Wagons ist die aktive Formation, OwnedWagons der
+                        separate Bestand. Wagen tragen Passagiere, Kapazität, HP, Derailed und RepairProgress. Get-Stats
+                        leitet Werte aus aktiven Wagen ab; entgleiste Wagen zählen nicht.
+                    </p>
+                    <h3>Statische Daten</h3>
+                    <p>
+                        JSON-Ressourcen besitzen Schema-Dateien. Import-JrpgStaticData validiert vor ConvertFrom-Json
+                        -AsHashtable und löst @Text:-Schlüssel auf. Manifeste bleiben PSD1; sie sind keine
+                        Spieldatentabellen. Datumstexte bleiben durch DateKind String unverändert.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Speicher/NeuesSpiel.ps1">Module/Speicher/NeuesSpiel.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Zug/Wagen.ps1">Module/Zug/Wagen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Zug/Werte.ps1">Module/Zug/Werte.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Gemeinsam/JsonDaten.ps1">Module/Gemeinsam/JsonDaten.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Zug/Daten/Wagentypen.json">Module/Zug/Daten/Wagentypen.json</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 05 / Kampfregeln -->
+                <section id="kampf" data-archive-title="AKTE 05 – Kontrollierte Kollision">
+                    <h2>05 / Kampfregeln</h2>
+                    <h3>Angriff</h3>
+                    <p>
+                        Get-Stats summiert Passagier-Angriff der aktiven ersten und zweiten Klasse. Überfüllung
+                        multipliziert ihn mit 0.75, laufende Bussen mit 0.85, Traktion mit 1 + 0.05 je Stufe.
+                        Restaurantwagen greifen nicht an. Normaler HP-Schaden verändert die Passagieranzahl nicht.
+                    </p>
+                    <h3>Schaden</h3>
+                    <p>
+                        Invoke-TrainAttack berücksichtigt Klassenfähigkeiten, Gegner-Skalierung, Baustelle (0.85) und
+                        Verspätung ab 3 (0.90). Ein Zufallsfaktor 65–95 Prozent wird angewendet, mindestens zwei Schaden
+                        vor Schutz. Add-TrainDamage halbiert bei aktivem Guard den nächsten Treffer (aufgerundet),
+                        entfernt Guard und erhöht bei Überfüllung Schaden um 15 Prozent. Add-WagonDamage übernimmt die
+                        Wagenverteilung.
+                    </p>
+                    <h3>Spezialaktionen</h3>
+                    <p>
+                        Essen verbraucht eine Einheit und heilt 20 HP bis zur Grenze. VIP transferiert 20 Prozent der
+                        ersten Klasse bei freien Plätzen in die zweite; die nächsten zwei Angriffe erhalten 30 Prozent
+                        Zusatz auf deren Anteil. Klassenchaos invalidiert 15 Prozent eigener Zweitklasse-Billette und
+                        reduziert zwei gegnerische Erstklasse-Angriffe. Beide Fähigkeiten besitzen Cooldown und
+                        Belegungsvoraussetzungen. Billetkontrolle und Bahnhofaktionen werden separat validiert.
+                    </p>
+                    <h3>Entgleisung</h3>
+                    <p>
+                        Ein Wagen bei null HP kann nicht mehr beitragen; Wiederanhängen erfordert Bahnhofaktionen oder
+                        Depotservice. Direkte Entgleisung als Aktion und Energieverbrauch sind seit v0.18 entfernt.
+                        Rückzug setzt Fahrt zurück und zahlt keine Belohnung.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Zug/Werte.ps1">Module/Zug/Werte.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Zug/Gesundheit.ps1">Module/Zug/Gesundheit.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Kampf/Regeln/SchadenUndAktionen.ps1">Module/Kampf/Regeln/SchadenUndAktionen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Kampf/Regeln/Wagenfaehigkeiten.ps1">Module/Kampf/Regeln/Wagenfaehigkeiten.ps1</a>
+                        </li>
+                    </ul>
+                    <!-- Nur im Werkstattarchiv sichtbar. -->
+                    <aside data-view="archive">Das Energiesystem wurde nach mehreren Versionen aus dem aktiven Spiel entfernt. Technische Schulden erfolgreich entgleist.</aside>
+                </section>
+                <!-- 06 / Persistierte Kampfphasen -->
+                <section id="phasen" data-archive-title="AKTE 06 – Stellwerk">
+                    <h2>06 / Persistierte Kampfphasen</h2>
+                    <h3>Zustandsautomat</h3>
+                    <p>
+                        RoundStart → AwaitingPlayer → EnemyPending → RoundEnd → RoundStart. Bei Tod führt eine
+                        verarbeitete Aktion nach Completed. Initialize-BattleRound führt Rundenbeginn nur einmal aus
+                        (TurnStarted), setzt AwaitingPlayer und speichert. Submit-BattlePlayerAction speichert nur
+                        verbrauchende Aktionen. Invoke-PendingEnemyTurn setzt nach dem Gegnerzug RoundEnd oder
+                        Completed; Complete-BattleRound aktualisiert die Fahrt und erhöht Turn.
+                    </p>
+                    <h3>Fehler und Wiederaufnahme</h3>
+                    <p>
+                        Assert-BattlePhase verhindert doppelte oder falsch sequenzierte Aktionen. Ein erfolgreicher Save
+                        enthält Zustand und nächste Phase zusammen. Ein Abbruch vor dem Commit kann den letzten nicht
+                        gespeicherten Schritt erneut ausführen; eine exakt reproduzierbare Zufallsfolge ist nicht
+                        garantiert. Abschlussabrechnung erfolgt im Kampfcontroller; alte Saves werden ergänzt.
+                    </p>
+                    <h3>Resultat</h3>
+                    <p>
+                        New-BattleActionResult liefert Action, Actor, Success, ConsumesTurn, Message, Before, After und
+                        Events. Show-BattleActionResult spielt nur die tatsächliche Rückmeldung ab. Resultatobjekte sind
+                        nicht Teil des Saves.
+                    </p>
+                    <h3>Beispiel</h3>
+                    <pre><code>RoundStart -&gt; AwaitingPlayer -&gt; EnemyPending
            -&gt; RoundEnd -&gt; RoundStart
 Tod nach Aktion -&gt; Completed</code></pre>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Kampf/Ablauf/Kampfphasen.ps1">Module/Kampf/Ablauf/Kampfphasen.ps1</a></li><li><a href="Module/Kampf/Ablauf/AktionsErgebnis.ps1">Module/Kampf/Ablauf/AktionsErgebnis.ps1</a></li><li><a href="Module/Kampf/Ablauf/SpielerAktionen.ps1">Module/Kampf/Ablauf/SpielerAktionen.ps1</a></li><li><a href="Module/Kampf/Ablauf/Kampfauswahl.ps1">Module/Kampf/Ablauf/Kampfauswahl.ps1</a></li></ul>
-</section>
-<section id="depot" data-archive-title="AKTE 07 – Werkstatt und Kasse"><h2>07 / Depot, Builder und Handel</h2>
-<h3>Builder</h3>
-<p>Der Builder trennt gekaufte und montierte Wagen. Umpositionieren zeigt die bestehende Formation in beiden Schritten; die Zielposition startet an der bisherigen Position. Auswahl liefert einen Index, erst die bestätigte Regel verändert die Formation. Stornierung verändert nichts.</p>
-<h3>Shop</h3>
-<p>Kaufmenue erstellt Produktkarten aus Definitionen und Preisen; Invoke-ShopPurchase validiert Bestand, Preis, Voraussetzungen und Ziele. Buy-Item lehnt negative Preise ab und prüft Guthaben. Erfolgreiche Änderungen werden gespeichert, nicht erfolgreiche Auswahlversuche nicht.</p>
-<h3>Wirtschaft</h3>
-<p>Marktpreise, Bestand, regionale Freischaltungen, Verträge, Belohnungen und XP liegen im Wirtschaftsmodul. Depotservice repariert Wagen, setzt Belegung und synchronisiert HP; einzelne Serviceleistungen sind ebenfalls verfügbar. Die Werte stammen aus JSON und bestehenden Funktionen, nicht aus UI-Karten.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Depot/Ansichten/ZugBuilder.ps1">Module/Depot/Ansichten/ZugBuilder.ps1</a></li><li><a href="Module/Depot/Shop/KaufMenue.ps1">Module/Depot/Shop/KaufMenue.ps1</a></li><li><a href="Module/Depot/Shop/KaufAktionen.ps1">Module/Depot/Shop/KaufAktionen.ps1</a></li><li><a href="Module/Depot/DepotService.ps1">Module/Depot/DepotService.ps1</a></li><li><a href="Module/Wirtschaft/Logik/Markt.ps1">Module/Wirtschaft/Logik/Markt.ps1</a></li><li><a href="Module/Wirtschaft/Logik/Auftraege.ps1">Module/Wirtschaft/Logik/Auftraege.ps1</a></li><li><a href="Module/Wirtschaft/Logik/Kampfabrechnung.ps1">Module/Wirtschaft/Logik/Kampfabrechnung.ps1</a></li><li><a href="Module/Wirtschaft/Logik/Regionen.ps1">Module/Wirtschaft/Logik/Regionen.ps1</a></li></ul>
-</section>
-<section id="strecke" data-archive-title="AKTE 08 – Leitstelle"><h2>08 / Fahrplan und Formationen</h2>
-<h3>API und Fallback</h3>
-<p>Get-Route verwendet transport.opendata.ch/v1/connections mit den eingestellten Endpunkten. Convert-ConnectionToJourneyRoute baut ein internes Routenmodell aus Abschnitten und Halten. Bei Fehlern oder ForceOffline wird Get-OfflineRoute verwendet. Quelle wird in der Ansicht angezeigt.</p>
-<h3>Formationen</h3>
-<p>Get-FormationTypes kann über api.opentransportdata.swiss Formationsdaten abfragen. Optionaler Schlüssel und Zugnummer bleiben Konfiguration. Convert-FormationResponseToTypes übersetzt unterstützte Daten in interne Wagentypen; lokale Gegnerdefinitionen bleiben verfügbar.</p>
-<h3>Halte</h3>
-<p>Haltintervalle werden in Spielzüge umgesetzt; der Bahnhof-Joker arbeitet mit dem aktuellen Streckensegment. Keine reale Verkehrssteuerung, kein Anspruch auf Echtzeitgenauigkeit.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Strecke/FahrplanAPI.ps1">Module/Strecke/FahrplanAPI.ps1</a></li><li><a href="Module/Strecke/Halteplan.ps1">Module/Strecke/Halteplan.ps1</a></li><li><a href="Module/Strecke/Zugformationen.ps1">Module/Strecke/Zugformationen.ps1</a></li><li><a href="Module/Strecke/OfflineStrecken.ps1">Module/Strecke/OfflineStrecken.ps1</a></li><li><a href="Module/System/Spielstart/FahrtenMenue.ps1">Module/System/Spielstart/FahrtenMenue.ps1</a></li></ul>
-</section>
-<section id="speicher" data-archive-title="AKTE 09 – Blackbox"><h2>09 / Persistenz und Migration</h2>
-<h3>Speichern</h3>
-<p>Save-Game serialisiert mit Tiefe 24, liest die Daten zurück und validiert Test-SaveGameStructure. Eine temporäre GUID-Datei im Zielordner wird geschrieben und geprüft. Ein gültiger vorheriger Save wird rotiert. Windows nutzt File.Replace mit temporärer Sicherung, Unix File.Move mit Überschreiben im selben Ordner. Temporäre Dateien werden im finally-Block aufgeräumt.</p>
-<h3>Laden</h3>
-<p>Read-SaveGameFile prüft die Struktur; SaveSchema ergänzt fehlende Felder und alte HP-Daten. Alte Passagier-Items werden bei der vorgesehenen Migration einmalig erstattet. Save-Version bleibt 1. Bestehende gültige Werte werden grundsätzlich erhalten; migrationsbedingte Anpassungen sind absichtlich.</p>
-<h3>Grenzen</h3>
-<p>Atomarer Dateiaustausch schützt den Hauptsave, ist aber keine Datenbanktransaktion mit vollständigem Rollback oder Mehrbenutzersperren. Backups sind rotierend; externe Kopie bleibt sinnvoll. Tests dürfen nicht auf einen echten Spielstand zeigen.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Speicher/SpielstandSchreiben.ps1">Module/Speicher/SpielstandSchreiben.ps1</a></li><li><a href="Module/Speicher/SpielstandLesen.ps1">Module/Speicher/SpielstandLesen.ps1</a></li><li><a href="Module/Speicher/SaveSchema.ps1">Module/Speicher/SaveSchema.ps1</a></li><li><a href="Module/Speicher/Sicherungen.ps1">Module/Speicher/Sicherungen.ps1</a></li></ul>
-</section>
-<section id="pixel" data-archive-title="AKTE 10 – Bildröhre"><h2>10 / Pixel-Engine und Farbmasken</h2>
-<h3>Original</h3>
-<p>Format-VisualSpriteRow verarbeitet Gruppen gleicher Zeichen aus Textmasken. D steht für Dach, B für den Wagenkörper, W für Fenster, R für Streifen, K für Räder, Punkt für Transparenz. Theme-Rollen werden in RGB übersetzt. Die originalen 15 × 5, 9 × 3 und 6 × 3 Masken bleiben vorhanden.</p>
-<h3>Detailmodus</h3>
-<p>DetailPixel.ps1 verarbeitet je zwei Zeilen einer Detailmaske zu einer Terminalzeile. Gleiche Farben verwenden █, obere Hälfte ▀, untere Hälfte ▄. Sind beide Pixel verschieden und undurchsichtig, setzt der Renderer Vorder- und Hintergrund unabhängig. Farbfolgen enden mit Reset; Format-CuiPanelLine stellt den Panel-Hintergrund wieder her. Die 35 Detailmasken besitzen exakt die doppelte Zeilenzahl und unveränderte Breite.</p>
-<h3>Darstellung</h3>
-<p>Standard 15 × 10 Bildpunkte belegen weiterhin 15 × 5 Zellen; Kompakt 9 × 6 und Mikro 6 × 6 bleiben 3 Zellen hoch. Die Standardzüge sind neu gezeichnet; kleine Masken und Umgebung behalten die Silhouette mit zusätzlichen Lichtern und Schatten. Farbe und Detail hängen von ANSI und Classic-Variable ab. Keine neue Schriftgrösse, kein echtes Rasterbild im Terminal.</p>
-<h3>Fallback</h3>
-<p>SBB_JRPG_CLASSIC_PIXELS=1 oder fehlende ANSI-Unterstützung wählt die Originalmasken. Im Archiv wird die ursprüngliche Vollblockmaske bewusst direkt benutzt.</p>
-<h3>Beispiel</h3><pre><code>$foreground = $PSStyle.Foreground.FromRgb(233,73,84)
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Kampf/Ablauf/Kampfphasen.ps1">Module/Kampf/Ablauf/Kampfphasen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Kampf/Ablauf/AktionsErgebnis.ps1">Module/Kampf/Ablauf/AktionsErgebnis.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Kampf/Ablauf/SpielerAktionen.ps1">Module/Kampf/Ablauf/SpielerAktionen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Kampf/Ablauf/Kampfauswahl.ps1">Module/Kampf/Ablauf/Kampfauswahl.ps1</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 07 / Depot, Builder und Handel -->
+                <section id="depot" data-archive-title="AKTE 07 – Werkstatt und Kasse">
+                    <h2>07 / Depot, Builder und Handel</h2>
+                    <h3>Builder</h3>
+                    <p>
+                        Der Builder trennt gekaufte und montierte Wagen. Umpositionieren zeigt die bestehende Formation
+                        in beiden Schritten; die Zielposition startet an der bisherigen Position. Auswahl liefert einen
+                        Index, erst die bestätigte Regel verändert die Formation. Stornierung verändert nichts.
+                    </p>
+                    <h3>Shop</h3>
+                    <p>
+                        Kaufmenue erstellt Produktkarten aus Definitionen und Preisen; Invoke-ShopPurchase validiert
+                        Bestand, Preis, Voraussetzungen und Ziele. Buy-Item lehnt negative Preise ab und prüft Guthaben.
+                        Erfolgreiche Änderungen werden gespeichert, nicht erfolgreiche Auswahlversuche nicht.
+                    </p>
+                    <h3>Wirtschaft</h3>
+                    <p>
+                        Marktpreise, Bestand, regionale Freischaltungen, Verträge, Belohnungen und XP liegen im
+                        Wirtschaftsmodul. Depotservice repariert Wagen, setzt Belegung und synchronisiert HP; einzelne
+                        Serviceleistungen sind ebenfalls verfügbar. Die Werte stammen aus JSON und bestehenden
+                        Funktionen, nicht aus UI-Karten.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Depot/Ansichten/ZugBuilder.ps1">Module/Depot/Ansichten/ZugBuilder.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Depot/Shop/KaufMenue.ps1">Module/Depot/Shop/KaufMenue.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Depot/Shop/KaufAktionen.ps1">Module/Depot/Shop/KaufAktionen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Depot/DepotService.ps1">Module/Depot/DepotService.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Wirtschaft/Logik/Markt.ps1">Module/Wirtschaft/Logik/Markt.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Wirtschaft/Logik/Auftraege.ps1">Module/Wirtschaft/Logik/Auftraege.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Wirtschaft/Logik/Kampfabrechnung.ps1">Module/Wirtschaft/Logik/Kampfabrechnung.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Wirtschaft/Logik/Regionen.ps1">Module/Wirtschaft/Logik/Regionen.ps1</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 08 / Fahrplan und Formationen -->
+                <section id="strecke" data-archive-title="AKTE 08 – Leitstelle">
+                    <h2>08 / Fahrplan und Formationen</h2>
+                    <h3>API und Fallback</h3>
+                    <p>
+                        Get-Route verwendet transport.opendata.ch/v1/connections mit den eingestellten Endpunkten.
+                        Convert-ConnectionToJourneyRoute baut ein internes Routenmodell aus Abschnitten und Halten. Bei
+                        Fehlern oder ForceOffline wird Get-OfflineRoute verwendet. Quelle wird in der Ansicht angezeigt.
+                    </p>
+                    <h3>Formationen</h3>
+                    <p>
+                        Get-FormationTypes kann über api.opentransportdata.swiss Formationsdaten abfragen. Optionaler
+                        Schlüssel und Zugnummer bleiben Konfiguration. Convert-FormationResponseToTypes übersetzt
+                        unterstützte Daten in interne Wagentypen; lokale Gegnerdefinitionen bleiben verfügbar.
+                    </p>
+                    <h3>Halte</h3>
+                    <p>
+                        Haltintervalle werden in Spielzüge umgesetzt; der Bahnhof-Joker arbeitet mit dem aktuellen
+                        Streckensegment. Keine reale Verkehrssteuerung, kein Anspruch auf Echtzeitgenauigkeit.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Strecke/FahrplanAPI.ps1">Module/Strecke/FahrplanAPI.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Strecke/Halteplan.ps1">Module/Strecke/Halteplan.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Strecke/Zugformationen.ps1">Module/Strecke/Zugformationen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Strecke/OfflineStrecken.ps1">Module/Strecke/OfflineStrecken.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/System/Spielstart/FahrtenMenue.ps1">Module/System/Spielstart/FahrtenMenue.ps1</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 09 / Persistenz und Migration -->
+                <section id="speicher" data-archive-title="AKTE 09 – Blackbox">
+                    <h2>09 / Persistenz und Migration</h2>
+                    <h3>Speichern</h3>
+                    <p>
+                        Save-Game serialisiert mit Tiefe 24, liest die Daten zurück und validiert
+                        Test-SaveGameStructure. Eine temporäre GUID-Datei im Zielordner wird geschrieben und geprüft.
+                        Ein gültiger vorheriger Save wird rotiert. Windows nutzt File.Replace mit temporärer Sicherung,
+                        Unix File.Move mit Überschreiben im selben Ordner. Temporäre Dateien werden im finally-Block
+                        aufgeräumt.
+                    </p>
+                    <h3>Laden</h3>
+                    <p>
+                        Read-SaveGameFile prüft die Struktur; SaveSchema ergänzt fehlende Felder und alte HP-Daten. Alte
+                        Passagier-Items werden bei der vorgesehenen Migration einmalig erstattet. Save-Version bleibt 1.
+                        Bestehende gültige Werte werden grundsätzlich erhalten; migrationsbedingte Anpassungen sind
+                        absichtlich.
+                    </p>
+                    <h3>Grenzen</h3>
+                    <p>
+                        Atomarer Dateiaustausch schützt den Hauptsave, ist aber keine Datenbanktransaktion mit
+                        vollständigem Rollback oder Mehrbenutzersperren. Backups sind rotierend; externe Kopie bleibt
+                        sinnvoll. Tests dürfen nicht auf einen echten Spielstand zeigen.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Speicher/SpielstandSchreiben.ps1">Module/Speicher/SpielstandSchreiben.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Speicher/SpielstandLesen.ps1">Module/Speicher/SpielstandLesen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Speicher/SaveSchema.ps1">Module/Speicher/SaveSchema.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Speicher/Sicherungen.ps1">Module/Speicher/Sicherungen.ps1</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 10 / Pixel-Engine und Farbmasken -->
+                <section id="pixel" data-archive-title="AKTE 10 – Bildröhre">
+                    <h2>10 / Pixel-Engine und Farbmasken</h2>
+                    <h3>Original</h3>
+                    <p>
+                        Format-VisualSpriteRow verarbeitet Gruppen gleicher Zeichen aus Textmasken. D steht für Dach, B
+                        für den Wagenkörper, W für Fenster, R für Streifen, K für Räder, Punkt für Transparenz.
+                        Theme-Rollen werden in RGB übersetzt. Die originalen 15 × 5, 9 × 3 und 6 × 3 Masken bleiben
+                        vorhanden.
+                    </p>
+                    <h3>Detailmodus</h3>
+                    <p>
+                        DetailPixel.ps1 verarbeitet je zwei Zeilen einer Detailmaske zu einer Terminalzeile. Gleiche
+                        Farben verwenden █, obere Hälfte ▀, untere Hälfte ▄. Sind beide Pixel verschieden und
+                        undurchsichtig, setzt der Renderer Vorder- und Hintergrund unabhängig. Farbfolgen enden mit
+                        Reset; Format-CuiPanelLine stellt den Panel-Hintergrund wieder her. Die 35 Detailmasken wurden
+                        individuell gestaltet. Zug- und Szenenmasken behalten ihre Zellgeometrie; die fünf Produkt-Icons
+                        belegen neu 8 × 4 Zellen (8 × 8 Bildpunkte).
+                    </p>
+                    <h3>Darstellung</h3>
+                    <p>
+                        Standard 15 × 10 Bildpunkte belegen weiterhin 15 × 5 Zellen; Kompakt 9 × 6 und Mikro 6 × 6
+                        bleiben 3 Zellen hoch. Die Standardzüge bleiben unverändert. Die fünf Produkt-Icons und sieben
+                        Szenenbilder sind individuell neu gezeichnet. Klassische Masken bleiben als Fallback verfügbar.
+                        Farbe und Detail hängen von ANSI und Classic-Variable ab. Keine neue Schriftgrösse, kein echtes
+                        Rasterbild im Terminal.
+                    </p>
+                    <h3>Fallback</h3>
+                    <p>
+                        SBB_JRPG_CLASSIC_PIXELS=1 oder fehlende ANSI-Unterstützung wählt die Originalmasken. Im Archiv
+                        wird die ursprüngliche Vollblockmaske bewusst direkt benutzt.
+                    </p>
+                    <h3>Beispiel</h3>
+                    <pre><code>$foreground = $PSStyle.Foreground.FromRgb(233,73,84)
 $background = $PSStyle.Background.FromRgb(102,213,245)
-Write-Host ($foreground + $background + &#x27;▀&#x27; + $PSStyle.Reset)</code></pre>
-<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 166" role="img" aria-label="Original- und Detailmaske des Zweitklassewagens" width="100%"><rect width="720" height="166" rx="8" fill="#101824"/><g font-family="system-ui" font-size="14" fill="#d7e2ef"><text x="18" y="25">15 × 5 · Original</text><text x="378" y="25">15 × 10 · Detail</text></g><rect x="38" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="58" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="78" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="98" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="118" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="138" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="158" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="178" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="198" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="218" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="238" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="258" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="278" y="42" width="20" height="20" fill="#a9bcd1"/><rect x="18" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="38" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="58" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="78" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="98" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="118" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="138" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="158" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="178" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="198" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="218" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="238" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="258" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="278" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="298" y="62" width="20" height="20" fill="#d7e2ef"/><rect x="18" y="82" width="20" height="20" fill="#d7e2ef"/><rect x="38" y="82" width="20" height="20" fill="#66d5f5"/><rect x="58" y="82" width="20" height="20" fill="#66d5f5"/><rect x="78" y="82" width="20" height="20" fill="#d7e2ef"/><rect x="98" y="82" width="20" height="20" fill="#66d5f5"/><rect x="118" y="82" width="20" height="20" fill="#66d5f5"/><rect x="138" y="82" width="20" height="20" fill="#d7e2ef"/><rect x="158" y="82" width="20" height="20" fill="#66d5f5"/><rect x="178" y="82" width="20" height="20" fill="#66d5f5"/><rect x="198" y="82" width="20" height="20" fill="#d7e2ef"/><rect x="218" y="82" width="20" height="20" fill="#66d5f5"/><rect x="238" y="82" width="20" height="20" fill="#66d5f5"/><rect x="258" y="82" width="20" height="20" fill="#d7e2ef"/><rect x="278" y="82" width="20" height="20" fill="#66d5f5"/><rect x="298" y="82" width="20" height="20" fill="#d7e2ef"/><rect x="18" y="102" width="20" height="20" fill="#e94954"/><rect x="38" y="102" width="20" height="20" fill="#e94954"/><rect x="58" y="102" width="20" height="20" fill="#e94954"/><rect x="78" y="102" width="20" height="20" fill="#e94954"/><rect x="98" y="102" width="20" height="20" fill="#e94954"/><rect x="118" y="102" width="20" height="20" fill="#e94954"/><rect x="138" y="102" width="20" height="20" fill="#e94954"/><rect x="158" y="102" width="20" height="20" fill="#e94954"/><rect x="178" y="102" width="20" height="20" fill="#e94954"/><rect x="198" y="102" width="20" height="20" fill="#e94954"/><rect x="218" y="102" width="20" height="20" fill="#e94954"/><rect x="238" y="102" width="20" height="20" fill="#e94954"/><rect x="258" y="102" width="20" height="20" fill="#e94954"/><rect x="278" y="102" width="20" height="20" fill="#e94954"/><rect x="298" y="102" width="20" height="20" fill="#e94954"/><rect x="58" y="122" width="20" height="20" fill="#8596ab"/><rect x="78" y="122" width="20" height="20" fill="#8596ab"/><rect x="98" y="122" width="20" height="20" fill="#8596ab"/><rect x="218" y="122" width="20" height="20" fill="#8596ab"/><rect x="238" y="122" width="20" height="20" fill="#8596ab"/><rect x="258" y="122" width="20" height="20" fill="#8596ab"/><rect x="418" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="438" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="458" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="478" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="498" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="518" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="538" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="558" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="578" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="598" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="618" y="42" width="20" height="10" fill="#a9bcd1"/><rect x="398" y="52" width="20" height="10" fill="#a9bcd1"/><rect x="418" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="438" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="458" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="478" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="498" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="518" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="538" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="558" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="578" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="598" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="618" y="52" width="20" height="10" fill="#ebf1f5"/><rect x="638" y="52" width="20" height="10" fill="#a9bcd1"/><rect x="378" y="62" width="20" height="10" fill="#a9bcd1"/><rect x="398" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="418" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="438" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="458" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="478" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="498" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="518" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="538" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="558" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="578" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="598" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="618" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="638" y="62" width="20" height="10" fill="#d7e2ef"/><rect x="658" y="62" width="20" height="10" fill="#a9bcd1"/><rect x="378" y="72" width="20" height="10" fill="#d7e2ef"/><rect x="398" y="72" width="20" height="10" fill="#526a83"/><rect x="418" y="72" width="20" height="10" fill="#66d5f5"/><rect x="438" y="72" width="20" height="10" fill="#66d5f5"/><rect x="458" y="72" width="20" height="10" fill="#d7e2ef"/><rect x="478" y="72" width="20" height="10" fill="#66d5f5"/><rect x="498" y="72" width="20" height="10" fill="#66d5f5"/><rect x="518" y="72" width="20" height="10" fill="#d7e2ef"/><rect x="538" y="72" width="20" height="10" fill="#66d5f5"/><rect x="558" y="72" width="20" height="10" fill="#66d5f5"/><rect x="578" y="72" width="20" height="10" fill="#d7e2ef"/><rect x="598" y="72" width="20" height="10" fill="#66d5f5"/><rect x="618" y="72" width="20" height="10" fill="#66d5f5"/><rect x="638" y="72" width="20" height="10" fill="#526a83"/><rect x="658" y="72" width="20" height="10" fill="#d7e2ef"/><rect x="378" y="82" width="20" height="10" fill="#d7e2ef"/><rect x="398" y="82" width="20" height="10" fill="#526a83"/><rect x="418" y="82" width="20" height="10" fill="#66d5f5"/><rect x="438" y="82" width="20" height="10" fill="#66d5f5"/><rect x="458" y="82" width="20" height="10" fill="#d7e2ef"/><rect x="478" y="82" width="20" height="10" fill="#66d5f5"/><rect x="498" y="82" width="20" height="10" fill="#66d5f5"/><rect x="518" y="82" width="20" height="10" fill="#d7e2ef"/><rect x="538" y="82" width="20" height="10" fill="#66d5f5"/><rect x="558" y="82" width="20" height="10" fill="#66d5f5"/><rect x="578" y="82" width="20" height="10" fill="#d7e2ef"/><rect x="598" y="82" width="20" height="10" fill="#66d5f5"/><rect x="618" y="82" width="20" height="10" fill="#66d5f5"/><rect x="638" y="82" width="20" height="10" fill="#526a83"/><rect x="658" y="82" width="20" height="10" fill="#d7e2ef"/><rect x="378" y="92" width="20" height="10" fill="#d7e2ef"/><rect x="398" y="92" width="20" height="10" fill="#526a83"/><rect x="418" y="92" width="20" height="10" fill="#27384b"/><rect x="438" y="92" width="20" height="10" fill="#27384b"/><rect x="458" y="92" width="20" height="10" fill="#d7e2ef"/><rect x="478" y="92" width="20" height="10" fill="#27384b"/><rect x="498" y="92" width="20" height="10" fill="#27384b"/><rect x="518" y="92" width="20" height="10" fill="#d7e2ef"/><rect x="538" y="92" width="20" height="10" fill="#27384b"/><rect x="558" y="92" width="20" height="10" fill="#27384b"/><rect x="578" y="92" width="20" height="10" fill="#d7e2ef"/><rect x="598" y="92" width="20" height="10" fill="#27384b"/><rect x="618" y="92" width="20" height="10" fill="#27384b"/><rect x="638" y="92" width="20" height="10" fill="#526a83"/><rect x="658" y="92" width="20" height="10" fill="#d7e2ef"/><rect x="378" y="102" width="20" height="10" fill="#e94954"/><rect x="398" y="102" width="20" height="10" fill="#e94954"/><rect x="418" y="102" width="20" height="10" fill="#e94954"/><rect x="438" y="102" width="20" height="10" fill="#e94954"/><rect x="458" y="102" width="20" height="10" fill="#e94954"/><rect x="478" y="102" width="20" height="10" fill="#e94954"/><rect x="498" y="102" width="20" height="10" fill="#e94954"/><rect x="518" y="102" width="20" height="10" fill="#e94954"/><rect x="538" y="102" width="20" height="10" fill="#e94954"/><rect x="558" y="102" width="20" height="10" fill="#e94954"/><rect x="578" y="102" width="20" height="10" fill="#e94954"/><rect x="598" y="102" width="20" height="10" fill="#e94954"/><rect x="618" y="102" width="20" height="10" fill="#e94954"/><rect x="638" y="102" width="20" height="10" fill="#e94954"/><rect x="658" y="102" width="20" height="10" fill="#e94954"/><rect x="378" y="112" width="20" height="10" fill="#27384b"/><rect x="398" y="112" width="20" height="10" fill="#e94954"/><rect x="418" y="112" width="20" height="10" fill="#e94954"/><rect x="438" y="112" width="20" height="10" fill="#e94954"/><rect x="458" y="112" width="20" height="10" fill="#e94954"/><rect x="478" y="112" width="20" height="10" fill="#e94954"/><rect x="498" y="112" width="20" height="10" fill="#e94954"/><rect x="518" y="112" width="20" height="10" fill="#e94954"/><rect x="538" y="112" width="20" height="10" fill="#e94954"/><rect x="558" y="112" width="20" height="10" fill="#e94954"/><rect x="578" y="112" width="20" height="10" fill="#e94954"/><rect x="598" y="112" width="20" height="10" fill="#e94954"/><rect x="618" y="112" width="20" height="10" fill="#e94954"/><rect x="638" y="112" width="20" height="10" fill="#e94954"/><rect x="658" y="112" width="20" height="10" fill="#27384b"/><rect x="418" y="122" width="20" height="10" fill="#8596ab"/><rect x="438" y="122" width="20" height="10" fill="#8596ab"/><rect x="458" y="122" width="20" height="10" fill="#8596ab"/><rect x="578" y="122" width="20" height="10" fill="#8596ab"/><rect x="598" y="122" width="20" height="10" fill="#8596ab"/><rect x="618" y="122" width="20" height="10" fill="#8596ab"/><rect x="418" y="132" width="20" height="10" fill="#8596ab"/><rect x="438" y="132" width="20" height="10" fill="#526a83"/><rect x="458" y="132" width="20" height="10" fill="#8596ab"/><rect x="578" y="132" width="20" height="10" fill="#8596ab"/><rect x="598" y="132" width="20" height="10" fill="#526a83"/><rect x="618" y="132" width="20" height="10" fill="#8596ab"/></svg><figcaption>Abb. 2 — Original- und Detailmaske desselben Wagentyps; Breite und Höhe in Terminalzellen bleiben unverändert.</figcaption></figure>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Anzeige/Konsole/DetailPixel.ps1">Module/Anzeige/Konsole/DetailPixel.ps1</a></li><li><a href="Module/Anzeige/Konsole/ZugArt.ps1">Module/Anzeige/Konsole/ZugArt.ps1</a></li><li><a href="Module/Anzeige/Konsole/VisualDaten.ps1">Module/Anzeige/Konsole/VisualDaten.ps1</a></li><li><a href="Module/Anzeige/Konsole/TerminalStil.ps1">Module/Anzeige/Konsole/TerminalStil.ps1</a></li><li><a href="Assets/Sprites/Detail/Zuege/ZweiteKlasse.txt">Assets/Sprites/Detail/Zuege/ZweiteKlasse.txt</a></li><li><a href="Assets/Themes/Standard.json">Assets/Themes/Standard.json</a></li></ul><aside data-view="archive">PowerShell wurde nicht als Spiele-Engine entwickelt. Dies wurde zur Kenntnis genommen und anschliessend ignoriert. Die ursprünglichen Masken sind im Archiv nicht vergessen.</aside>
-</section>
-<section id="layout" data-archive-title="AKTE 11 – Gleisplan"><h2>11 / Bildschirmgeometrie und Animation</h2>
-<h3>Layout</h3>
-<p>Get-CuiPhysicalWidth reserviert eine Zelle; Get-DisplayWidth begrenzt den Inhaltsbereich auf 220. Format-TrainArt bricht Formationen um, bevor sie verkleinert werden. Format-CuiColumns stapelt Inhalte, wenn Spalten zu eng sind. Show-CuiCardGrid verwendet drei Zellen Abstand; je zwei Zellen sind für Rahmen und Fokus reserviert.</p>
-<h3>Breiten</h3>
-<p>Get-CuiTextWidth entfernt SGR-Steuerfolgen, zählt danach Zeichen. Unicode-Zellbreite wird nicht allgemein berechnet; die verwendeten Pixelzeichen sollen eine Monospace-Zelle belegen. Format-CuiCardGrid passt Text an die Innenbreite an und erzeugt gleich hohe Rahmen je Reihe.</p>
-<h3>Animation</h3>
-<p>Show-CuiAnimationFrames überschreibt nur den Framebereich, bricht bei Grössenänderungen ab und ignoriert reine Anzeigefehler. Aktionen werden anhand ihrer Resultate animiert, nicht anhand vermuteter Eingaben. Animationen sind optional.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Anzeige/Konsole/BildschirmLayout.ps1">Module/Anzeige/Konsole/BildschirmLayout.ps1</a></li><li><a href="Module/Anzeige/Konsole/Animationen.ps1">Module/Anzeige/Konsole/Animationen.ps1</a></li><li><a href="Module/Anzeige/Konsole.ps1">Module/Anzeige/Konsole.ps1</a></li><li><a href="Assets/Animationen/Kampf.json">Assets/Animationen/Kampf.json</a></li></ul>
-</section>
-<section id="navigation" data-archive-title="AKTE 12 – Bedienpult"><h2>12 / Tastatur, Fokus und Sicherheit</h2>
-<h3>Navigation</h3>
-<p>Read-Choice übernimmt registrierte MenuEntries und ruft Read-KeyboardMenu auf. Get-NextMenuIndex bewegt horizontal in der Reihenfolge, vertikal zur nächsten Zeile und nächstgelegenen Spalte. Interne IDs bleiben stabil, sichtbare Zahlen sind für die interaktive Auswahl nicht nötig.</p>
-<h3>Fokus</h3>
-<p>Write-GameMessage registriert Seitenzeilen. Get-FocusedMenuPage rendert die ausgewählte Kartengruppe neu; Show-KeyboardMenuViewport zeigt einen Ausschnitt mit Fusszeile. Get-MenuViewportStart hält die Auswahl sichtbar. Doppelrahmen und Pfeil sind gemeinsame Konvention. Nach Grössenänderung wird bis zur nächsten Ansicht die sichere Fusszeile genutzt.</p>
-<h3>Abbruch</h3>
-<p>Esc ist die Rückkehr-ID. Im Kampf öffnet es die Pause, im Hauptmenü die Bestätigung. Read-SafeConfirmation wählt Nein zuerst. Keine Betriebssystem-Fensterbefehle werden abgefangen. Bei fehlendem ConsoleHost wird Read-Host verwendet.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Anzeige/Navigation/Tastatur.ps1">Module/Anzeige/Navigation/Tastatur.ps1</a></li><li><a href="Module/Anzeige/Konsole/BildschirmLayout.ps1">Module/Anzeige/Konsole/BildschirmLayout.ps1</a></li><li><a href="Module/Anzeige/Konsole.ps1">Module/Anzeige/Konsole.ps1</a></li><li><a href="SBB-JRPG-Main.ps1">SBB-JRPG-Main.ps1</a></li></ul><aside data-view="archive">Die Nummernrevolution begann in v0.19.1. Ein Rahmen benötigte v0.19.3, v0.19.3.1 und v0.19.4, bis Pfeil und Rahmen endlich gemeinsam auftraten.</aside>
-</section>
-<section id="handbuch" data-archive-title="AKTE 13 – Bibliothek"><h2>13 / Sprache und Spielerhandbuch</h2>
-<h3>Sprache</h3>
-<p>Get-GameText liest fachlich getrennte JSON-Texte unter Sprache/de-CH. Schema-Prüfung erfolgt beim Laden; Schreibweise orientiert sich an Schweizer Hochdeutsch. Statische Daten referenzieren Textschlüssel, statt Texte als ausführbaren Code einzubetten.</p>
-<h3>Handbuch</h3>
-<p>Struktur.json enthält Knoten und Kontextpfade, Navigation.json enthält Texte. Import-GameGuideData prüft Kapiteldateien, Erreichbarkeit, Zyklen und Kontextpfade; geteilte Knoten sind erlaubt. Markdown-Dateien werden nativ eingelesen und seitenweise angezeigt. Spielhandbuch ist kontextbezogen, mit Esc zurück und Schliessen als Auswahl.</p>
-<h3>Erweiterung</h3>
-<p>Neues Kapitel als Markdown-Datei mit Titel hinzufügen, Knoten und Elternverweis eintragen, bei Bedarf Kontext ergänzen. Tests ausführen. Die technischen Dokumente sind bewusst nicht physisch modularisiert.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Gemeinsam/Sprache.ps1">Module/Gemeinsam/Sprache.ps1</a></li><li><a href="Module/Gemeinsam/MarkdownDaten.ps1">Module/Gemeinsam/MarkdownDaten.ps1</a></li><li><a href="Module/Anzeige/Handbuch/HandbuchDaten.ps1">Module/Anzeige/Handbuch/HandbuchDaten.ps1</a></li><li><a href="Module/Anzeige/Handbuch/HandbuchNavigation.ps1">Module/Anzeige/Handbuch/HandbuchNavigation.ps1</a></li><li><a href="Handbuch/Struktur.json">Handbuch/Struktur.json</a></li><li><a href="Handbuch/Navigation.json">Handbuch/Navigation.json</a></li></ul>
-</section>
-<section id="archiv" data-archive-title="AKTE 14 – Hinter dem Fahrplan"><h2>14 / Technisches Archiv und Dokumentationsadapter</h2>
-<h3>Ein Inhalt, zwei Ansichten</h3>
-<p>CODE-GUIDE.html ist der kanonische technische Text. README.md und CHANGELOG.md bleiben die kanonischen Projekt- und Versionsinformationen. Die Browseransicht hat eingebettete CSS- und JavaScript-Dateiinhalte; keine Netzressourcen. Der Archivleser verwendet dieselben Dateien, ohne einen Browser zu starten.</p>
-<h3>Adapter</h3>
-<p>Read-ArchiveHtml nutzt XmlReader mit deaktivierter externer Auflösung. Das eigene HTML ist XML-kompatibel; Get-ArchiveTechnicalRecords liest section-Knoten direkt unter main. Convert-ArchiveHtmlContent übersetzt Absätze, Zwischenüberschriften, Listen, Tabellen, Code und Bildunterschriften. CSS und JavaScript werden nicht ausgeführt. Markdown-Quellen werden nach Überschriften gegliedert.</p>
-<h3>Gestaltung und Zugang</h3>
-<p>Im Titel Alt+Shift+F3 drücken (F4 absichtlich nicht belegt, da das Betriebssystem Alt+F4 abfangen kann). Tests -Archive öffnet dasselbe Archiv direkt. Eigene grün-bernsteinfarbene Darstellung, alte Lokmaske, Werkstattnotizen, Akten und Museumsauswahl. Der Leser unterstützt Pfeiltasten, Bild auf/ab, Home/End, Enter/Leertaste und Esc. Theme wird in finally wiederhergestellt. Kein Spielstand wird gelesen oder verändert.</p>
-<h3>Grenzen</h3>
-<p>Kein allgemeiner HTML-Renderer. Links in technischen Kapiteln erscheinen im Archiv als lesbare Pfade, nicht als ausführbare Navigation; Kapitelauswahl erfolgt über Akten. Bildunterschriften werden gelesen, Browsergrafiken werden nicht übersetzt. Archivnotizen sind im Browser ausgeblendet, nicht vertraulich. Shortcut muss im jeweiligen Host abgenommen werden.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Anzeige/Archiv/Archiv.ps1">Module/Anzeige/Archiv/Archiv.ps1</a></li><li><a href="Module/Anzeige/Navigation/Tastatur.ps1">Module/Anzeige/Navigation/Tastatur.ps1</a></li><li><a href="CODE-GUIDE.html">CODE-GUIDE.html</a></li><li><a href="README.md">README.md</a></li><li><a href="CHANGELOG.md">CHANGELOG.md</a></li></ul><aside data-view="archive">Du wolltest fast das Spiel schliessen. Stattdessen bist du im Maschinenraum gelandet. Willkommen bei WERKSTATT-OS.</aside>
-</section>
-<section id="tests" data-archive-title="AKTE 15 – Prüfstand"><h2>15 / Tests und Diagnose</h2>
-<h3>Native Tests</h3>
-<p>SBB-JRPG-Tests.ps1 -SelfTest lädt dieselben Module wie Main. Selbsttest.ps1 ruft Regression, Builder, Strecke, Ablauf, Wirtschaft, Bedienbarkeit, PS7.6, Handbuch, Struktur, Visualisierung, Kampfphasen und Dokumentation auf. Assert-True meldet einen Fehler mit Stacktrace.</p>
-<h3>Neue Prüfungen</h3>
-<p>Dokumentation.ps1 prüft die HTML-Akten, eindeutige IDs, lokale Dateiverweise, Markdown-Quellen, Archivshortcut und Detailmasken. Visuelle Tests behalten bisherige Geometrie- und Fokusprüfungen. Farblose Tests prüfen Zeichenbreiten; native interaktive Darstellung erfordert zusätzlich manuelle Sichtprüfung.</p>
-<h3>Diagnose</h3>
-<p>Demo zeigt echte Regeln. VisualDemo zeigt Darstellung. Archive öffnet die Bibliothek. Pester und PSScriptAnalyzer sind optionale Entwicklungswerkzeuge, keine Laufzeitvoraussetzung. Statische Validierung ist nicht mit ausgeführtem SelfTest gleichzusetzen.</p>
-<h3>Beispiel</h3><pre><code>.\SBB-JRPG-Tests.ps1 -SelfTest
+Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
+                    <figure>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 166" role="img" aria-label="Original- und Detailmaske des Zweitklassewagens" width="100%">
+                            <rect width="720" height="166" rx="8" fill="#101824"/>
+                            <g font-family="system-ui" font-size="14" fill="#d7e2ef">
+                                <text x="18" y="25">15 × 5 · Original</text>
+                                <text x="378" y="25">15 × 10 · Detail</text>
+                            </g>
+                            <rect x="38" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="58" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="78" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="98" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="118" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="138" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="158" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="178" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="198" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="218" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="238" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="258" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="278" y="42" width="20" height="20" fill="#a9bcd1"/>
+                            <rect x="18" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="38" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="58" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="78" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="98" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="118" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="138" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="158" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="178" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="198" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="218" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="238" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="258" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="278" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="298" y="62" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="18" y="82" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="38" y="82" width="20" height="20" fill="#66d5f5"/>
+                            <rect x="58" y="82" width="20" height="20" fill="#66d5f5"/>
+                            <rect x="78" y="82" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="98" y="82" width="20" height="20" fill="#66d5f5"/>
+                            <rect x="118" y="82" width="20" height="20" fill="#66d5f5"/>
+                            <rect x="138" y="82" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="158" y="82" width="20" height="20" fill="#66d5f5"/>
+                            <rect x="178" y="82" width="20" height="20" fill="#66d5f5"/>
+                            <rect x="198" y="82" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="218" y="82" width="20" height="20" fill="#66d5f5"/>
+                            <rect x="238" y="82" width="20" height="20" fill="#66d5f5"/>
+                            <rect x="258" y="82" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="278" y="82" width="20" height="20" fill="#66d5f5"/>
+                            <rect x="298" y="82" width="20" height="20" fill="#d7e2ef"/>
+                            <rect x="18" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="38" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="58" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="78" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="98" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="118" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="138" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="158" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="178" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="198" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="218" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="238" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="258" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="278" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="298" y="102" width="20" height="20" fill="#e94954"/>
+                            <rect x="58" y="122" width="20" height="20" fill="#8596ab"/>
+                            <rect x="78" y="122" width="20" height="20" fill="#8596ab"/>
+                            <rect x="98" y="122" width="20" height="20" fill="#8596ab"/>
+                            <rect x="218" y="122" width="20" height="20" fill="#8596ab"/>
+                            <rect x="238" y="122" width="20" height="20" fill="#8596ab"/>
+                            <rect x="258" y="122" width="20" height="20" fill="#8596ab"/>
+                            <rect x="418" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="438" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="458" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="478" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="498" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="518" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="538" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="558" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="578" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="598" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="618" y="42" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="398" y="52" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="418" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="438" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="458" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="478" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="498" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="518" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="538" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="558" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="578" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="598" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="618" y="52" width="20" height="10" fill="#ebf1f5"/>
+                            <rect x="638" y="52" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="378" y="62" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="398" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="418" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="438" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="458" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="478" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="498" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="518" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="538" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="558" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="578" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="598" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="618" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="638" y="62" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="658" y="62" width="20" height="10" fill="#a9bcd1"/>
+                            <rect x="378" y="72" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="398" y="72" width="20" height="10" fill="#526a83"/>
+                            <rect x="418" y="72" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="438" y="72" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="458" y="72" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="478" y="72" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="498" y="72" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="518" y="72" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="538" y="72" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="558" y="72" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="578" y="72" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="598" y="72" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="618" y="72" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="638" y="72" width="20" height="10" fill="#526a83"/>
+                            <rect x="658" y="72" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="378" y="82" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="398" y="82" width="20" height="10" fill="#526a83"/>
+                            <rect x="418" y="82" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="438" y="82" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="458" y="82" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="478" y="82" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="498" y="82" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="518" y="82" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="538" y="82" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="558" y="82" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="578" y="82" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="598" y="82" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="618" y="82" width="20" height="10" fill="#66d5f5"/>
+                            <rect x="638" y="82" width="20" height="10" fill="#526a83"/>
+                            <rect x="658" y="82" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="378" y="92" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="398" y="92" width="20" height="10" fill="#526a83"/>
+                            <rect x="418" y="92" width="20" height="10" fill="#27384b"/>
+                            <rect x="438" y="92" width="20" height="10" fill="#27384b"/>
+                            <rect x="458" y="92" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="478" y="92" width="20" height="10" fill="#27384b"/>
+                            <rect x="498" y="92" width="20" height="10" fill="#27384b"/>
+                            <rect x="518" y="92" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="538" y="92" width="20" height="10" fill="#27384b"/>
+                            <rect x="558" y="92" width="20" height="10" fill="#27384b"/>
+                            <rect x="578" y="92" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="598" y="92" width="20" height="10" fill="#27384b"/>
+                            <rect x="618" y="92" width="20" height="10" fill="#27384b"/>
+                            <rect x="638" y="92" width="20" height="10" fill="#526a83"/>
+                            <rect x="658" y="92" width="20" height="10" fill="#d7e2ef"/>
+                            <rect x="378" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="398" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="418" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="438" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="458" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="478" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="498" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="518" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="538" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="558" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="578" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="598" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="618" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="638" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="658" y="102" width="20" height="10" fill="#e94954"/>
+                            <rect x="378" y="112" width="20" height="10" fill="#27384b"/>
+                            <rect x="398" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="418" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="438" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="458" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="478" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="498" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="518" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="538" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="558" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="578" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="598" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="618" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="638" y="112" width="20" height="10" fill="#e94954"/>
+                            <rect x="658" y="112" width="20" height="10" fill="#27384b"/>
+                            <rect x="418" y="122" width="20" height="10" fill="#8596ab"/>
+                            <rect x="438" y="122" width="20" height="10" fill="#8596ab"/>
+                            <rect x="458" y="122" width="20" height="10" fill="#8596ab"/>
+                            <rect x="578" y="122" width="20" height="10" fill="#8596ab"/>
+                            <rect x="598" y="122" width="20" height="10" fill="#8596ab"/>
+                            <rect x="618" y="122" width="20" height="10" fill="#8596ab"/>
+                            <rect x="418" y="132" width="20" height="10" fill="#8596ab"/>
+                            <rect x="438" y="132" width="20" height="10" fill="#526a83"/>
+                            <rect x="458" y="132" width="20" height="10" fill="#8596ab"/>
+                            <rect x="578" y="132" width="20" height="10" fill="#8596ab"/>
+                            <rect x="598" y="132" width="20" height="10" fill="#526a83"/>
+                            <rect x="618" y="132" width="20" height="10" fill="#8596ab"/>
+                        </svg>
+                        <figcaption>Abb. 2 — Original- und Detailmaske desselben Wagentyps; Breite und Höhe in Terminalzellen bleiben unverändert.</figcaption>
+                    </figure>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Anzeige/Konsole/DetailPixel.ps1">Module/Anzeige/Konsole/DetailPixel.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Konsole/ZugArt.ps1">Module/Anzeige/Konsole/ZugArt.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Konsole/VisualDaten.ps1">Module/Anzeige/Konsole/VisualDaten.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Konsole/TerminalStil.ps1">Module/Anzeige/Konsole/TerminalStil.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Assets/Sprites/Detail/Zuege/ZweiteKlasse.txt">Assets/Sprites/Detail/Zuege/ZweiteKlasse.txt</a>
+                        </li>
+                        <li>
+                            <a href="Assets/Themes/Standard.json">Assets/Themes/Standard.json</a>
+                        </li>
+                    </ul>
+                    <!-- Nur im Werkstattarchiv sichtbar. -->
+                    <aside data-view="archive">PowerShell wurde nicht als Spiele-Engine entwickelt. Dies wurde zur Kenntnis genommen und anschliessend ignoriert. Die ursprünglichen Masken sind im Archiv nicht vergessen.</aside>
+                </section>
+                <!-- 11 / Bildschirmgeometrie und Animation -->
+                <section id="layout" data-archive-title="AKTE 11 – Gleisplan">
+                    <h2>11 / Bildschirmgeometrie und Animation</h2>
+                    <h3>Layout</h3>
+                    <p>
+                        Get-CuiPhysicalWidth reserviert eine Zelle; Get-DisplayWidth begrenzt den Inhaltsbereich auf
+                        220. Format-TrainArt bricht Formationen um, bevor sie verkleinert werden. Format-CuiColumns
+                        stapelt Inhalte, wenn Spalten zu eng sind. Show-CuiCardGrid verwendet drei Zellen Abstand; je
+                        zwei Zellen sind für Rahmen und Fokus reserviert.
+                    </p>
+                    <h3>Breiten</h3>
+                    <p>
+                        Get-CuiTextWidth entfernt SGR-Steuerfolgen, zählt danach Zeichen. Unicode-Zellbreite wird nicht
+                        allgemein berechnet; die verwendeten Pixelzeichen sollen eine Monospace-Zelle belegen.
+                        Format-CuiCardGrid passt Text an die Innenbreite an und erzeugt gleich hohe Rahmen je Reihe.
+                    </p>
+                    <h3>Animation</h3>
+                    <p>
+                        Show-CuiAnimationFrames überschreibt nur den Framebereich, bricht bei Grössenänderungen ab und
+                        ignoriert reine Anzeigefehler. Aktionen werden anhand ihrer Resultate animiert, nicht anhand
+                        vermuteter Eingaben. Animationen sind optional.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Anzeige/Konsole/BildschirmLayout.ps1">Module/Anzeige/Konsole/BildschirmLayout.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Konsole/Animationen.ps1">Module/Anzeige/Konsole/Animationen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Konsole.ps1">Module/Anzeige/Konsole.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Assets/Animationen/Kampf.json">Assets/Animationen/Kampf.json</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 12 / Tastatur, Fokus und Sicherheit -->
+                <section id="navigation" data-archive-title="AKTE 12 – Bedienpult">
+                    <h2>12 / Tastatur, Fokus und Sicherheit</h2>
+                    <h3>Navigation</h3>
+                    <p>
+                        Read-Choice übernimmt registrierte MenuEntries und ruft Read-KeyboardMenu auf. Get-NextMenuIndex
+                        bewegt horizontal in der Reihenfolge, vertikal zur nächsten Zeile und nächstgelegenen Spalte.
+                        Interne IDs bleiben stabil, sichtbare Zahlen sind für die interaktive Auswahl nicht nötig.
+                    </p>
+                    <h3>Fokus</h3>
+                    <p>
+                        Write-GameMessage registriert Seitenzeilen. Get-FocusedMenuPage rendert die ausgewählte
+                        Kartengruppe neu; Show-KeyboardMenuViewport zeigt einen Ausschnitt mit Fusszeile.
+                        Get-MenuViewportStart hält die Auswahl sichtbar; Get-MenuViewportRange begrenzt den Ausschnitt
+                        auf vollständige Kartenreihen und reserviert zwei Zeilen für die Fussleiste. Nur extrem hohe
+                        Karten dürfen ausschnittweise erscheinen. Doppelrahmen und Pfeil sind gemeinsame Konvention.
+                        Nach Grössenänderung wird bis zur nächsten Ansicht die sichere Fusszeile genutzt.
+                    </p>
+                    <h3>Abbruch</h3>
+                    <p>
+                        Esc ist die Rückkehr-ID. Im Kampf öffnet es die Pause, im Hauptmenü die Bestätigung.
+                        Read-SafeConfirmation wählt Nein zuerst. Keine Betriebssystem-Fensterbefehle werden abgefangen.
+                        Bei fehlendem ConsoleHost wird Read-Host verwendet.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Anzeige/Navigation/Tastatur.ps1">Module/Anzeige/Navigation/Tastatur.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Konsole/BildschirmLayout.ps1">Module/Anzeige/Konsole/BildschirmLayout.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Konsole.ps1">Module/Anzeige/Konsole.ps1</a>
+                        </li>
+                        <li>
+                            <a href="SBB-JRPG-Main.ps1">SBB-JRPG-Main.ps1</a>
+                        </li>
+                    </ul>
+                    <!-- Nur im Werkstattarchiv sichtbar. -->
+                    <aside data-view="archive">Die Nummernrevolution begann in v0.19.1. Ein Rahmen benötigte v0.19.3, v0.19.3.1 und v0.19.4, bis Pfeil und Rahmen endlich gemeinsam auftraten.</aside>
+                </section>
+                <!-- 13 / Sprache und Spielerhandbuch -->
+                <section id="handbuch" data-archive-title="AKTE 13 – Bibliothek">
+                    <h2>13 / Sprache und Spielerhandbuch</h2>
+                    <h3>Sprache</h3>
+                    <p>
+                        Get-GameText liest fachlich getrennte JSON-Texte unter Sprache/de-CH. Schema-Prüfung erfolgt
+                        beim Laden; Schreibweise orientiert sich an Schweizer Hochdeutsch. Statische Daten referenzieren
+                        Textschlüssel, statt Texte als ausführbaren Code einzubetten.
+                    </p>
+                    <h3>Handbuch</h3>
+                    <p>
+                        Struktur.json enthält Knoten und Kontextpfade, Navigation.json enthält Texte.
+                        Import-GameGuideData prüft Kapiteldateien, Erreichbarkeit, Zyklen und Kontextpfade; geteilte
+                        Knoten sind erlaubt. Markdown-Dateien werden nativ eingelesen und seitenweise angezeigt.
+                        Spielhandbuch ist kontextbezogen, mit Esc zurück und Schliessen als Auswahl.
+                    </p>
+                    <h3>Erweiterung</h3>
+                    <p>
+                        Neues Kapitel als Markdown-Datei mit Titel hinzufügen, Knoten und Elternverweis eintragen, bei
+                        Bedarf Kontext ergänzen. Tests ausführen. Die technischen Dokumente sind bewusst nicht physisch
+                        modularisiert.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Gemeinsam/Sprache.ps1">Module/Gemeinsam/Sprache.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Gemeinsam/MarkdownDaten.ps1">Module/Gemeinsam/MarkdownDaten.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Handbuch/HandbuchDaten.ps1">Module/Anzeige/Handbuch/HandbuchDaten.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Handbuch/HandbuchNavigation.ps1">Module/Anzeige/Handbuch/HandbuchNavigation.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Handbuch/Struktur.json">Handbuch/Struktur.json</a>
+                        </li>
+                        <li>
+                            <a href="Handbuch/Navigation.json">Handbuch/Navigation.json</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 14 / Technisches Archiv und Dokumentationsadapter -->
+                <section id="archiv" data-archive-title="AKTE 14 – Hinter dem Fahrplan">
+                    <h2>14 / Technisches Archiv und Dokumentationsadapter</h2>
+                    <h3>Ein Inhalt, zwei Ansichten</h3>
+                    <p>
+                        CODE-GUIDE.html ist der kanonische technische Text. README.md und CHANGELOG.md bleiben die
+                        kanonischen Projekt- und Versionsinformationen. Die Browseransicht hat lesbar formatierte,
+                        kommentierte CSS- und JavaScript-Bereiche; keine Netzressourcen. Der Archivleser verwendet
+                        dieselben Dateien, ohne einen Browser zu starten.
+                    </p>
+                    <h3>Adapter</h3>
+                    <p>
+                        Read-ArchiveHtml nutzt XmlReader mit deaktivierter externer Auflösung. Das eigene HTML ist
+                        XML-kompatibel; Get-ArchiveTechnicalRecords liest section-Knoten direkt unter main.
+                        Convert-ArchiveHtmlContent übersetzt Absätze, Zwischenüberschriften, Listen, Tabellen, Code und
+                        Bildunterschriften. CSS und JavaScript werden nicht ausgeführt. Markdown-Quellen werden nach
+                        Überschriften gegliedert.
+                    </p>
+                    <h3>Gestaltung und Zugang</h3>
+                    <p>
+                        Im Titel Alt+Shift+F3 drücken (F4 absichtlich nicht belegt, da das Betriebssystem Alt+F4
+                        abfangen kann). Tests -Archive öffnet dasselbe Archiv direkt. Die unveränderte
+                        grün-bernsteinfarbene Palette wird in einem eigenen Aktenfenster mit Vorschau, Lesemodus,
+                        Werkstattnotizen, Museumsexponaten und einer persönlichen Nachricht verwendet. Der Leser
+                        unterstützt Pfeiltasten, Bild auf/ab, Home/End, Enter/Leertaste und Esc. Theme wird in finally
+                        wiederhergestellt. Kein Spielstand wird gelesen oder verändert.
+                    </p>
+                    <h3>Grenzen</h3>
+                    <p>
+                        Kein allgemeiner HTML-Renderer. Links in technischen Kapiteln erscheinen im Archiv als lesbare
+                        Pfade, nicht als ausführbare Navigation; Kapitelauswahl erfolgt über Akten. Bildunterschriften
+                        werden gelesen, Browsergrafiken werden nicht übersetzt. Archivnotizen sind im Browser
+                        ausgeblendet, nicht vertraulich. Shortcut muss im jeweiligen Host abgenommen werden.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Anzeige/Archiv/Archiv.ps1">Module/Anzeige/Archiv/Archiv.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Navigation/Tastatur.ps1">Module/Anzeige/Navigation/Tastatur.ps1</a>
+                        </li>
+                        <li>
+                            <a href="CODE-GUIDE.html">CODE-GUIDE.html</a>
+                        </li>
+                        <li>
+                            <a href="README.md">README.md</a>
+                        </li>
+                        <li>
+                            <a href="CHANGELOG.md">CHANGELOG.md</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Archiv/Quellen.ps1">Module/Anzeige/Archiv/Quellen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Archiv/Aktenfenster.ps1">Module/Anzeige/Archiv/Aktenfenster.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Module/Anzeige/Archiv/Lesemodus.ps1">Module/Anzeige/Archiv/Lesemodus.ps1</a>
+                        </li>
+                    </ul>
+                    <!-- Nur im Werkstattarchiv sichtbar. -->
+                    <aside data-view="archive">Du wolltest fast das Spiel schliessen. Stattdessen bist du im Maschinenraum gelandet. Willkommen bei WERKSTATT-OS.</aside>
+                </section>
+                <!-- 15 / Tests und Diagnose -->
+                <section id="tests" data-archive-title="AKTE 15 – Prüfstand">
+                    <h2>15 / Tests und Diagnose</h2>
+                    <h3>Native Tests</h3>
+                    <p>
+                        SBB-JRPG-Tests.ps1 -SelfTest lädt dieselben Module wie Main. Selbsttest.ps1 ruft Regression,
+                        Builder, Strecke, Ablauf, Wirtschaft, Bedienbarkeit, PS7.6, Handbuch, Struktur, Visualisierung,
+                        Kampfphasen und Dokumentation auf. Assert-True meldet einen Fehler mit Stacktrace.
+                    </p>
+                    <h3>Neue Prüfungen</h3>
+                    <p>
+                        Dokumentation.ps1 prüft die HTML-Akten, eindeutige IDs, lokale Dateiverweise, Markdown-Quellen,
+                        Archivshortcut und Detailmasken. Visuelle Tests behalten bisherige Geometrie- und
+                        Fokusprüfungen. Farblose Tests prüfen Zeichenbreiten; native interaktive Darstellung erfordert
+                        zusätzlich manuelle Sichtprüfung.
+                    </p>
+                    <h3>Diagnose</h3>
+                    <p>
+                        Demo zeigt echte Regeln. VisualDemo zeigt Darstellung. Archive öffnet die Bibliothek. Pester und
+                        PSScriptAnalyzer sind optionale Entwicklungswerkzeuge, keine Laufzeitvoraussetzung. Statische
+                        Validierung ist nicht mit ausgeführtem SelfTest gleichzusetzen.
+                    </p>
+                    <h3>Beispiel</h3>
+                    <pre><code>.\SBB-JRPG-Tests.ps1 -SelfTest
 .\SBB-JRPG-Tests.ps1 -VisualDemo
 .\SBB-JRPG-Tests.ps1 -Archive</code></pre>
-<h3>Implementierungsstellen</h3><ul><li><a href="Tests/Selbsttest.ps1">Tests/Selbsttest.ps1</a></li><li><a href="Tests/Visualisierung.ps1">Tests/Visualisierung.ps1</a></li><li><a href="Tests/Dokumentation.ps1">Tests/Dokumentation.ps1</a></li><li><a href="Tests/Kampfphasen.ps1">Tests/Kampfphasen.ps1</a></li><li><a href="Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a></li><li><a href="Tests/TESTSTATUS-v0.20.md">Tests/TESTSTATUS-v0.20.md</a></li></ul>
-</section>
-<section id="entwicklung" data-archive-title="AKTE 16 – Dienstanweisung"><h2>16 / Weiterentwicklung und Release</h2>
-<h3>Konventionen</h3>
-<p>Lesbarkeit vor Kompaktheit. Öffentliche neue Funktionen verwenden Verb-Noun, fachlich gruppierte PS1-Dateien, klare Parameter und normale PowerShell-Objekte. Daten als JSON plus Schema, Manifeste als PSD1, Masken als Text. Keine zusätzliche PS1-Einstiegsdatei, kein eigenes C#.</p>
-<h3>Änderung einer Funktion</h3>
-<p>Verantwortliches Modul wählen, Regel von Ausgabe trennen, Eingaben prüfen, Save-Grenze festlegen, native Regression ergänzen, Export und Manifest-Dateiliste nur bei Bedarf ändern. Bei UI-Arbeit Kartenbreiten, kleine Fenster, Esc, farblosen Fallback und lange Menüs prüfen.</p>
-<h3>Dokumentation</h3>
-<p>Neue Mechanik: Spielerhandbuch und Code Guide aktualisieren. Startparameter und Bedienung: README aktualisieren. Jede Version: Änderungsverlauf, Versionseintrag und Teststatus. Technische HTML-Abschnitte bleiben XML-kompatibel; keine externen Ressourcen oder Skriptausführung im Archiv.</p>
-<h3>Bereitstellung</h3>
-<p>Vollständiges ZIP mit SBB-JRPG-Ordner ausliefern. Externes Build-Release.ps1 verwendet Windows CurrentUser/My Code-Signing-Zertifikat CN=SBB-JRPG-Development, signiert PS-Dateien mit SHA256 und exportiert nur das öffentliche Zertifikat. Projektordner und separate Build-Datei sind Nachbarn. Save-Ordner und private Schlüssel nicht mitliefern; Test-Saves vor Build entfernen. Signatur ist keine inhaltliche Testgarantie.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Module/Anzeige/Anzeige.psd1">Module/Anzeige/Anzeige.psd1</a></li><li><a href="Tests/Projektstruktur.ps1">Tests/Projektstruktur.ps1</a></li><li><a href="Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a></li><li><a href="CHANGELOG.md">CHANGELOG.md</a></li></ul>
-</section>
-<section id="entscheidungen" data-archive-title="AKTE 17 – Friedhof der Experimente"><h2>17 / Entwurfsentscheidungen und Grenzen</h2>
-<h3>Historische Entwicklung</h3>
-<p>Frühe Versionen nutzten nummerierte Menüs. v0.7 brachte Builder und segmentierte HP, v0.12 PS7.6, v0.13 die Handbuchbibliothek, v0.15 JSON-Datenorganisation, v0.17 native Pixelgrafik, v0.19 persistierte Phasen, v0.19.1 Pfeiltasten, v0.19.4 robuste Rahmen und v0.19.5 die wiederhergestellte Wagenansicht. Historische Versionen bleiben unter Versions.</p>
-<h3>Bewusst nicht umgesetzt</h3>
-<p>Keine frei begehbare Weltkarte, keine native WPF-GUI und kein allgemeines HTML-Rendering. Energie und direkte Entgleisungsaktionen wurden entfernt. Die neue Detailgrafik verbessert die vertikale Auflösung, nicht die Terminal-Zellgrösse. Legacy-Felder bleiben für Kompatibilität erhalten.</p>
-<h3>Risiken</h3>
-<p>Terminal-Hosts können Tastenkombinationen, Zeichen und Fenstergrösse unterschiedlich behandeln. API-Verfügbarkeit ist extern. Native Tests und manuelle Abnahme bleiben erforderlich; gespeicherte alte Zwischenzustände können nicht immer exakt rekonstruiert werden.</p>
-<h3>Implementierungsstellen</h3><ul><li><a href="Versions/CODE-GUIDE-v0.19.5.md">Versions/CODE-GUIDE-v0.19.5.md</a></li><li><a href="Versions/v0.19.4-Auswahlfokus.md">Versions/v0.19.4-Auswahlfokus.md</a></li><li><a href="Versions/v0.19.5-Wagenansicht.md">Versions/v0.19.5-Wagenansicht.md</a></li></ul><aside data-view="archive">Das Rechteck um die Auswahl ist mittlerweile kein Forschungsprojekt mehr. Trotzdem bitte den SelfTest ausführen. Alte Versuche gehören zur Geschichte, nicht in die aktive Bedienungsanleitung.</aside>
-</section>
-<section id="mitwirkende" data-archive-title="AKTE 18 – Die Verantwortlichen"><h2>18 / Mitwirkende und Glossar</h2>
-<h3>Team</h3>
-<p>Martim Lopes Mena und Loris Mariotti – ICT M122 LB3. Projektentwicklung mit KI-Unterstützung. Die Abnahme und Verantwortung für die schulische Arbeit verbleiben beim Team.</p>
-<h3>Glossar</h3>
-<p>TUI: textbasierte Oberfläche mit interaktiven Bedienelementen. ANSI/SGR: Terminal-Steuerfolgen für Farben. Halbpixel: zwei vertikale Bildpunkte pro Zeichen. Manifest: PSD1 mit Modulmetadaten und Exporten. Save: persistierter Spielzustand. Phase: nächster definierter Kampfschritt. Adapter: Übersetzung einer strukturierten Quelle in ein anderes Darstellungsmodell.</p>
-<h3>Lesepfade</h3>
-<p>Für Spielbedienung README und Spielhandbuch nutzen; für historische Details den Änderungsverlauf; für Fehler die relevanten Tests und den Teststatus. Diese Datei beschreibt die aktuelle Architektur v0.20.</p><aside data-view="archive">Für alle, die sich gefragt haben, warum Züge kämpfen: Die Werkstatt übernimmt keine Verantwortung für verspätete Fantasie-Fahrpläne. Danke fürs Spielen und fürs genaue Hinschauen.</aside>
-</section></main></div><footer>SBB JRPG · Technische Referenz · Offline · <a href="README.md">README</a> · <a href="CHANGELOG.md">Änderungsverlauf</a></footer><script>const q=document.getElementById('search');const chapters=Array.from(document.querySelectorAll('main section'));const status=document.getElementById('status');q.addEventListener('input',()=>{const term=q.value.trim().toLocaleLowerCase();let count=0;chapters.forEach(s=>{const copy=s.cloneNode(true);copy.querySelectorAll('aside').forEach(a=>a.remove());const visible=copy.textContent.toLocaleLowerCase().includes(term);s.hidden=!visible;if(visible)count++;});status.textContent=count+' / '+chapters.length+' Kapitel';});document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{q.value='';q.dispatchEvent(new Event('input'));}));document.getElementById('theme').addEventListener('click',()=>document.body.classList.toggle('dark'));</script></body></html>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Tests/Selbsttest.ps1">Tests/Selbsttest.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Tests/Visualisierung.ps1">Tests/Visualisierung.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Tests/Dokumentation.ps1">Tests/Dokumentation.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Tests/Kampfphasen.ps1">Tests/Kampfphasen.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a>
+                        </li>
+                        <li>
+                            <a href="Tests/TESTSTATUS-v0.20.1.md">Tests/TESTSTATUS-v0.20.1.md</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 16 / Weiterentwicklung und Release -->
+                <section id="entwicklung" data-archive-title="AKTE 16 – Dienstanweisung">
+                    <h2>16 / Weiterentwicklung und Release</h2>
+                    <h3>Konventionen</h3>
+                    <p>
+                        Lesbarkeit vor Kompaktheit. Öffentliche neue Funktionen verwenden Verb-Noun, fachlich gruppierte
+                        PS1-Dateien, klare Parameter und normale PowerShell-Objekte. Daten als JSON plus Schema,
+                        Manifeste als PSD1, Masken als Text. Keine zusätzliche PS1-Einstiegsdatei, kein eigenes C#.
+                    </p>
+                    <h3>Änderung einer Funktion</h3>
+                    <p>
+                        Verantwortliches Modul wählen, Regel von Ausgabe trennen, Eingaben prüfen, Save-Grenze
+                        festlegen, native Regression ergänzen, Export und Manifest-Dateiliste nur bei Bedarf ändern. Bei
+                        UI-Arbeit Kartenbreiten, kleine Fenster, Esc, farblosen Fallback und lange Menüs prüfen.
+                    </p>
+                    <h3>Dokumentation</h3>
+                    <p>
+                        Neue Mechanik: Spielerhandbuch und Code Guide aktualisieren. Startparameter und Bedienung:
+                        README aktualisieren. Jede Version: Änderungsverlauf, Versionseintrag und Teststatus. Technische
+                        HTML-Abschnitte bleiben XML-kompatibel; keine externen Ressourcen oder Skriptausführung im
+                        Archiv.
+                    </p>
+                    <h3>Bereitstellung</h3>
+                    <p>
+                        Vollständiges ZIP mit SBB-JRPG-Ordner ausliefern. Externes Build-Release.ps1 verwendet Windows
+                        CurrentUser/My Code-Signing-Zertifikat CN=SBB-JRPG-Development, signiert PS-Dateien mit SHA256
+                        und exportiert nur das öffentliche Zertifikat. Projektordner und separate Build-Datei sind
+                        Nachbarn. Save-Ordner und private Schlüssel nicht mitliefern; Test-Saves vor Build entfernen.
+                        Signatur ist keine inhaltliche Testgarantie.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Module/Anzeige/Anzeige.psd1">Module/Anzeige/Anzeige.psd1</a>
+                        </li>
+                        <li>
+                            <a href="Tests/Projektstruktur.ps1">Tests/Projektstruktur.ps1</a>
+                        </li>
+                        <li>
+                            <a href="Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a>
+                        </li>
+                        <li>
+                            <a href="CHANGELOG.md">CHANGELOG.md</a>
+                        </li>
+                    </ul>
+                </section>
+                <!-- 17 / Entwurfsentscheidungen und Grenzen -->
+                <section id="entscheidungen" data-archive-title="AKTE 17 – Friedhof der Experimente">
+                    <h2>17 / Entwurfsentscheidungen und Grenzen</h2>
+                    <h3>Historische Entwicklung</h3>
+                    <p>
+                        Frühe Versionen nutzten nummerierte Menüs. v0.7 brachte Builder und segmentierte HP, v0.12
+                        PS7.6, v0.13 die Handbuchbibliothek, v0.15 JSON-Datenorganisation, v0.17 native Pixelgrafik,
+                        v0.19 persistierte Phasen, v0.19.1 Pfeiltasten, v0.19.4 robuste Rahmen und v0.19.5 die
+                        wiederhergestellte Wagenansicht. Historische Versionen bleiben unter Versions.
+                    </p>
+                    <h3>Bewusst nicht umgesetzt</h3>
+                    <p>
+                        Keine frei begehbare Weltkarte, keine native WPF-GUI und kein allgemeines HTML-Rendering.
+                        Energie und direkte Entgleisungsaktionen wurden entfernt. Die neue Detailgrafik verbessert die
+                        vertikale Auflösung, nicht die Terminal-Zellgrösse. Legacy-Felder bleiben für Kompatibilität
+                        erhalten.
+                    </p>
+                    <h3>Risiken</h3>
+                    <p>
+                        Terminal-Hosts können Tastenkombinationen, Zeichen und Fenstergrösse unterschiedlich behandeln.
+                        API-Verfügbarkeit ist extern. Native Tests und manuelle Abnahme bleiben erforderlich;
+                        gespeicherte alte Zwischenzustände können nicht immer exakt rekonstruiert werden.
+                    </p>
+                    <h3>Implementierungsstellen</h3>
+                    <ul>
+                        <li>
+                            <a href="Versions/CODE-GUIDE-v0.19.5.md">Versions/CODE-GUIDE-v0.19.5.md</a>
+                        </li>
+                        <li>
+                            <a href="Versions/v0.19.4-Auswahlfokus.md">Versions/v0.19.4-Auswahlfokus.md</a>
+                        </li>
+                        <li>
+                            <a href="Versions/v0.19.5-Wagenansicht.md">Versions/v0.19.5-Wagenansicht.md</a>
+                        </li>
+                    </ul>
+                    <!-- Nur im Werkstattarchiv sichtbar. -->
+                    <aside data-view="archive">Das Rechteck um die Auswahl ist mittlerweile kein Forschungsprojekt mehr. Trotzdem bitte den SelfTest ausführen. Alte Versuche gehören zur Geschichte, nicht in die aktive Bedienungsanleitung.</aside>
+                </section>
+                <!-- 18 / Mitwirkende und Glossar -->
+                <section id="mitwirkende" data-archive-title="AKTE 18 – Die Verantwortlichen">
+                    <h2>18 / Mitwirkende und Glossar</h2>
+                    <h3>Team</h3>
+                    <p>
+                        Martim Lopes Mena und Loris Mariotti – ICT M122 LB3. Projektentwicklung mit KI-Unterstützung.
+                        Die Abnahme und Verantwortung für die schulische Arbeit verbleiben beim Team.
+                    </p>
+                    <h3>Glossar</h3>
+                    <p>
+                        TUI: textbasierte Oberfläche mit interaktiven Bedienelementen. ANSI/SGR: Terminal-Steuerfolgen
+                        für Farben. Halbpixel: zwei vertikale Bildpunkte pro Zeichen. Manifest: PSD1 mit Modulmetadaten
+                        und Exporten. Save: persistierter Spielzustand. Phase: nächster definierter Kampfschritt.
+                        Adapter: Übersetzung einer strukturierten Quelle in ein anderes Darstellungsmodell.
+                    </p>
+                    <h3>Lesepfade</h3>
+                    <p>
+                        Für Spielbedienung README und Spielhandbuch nutzen; für historische Details den
+                        Änderungsverlauf; für Fehler die relevanten Tests und den Teststatus. Diese Datei beschreibt die
+                        aktuelle Architektur v0.20.1.
+                    </p>
+                    <!-- Nur im Werkstattarchiv sichtbar. -->
+                    <aside data-view="archive">Für alle, die sich gefragt haben, warum Züge kämpfen: Die Werkstatt übernimmt keine Verantwortung für verspätete Fantasie-Fahrpläne. Danke fürs Spielen und fürs genaue Hinschauen.</aside>
+                </section>
+            </main>
+        </div>
+        <footer>SBB JRPG · Technische Referenz · Offline · <a href="README.md">README</a> · <a href="CHANGELOG.md">Änderungsverlauf</a>
+        </footer>
+        <!-- Browserinteraktion; im Spiel wird dieses Skript niemals ausgeführt. -->
+        <script>
+            // Die Fachtexte bleiben in den HTML-Kapiteln. Das Archiv liest nur diese Struktur.
+            const searchInput = document.getElementById('search');
+            const chapters = Array.from(document.querySelectorAll('main section'));
+            const searchStatus = document.getElementById('status');
+            const themeButton = document.getElementById('theme');
+
+            // Archivnotizen sind nicht Teil der professionellen Suche.
+            function updateSearch() {
+                const term = searchInput.value.trim().toLocaleLowerCase();
+                let visibleCount = 0;
+
+                chapters.forEach((chapter) =&gt; {
+                    const searchableChapter = chapter.cloneNode(true);
+                    searchableChapter.querySelectorAll('aside').forEach((note) =&gt; note.remove());
+                    const matches = searchableChapter.textContent.toLocaleLowerCase().includes(term);
+                    chapter.hidden = !matches;
+                    if (matches) {
+                        visibleCount++;
+                    }
+                });
+
+                searchStatus.textContent = visibleCount + ' / ' + chapters.length + ' Kapitel';
+            }
+
+            searchInput.addEventListener('input', updateSearch);
+
+            // Ein Kapitelverweis hebt die Suche auf, damit auch ausgeblendete Ziele erreichbar sind.
+            document.querySelectorAll('nav a').forEach((chapterLink) =&gt; {
+                chapterLink.addEventListener('click', () =&gt; {
+                    searchInput.value = '';
+                    updateSearch();
+                });
+            });
+
+            // Die Ansicht wechselt lokal, ohne den Dokumentinhalt oder das Spiel zu verändern.
+            themeButton.addEventListener('click', () =&gt; {
+                document.body.classList.toggle('dark');
+            });
+        </script>
+    </body>
+</html>

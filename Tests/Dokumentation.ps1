@@ -26,10 +26,12 @@ function Run-DocumentationTests {
                 $detailCount++
                 $rows = $script:VisualDetail[$folder][$name]
                 $old = @(Get-Content -LiteralPath (Join-Path $Root "Assets/Sprites/$folder/$name.txt") -Encoding utf8)
-                if ($rows.Count -ne 2*$old.Count) { "$folder/${name}: Höhe"; continue }
+                $expectedHeight = if ($folder -eq 'Produkte') { 8 } else { 2*$old.Count }
+                $expectedWidth = if ($folder -eq 'Produkte') { 8 } else { $old[0].Length }
+                if ($rows.Count -ne $expectedHeight) { "$folder/${name}: Höhe"; continue }
                 for ($row=0; $row -lt $rows.Count; $row+=2) {
                     $rendered = Format-DetailPixelRow -Upper $rows[$row] -Lower $rows[$row+1] -BodyRole 'Spieler'
-                    if ((Get-CuiTextWidth $rendered) -ne $old[0].Length) { "$folder/${name}: Breite" }
+                    if ((Get-CuiTextWidth $rendered) -ne $expectedWidth) { "$folder/${name}: Breite" }
                 }
             }
         })
@@ -44,7 +46,7 @@ function Run-DocumentationTests {
             BadLinks=$badLinks.Count
             ProjectSections=$project.Count
             HistorySections=$history.Count
-            HasLatest=(@($history | Where-Object Title -like 'v0.20*').Count -eq 1)
+            HasLatest=(@($history | Where-Object Title -like 'v0.20.1 *').Count -eq 1)
             Shortcut=(Test-ArchiveShortcut $shortcut)
             RejectsOtherKeys=((-not (Test-ArchiveShortcut $unsafe)) -and (-not (Test-ArchiveShortcut $plain)) -and (-not (Test-ArchiveShortcut $wrongModifier)))
             DetailCount=$detailCount
@@ -53,13 +55,14 @@ function Run-DocumentationTests {
             HasCode=($pixelRecord.Text.Contains('$PSStyle.Foreground'))
             HasNotes=($pixelRecord.Text.Contains('RANDNOTIZ DER WERKSTATT'))
             AdapterCorrect=($sampleText.Contains('Text & Daten') -and $sampleText.Contains('A | B') -and $sampleText.Contains('$x = 1') -and $sampleText.Contains('Notiz') -and -not $sampleText.Contains('NICHT AUSFÜHREN'))
+            FrameWidthCorrect=(@(25,40,79,104) | ForEach-Object { (Get-CuiTextWidth (Format-ArchiveFrameRow 'Eintrag' $_)) -eq $_ }) -notcontains $false
             ReadingWidthCorrect=(@($codeLines | Where-Object { (Get-CuiTextWidth $_) -gt 35 }).Count -eq 0)
         }
     } $projectRoot
     Assert-True ($result.Chapters -ge 18 -and $result.Chapters -eq $result.UniqueIds) 'Technische Kapitel mit eindeutigen IDs'
     Assert-True ($result.BadLinks -eq 0) 'Alle lokalen HTML-Verweise vorhanden'
-    Assert-True ($result.ProjectSections -ge 8 -and $result.HistorySections -ge 37 -and $result.HasLatest) 'Projektakte und vollständige Entwicklungschronik'
+    Assert-True ($result.ProjectSections -ge 8 -and $result.HistorySections -ge 38 -and $result.HasLatest) 'Projektakte und vollständige Entwicklungschronik'
     Assert-True ($result.Shortcut -and $result.RejectsOtherKeys) 'Archivshortcut ohne Alt+F4'
     Assert-True ($result.DetailCount -eq 35 -and $result.BadMasks -eq 0 -and $result.Glyphs) 'Detailmasken und Halbpixelgeometrie'
-    Assert-True ($result.HasCode -and $result.HasNotes -and $result.AdapterCorrect -and $result.ReadingWidthCorrect) 'Archivadapter erhält Text, Code, Tabellen und Notizen; Skripte ignoriert'
+    Assert-True ($result.HasCode -and $result.HasNotes -and $result.AdapterCorrect -and $result.ReadingWidthCorrect -and $result.FrameWidthCorrect) 'Archivadapter erhält Text, Code, Tabellen und Notizen; Skripte ignoriert'
 }

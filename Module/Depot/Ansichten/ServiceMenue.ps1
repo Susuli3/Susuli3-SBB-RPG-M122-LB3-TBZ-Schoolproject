@@ -1,6 +1,7 @@
 ﻿#requires -Version 7.6
 # Serviceauswahl im Depot; Regeln bleiben in DepotService.ps1.
 
+# Serviceaktionen sind ausdrückliche Entscheidungen; Öffnen der Ansicht allein verändert weder HP noch Passagiere.
 function Start-ServiceLoop($Game) {
     while ($true) {
         Clear-ScreenSafe

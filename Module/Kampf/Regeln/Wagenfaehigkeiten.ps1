@@ -7,6 +7,7 @@ Klassenchaos: 15% der Passagiere 2. Klasse verlieren dauerhaft ihr Billet;
              zwei gegnerische Angriffe verlieren 30% ihres 1.-Klasse-Anteils.
 Beide benoetigen aktive Wagen, Mindestbelegung, eine Aktion und Cooldown.
 #>
+# Die einheitliche Struktur trennt eine tatsächlich ausgeführte Fähigkeit von einem abgelehnten Versuch.
 function New-AbilityResult([bool]$Success, [string]$Message) {
     return [pscustomobject]@{ Success = $Success; ConsumesTurn = $Success; Message = $Message }
 }

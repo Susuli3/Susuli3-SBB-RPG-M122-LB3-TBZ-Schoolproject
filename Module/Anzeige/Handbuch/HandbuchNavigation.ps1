@@ -27,6 +27,7 @@ function Get-GameGuideNode([string]$Path) {
     return $currentNode
 }
 
+# Der Kontext legt den Einstieg fest; die Bibliothek bleibt der gemeinsame Navigationsbaum.
 function Get-GameGuideStartPath([string]$Topic) {
     $contextPaths = $script:GameGuideData.Kontexte
     if (-not $contextPaths.Contains($Topic)) { return 'Bibliothek' }
@@ -35,6 +36,7 @@ function Get-GameGuideStartPath([string]$Topic) {
 
 # Leerer Pfad bedeutet: Handbuch schliessen. 0 geht genau einen Knoten zurück.
 # H bleibt als Abkürzung zur Bibliothek erhalten; Q schliesst aus jeder Tiefe.
+# Navigation ist eine reine Pfadänderung; geteilte Kapitel behalten deshalb ihren jeweiligen Elternpfad.
 function Get-GameGuideNextPath([string]$Path, [string]$Choice) {
     if ($Choice -eq 'Q') { return '' }
     if ($Choice -eq 'H') { return 'Bibliothek' }

@@ -1,4 +1,4 @@
-# SBB JRPG v0.20 – Detail-Pixel-CUI und Werkstattarchiv
+# SBB JRPG v0.20.1 – Visueller Feinschliff und Werkstattarchiv
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
@@ -36,9 +36,9 @@ Unter Linux/macOS: `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Offline`. Ohne Pa
 
 ## Steuerung und Darstellung
 
-Pfeiltasten wählen Karten, Enter oder Leertaste bestätigt. Esc führt zurück oder öffnet im Kampf das Pausenmenü. Im Titel erscheint eine Sicherheitsabfrage mit Nein als Vorgabe. Home/End springt zu erster/letzter Auswahl; Bild auf/ab blättert im Handbuch. Echte Texteingaben (z. B. Spielstandname) bleiben erhalten. Nicht unterstützte Hosts verwenden die ursprüngliche textbasierte Auswahl. In der aktiven Karte erscheinen Pfeil und Doppelrahmen gleichzeitig. Bei langen Menüs folgt das Sichtfenster der Auswahl; nach Grössenänderung kann die Fusszeile bis zum nächsten Aufbau als Fallback dienen.
+Pfeiltasten wählen Karten, Enter oder Leertaste bestätigt. Esc führt zurück oder öffnet im Kampf das Pausenmenü. Im Titel erscheint eine Sicherheitsabfrage mit Nein als Vorgabe. Home/End springt zu erster/letzter Auswahl; Bild auf/ab blättert im Handbuch. Echte Texteingaben (z. B. Spielstandname) bleiben erhalten. Nicht unterstützte Hosts verwenden die ursprüngliche textbasierte Auswahl. In der aktiven Karte erscheinen Pfeil und Doppelrahmen gleichzeitig. Bei langen Menüs zeigt das Sichtfenster vollständige Kartenreihen und die Fusszeile bleibt separat; nach Grössenänderung kann die Fusszeile bis zum nächsten Aufbau als Fallback dienen.
 
-Die Detailgrafik nutzt zwei vertikale Farbpixel pro Terminalzelle. Die Standardgrösse bleibt 15 × 5 Zellen. Grosse Züge werden bevorzugt umgebrochen. `SBB_JRPG_CLASSIC_PIXELS=1` wählt die ursprünglichen Vollblockmasken; `NO_COLOR=1` oder `SBB_JRPG_NO_COLOR=1` deaktiviert ANSI-Farben; `SBB_JRPG_ANIMATIONS=0` deaktiviert Animationen. Diese Variablen können vor dem Start in PowerShell gesetzt werden, z. B. `$env:SBB_JRPG_CLASSIC_PIXELS='1'`.
+Die Detailgrafik nutzt zwei vertikale Farbpixel pro Terminalzelle. Die Standardgrösse bleibt 15 × 5 Zellen. Die fünf neuen Produkt-Icons belegen 8 × 4 Zellen; die Szenenbilder wurden neu gezeichnet. Grosse Züge werden bevorzugt umgebrochen. `SBB_JRPG_CLASSIC_PIXELS=1` wählt die ursprünglichen Vollblockmasken; `NO_COLOR=1` oder `SBB_JRPG_NO_COLOR=1` deaktiviert ANSI-Farben; `SBB_JRPG_ANIMATIONS=0` deaktiviert Animationen. Diese Variablen können vor dem Start in PowerShell gesetzt werden, z. B. `$env:SBB_JRPG_CLASSIC_PIXELS='1'`.
 
 ## Spielablauf
 
@@ -65,11 +65,11 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 | `Assets`, `Sprache`, `Handbuch` | Pixelmasken, Daten, Texte und Spielerbibliothek |
 | `Tests`, `Versions` | Selbsttests, Demos, historische Berichte |
 
-[Technisches Handbuch (HTML)](CODE-GUIDE.html) direkt im Browser öffnen. Es arbeitet vollständig offline und enthält Kapitel, Suche, Codebeispiele und technische Erläuterungen. [Änderungsverlauf](CHANGELOG.md) beschreibt alle belegten Entwicklungsversionen. Das Spielerhandbuch ist unabhängig davon in `Handbuch/` gespeichert.
+[Technisches Handbuch (HTML)](CODE-GUIDE.html) direkt im Browser öffnen. Es arbeitet vollständig offline und enthält Kapitel, Suche, Codebeispiele und technische Erläuterungen. HTML, CSS und JavaScript sind in derselben Datei lesbar eingerückt und kommentiert. [Änderungsverlauf](CHANGELOG.md) beschreibt alle belegten Entwicklungsversionen. Das Spielerhandbuch ist unabhängig davon in `Handbuch/` gespeichert.
 
 ## Qualität, Signierung und Bereitstellung
 
-Native Selbsttests verwenden die echten Spielmodule. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.20.md) unterscheidet statische Prüfungen und noch offene native Ausführung. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
+Native Selbsttests verwenden die echten Spielmodule. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der aktuelle [Teststatus](Tests/TESTSTATUS-v0.20.1.md) unterscheidet statische Prüfungen und noch offene native Ausführung. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
 
 ## Fehlerbehebung und Grenzen
 

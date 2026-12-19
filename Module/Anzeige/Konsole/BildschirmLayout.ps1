@@ -83,6 +83,7 @@ function Format-CuiCardGrid {
     }
 }
 
+# Vor dem Schreiben wird die Position jeder Kartengruppe registriert, damit der Fokus später die richtige Zeile neu zeichnet.
 function Show-CuiCardGrid {
     param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact, [switch]$Centered)
     if ($Cards.Count -eq 0) { return }

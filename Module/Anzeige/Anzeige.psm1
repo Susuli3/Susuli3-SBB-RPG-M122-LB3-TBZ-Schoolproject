@@ -40,4 +40,7 @@ Set-Alias -Name 'Wagon-Label' -Value 'Format-WagonLabel'
 Set-Alias -Name 'Wagon-EffectText' -Value 'Get-WagonEffectText'
 Set-Alias -Name 'Person-ItemDescription' -Value 'Get-PersonItemDescription'
 
+. (Join-Path $PSScriptRoot 'Archiv/Quellen.ps1')
+. (Join-Path $PSScriptRoot 'Archiv/Aktenfenster.ps1')
+. (Join-Path $PSScriptRoot 'Archiv/Lesemodus.ps1')
 . (Join-Path $PSScriptRoot 'Archiv/Archiv.ps1')

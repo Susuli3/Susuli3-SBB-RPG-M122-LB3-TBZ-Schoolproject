@@ -86,6 +86,22 @@ function Run-VisualTests {
     Assert-True $cardResults.SmallCardCorrect 'Kleine Karte: Pfeil, geschlossener Rahmen und Textumbruch'
     Assert-True ($cardResults.PageCorrect -and $cardResults.ScrollDown -eq 25 -and $cardResults.ScrollUp -eq 2) 'Seitenmodell erhält Inhalt und scrollt zur Auswahl'
 
+    # Nachbildung eines Shops mit einer gerade nicht mehr sichtbaren Kartenreihe.
+    $viewportChecks = & $displayModule {
+        $entries = @(
+            [pscustomobject]@{ PageRow=3; Height=11 },
+            [pscustomobject]@{ PageRow=16; Height=7 },
+            [pscustomobject]@{ PageRow=25; Height=7 },
+            [pscustomobject]@{ PageRow=34; Height=3 }
+        )
+        $first = Get-MenuViewportRange -Entries $entries -Entry $entries[0] -CurrentStart 0 -VisibleRows 29 -PageLength 37
+        $last = Get-MenuViewportRange -Entries $entries -Entry $entries[2] -CurrentStart 0 -VisibleRows 29 -PageLength 37
+        return ($first.End -eq 25 -and $last.Start -le 25 -and $last.End -ge 32 -and
+            (Get-ProductColumnCount 162 5) -eq 5 -and (Get-ProductColumnCount 120 5) -eq 3 -and
+            (Get-ProductColumnCount 70 5) -eq 2)
+    }
+    Assert-True $viewportChecks 'Shop: vollständige Kartenreihen, Fusszeile und adaptive Spalten'
+
     # Wagen umpositionieren: dieselben Wagenkarten, gleiche Reihenfolge, keine Zustandsänderung.
     $wagonSelectionState = $sampleGame.Player | ConvertTo-Json -Depth 50 -Compress
     $wagonSelectionResults = & $displayModule {

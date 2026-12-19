@@ -3,6 +3,7 @@
 
 # Test-SaveGameStructure: Prueft nur das notwendige Schema, nicht die Balance.
 # Auch alte Saves aus Version 1 bleiben gueltig, obwohl neue Felder fehlen koennen.
+# Vor dem Commit und beim Laden wird dieselbe Strukturprüfung verwendet; beschädigte Daten sollen nicht weitergegeben werden.
 function Test-SaveGameStructure($Game) {
     if ($null -eq $Game -or $Game.Version -ne 1) {
         throw (Get-GameText 'Speicherdateien.UnbekannteOderFehlendeSaveVersion')

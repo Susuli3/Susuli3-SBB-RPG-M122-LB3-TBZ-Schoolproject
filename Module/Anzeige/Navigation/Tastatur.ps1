@@ -4,6 +4,7 @@ $script:MenuEntries = [System.Collections.Generic.List[object]]::new()
 $script:MenuGroup = 0
 $script:MenuPageLines = [System.Collections.Generic.List[string]]::new()
 
+# Nur echte interaktive Hosts können ReadKey verwenden; umgeleitete Ausgaben behalten deshalb die textbasierte Bedienung.
 function Test-KeyboardNavigation {
     try { return (-not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected -and $Host.Name -eq 'ConsoleHost') }
     catch { return $false }
@@ -49,6 +50,32 @@ function Get-MenuViewportStart {
     return [Math]::Max(0,[Math]::Min($start,[Math]::Max(0,$PageLength - $VisibleRows)))
 }
 
+# Die Fusszeile ist ein eigener Bereich. Ein Kartenraster passt entweder vollständig
+# in das Sichtfenster oder wird erst beim Scrollen gezeigt. Extrem hohe Karten
+# dürfen ausnahmsweise ausschnittweise erscheinen, damit die Auswahl erreichbar bleibt.
+function Get-MenuViewportRange {
+    param([object[]]$Entries, $Entry, [int]$CurrentStart, [int]$VisibleRows, [int]$PageLength)
+    $start = Get-MenuViewportStart -CurrentStart $CurrentStart -CardTop $Entry.PageRow -CardHeight $Entry.Height -VisibleRows $VisibleRows -PageLength $PageLength
+    $groups = @($Entries | Where-Object { $_.PageRow -ge 0 -and $_.Height -gt 0 } | Sort-Object PageRow -Unique)
+    foreach ($group in $groups) {
+        $groupEnd = $group.PageRow + $group.Height
+        if ($start -gt $group.PageRow -and $start -lt $groupEnd) {
+            # Bei einem angeschnittenen Raster oberhalb des Fokus am nächsten Raster beginnen.
+            $start = if ($group.PageRow -eq $Entry.PageRow) { $group.PageRow } else { $groupEnd }
+        }
+    }
+    $end = [Math]::Min($PageLength, $start + $VisibleRows)
+    foreach ($group in $groups) {
+        if ($group.PageRow -gt $start -and $group.PageRow -lt $end -and
+            ($group.PageRow + $group.Height) -gt $end) {
+            $end = $group.PageRow
+            break
+        }
+    }
+    return [pscustomobject]@{ Start = $start; End = $end }
+}
+
+# Nur die betroffene Kartenreihe wird neu formatiert. Alle übrigen Zeilen des Seitenmodells bleiben unverändert.
 function Get-FocusedMenuPage {
     param([string[]]$Page, $Entry, [int]$Margin)
     $result = [string[]]$Page.Clone()
@@ -63,14 +90,15 @@ function Get-FocusedMenuPage {
     return $result
 }
 
+# Absolute Cursorpositionen verhindern, dass die letzte sichtbare Kartenzeile durch die Bedienleiste nach oben verschoben wird.
 function Show-KeyboardMenuViewport {
-    param([string[]]$Page, $Entry, [int]$Start, [int]$Height)
+    param([string[]]$Page, $Entry, [int]$Start, [int]$End, [int]$Height)
     $visibleRows = [Math]::Max(1,$Height - 2)
     $focusedPage = @(Get-FocusedMenuPage -Page $Page -Entry $Entry -Margin (Get-CuiMargin))
     $screen = [System.Text.StringBuilder]::new()
     for ($rowIndex = 0; $rowIndex -lt $visibleRows; $rowIndex++) {
         $pageIndex = $Start + $rowIndex
-        $line = if ($pageIndex -lt $focusedPage.Count) { $focusedPage[$pageIndex] } else { '' }
+        $line = if ($pageIndex -lt $End -and $pageIndex -lt $focusedPage.Count) { $focusedPage[$pageIndex] } else { '' }
         [void]$screen.Append("`e[$($rowIndex + 1);1H`e[2K" + $line + $PSStyle.Reset)
     }
     $labelWidth = [Math]::Max(1,(Get-DisplayWidth) - 4)
@@ -79,6 +107,9 @@ function Show-KeyboardMenuViewport {
     $instructions = 'Pfeiltasten: wählen | Enter / Leertaste: bestätigen | Esc: zurück'
     $physicalWidth = Get-CuiPhysicalWidth
     if ($instructions.Length -gt $physicalWidth) { $instructions = '↑↓←→  Enter  Esc' }
+    # Der Hinweis steht immer in der reservierten Fusszeile, nie im letzten Kartenrahmen.
+    $scrollHint = if ($Start -gt 0 -and $End -lt $Page.Count) { '  |  ↑↓ Scrollen' } elseif ($End -lt $Page.Count) { '  |  ↓ Weitere Einträge' } elseif ($Start -gt 0) { '  |  ↑ Weitere Einträge' } else { '' }
+    if (($instructions + $scrollHint).Length -le $physicalWidth) { $instructions += $scrollHint }
     $focusLine = Format-CuiPanelLine -Text ('▶ ' + $label) -Width (Get-DisplayWidth) -Role 'Auswahl'
     [void]$screen.Append("`e[$($visibleRows + 1);1H`e[2K" + $instructions)
     [void]$screen.Append("`e[$($visibleRows + 2);1H`e[2K" + (' ' * (Get-CuiMargin)) + $focusLine + $PSStyle.Reset)
@@ -111,8 +142,9 @@ function Read-KeyboardMenu {
             if ($previousIndex -ne $selectionIndex) {
                 $entry = $Entries[$selectionIndex]
                 if ($useViewport) {
-                    $viewportStart = Get-MenuViewportStart -CurrentStart $viewportStart -CardTop $entry.PageRow -CardHeight $entry.Height -VisibleRows ($initialHeight - 2) -PageLength $page.Count
-                    Show-KeyboardMenuViewport -Page $page -Entry $entry -Start $viewportStart -Height $initialHeight
+                    $range = Get-MenuViewportRange -Entries $Entries -Entry $entry -CurrentStart $viewportStart -VisibleRows ($initialHeight - 2) -PageLength $page.Count
+                    $viewportStart = $range.Start
+                    Show-KeyboardMenuViewport -Page $page -Entry $entry -Start $range.Start -End $range.End -Height $initialHeight
                 }
                 else {
                     $labelWidth = [Math]::Max(1,(Get-DisplayWidth) - 4)

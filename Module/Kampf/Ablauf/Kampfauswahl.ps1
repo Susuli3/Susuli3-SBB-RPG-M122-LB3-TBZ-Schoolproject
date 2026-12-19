@@ -51,6 +51,7 @@ function Get-BattleMenu($Game, [string]$Mode) {
 }
 
 # Alle drei Menüs verwenden dieselbe Kampfansicht. Nur das Aktionsfeld wechselt.
+# Die Auswahlauflösung hält interne Aktionsnamen stabil, auch wenn die Menüpositionen wechseln.
 function Read-BattleAction($Game) {
     $menuMode = 'Basic'
     while ($true) {

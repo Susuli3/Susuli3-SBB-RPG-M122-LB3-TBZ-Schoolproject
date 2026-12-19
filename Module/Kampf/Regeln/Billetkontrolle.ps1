@@ -13,6 +13,7 @@ function Get-InspectorSegment($Game) {
     return [int]$Game.StageIndex
 }
 
+# Die Verfügbarkeit wird vor der Aktion geprüft, damit ein blockierter Versuch keinen Zug verbraucht.
 function Get-TicketInspectionBlockReason($Game, $Source) {
     if (-not $Source.Inspector) { return (Get-GameText 'Billetkontrolle.KeinBilletkontrolleurVorhanden') }
     if ($null -ne $Game -and $null -ne $Game.Battle -and

@@ -16,6 +16,7 @@ function Show-DepotOptions([object[]]$Options, [object[]]$AllOptions) {
     Show-MenuOptions -Options $Options -WidthOptions $AllOptions
 }
 
+# Preise werden zur Laufzeit aus dem aktuellen Wirtschafts- und Zugzustand abgeleitet.
 function Get-ShopPrices($Game) {
     $player = $Game.Player
     $nextEvolution = Get-NextTrainEvolution $player

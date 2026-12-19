@@ -4,6 +4,7 @@ Auftraege: genau ein aktiver Auftrag und ein zeitlich begrenzter Vorteil.
 Aufträge werden bei gewonnener oder verlorener Begegnung aktualisiert.
 Kein Echtzeit-Timer: ein Einkaufs-Vorteil verfällt nach einer Anzahl Käufe.
 #>
+# Der Katalog beschreibt Vertragsbedingungen; Vertragserfüllung wird getrennt im Spielzustand verfolgt.
 function Get-ContractCatalog {
     return @(
         [pscustomobject]@{ Id = 'Ersatzteile'; Name = (Get-GameText 'Vertraege.Ersatzteillieferung'); Goal = 2; Description = (Get-GameText 'Auftraege.2SiegeOhneEigeneWagenentgleisungDanach3'); MinimumReputation = 0 }
@@ -12,6 +13,7 @@ function Get-ContractCatalog {
     )
 }
 
+# Ein Vertrag ist eine wirtschaftliche Verpflichtung; die Einlösung darf nicht schon bei Anzeige des Angebots erfolgen.
 function Start-SupplierContract($Game, [string]$Id) {
     [void](Initialize-EconomyState $Game)
     if ($null -ne $Game.Economy.ActiveContract -or $null -ne $Game.Economy.ActiveBenefit) { return $false }
@@ -21,6 +23,7 @@ function Start-SupplierContract($Game, [string]$Id) {
     return $true
 }
 
+# Fortschritt wird anhand des aktuellen Zustands berechnet; die Auswertung gehört nicht in die Menüanzeige.
 function Update-SupplierContract($Game, [bool]$Victory, $Performance) {
     [void](Initialize-EconomyState $Game)
     $contract = $Game.Economy.ActiveContract

@@ -1,6 +1,14 @@
 # SBB JRPG – Änderungsverlauf
 
-Aktuelle Entwicklungsversion: **v0.20**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+Aktuelle Entwicklungsversion: **v0.20.1**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+
+## v0.20.1 – Visueller Feinschliff und Quellcode-Lesbarkeit
+
+- Fünf neue Produkt-Icons (8 × 8 Pixel), sieben individuell gezeichnete Szenenbilder und feinere Titel-/Logo-Masken. Standardzüge und klassische Masken bleiben erhalten.
+- Shop verwendet je nach Breite fünf, drei, zwei oder eine Spalte. Das Sichtfenster zeigt vollständige Kartenreihen und trennt die Fusszeile ab.
+- WERKSTATT-OS behält die bisherige Farbpalette, erhält Aktenindex mit Vorschau, Lesefenster, echte historische Exponate und eine persönliche Nachricht.
+- HTML-Quellcode lesbar eingerückt; CSS, JavaScript und PowerShell mit erklärenden Kommentaren. Dokumentation und Tests aktualisiert.
+- Keine absichtlichen Änderungen an Regeln, Preisen, Saves oder Steuerung.
 
 ## v0.20 – Detail-Pixel-CUI und Werkstattarchiv
 

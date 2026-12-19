@@ -1,10 +1,13 @@
 ﻿#requires -Version 7.6
 # Je zwei vertikale Bildpunkte teilen eine Terminalzelle. Keine Skalierung der Karten.
 function Import-DetailMask {
-    param([string]$Path, [string[]]$Original)
+    param([string]$Path, [string[]]$Original, [switch]$ProductIcon)
     $mask = @(Get-Content -LiteralPath $Path -Encoding utf8)
-    if ($mask.Count -ne (2 * $Original.Count) -or
-        @($mask | Where-Object { $_.Length -ne $Original[0].Length -or $_ -notmatch '^[.DBWRKHXSMNPY]+$' }).Count -gt 0) {
+    # Produkt-Icons sind bewusst grösser; die klassische Maske bleibt separat.
+    $expectedHeight = if ($ProductIcon) { 8 } else { 2 * $Original.Count }
+    $expectedWidth = if ($ProductIcon) { 8 } else { $Original[0].Length }
+    if ($mask.Count -ne $expectedHeight -or
+        @($mask | Where-Object { $_.Length -ne $expectedWidth -or $_ -notmatch '^[.DBWRKHXSMNPY]+$' }).Count -gt 0) {
         throw "Ungültige Detailmaske: $Path"
     }
     return $mask
@@ -54,6 +57,7 @@ function Format-DetailPixelRow {
     return $line.ToString()
 }
 
+# Der Detailmodus benötigt unabhängige Vorder- und Hintergrundfarben; klassische Masken sichern einen lesbaren Fallback.
 function Format-DetailSprite {
     param([string[]]$Original, [string[]]$Detail, [string]$Role, [switch]$Styled)
     if ($Styled -and (Test-CuiAnsiSupport) -and $env:SBB_JRPG_CLASSIC_PIXELS -ne '1') {

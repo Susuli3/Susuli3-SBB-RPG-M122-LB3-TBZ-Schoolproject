@@ -11,6 +11,7 @@ Die Rueckgabe von Start-DepotLoop steuert den Launcher:
   'Q' = zum Titelbildschirm zurueck.
 #>
 
+# Das Depot ist die zentrale Rückkehrschleife. Fahrt- und Speicherwechsel bleiben Aufgaben der Sitzungskoordination.
 function Start-DepotLoop($Game) {
     [void](Update-SaveSchema $Game)
     if (-not $Game.TutorialSeen) { Show-FirstJourneyGuide $Game }

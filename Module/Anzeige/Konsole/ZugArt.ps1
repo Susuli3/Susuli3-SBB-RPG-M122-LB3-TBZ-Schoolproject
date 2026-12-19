@@ -19,6 +19,7 @@ function Format-VisualSpriteRow {
     return $line.ToString()
 }
 
+# Die Grössenwahl bestimmt ausschliesslich die Maske. Werte und Reihenfolge des Zuges bleiben unangetastet.
 function Format-VisualSprite {
     param([string]$Name, [string]$Role, [switch]$Styled, [switch]$Mini, [switch]$Micro)
     $colorRows = if ($Micro) { $script:VisualMicroSprites[$Name] } elseif ($Mini) { $script:VisualMiniSprites[$Name] } else { $script:VisualSprites[$Name] }
@@ -26,6 +27,7 @@ function Format-VisualSprite {
     Format-DetailSprite -Original $colorRows -Detail $script:VisualDetail[$folder][$Name] -Role $Role -Styled:$Styled
 }
 
+# Der Wagentyp bestimmt die Farbe; Doppelstock und Entgleisung überschreiben nur die visuelle Maske.
 function Get-WagonVisual($Wagon) {
     $role = switch ([string]$Wagon.Kind) {
         'First' { 'ErsteKlasse' }
@@ -128,7 +130,7 @@ function Show-GameTitleScreen([System.Collections.IDictionary]$Options) {
     Show-TitleArt
     Write-GameMessage ''
     Show-CenteredLine (Get-GameText 'Visual.TitelUnterzeile')
-    Show-CenteredLine (Format-CuiAccent 'v0.20   •   PowerShell 7.6 LTS' 'NebenText')
+    Show-CenteredLine (Format-CuiAccent 'v0.20.1   •   PowerShell 7.6 LTS' 'NebenText')
     Write-GameMessage ''
     Show-MenuGrid -Options $Options -MaxWidth ([Math]::Min(82,(Get-DisplayWidth))) -Centered
     Write-GameMessage ''

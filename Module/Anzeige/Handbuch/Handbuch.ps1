@@ -1,6 +1,7 @@
 ﻿#requires -Version 7.6
 # Rendert das Spielhandbuch und verarbeitet Menüeingaben.
 
+# Der Kontext wählt einen Pfad im Kapitelbaum; Schliessen kehrt zum aufrufenden Bildschirm zurück, nicht zum Hauptmenü.
 function Show-GameHelp([string]$Topic = 'Start') {
     $path = Get-GameGuideStartPath $Topic
     $guideNodes = $script:GameGuideData.Knoten

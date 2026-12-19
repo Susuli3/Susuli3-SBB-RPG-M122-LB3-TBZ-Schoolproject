@@ -104,6 +104,7 @@ function Wait-GameConfirmation([string]$Message = (Get-GameText 'Konsole.WeiterM
     else { [void](Read-Host ((' ' * (Get-CuiMargin)) + $Message)) }
 }
 
+# Die sichtbaren Karten speichern interne IDs. Nach Übernahme wird die Registrierung geleert, bevor das nächste Menü aufgebaut wird.
 function Read-Choice([string]$Prompt, [string]$CancelKey = '0', [int]$InitialIndex = 0, [switch]$AllowPaging, [switch]$AllowArchive) {
     $entries = @($script:MenuEntries.ToArray())
     Reset-MenuNavigation

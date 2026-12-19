@@ -1,5 +1,6 @@
 ﻿#requires -Version 7.6
 # Lesbare Kapiteldateien: erste Zeile ist der Titel, danach folgt Markdown.
+# Texte sind Daten; die Kapitel werden gelesen, ohne sie als PowerShell auszuführen.
 function Import-JrpgMarkdownDocument([string]$LiteralPath) {
     $documentText = (Get-Content -LiteralPath $LiteralPath -Raw -Encoding utf8 -ErrorAction Stop).Replace("`r`n", "`n")
     $documentLines = $documentText -split "`n", 2

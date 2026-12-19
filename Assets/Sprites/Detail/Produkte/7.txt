@@ -1,6 +1,8 @@
-..Y...
-..Y...
-.YYY..
-.YYY..
-YYYYYY
-YYYYYY
+.....YY.
+....YYY.
+...YYYYY
+..YY.YY.
+.YHHH...
+DHHH....
+DPP.DDDD
+KKKKKKKK

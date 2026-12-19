@@ -2,6 +2,7 @@
 # Aktionsresultate sind normale PowerShell-Objekte. Sie werden nicht gespeichert:
 # der Spielstand enthält die bereits angewendeten Regeln und die nächste Phase.
 
+# Momentaufnahmen enthalten bewusst nur die für die Rückmeldung benötigten Werte, keine Kopie des Spielstands.
 function Get-BattleVisualSnapshot {
     param ([Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $GameState)
 
@@ -13,6 +14,7 @@ function Get-BattleVisualSnapshot {
     }
 }
 
+# Ereignisse werden aus Vorher/Nachher abgeleitet. Die Anzeige muss weder Angriff noch Schaden erraten.
 function New-BattleActionResult {
     param (
         [string] $Action,

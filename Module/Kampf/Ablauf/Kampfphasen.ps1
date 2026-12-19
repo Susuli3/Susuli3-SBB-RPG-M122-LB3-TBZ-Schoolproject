@@ -2,6 +2,7 @@
 # Jede Phase wird zusammen mit ihren Spielwerten atomar gespeichert.
 # Bei einem Abbruch wird ausschliesslich die nächste offene Phase ausgeführt.
 
+# Falsche Reihenfolge ist ein Programmfehler. Die Prüfung schützt vor doppelt angewendeten Aktionen nach Wiederaufnahme.
 function Assert-BattlePhase {
     param ($GameState, [string] $ExpectedPhase)
     if ($null -eq $GameState.Battle -or $GameState.Battle.Phase -ne $ExpectedPhase) {
@@ -14,6 +15,7 @@ function Test-BattleFinished {
     return ($GameState.Player.HP -le 0 -or $GameState.Battle.Enemy.HP -le 0)
 }
 
+# TurnStarted verhindert die doppelte Ausführung von Rundenbeginn-Effekten; Phase und Zustand werden gemeinsam gespeichert.
 function Initialize-BattleRound {
     [CmdletBinding()]
     param ([Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $GameState)
@@ -28,6 +30,7 @@ function Initialize-BattleRound {
     Save-Game $GameState
 }
 
+# Nicht verbrauchende Eingaben sind keine vollständigen Züge. Nur ein tatsächliches Aktionsresultat wechselt die Phase.
 function Submit-BattlePlayerAction {
     [CmdletBinding()]
     param (
@@ -50,6 +53,7 @@ function Submit-BattlePlayerAction {
     return $result
 }
 
+# Der Gegnerzug wird ausschliesslich in EnemyPending ausgeführt. Der nächste Save enthält die neue Phase und Wirkung gemeinsam.
 function Invoke-PendingEnemyTurn {
     [CmdletBinding()]
     param (
@@ -71,6 +75,7 @@ function Invoke-PendingEnemyTurn {
     return $result
 }
 
+# Fahrtfortschritt und Rundenzähler gehören zur Abschlussphase, nicht zur Spielereingabe.
 function Complete-BattleRound {
     [CmdletBinding()]
     param ([Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $GameState)

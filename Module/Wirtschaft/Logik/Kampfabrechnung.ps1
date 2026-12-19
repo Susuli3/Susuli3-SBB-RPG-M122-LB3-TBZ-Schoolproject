@@ -32,6 +32,7 @@ function Get-InspectionFine([int]$Ejected, [int]$CurrentMoney) {
     return [Math]::Min($uncapped, $maximumFine)
 }
 
+# Abrechnungsdaten werden vor der Anwendung berechnet; dadurch kann die Zusammenfassung dieselben Werte zeigen.
 function Get-BattleSettlement($Game, [bool]$Victory) {
     [void](Initialize-EconomyState $Game)
     $performance = $Game.Battle.Performance
@@ -95,6 +96,7 @@ function Get-BattleSettlement($Game, [bool]$Victory) {
     }
 }
 
+# Die Anwendung der Abrechnung bleibt von der Darstellung getrennt, um Seiteneffekte beim Anzeigen zu vermeiden.
 function Apply-BattleSettlement($Game, $Settlement) {
     $Game.Player.Money = [Math]::Max(0, [int]$Game.Player.Money + [int]$Settlement.Money)
     $Game.XP = [int]$Game.XP + [int]$Settlement.XP

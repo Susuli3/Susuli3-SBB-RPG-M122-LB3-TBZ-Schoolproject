@@ -44,6 +44,7 @@ function Format-CuiBorderLine {
     return (Format-CuiBorderCharacter ($left + ($horizontal * ($Width - 2)) + $right) $Selected)
 }
 
+# Zwei Innenzellen bleiben für den Fokus reserviert, auch bei nicht ausgewählten Karten. Dadurch ändert die Auswahl keine Textposition.
 function Format-CuiBorderedPanelLine {
     param([string]$Text, [int]$Width, [bool]$Selected = $false, [switch]$First)
     $vertical = if ($Selected) { '║' } else { '│' }
@@ -53,6 +54,7 @@ function Format-CuiBorderedPanelLine {
     return ($border + $innerPanel + $border)
 }
 
+# SGR-Steuerfolgen tragen keine sichtbare Breite bei und dürfen nicht als Zeichen für den Umbruch zählen.
 function Remove-CuiStyle([string]$Text) {
     return [regex]::Replace($Text, '\x1b\[[0-9;]*m', '')
 }

@@ -10,6 +10,7 @@ function Show-OwnedWagons($Train) {
     Show-WagonInventory @($Train.OwnedWagons)
 }
 
+# Bestand und Formation werden getrennt behandelt. Die Auswahl selbst verändert keine Wagen; erst die bestätigte Operation darf speichern.
 function Start-BuilderLoop($Game) {
     while ($true) {
         Clear-ScreenSafe

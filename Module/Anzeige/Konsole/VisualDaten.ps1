@@ -46,6 +46,6 @@ foreach ($folder in @('Zuege','Kompakt','Mikro','Umgebung','Produkte')) {
     foreach ($file in Get-ChildItem -LiteralPath $originalFolder -Filter '*.txt' -File) {
         $original = @(Get-Content -LiteralPath $file.FullName -Encoding utf8)
         $detailPath = Join-Path $visualAssetDirectory "Sprites/Detail/$folder/$($file.Name)"
-        $script:VisualDetail[$folder][$file.BaseName] = @(Import-DetailMask -Path $detailPath -Original $original)
+        $script:VisualDetail[$folder][$file.BaseName] = @(Import-DetailMask -Path $detailPath -Original $original -ProductIcon:($folder -eq 'Produkte'))
     }
 }
