@@ -21,6 +21,11 @@ function Test-SaveGameStructure($Game) {
     if ($null -ne $Game.Battle -and $null -eq $Game.Battle.Enemy) {
         throw (Get-GameText 'Speicherdateien.DerGespeicherteKampfHatKeinenGegner')
     }
+    if ($null -ne $Game.Battle -and $null -ne $Game.Battle.PSObject.Properties['Phase']) {
+        if ($Game.Battle.Phase -cnotin @('RoundStart', 'AwaitingPlayer', 'EnemyPending', 'RoundEnd', 'Completed')) {
+            throw 'Ungültige Kampfphase im Spielstand.'
+        }
+    }
     return $true
 }
 
@@ -65,13 +70,13 @@ function Load-Game {
             $loadedGame = Read-SaveGameFile $candidateSavePath
 
             if ($candidateSavePath -ne $script:SaveFile) {
-                Say ((Get-GameText 'Speicherdateien.BackupGeladen') + [System.IO.Path]::GetFileName($candidateSavePath))
+                Write-GameMessage ((Get-GameText 'Speicherdateien.BackupGeladen') + [System.IO.Path]::GetFileName($candidateSavePath))
             }
 
             return $loadedGame
         }
         catch {
-            Say ((Get-GameText 'Speicherdateien.SpielstandKonnteNichtGelesenWerden') +
+            Write-GameMessage ((Get-GameText 'Speicherdateien.SpielstandKonnteNichtGelesenWerden') +
                 [System.IO.Path]::GetFileName($candidateSavePath) + ': ' + $_.Exception.Message)
         }
     }

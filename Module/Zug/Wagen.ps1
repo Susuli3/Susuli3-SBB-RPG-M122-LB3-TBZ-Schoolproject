@@ -24,7 +24,7 @@ function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {
         Decks = $Decks
         Capacity = $capacity
         Passengers = $Passengers
-        InvalidTickets = [int][Math]::Floor($Passengers * (Random-Number 5 22) / 100.0)
+        InvalidTickets = [int][Math]::Floor($Passengers * (Get-GameRandomNumber 5 22) / 100.0)
         PersistentInvalidTickets = 0
         Derailed = $false
         RepairProgress = 0
@@ -188,7 +188,7 @@ function Move-Wagon($Train, [int]$FromIndex, [int]$ToIndex) {
 }
 
 
-# Has-Restaurant: Prüft, ob mindestens ein NICHT entgleister Restaurantwagen vorhanden ist.
-function Has-Restaurant($Train) {
+# Test-ActiveRestaurant: Prüft, ob mindestens ein NICHT entgleister Restaurantwagen vorhanden ist.
+function Test-ActiveRestaurant($Train) {
     return (@($Train.Wagons | Where-Object { $_.Kind -eq 'Restaurant' -and -not $_.Derailed }).Count -gt 0)
 }

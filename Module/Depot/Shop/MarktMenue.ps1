@@ -1,7 +1,7 @@
 ﻿#requires -Version 7.6
 # Marktansicht und Nachschublieferungen.
 
-function Shop-MarketMenu($Game) {
+function Show-ShopMarketMenu($Game) {
     while ($true) {
         Clear-ScreenSafe
         Show-Section (Get-GameText 'DepotMenue.MarktNachfrageUndLieferungen')
@@ -10,9 +10,9 @@ function Shop-MarketMenu($Game) {
             ((Get-GameText 'DepotMenue.Nachschublieferungen0') -f $Game.Economy.CoolingSingle)
             ((Get-GameText 'DepotMenue.Marktberuhigungen0') -f $Game.Economy.CoolingAll)
         )
-        Say (Get-GameText 'DepotMenue.LieferantenFullenWarenbestandeNachJedemZweitenKampf')
-        Say (Get-GameText 'DepotMenue.NachschubReduziertDenNachfrageaufschlagNichtDenBasispreis')
-        Say ''
+        Write-GameMessage (Get-GameText 'DepotMenue.LieferantenFullenWarenbestandeNachJedemZweitenKampf')
+        Write-GameMessage (Get-GameText 'DepotMenue.NachschubReduziertDenNachfrageaufschlagNichtDenBasispreis')
+        Write-GameMessage ''
         Show-Subsection (Get-GameText 'DepotMenue.AktuelleWarennachfrage')
         $productIdentifiers = @('Second','First','Restaurant','Doppelstock','Compliance','BahnhofJoker','Traktion')
         $marketOptions = [ordered]@{}
@@ -20,7 +20,7 @@ function Shop-MarketMenu($Game) {
             $productIdentifier = $productIdentifiers[$productIndex]
             $marketOptions[[string]($productIndex + 1)] = ((Get-GameText 'DepotMenue.012Nachfragepunkte') -f ($productIndex+1), (Get-GameText ('Produkte.' + $productIdentifier)), $Game.Economy.Demand.$productIdentifier) -replace '^\s*\d+\s*[.)]?\s*', ''
         }
-        Say ''
+        Write-GameMessage ''
         $marketOptions['A'] = Get-GameText 'DepotMenue.MarktberuhigungAlleProdukte1Nachfrage'
         $marketOptions['H'] = Get-GameText 'Hauptmenue.Spielhandbuch'
         $marketOptions['0'] = Get-GameText 'DepotMenue.ZuruckZumShop'
@@ -32,10 +32,10 @@ function Shop-MarketMenu($Game) {
         if ($choice -eq 'A') { $success = Use-MarketCooling $Game 'Alle' }
         elseif ($choice -match '^[1-8]$') { $success = Use-MarketCooling $Game 'Einzel' $productIdentifiers[[int]$choice - 1] }
         if ($success) {
-            Say (Get-GameText 'DepotMenue.MarktberuhigungErfolgreichEingesetzt')
+            Write-GameMessage (Get-GameText 'DepotMenue.MarktberuhigungErfolgreichEingesetzt')
             Save-Game $Game
         }
-        else { Say (Get-GameText 'DepotMenue.KeinePassendeLieferungOderNachfrageVorhanden') }
-        Pause-Info
+        else { Write-GameMessage (Get-GameText 'DepotMenue.KeinePassendeLieferungOderNachfrageVorhanden') }
+        Wait-GameConfirmation
     }
 }

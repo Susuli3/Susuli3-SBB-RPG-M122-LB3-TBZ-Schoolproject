@@ -14,7 +14,7 @@ function Run-EconomyAndAbilitiesTests {
 
     try {
         Set-SaveFile (Join-Path $testDirectory 'wirtschaft.json')
-        $game = New-Game (Offline-Route)
+        $game = New-Game (Get-OfflineRoute)
         Assert-True (
             ((Get-ShopPrice $game 'Second' 45) -eq 45) -and
             ((Get-ShopPrice $game 'Compliance' 35 0) -eq 35) -and
@@ -79,23 +79,23 @@ function Run-EconomyAndAbilitiesTests {
             ((Get-Stats $player).Attack -lt $attackBeforeEjection)
         ) 'Billetkontrolle: Auswurf senkt dauerhaft Personen und Angriff'
 
-        $inspectorGame = New-Game (Offline-Route)
+        $inspectorGame = New-Game (Get-OfflineRoute)
         $inspectorGame.Battle = [pscustomobject]@{
             Enemy = (New-Enemy $inspectorGame)
             Turn = 1
             Journey = $null
         }
-        $firstInspection = Inspector-Check $inspectorGame.Player $inspectorGame.Battle.Enemy $inspectorGame
-        $secondInspectionReason = Can-Inspect $inspectorGame $inspectorGame.Player
+        $firstInspection = Invoke-TicketInspection $inspectorGame.Player $inspectorGame.Battle.Enemy $inspectorGame
+        $secondInspectionReason = Get-TicketInspectionBlockReason $inspectorGame $inspectorGame.Player
         Assert-True (
             ($firstInspection -is [string]) -and
             ($secondInspectionReason -like '*bereits eingesetzt*')
         ) 'Kontrolleur: Auf einem Fahrtabschnitt nur eine Kontrolle erlaubt'
         $inspectorGame.StageIndex = 1
-        Assert-True (-not (Can-Inspect $inspectorGame $inspectorGame.Player)) 'Kontrolleur: Neuer Streckenabschnitt gibt neuen Einsatz frei'
+        Assert-True (-not (Get-TicketInspectionBlockReason $inspectorGame $inspectorGame.Player)) 'Kontrolleur: Neuer Streckenabschnitt gibt neuen Einsatz frei'
 
         # Seltene Marktbeute mit garantiertem 8. Sieg bei fortlaufender Pechserie.
-        $lootGame = New-Game (Offline-Route)
+        $lootGame = New-Game (Get-OfflineRoute)
         for ($miss = 0; $miss -lt 7; $miss++) {
             [void](Roll-MarketLoot $lootGame 100 50)
         }
@@ -109,7 +109,7 @@ function Run-EconomyAndAbilitiesTests {
         $cooled = Use-MarketCooling $lootGame 'Einzel' 'First'
         Assert-True ($cooled -and ($lootGame.Economy.Demand.First -eq 2)) 'Marktbeute: Gezielter Nachschub reduziert nur Nachfrage'
 
-        $contractGame = New-Game (Offline-Route)
+        $contractGame = New-Game (Get-OfflineRoute)
         Assert-True (Start-SupplierContract $contractGame 'Ersatzteile') 'Liefervertrag: Ein Auftrag kann angenommen werden'
         $progress = New-PerformanceRecord $contractGame (New-Enemy $contractGame)
         $firstContractWin = Update-SupplierContract $contractGame $true $progress

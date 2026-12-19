@@ -21,3 +21,9 @@ $script:PassengerGroups = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.
+
+# Kompatibilität für ältere Funktionsaufrufe; neuer Code benutzt Verb-Noun.
+Set-Alias -Name 'Has-Restaurant' -Value 'Test-ActiveRestaurant'
+Set-Alias -Name 'Random-Number' -Value 'Get-GameRandomNumber'
+Set-Alias -Name 'Clamp-HP' -Value 'Limit-TrainHealth'
+Set-Alias -Name 'Limit' -Value 'Limit-GameValue'

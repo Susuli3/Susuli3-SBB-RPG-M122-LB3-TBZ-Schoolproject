@@ -9,12 +9,12 @@ function Show-GameHelp([string]$Topic = 'Start') {
         Clear-ScreenSafe
         Show-Section $guideNodes['Bibliothek'].Titel
         if ($path -eq 'Bibliothek') {
-            Say (Get-GameGuideText 'Einleitung')
+            Write-GameMessage (Get-GameGuideText 'Einleitung')
         }
         else {
             $pathTitles = foreach ($nodeIdentifier in $path.Split('/')) { $guideNodes[$nodeIdentifier].Titel }
             $breadcrumb = (Get-GameGuideText 'Pfad') -f ($pathTitles -join ' > ')
-            foreach ($displayLine in @(Split-DisplayText -Text $breadcrumb -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) { Say ('    ' + $displayLine) }
+            foreach ($displayLine in @(Split-DisplayText -Text $breadcrumb -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) { Write-GameMessage ('    ' + $displayLine) }
             Show-Subsection $currentNode.Titel
         }
         Show-JrpgMarkdownText -Markdown $currentNode.Markdown
@@ -23,7 +23,7 @@ function Show-GameHelp([string]$Topic = 'Start') {
             $chapterOptions[[string]($childIndex + 1)] = $guideNodes[$currentNode.Kinder[$childIndex]].Titel
         }
         if ($chapterOptions.Count -gt 0) { Show-MenuGrid $chapterOptions }
-        Say ''
+        Write-GameMessage ''
         if ($path -ne 'Bibliothek') {
             Show-MenuOption '0' (Get-GameGuideText 'Zurueck')
             Show-MenuOption 'Q' (Get-GameGuideText 'Schliessen')

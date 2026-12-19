@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Regeln.psm1'
-    ModuleVersion     = '0.18.1'
+    ModuleVersion     = '0.19.0'
     GUID              = 'ed931541-5df1-5a87-9e03-c88b1963023f'
     Author            = 'SBB-JRPG Team'
     Description       = 'Kampfregeln, Schaden, Spezialaktionen und Kampfergebnis.'
@@ -11,27 +11,39 @@
     # Oeffentliche Funktionen sind explizit aufgelistet.
     # Einzige öffentliche Exportliste: die .psm1 wiederholt sie nicht.
     FunctionsToExport = @(
-        'Deal-Damage'
+        'Add-TrainDamage'
+        'Invoke-TrainAttack'
+        'Invoke-TrainHealing'
+        'Invoke-TrainDefense'
+        'Stop-BattleRetreat'
+        'New-BattleJourney'
+        'Update-JourneyTurn'
+        'Get-StationBlockReason'
+        'Invoke-StationAction'
+        'Use-Station'
+        'Invoke-TicketInspection'
+        'Get-TicketInspectionBlockReason'
+        'Get-InspectorSegment'
+        'Invoke-WagonAbility'
+        'Select-EnemyAction'
+        'Start-Battle'
+        'Complete-Battle'
+    )
+    CmdletsToExport   = @()
+    VariablesToExport = @()
+    AliasesToExport   = @(
         'Action-Attack'
         'Action-Eat'
         'Action-Defend'
         'Action-Retreat'
-        'New-BattleJourney'
-        'Advance-JourneyTurn'
-        'Can-Use-Station'
-        'Invoke-StationAction'
-        'Use-Station'
+        'Deal-Damage'
         'Inspector-Check'
         'Can-Inspect'
-        'Get-InspectorSegment'
-        'Invoke-WagonAbility'
-        'Select-EnemyAction'
+        'Can-Use-Station'
         'Begin-Battle'
         'End-Battle'
+        'Advance-JourneyTurn'
     )
-    CmdletsToExport   = @()
-    VariablesToExport = @()
-    AliasesToExport   = @()
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(

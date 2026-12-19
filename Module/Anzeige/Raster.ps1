@@ -115,7 +115,7 @@ function Show-InlineFields {
 
     $lines = @(Format-InlineFields -Fields $Fields -MaxWidth $MaxWidth -Indent $Indent)
     foreach ($line in $lines) {
-        Say $line
+        Write-GameMessage $line
     }
 }
 
@@ -215,7 +215,7 @@ function Show-MenuOptions {
             $line = [regex]::Replace($line, '\[[0-9A-Z]+\]', { param($keyMatch) Format-CuiAccent $keyMatch.Value 'Key' })
             $line = [regex]::Replace($line, 'CHF\s*\d+(?:[.,]\d+)?', { param($priceMatch) Format-CuiAccent $priceMatch.Value 'ErsteKlasse' })
         }
-        Say $line
+        Write-GameMessage $line
     }
 }
 
@@ -240,10 +240,10 @@ function Show-WrappedMessage {
 
     for ($partIndex = 0; $partIndex -lt $parts.Count; $partIndex++) {
         if ($partIndex -eq 0) {
-            Say ($firstPrefix + $parts[$partIndex])
+            Write-GameMessage ($firstPrefix + $parts[$partIndex])
         }
         else {
-            Say ($followPrefix + $parts[$partIndex])
+            Write-GameMessage ($followPrefix + $parts[$partIndex])
         }
     }
 }

@@ -6,9 +6,9 @@ function Show-Settings {
         Clear-ScreenSafe
         Show-Section (Get-GameText 'Hauptmenue.Einstellungen')
         $routeMode = if ($script:OfflineMode) { (Get-GameText 'Hauptmenue.OfflineErzwingen') } else { (Get-GameText 'Hauptmenue.ApiZuerstOfflineFallback') }
-        Say ((Get-GameText 'Hauptmenue.Streckenquelle') + $routeMode)
-        Say (Get-GameText 'Hauptmenue.DarstellungNativeKonsoleWpfNochNichtEingebaut')
-        Say ''
+        Write-GameMessage ((Get-GameText 'Hauptmenue.Streckenquelle') + $routeMode)
+        Write-GameMessage (Get-GameText 'Hauptmenue.DarstellungNativeKonsoleWpfNochNichtEingebaut')
+        Write-GameMessage ''
         Show-MenuOption '1' (Get-GameText 'Hauptmenue.StreckenquelleUmschaltenGiltFurNeuGeladeneRouten')
         $animationStatus = if ($env:SBB_JRPG_ANIMATIONS -eq '0') { (Get-GameText 'Hauptmenue.AnimationAus') } elseif (Test-ConsoleAnimation) { (Get-GameText 'Hauptmenue.EinFallsKonsoleGeeignet') } else { (Get-GameText 'Hauptmenue.AnimationHostNichtGeeignet') }
         Show-MenuOption '2' ((Get-GameText 'Hauptmenue.KurzeAnimationen') + $animationStatus)
@@ -31,7 +31,7 @@ function Show-Settings {
             }
             'H' { Show-GameHelp 'Settings' }
             '0' { return }
-            default { Say (Get-GameText 'Hauptmenue.UngultigeEingabe'); Pause-Info }
+            default { Write-GameMessage (Get-GameText 'Hauptmenue.UngultigeEingabe'); Wait-GameConfirmation }
         }
     }
 }

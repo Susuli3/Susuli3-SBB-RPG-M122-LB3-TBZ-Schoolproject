@@ -178,8 +178,8 @@ function Get-Route([bool]$ForceOffline) {
         throw (Get-GameText 'FahrplanAPI.KeinePassendeZugverbindungInDerApiAntwort')
     }
     catch {
-        Say ((Get-GameText 'FahrplanAPI.ApiFahrplanNichtVerfugbar') + $_.Exception.Message)
-        Say (Get-GameText 'FahrplanAPI.ApiOfflineStreckeWirdVerwendet')
+        Write-GameMessage ((Get-GameText 'FahrplanAPI.ApiFahrplanNichtVerfugbar') + $_.Exception.Message)
+        Write-GameMessage (Get-GameText 'FahrplanAPI.ApiOfflineStreckeWirdVerwendet')
         $route = New-OfflineJourneyRoute
         $route.Source = 'OFFLINE / SIMULIERT (API-Fallback)'
         return $route

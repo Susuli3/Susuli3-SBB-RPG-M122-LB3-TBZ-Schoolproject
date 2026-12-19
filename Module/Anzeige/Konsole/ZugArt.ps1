@@ -117,18 +117,18 @@ function Show-GameTitleScreen([System.Collections.IDictionary]$Options) {
     $showLargeLogo = $height -ge 44 -and (Get-DisplayWidth) -ge $script:VisualLogo[0].Length
     $estimatedHeight = if ($showLargeLogo) { 34 } elseif ($height -ge 36 -and (Get-DisplayWidth) -ge $script:VisualTitle[0].Length) { 27 } else { 17 }
     $topMargin = [Math]::Max(0,[int][Math]::Floor(($height - $estimatedHeight) / 2))
-    for ($rowIndex = 0; $rowIndex -lt $topMargin; $rowIndex++) { Say '' }
+    for ($rowIndex = 0; $rowIndex -lt $topMargin; $rowIndex++) { Write-GameMessage '' }
     if ($showLargeLogo) {
         foreach ($logoRow in $script:VisualLogo) { Show-CenteredLine (Format-VisualSpriteRow $logoRow 'Spieler' -Styled) }
     } else { Show-CenteredLine (Format-CuiAccent 'S B B   J R P G' 'Titel') }
-    Say ''
+    Write-GameMessage ''
     Show-TitleArt
-    Say ''
+    Write-GameMessage ''
     Show-CenteredLine (Get-GameText 'Visual.TitelUnterzeile')
-    Show-CenteredLine (Format-CuiAccent 'v0.18.1   •   PowerShell 7.6 LTS' 'NebenText')
-    Say ''
+    Show-CenteredLine (Format-CuiAccent 'v0.19   •   PowerShell 7.6 LTS' 'NebenText')
+    Write-GameMessage ''
     Show-MenuGrid -Options $Options -MaxWidth ([Math]::Min(82,(Get-DisplayWidth))) -Centered
-    Say ''
+    Write-GameMessage ''
 }
 
 # Ein kleines Szenenbild neben der Überschrift; bei wenig Platz bleibt die farbige Kopfzeile.
@@ -147,7 +147,7 @@ function Show-SceneHeader([string]$Title, [string]$Scene) {
         $sceneLine = if ($rowIndex -lt $sceneRows.Count) { Format-VisualSpriteRow $sceneRows[$rowIndex] $sceneRole -Styled } else { ' ' * 14 }
         $titleIndex = $rowIndex - $titleStart
         $titleLine = if ($titleIndex -ge 0 -and $titleIndex -lt $titleRows.Count) { Format-CuiAccent $titleRows[$titleIndex] 'Titel' } else { '' }
-        Say (Format-CuiPanelLine -Text ('  ' + $sceneLine + '   ' + $titleLine) -Width $width)
+        Write-GameMessage (Format-CuiPanelLine -Text ('  ' + $sceneLine + '   ' + $titleLine) -Width $width)
     }
-    Say ''
+    Write-GameMessage ''
 }

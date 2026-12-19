@@ -7,14 +7,14 @@ Diese Implementierungsdatei wird von Zug.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# Random-Number: Zufallszahl zwischen Min und Max, beide Grenzen eingeschlossen.
-function Random-Number([int]$Min, [int]$Max) {
+# Get-GameRandomNumber: Zufallszahl zwischen Min und Max, beide Grenzen eingeschlossen.
+function Get-GameRandomNumber([int]$Min, [int]$Max) {
     Get-Random -Minimum $Min -Maximum ($Max + 1)
 }
 
 
 # Limit: Klemmt einen Zahlenwert auf ein Minimum und Maximum (z.B. HP).
-function Limit([int]$Value, [int]$Min, [int]$Max) {
+function Limit-GameValue([int]$Value, [int]$Min, [int]$Max) {
     [Math]::Min($Max, [Math]::Max($Min, $Value))
 }
 
@@ -66,8 +66,8 @@ function Get-Stats($Train) {
 }
 
 
-# Clamp-HP: Stellt sicher, dass HP nie kleiner als 0 oder grösser als MaxHP sind.
-function Clamp-HP($Train) {
+# Limit-TrainHealth: Stellt sicher, dass HP nie kleiner als 0 oder grösser als MaxHP sind.
+function Limit-TrainHealth($Train) {
     $maximum = (Get-Stats $Train).MaxHP
     [void](Sync-TrainHealth $Train)
 }

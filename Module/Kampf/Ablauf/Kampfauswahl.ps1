@@ -22,12 +22,12 @@ function Get-BattleMenu($Game, [string]$Mode) {
         'Special' {
             $inspectionText = if (-not $player.Inspector) {
                 Get-GameText 'Kampfmenue.BilletkontrolleurNichtVorhanden'
-            } elseif (Can-Inspect $Game $player) {
+            } elseif (Get-TicketInspectionBlockReason $Game $player) {
                 Get-GameText 'Kampfmenue.BilletkontrolleurBereitsEingesetztOderAmBahnhof'
             } else { Get-GameText 'Kampfmenue.BilletkontrolleurBereit' }
             $stationText = if (-not $Game.StationUnlocked) {
                 Get-GameText 'Kampfmenue.BahnhofJokerGesperrt'
-            } elseif (Can-Use-Station $Game) {
+            } elseif (Get-StationBlockReason $Game) {
                 Get-GameText 'Kampfmenue.BahnhofJokerNochNichtBereit'
             } else { Get-GameText 'Kampfmenue.BahnhofJokerBereit' }
             return [ordered]@{
@@ -59,17 +59,17 @@ function Read-BattleAction($Game) {
         Show-Stage $Game
         Show-BattleSummary $Game (Get-RegionalEnemyAttackPercentage $Game)
         Show-BattleLogs $Game
-        Say ''
+        Write-GameMessage ''
         switch ($menuMode) {
             'Basic' {
                 if ($Game.Wins -eq 0 -and $Game.Battle.Turn -eq 1) {
-                    Say (Get-GameText 'Kampfmenue.TippMit1AngreifenHOffnetDas')
+                    Write-GameMessage (Get-GameText 'Kampfmenue.TippMit1AngreifenHOffnetDas')
                 }
                 Show-Subsection (Get-GameText 'Kampfmenue.DeinZugGrundaktionen')
             }
             'Special' {
                 Show-Subsection (Get-GameText 'Kampfmenue.Spezialaktionen')
-                Say (Get-GameText 'Kampfmenue.GultigeAktionenVerbrauchenEinenZugDerVersuch')
+                Write-GameMessage (Get-GameText 'Kampfmenue.GultigeAktionenVerbrauchenEinenZugDerVersuch')
             }
             'Station' { Show-Subsection (Get-GameText 'Kampfmenue.BahnhofJoker') }
         }
@@ -77,19 +77,19 @@ function Read-BattleAction($Game) {
         $labels = [ordered]@{}
         foreach ($key in $menu.Keys) { $labels[$key] = $menu[$key].Text }
         Show-MenuGrid $labels
-        Say ''
+        Write-GameMessage ''
         $selection = Read-Choice (Get-GameText 'Kampfmenue.Aktion')
         if (-not $menu.Contains($selection)) {
-            Say (Get-GameText 'Kampfmenue.UngultigeEingabeKeinZugVerbraucht')
-            Pause-Info
+            Write-GameMessage (Get-GameText 'Kampfmenue.UngultigeEingabeKeinZugVerbraucht')
+            Wait-GameConfirmation
             continue
         }
         $action = $menu[$selection].Action
         switch ($action) {
             'Special' { $menuMode = 'Special' }
             'Station' {
-                $stationReason = Can-Use-Station $Game
-                if ($stationReason) { Say $stationReason; Pause-Info }
+                $stationReason = Get-StationBlockReason $Game
+                if ($stationReason) { Write-GameMessage $stationReason; Wait-GameConfirmation }
                 else { $menuMode = 'Station' }
             }
             'Back' { $menuMode = if ($menuMode -eq 'Station') { 'Special' } else { 'Basic' } }
@@ -105,13 +105,12 @@ function Read-BattleAction($Game) {
                 Show-WagonGrid $Game.Player
                 $answer = Read-Choice (Get-GameText 'Kampfmenue.WagenauswahlAbbrechen')
                 if ($answer -ne '0') {
-                    $wagonNumber = 0
-                    if ([int]::TryParse($answer, [ref]$wagonNumber) -and $wagonNumber -gt 0 -and
-                        $wagonNumber -le @($Game.Player.Wagons).Count -and $Game.Player.Wagons[$wagonNumber - 1].Derailed) {
-                        return [pscustomobject]@{ Action = $action; WagonIndex = $wagonNumber - 1 }
+                    $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($Game.Player.Wagons).Count
+                    if ($wagonIndex -ge 0 -and $Game.Player.Wagons[$wagonIndex].Derailed) {
+                        return [pscustomobject]@{ Action = $action; WagonIndex = $wagonIndex }
                     }
-                    Say (Get-GameText 'BahnhofJoker.UngultigerAktiverWagen')
-                    Pause-Info
+                    Write-GameMessage (Get-GameText 'BahnhofJoker.UngultigerAktiverWagen')
+                    Wait-GameConfirmation
                 }
             }
             'Retreat' {

@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Strecke.psm1'
-    ModuleVersion     = '0.18.1'
+    ModuleVersion     = '0.19.0'
     GUID              = '216db411-b469-516a-b996-77919e8e51e7'
     Author            = 'SBB-JRPG Team'
     Description       = 'Schweizer Fahrplan-API, Offline-Fallback und Gegnerformationen.'
@@ -18,7 +18,7 @@
         'New-OfflineJourneyRoute'
         'Convert-ConnectionToJourneyRoute'
         'Convert-FormationResponseToTypes'
-        'Offline-Route'
+        'Get-OfflineRoute'
         'Set-RouteEndpoints'
         'Get-Route'
         'Get-FormationTypes'
@@ -26,7 +26,9 @@
     )
     CmdletsToExport   = @()
     VariablesToExport = @()
-    AliasesToExport   = @()
+    AliasesToExport   = @(
+        'Offline-Route'
+    )
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(

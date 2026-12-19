@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.18.1)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.19)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
@@ -56,6 +56,7 @@ Set-SaveFile $SavePath
 . (Join-Path $PSScriptRoot 'Tests/Spielhandbuch.ps1')
 . (Join-Path $PSScriptRoot 'Tests/Projektstruktur.ps1')
 . (Join-Path $PSScriptRoot 'Tests/Visualisierung.ps1')
+. (Join-Path $PSScriptRoot 'Tests/Kampfphasen.ps1')
 
 . (Join-Path $PSScriptRoot 'Tests/TestHilfen.ps1')
 . (Join-Path $PSScriptRoot 'Tests/Selbsttest.ps1')

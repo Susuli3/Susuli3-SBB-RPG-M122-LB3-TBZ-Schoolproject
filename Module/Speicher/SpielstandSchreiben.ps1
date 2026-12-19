@@ -4,7 +4,9 @@
 # Save-Game: Schreibt zuerst eine vollstaendige JSON-Datei im selben Ordner.
 # Erst nachdem sie erfolgreich geschrieben UND gelesen wurde, ersetzt sie
 # die Hauptdatei. Ein Abbruch waehrend des Schreibens laesst den alten Save stehen.
-function Save-Game($Game) {
+function Save-Game {
+    [CmdletBinding()]
+    param ([Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $Game)
     if ([string]::IsNullOrWhiteSpace($script:SaveFile)) {
         throw (Get-GameText 'Speicherdateien.SavePfadFehltZuerstSetSavefileAufrufen')
     }

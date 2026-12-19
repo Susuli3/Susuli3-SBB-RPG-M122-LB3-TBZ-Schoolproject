@@ -1,13 +1,13 @@
 ﻿#requires -Version 7.6
 # Fahrten, regionale Freischaltungen und Kampfbeginn.
 
-function Journey-Loop($Game) {
+function Start-JourneyLoop($Game) {
     while ($true) {
         Clear-ScreenSafe
         Show-SceneHeader (Get-GameText 'Hauptmenue.FahrtenUndKampfe') 'Fahrten'
         Show-QuickTrainSummary $Game.Player
         Show-Stage $Game
-        Say ''
+        Write-GameMessage ''
         Show-MenuGrid ([ordered]@{
             '1' = (Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen')
             '2' = (Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline')
@@ -18,15 +18,15 @@ function Journey-Loop($Game) {
             'H' = (Get-GameText 'Hauptmenue.SpielhandbuchFahrten')
             '0' = (Get-GameText 'Hauptmenue.ZuruckZumDepot')
         })
-        Say ''
+        Write-GameMessage ''
         $choice = Read-Choice (Get-GameText 'Hauptmenue.Fahrt')
         switch ($choice) {
             '1' {
                 if ($Game.Player.HP -le 0 -or
                     @($Game.Player.Wagons | Where-Object { -not $_.Derailed -and
                         $_.Kind -in @('First', 'Second') }).Count -eq 0) {
-                    Say (Get-GameText 'Hauptmenue.DerZugIstFahrunfahigZuerstDenDepot')
-                    Pause-Info
+                    Write-GameMessage (Get-GameText 'Hauptmenue.DerZugIstFahrunfahigZuerstDenDepot')
+                    Wait-GameConfirmation
                     return
                 }
                 if (-not $Game.InRun) {
@@ -34,8 +34,8 @@ function Journey-Loop($Game) {
                     $Game.InRun = $true
                     $Game.Ending = ''
                 }
-                Begin-Battle $Game
-                $battleResult = Battle-Loop $Game
+                Start-Battle $Game
+                $battleResult = Start-BattleLoop $Game
                 if ($battleResult -eq 'Q') {
                     # Spieler hat den Kampf gespeichert und verlassen.
                     return 'Q'
@@ -50,24 +50,24 @@ function Journey-Loop($Game) {
                 $message = (Get-GameText 'Hauptmenue.RouteNeuGeladenQuelle') + (Get-RouteSourceLabel $Game.Route) + '.'
                 Add-GameLog $Game $message
                 Save-Game $Game
-                Say $message
-                Pause-Info
+                Write-GameMessage $message
+                Wait-GameConfirmation
             }
             '3' {
-                $Game.Route = Offline-Route
+                $Game.Route = Get-OfflineRoute
                 $Game.StageIndex = 0
                 $Game.InRun = $false
                 $Game.Ending = ''
                 Add-GameLog $Game (Get-GameText 'Hauptmenue.OfflineTeststreckeGeladen')
                 Save-Game $Game
-                Say (Get-GameText 'Hauptmenue.OfflineTeststreckeGeladen')
-                Pause-Info
+                Write-GameMessage (Get-GameText 'Hauptmenue.OfflineTeststreckeGeladen')
+                Wait-GameConfirmation
             }
             '4' {
                 Clear-ScreenSafe
                 Show-Section (Get-GameText 'Hauptmenue.Fahrplan')
                 Show-JourneyStopList $Game.Route
-                Pause-Info
+                Wait-GameConfirmation
             }
             '5' {
                 do {
@@ -81,32 +81,31 @@ function Journey-Loop($Game) {
                             $region.MinimumLevel, $region.MinimumReputation
                         )
                     }
-                    Say (Get-GameText 'Hauptmenue.NeueRegionenBenotigenStufeReputationUndDen')
-                    Say (Get-GameText 'Hauptmenue.DieAuswahlVerandertZunachstNurRegionaleBegegnungen')
-                    Say (Get-GameText 'Hauptmenue.EineGeografischeWeltkarteWirdSpaterEingebaut')
+                    Write-GameMessage (Get-GameText 'Hauptmenue.NeueRegionenBenotigenStufeReputationUndDen')
+                    Write-GameMessage (Get-GameText 'Hauptmenue.DieAuswahlVerandertZunachstNurRegionaleBegegnungen')
+                    Write-GameMessage (Get-GameText 'Hauptmenue.EineGeografischeWeltkarteWirdSpaterEingebaut')
                     Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
                     $answer = Read-Choice (Get-GameText 'Hauptmenue.RegionWahlen')
                     if ($answer -eq 'H') { Show-GameHelp 'Regionen' }
                 } while ($answer -eq 'H')
-                $index = -1
-                if ($answer -match '^\d+$') { $index = [int]$answer - 1 }
+                $index = ConvertTo-SelectionIndex -Text $answer -Count $regions.Count
                 if ($index -ge 0 -and $index -lt $regions.Count -and
                     (Select-GameRegion $Game $regions[$index].Id)) {
-                    Say ((Get-GameText 'Hauptmenue.RegionFreigeschaltet') + $Game.Region)
+                    Write-GameMessage ((Get-GameText 'Hauptmenue.RegionFreigeschaltet') + $Game.Region)
                     Save-Game $Game
                 }
-                else { Say (Get-GameText 'Hauptmenue.RegionNochGesperrtOderUngultigeEingabe') }
-                Pause-Info
+                else { Write-GameMessage (Get-GameText 'Hauptmenue.RegionNochGesperrtOderUngultigeEingabe') }
+                Wait-GameConfirmation
             }
             '6' {
                 if (-not (Get-BossUnlocked $Game)) {
-                    Say (Get-GameText 'Hauptmenue.BosszugErstAbStufe2UndMindestens')
-                    Pause-Info
+                    Write-GameMessage (Get-GameText 'Hauptmenue.BosszugErstAbStufe2UndMindestens')
+                    Wait-GameConfirmation
                     continue
                 }
                 if ($null -ne $Game.Battle) {
-                    Say (Get-GameText 'Hauptmenue.LaufendenKampfZuerstAbschliessen')
-                    Pause-Info
+                    Write-GameMessage (Get-GameText 'Hauptmenue.LaufendenKampfZuerstAbschliessen')
+                    Wait-GameConfirmation
                     continue
                 }
                 $Game.NextBattleBoss = $true
@@ -114,14 +113,14 @@ function Journey-Loop($Game) {
                     $Game.InRun = $true
                     $Game.StageIndex = 0
                 }
-                Begin-Battle $Game
-                $battleResult = Battle-Loop $Game
+                Start-Battle $Game
+                $battleResult = Start-BattleLoop $Game
                 if ($battleResult -eq 'Q') { return 'Q' }
                 return
             }
             'H' { Show-GameHelp 'Fahrten' }
             '0' { return }
-            default { Say (Get-GameText 'Hauptmenue.UngultigeEingabe'); Pause-Info }
+            default { Write-GameMessage (Get-GameText 'Hauptmenue.UngultigeEingabe'); Wait-GameConfirmation }
         }
     }
 }

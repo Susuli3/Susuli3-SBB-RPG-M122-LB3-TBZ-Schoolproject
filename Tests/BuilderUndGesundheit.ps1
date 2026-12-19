@@ -47,7 +47,7 @@ function Run-BuilderAndHealthTests {
     ) 'Wagen-HP: Restaurant hat eigene Schutz-HP ohne Passagiere'
 
     # Ein neuer Kauf geht in den Bestand; der Builder montiert den Wagen.
-    $game = New-Game (Offline-Route)
+    $game = New-Game (Get-OfflineRoute)
     $initialCount = @($game.Player.Wagons).Count
     $newWagon = New-Wagon 'Second'
     $game.Player.OwnedWagons = @($game.Player.OwnedWagons) + @($newWagon)
@@ -95,7 +95,7 @@ function Run-BuilderAndHealthTests {
     Assert-True ($null -eq (Get-Command Refill-EnergyAtDepot -ErrorAction SilentlyContinue)) 'Service: ungenutzte Energieaktion entfernt'
 
     # Alten Save ohne Wagen-HP und Bestand migrieren.
-    $oldGame = New-Game (Offline-Route)
+    $oldGame = New-Game (Get-OfflineRoute)
     $oldMaximum = [int]$oldGame.Player.HP - 20
     $oldGame.Player.HP = $oldMaximum
     $oldGame.Player.PSObject.Properties.Remove('OwnedWagons')

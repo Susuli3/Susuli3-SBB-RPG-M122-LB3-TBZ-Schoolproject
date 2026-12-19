@@ -31,7 +31,7 @@ function Show-CuiAnimationFrames {
             Start-Sleep -Milliseconds $frameDelay
         }
     }
-    catch { } # Anzeige darf einen bereits gespeicherten Spielzug nicht unterbrechen.
+    catch { Write-Verbose ('Konsolenfunktion nicht verfügbar: ' + $_.Exception.Message) } # Anzeige darf einen bereits gespeicherten Spielzug nicht unterbrechen.
 }
 
 function Show-ConsolePulse([string]$Label = (Get-GameText 'Konsole.Aktion')) {

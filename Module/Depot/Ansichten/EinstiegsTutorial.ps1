@@ -6,9 +6,9 @@
 function Show-FirstJourneyGuide($Game) {
     Clear-ScreenSafe
     Show-Section (Get-GameText 'DepotHub.WillkommenBeiSbbJrpg')
-    Say (Get-GameText 'DepotHub.DuSteuerstEinenZugGegenAndereZuge')
-    Say (Get-GameText 'DepotHub.ZielGewinneDeineErsteFahrtDanachKannst')
-    Say ''
+    Write-GameMessage (Get-GameText 'DepotHub.DuSteuerstEinenZugGegenAndereZuge')
+    Write-GameMessage (Get-GameText 'DepotHub.ZielGewinneDeineErsteFahrtDanachKannst')
+    Write-GameMessage ''
     Show-MenuOption '1' (Get-GameText 'DepotHub.KurzeEinfuhrung3Schritte')
     Show-MenuOption '0' (Get-GameText 'DepotHub.DirektLosspielen')
     $answer = Read-Choice (Get-GameText 'DepotHub.Start')
@@ -19,7 +19,7 @@ function Show-FirstJourneyGuide($Game) {
             Clear-ScreenSafe
             Show-Section (Get-GameText $tutorialStep.Titel)
             Show-QuickTrainSummary $Game.Player
-            Say ''
+            Write-GameMessage ''
             $projectRoot = Join-Path $PSScriptRoot '../../..'
             $tutorialText = Get-Content -LiteralPath (Join-Path $projectRoot $tutorialStep.Datei) -Raw -Encoding utf8
             # Der Seitentitel steht bereits in der Kopfzeile.

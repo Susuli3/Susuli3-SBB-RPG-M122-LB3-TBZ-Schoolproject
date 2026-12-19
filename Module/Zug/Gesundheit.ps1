@@ -34,7 +34,7 @@ function Initialize-WagonHealth($Wagon) {
     if ($null -eq $Wagon.PSObject.Properties['HP']) {
         $Wagon | Add-Member -NotePropertyName HP -NotePropertyValue $maximum
     }
-    $Wagon.HP = Limit ([int]$Wagon.HP) 0 $maximum
+    $Wagon.HP = Limit-GameValue ([int]$Wagon.HP) 0 $maximum
     if ($Wagon.Derailed) { $Wagon.HP = 0 }
 }
 
@@ -54,7 +54,7 @@ function Set-TrainHealth($Train, [int]$Value) {
     # Fuer Altspielstaende und explizite Tests: ein Gesamtwert wird auf
     # die Wagen verteilt. Die Methode bleibt deterministisch.
     $maximum = (Get-Stats $Train).MaxHP
-    $target = Limit $Value 0 $maximum
+    $target = Limit-GameValue $Value 0 $maximum
     $remaining = $target
     $wagons = @($Train.Wagons | Where-Object { -not $_.Derailed })
 
@@ -142,7 +142,7 @@ function Update-WagonPassengerHealth($Train, $Wagon, [int]$OldMaximum) {
     # Ein normales Schadensereignis ruft diese Funktion niemals auf.
     $newMaximum = Get-WagonMaximumHP $Wagon
     $difference = $newMaximum - $OldMaximum
-    $Wagon.HP = Limit ([int]$Wagon.HP + $difference) 0 $newMaximum
+    $Wagon.HP = Limit-GameValue ([int]$Wagon.HP + $difference) 0 $newMaximum
     if (-not $Wagon.Derailed -and $Wagon.HP -le 0) {
         $Wagon.Derailed = $true
         $Wagon.RepairProgress = 0

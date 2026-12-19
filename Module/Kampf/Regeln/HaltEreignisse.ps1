@@ -24,7 +24,7 @@ function New-BattleJourney($Route) {
 # Nach dem Spieler- UND Gegnerzug einmal ausfuehren. Der Halt wird erst in
 # der NAECHSTEN Spielerrunde nutzbar (StationWindowTurn = Turn + 1).
 # Die Gegenwart eines Bahnhofs wird nicht anhand von Texten ermittelt.
-function Advance-JourneyTurn($Game) {
+function Update-JourneyTurn($Game) {
     if ($null -eq $Game.Battle -or $null -eq $Game.Battle.Journey) { return '' }
 
     $journey = $Game.Battle.Journey

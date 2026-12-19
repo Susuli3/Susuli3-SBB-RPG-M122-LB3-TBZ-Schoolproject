@@ -7,8 +7,8 @@ Diese Implementierungsdatei wird von Regeln.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# Deal-Damage: Rechnet Schaden, Schutz und Überfüllungs-Effekte ein; ändert NUR HP, nicht Angriff.
-function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0, [int]$WagonIndex = -1) {
+# Add-TrainDamage: Rechnet Schaden, Schutz und Überfüllungs-Effekte ein; ändert NUR HP, nicht Angriff.
+function Add-TrainDamage($Victim, [int]$Amount, [int]$StagePenalty = 0, [int]$WagonIndex = -1) {
     $amount = [Math]::Max(0, $Amount - $StagePenalty)
     if ($Victim.Guard) {
         $amount = [int][Math]::Ceiling($amount / 2.0)
@@ -21,8 +21,16 @@ function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0, [int]$WagonI
 }
 
 
-# Action-Attack: Berechnet einen normalen Angriff, einschliesslich Baustellen-/Verspätungs-Debuffs.
-function Action-Attack($Attacker, $Victim, $Stage, [int]$AttackPercentage = 100) {
+# Invoke-TrainAttack: Berechnet einen normalen Angriff, einschliesslich Baustellen-/Verspätungs-Debuffs.
+function Invoke-TrainAttack {
+    [CmdletBinding()]
+    param (
+        [Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $Attacker,
+        [Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $Victim,
+        [Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $Stage,
+        [int] $AttackPercentage = 100,
+        [ValidateRange(65, 95)] [int] $DamageRoll
+    )
     $power = (Get-Stats $Attacker).Attack
 
     # Temporäre Wagenfähigkeiten ändern nur den Klassenanteil der Attacke.
@@ -41,7 +49,7 @@ function Action-Attack($Attacker, $Victim, $Stage, [int]$AttackPercentage = 100)
     # Spielerangriffe behalten immer 100% ihres berechneten Angriffswerts.
     # Gegnerangriffe koennen im Kampfablauf an die Spielerstufe angepasst
     # werden. Standardwert 100 bewahrt bisherige direkte Funktionsaufrufe.
-    $percentage = Limit $AttackPercentage 1 100
+    $percentage = Limit-GameValue $AttackPercentage 1 100
     $power = [Math]::Max(1, [int][Math]::Floor($power * $percentage / 100.0))
     if ($Stage.Construction) {
         $power = [Math]::Max(1, [int][Math]::Floor($power * 0.85))
@@ -49,16 +57,19 @@ function Action-Attack($Attacker, $Victim, $Stage, [int]$AttackPercentage = 100)
     if ([int]$Stage.Delay -ge 3) {
         $power = [Math]::Max(1, [int][Math]::Floor($power * 0.90))
     }
-    $damage = [Math]::Max(2, [int][Math]::Floor($power * (Random-Number 65 95) / 100.0))
-    $dealt = Deal-Damage $Victim $damage 0
+    if (-not $PSBoundParameters.ContainsKey('DamageRoll')) {
+        $DamageRoll = Get-GameRandomNumber 65 95
+    }
+    $damage = [Math]::Max(2, [int][Math]::Floor($power * $DamageRoll / 100.0))
+    $dealt = Add-TrainDamage $Victim $damage 0
     return ((Get-GameText 'SchadenUndAktionen.0GreiftAn1HpSchaden') -f $Attacker.Name,$dealt)
 }
 
 
-# Action-Eat: Verbraucht Essen und heilt, ohne Fahrgäste zu erzeugen.
+# Invoke-TrainHealing: Verbraucht Essen und heilt, ohne Fahrgäste zu erzeugen.
 # Die Prüfung auf vorhandenes Essen erfolgt auch im CLI, damit ein ungültiger
 # Versuch keinen Kampfzug kostet. Die Regel selbst prüft das ebenfalls.
-function Action-Eat($Train) {
+function Invoke-TrainHealing($Train) {
     if ([int]$Train.Food -le 0) { return (Get-GameText 'SchadenUndAktionen.KeinEssenVorhanden') }
     $Train.Food--
     [void](Add-WagonHealing $Train 20)
@@ -66,18 +77,18 @@ function Action-Eat($Train) {
 }
 
 
-# Action-Defend: Schutz gilt für den nächsten eingehenden Treffer.
-# Deal-Damage halbiert diesen Treffer und entfernt danach den Schutz.
-function Action-Defend($Train) {
+# Invoke-TrainDefense: Schutz gilt für den nächsten eingehenden Treffer.
+# Add-TrainDamage halbiert diesen Treffer und entfernt danach den Schutz.
+function Invoke-TrainDefense($Train) {
     $Train.Guard = $true
     return (Get-GameText 'SchadenUndAktionen.DefensiveHaltungNachsterTrefferHalbiert')
 }
 
 
-# Action-Retreat: Beendet den Kampf ohne Belohnung und setzt die Fahrt zurück.
+# Stop-BattleRetreat: Beendet den Kampf ohne Belohnung und setzt die Fahrt zurück.
 # Entgleiste Wagen werden angehängt; verlorene Passagiere bleiben verloren.
 # Die CLI ist für Meldung, Ereignislog und anschliessendes Speichern zuständig.
-function Action-Retreat($Game) {
+function Stop-BattleRetreat($Game) {
     Restore-Wagons $Game.Player
     $Game.Battle = $null
     $Game.InRun = $false

@@ -1,7 +1,7 @@
 ﻿#requires -Version 7.6
 # Gesamtes Sortiment, Preise und Kaufaktionen auf einer Seite.
 
-function Shop-Loop($Game) {
+function Start-ShopLoop($Game) {
     while ($true) {
         [void](Update-SaveSchema $Game)
         $player = $Game.Player
@@ -16,7 +16,7 @@ function Shop-Loop($Game) {
             ((Get-GameText 'Visual.ShopRuf') -f $Game.Reputation)
             ((Get-GameText 'Visual.ShopMarktKaempfe') -f $Game.Economy.CompletedBattles)
         )
-        Say ''
+        Write-GameMessage ''
 
         $wagonOptions = @(foreach ($wagonOptionKey in ($script:ShopDefinition.Wagen.Keys | Sort-Object)) {
             $wagonType = $script:ShopDefinition.Wagen[$wagonOptionKey]
@@ -41,7 +41,7 @@ function Shop-Loop($Game) {
         )
         Show-Subsection (Get-GameText 'DepotMenue.ShopWagenKaufen')
         Show-WagonCatalogue $wagonOptions
-        Say ((Get-GameText 'Visual.BestandHinweis') -f @($player.OwnedWagons).Count)
+        Write-GameMessage ((Get-GameText 'Visual.BestandHinweis') -f @($player.OwnedWagons).Count)
         Show-Subsection (Get-GameText 'DepotMenue.ShopZugVerbessern')
         Show-ProductCards $upgradeOptions
         Show-Subsection (Get-GameText 'Visual.ShopMarktVertraege')
@@ -55,105 +55,42 @@ function Shop-Loop($Game) {
         $choice = Read-Choice (Get-GameText 'DepotMenue.Shop')
         $message = ''
         if ($choice -eq 'H') { Show-GameHelp 'Shop'; continue }
-        if ($choice -eq 'M') { Shop-MarketMenu $Game; continue }
-        if ($choice -eq 'K') { Shop-ContractMenu $Game; continue }
-        switch ($choice) {
-            '1' {
-                if ((Get-ShopStock $Game 'Second') -le 0) { $message = (Get-GameText 'DepotMenue.2KlasseIstAusverkauft') }
-                elseif (Buy-Item $Game $prices.Second) {
-                    $player.OwnedWagons = @($player.OwnedWagons) + @(New-Wagon 'Second')
-                    Complete-MarketPurchase $Game 'Second'
-                    $message = (Get-GameText 'DepotMenue.2KlasseWagenGekauftUndImBestand')
-                }
-            }
-            '2' {
-                if ((Get-ShopStock $Game 'First') -le 0) { $message = (Get-GameText 'DepotMenue.1KlasseIstAusverkauft') }
-                elseif (Buy-Item $Game $prices.First) {
-                    $player.OwnedWagons = @($player.OwnedWagons) + @(New-Wagon 'First')
-                    Complete-MarketPurchase $Game 'First'
-                    $message = (Get-GameText 'DepotMenue.1KlasseWagenGekauftUndImBestand')
-                }
-            }
-            '3' {
-                if ((Get-ShopStock $Game 'Restaurant') -le 0) { $message = (Get-GameText 'DepotMenue.RestaurantwagenSindAusverkauft') }
-                elseif (Buy-Item $Game $prices.Restaurant) {
-                    $player.OwnedWagons = @($player.OwnedWagons) + @(New-Wagon 'Restaurant')
-                    Complete-MarketPurchase $Game 'Restaurant'
-                    $message = (Get-GameText 'DepotMenue.RestaurantwagenGekauftUndImBestandAbgelegt')
-                }
-            }
-            '4' {
+        if ($choice -eq 'M') { Show-ShopMarketMenu $Game; continue }
+        if ($choice -eq 'K') { Show-ShopContractMenu $Game; continue }
+        if ($choice -match '^[1-8]$') {
+            $wagonIndex = -1
+            if ($choice -eq '4') {
                 Show-Train $player
                 $answer = Read-Choice (Get-GameText 'DepotMenue.Wagennummer12KlasseNochEinstockig')
-                if ($answer -match '^\d+$' -and [int]$answer -ge 1 -and [int]$answer -le @($player.Wagons).Count) {
-                    $wagon = $player.Wagons[[int]$answer-1]
-                    if ($wagon.Kind -ne 'Restaurant' -and [int]$wagon.Decks -eq 1) {
-                        if (Buy-Item $Game $prices.Doppelstock) {
-                            $wagon.Decks = 2
-                            $wagon.Capacity = [int]$wagon.Capacity * 2
-                            Complete-MarketPurchase $Game 'Doppelstock'
-                            $message = (Get-GameText 'DepotMenue.DoppelstockErfolgreichEingebaut')
-                        }
-                    }
-                    else { $message = (Get-GameText 'DepotMenue.DieserWagenKannNichtWeiterAufgestocktWerden') }
-                }
-                else { $message = (Get-GameText 'DepotMenue.UngultigeWagennummer') }
+                $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($player.Wagons).Count
             }
-            '5' {
-                if ($player.InspectorUpgrade -ge $maximumComplianceLevel) { $message = (Get-GameText 'DepotMenue.ComplianceBereitsMaximal') }
-                elseif (Buy-Item $Game $prices.Compliance) {
-                    $player.InspectorUpgrade = [int]$player.InspectorUpgrade + 1
-                    foreach ($wagon in @($player.Wagons) + @($player.OwnedWagons)) {
-                        $wagon.InvalidTickets = [int][Math]::Floor($wagon.InvalidTickets * 0.75)
-                    }
-                    Complete-MarketPurchase $Game 'Compliance'
-                    $message = (Get-GameText 'DepotMenue.ComplianceVerbessertWenigerSchwarzfahrerProRunde')
-                }
+            $purchaseResult = Invoke-ShopPurchase -Game $Game -ProductKey $choice -WagonIndex $wagonIndex
+            $message = $purchaseResult.Message
+            if ($purchaseResult.Success) {
+                Add-GameLog $Game $message
+                Save-Game $Game
             }
-            '6' {
-                if ($Game.StationUnlocked) { $message = (Get-GameText 'DepotMenue.BahnhofJokerBereitsFreigeschaltet') }
-                elseif (Buy-Item $Game $prices.BahnhofJoker) {
-                    $Game.StationUnlocked = $true
-                    Complete-MarketPurchase $Game 'BahnhofJoker'
-                    $message = (Get-GameText 'DepotMenue.BahnhofJokerFreigeschaltet')
-                }
-            }
-            '7' {
-                if (-not $nextEvolution.Available) { $message = (Get-GameText 'DepotMenue.HochsteZugklasseErreicht') }
-                elseif (Buy-Item $Game $prices.ZugEvolution) {
-                    $player.Category = $nextEvolution.NextCategory
-                    $player.Name = $nextEvolution.NewName
-                    $message = $nextEvolution.BuyMessage
-                }
-            }
-            '8' {
-                if ($player.TraktionLevel -ge $maximumTractionLevel) { $message = (Get-GameText 'DepotMenue.TraktionsantriebFurDieseZugklasseMaximal') }
-                elseif (Buy-Item $Game $prices.Traktion) {
-                    $player.TraktionLevel = [int]$player.TraktionLevel + 1
-                    Complete-MarketPurchase $Game 'Traktion'
-                    $message = (Get-GameText 'DepotMenue.TraktionsantriebAufStufe') + $player.TraktionLevel + (Get-GameText 'DepotMenue.Verbessert')
-                }
-            }
+            Write-GameMessage $message
+            Wait-GameConfirmation (Get-GameText 'DepotMenue.ZuruckZumShopEnter')
+            continue
+        }
+        switch ($choice) {
             'D' {
                 Clear-ScreenSafe
                 Show-Section (Get-GameText 'DepotMenue.Wagendetails')
                 Show-WagonGrid $player
                 $number = 1
                 foreach ($wagon in @($player.Wagons)) {
-                    Show-InlineFields -Fields @(((Get-GameText 'DepotMenue.Wagen01') -f $number, (Wagon-EffectText $wagon)))
+                    Show-InlineFields -Fields @(((Get-GameText 'DepotMenue.Wagen01') -f $number, (Get-WagonEffectText $wagon)))
                     $number++
                 }
-                Pause-Info
+                Wait-GameConfirmation
                 continue
             }
             '0' { Save-Game $Game; return }
             default { $message = (Get-GameText 'DepotMenue.UngultigeEingabe') }
         }
-        if ($message) {
-            Say $message
-            Add-GameLog $Game $message
-        }
-        Save-Game $Game
-        Pause-Info (Get-GameText 'DepotMenue.ZuruckZumShopEnter')
+        if ($message) { Write-GameMessage $message }
+        Wait-GameConfirmation (Get-GameText 'DepotMenue.ZuruckZumShopEnter')
     }
 }

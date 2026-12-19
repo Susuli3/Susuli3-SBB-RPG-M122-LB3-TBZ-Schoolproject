@@ -3,13 +3,13 @@
 
 function Run-SelfTest {
     Show-Section 'SBB JRPG - SELBSTTEST'
-    Say '    Prüft Kernmechaniken automatisch.'
-    Say ''
-    $route = Offline-Route
+    Write-GameMessage '    Prüft Kernmechaniken automatisch.'
+    Write-GameMessage ''
+    $route = Get-OfflineRoute
     $game = New-Game $route
     # TEST 1: HP-Verlust darf den Angriff NICHT verändern.
     $attackBeforeDamage = (Get-Stats $game.Player).Attack
-    [void](Deal-Damage $game.Player 10)
+    [void](Add-TrainDamage $game.Player 10)
     Assert-True ((Get-Stats $game.Player).Attack -eq $attackBeforeDamage) 'Normaler HP-Schaden reduziert den Angriff nicht'
     # TEST 2: Entfernte Fahrgäste ändern Personenzahl UND Angriff.
     $passengerCountBefore = (Get-Stats $game.Player).Passengers
@@ -41,7 +41,7 @@ function Run-SelfTest {
     # TEST 7: Der Bahnhof-Joker ist vom aktuellen Streckenabschnitt abhängig.
     $game.StageIndex = 1
     $game.Battle.Turn = 5
-    Assert-True ((Can-Use-Station $game) -like 'Keine Station*') 'Bahnhof-Joker ohne Haltestelle nicht verfügbar'
+    Assert-True ((Get-StationBlockReason $game) -like 'Keine Station*') 'Bahnhof-Joker ohne Haltestelle nicht verfügbar'
     $game.StageIndex = 0
     # TEST 8: Spielstand als JSON speichern und wieder laden.
     Save-Game $game
@@ -49,7 +49,7 @@ function Run-SelfTest {
     Assert-True (($null -ne $loadedGame) -and $loadedGame.StationUnlocked) 'JSON-Spielstand kann gespeichert und wieder geladen werden'
 
     # TEST 9: Niederlage -> HP 0, Rückkehr ins Depot (keine Gratisheilung).
-    $verlust = New-Game (Offline-Route)
+    $verlust = New-Game (Get-OfflineRoute)
     $verlust.Battle = [pscustomobject]@{
         Enemy = (New-Enemy $verlust)
         Turn = 1
@@ -57,7 +57,7 @@ function Run-SelfTest {
         BattleLog = @()
     }
     $verlust.Player.HP = 0
-    End-Battle $verlust
+    Complete-Battle $verlust
     Assert-True (($verlust.Player.HP -eq 0) -and $verlust.ReturnToDepot -and
         ($verlust.Losses -eq 1) -and ($null -eq $verlust.Battle)) 'Niederlage: HP bleibt 0 und Depot-Flag wird gesetzt'
     $verlustGeladen = Load-Game
@@ -65,7 +65,7 @@ function Run-SelfTest {
         ($verlustGeladen.Losses -eq 1)) 'Niederlage: Depot-Flag und HP 0 werden gespeichert'
 
     # TEST 10: Alter Spielstand (ohne neue Eigenschaften) bleibt ladbar.
-    $alt = New-Game (Offline-Route)
+    $alt = New-Game (Get-OfflineRoute)
     $alt.PSObject.Properties.Remove('ReturnToDepot')
     $alt.PSObject.Properties.Remove('EnemyEventLog')
     Save-Game $alt
@@ -80,7 +80,7 @@ function Run-SelfTest {
         (@($altGeladen.EventLog).Count -eq 0)) 'Getrennte Gegner-Meldungen funktionieren'
 
     # TEST 12: Der neue Depot-Service stellt einen Zug mit 0 HP wieder her.
-    $probe = New-Game (Offline-Route)
+    $probe = New-Game (Get-OfflineRoute)
     $probe.Player.HP = 0
     foreach ($w in @($probe.Player.Wagons)) { $w.Passengers = 0 }
     [void](Repair-TrainAtDepot $probe)
@@ -168,11 +168,11 @@ function Run-SelfTest {
     Assert-True (
         ($schoolGroup.Passengers -eq 6) -and ($schoolGroup.Price -eq 12) -and
         ($vipGroup.Passengers -eq 4) -and ($vipGroup.Price -eq 15) -and
-        ((Person-ItemDescription 'S') -eq $schoolGroup.Description)
+        ((Get-PersonItemDescription 'S') -eq $schoolGroup.Description)
     ) 'Personen-Items und Anzeigen nutzen dieselben Daten'
 
-    # TEST 18: Die alte Offline-Route wurde verlustfrei uebernommen.
-    $testRoute = Offline-Route
+    # TEST 18: Die alte Get-OfflineRoute wurde verlustfrei uebernommen.
+    $testRoute = Get-OfflineRoute
     Assert-True (
         ($testRoute.Source -eq 'OFFLINE / SIMULIERT') -and
         (@($testRoute.Stages).Count -eq 3) -and
@@ -204,7 +204,7 @@ function Run-SelfTest {
     ) 'API-Fallback wird sichtbar gekennzeichnet'
 
     Assert-True (
-        (Get-RouteSourceLabel (Offline-Route)) -eq 'OFFLINE (simuliert)'
+        (Get-RouteSourceLabel (Get-OfflineRoute)) -eq 'OFFLINE (simuliert)'
     ) 'Alte Offline-Spielstände erhalten weiterhin eine korrekte Kennzeichnung'
 
     # TEST 20: Layout ohne Tabellenkoepfe und ohne verlorene Beschreibungen.
@@ -322,9 +322,10 @@ function Run-SelfTest {
     Run-HandbookTests
     Run-ProjectStructureTests
     Run-VisualTests
+    Run-BattlePhaseTests
 
-    Say ''
-    Say '    ALLE SELBSTTESTS BESTANDEN'
+    Write-GameMessage ''
+    Write-GameMessage '    ALLE SELBSTTESTS BESTANDEN'
     if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }
     # Eigene Test-Backups aufräumen, niemals die normalen Spieler-Saves.
     $testBackupOrdner = Join-Path (Split-Path -Parent $script:SaveFile) 'backups'

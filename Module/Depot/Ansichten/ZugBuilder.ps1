@@ -4,23 +4,23 @@
 function Show-OwnedWagons($Train) {
     Show-Subsection (Get-GameText 'DepotHub.WagenbestandNichtMontiert')
     if (@($Train.OwnedWagons).Count -eq 0) {
-        Say (Get-GameText 'DepotHub.NochKeineAbmontiertenOderNeuGekauftenWagen')
+        Write-GameMessage (Get-GameText 'DepotHub.NochKeineAbmontiertenOderNeuGekauftenWagen')
         return
     }
     Show-WagonInventory @($Train.OwnedWagons)
 }
 
-function Builder-Loop($Game) {
+function Start-BuilderLoop($Game) {
     while ($true) {
         Clear-ScreenSafe
         Show-Section (Get-GameText 'DepotHub.DepotZugBuilder')
-        Say (Get-GameText 'DepotHub.AktiveWagenKampfenLagerwagenMusstDuErst')
+        Write-GameMessage (Get-GameText 'DepotHub.AktiveWagenKampfenLagerwagenMusstDuErst')
         Show-DepotTrainSummary $Game.Player
         Show-OwnedWagons $Game.Player
         Show-InlineFields -Fields @(
             ((Get-GameText 'DepotHub.AktiveWagen01') -f @($Game.Player.Wagons).Count, (Get-TrainWagonLimit $Game.Player))
         )
-        Say ''
+        Write-GameMessage ''
         Show-MenuGrid ([ordered]@{
             '1' = (Get-GameText 'DepotHub.WagenAusDemBestandMontieren')
             '2' = (Get-GameText 'DepotHub.MontiertenWagenInDenBestandAbstellen')
@@ -29,71 +29,73 @@ function Builder-Loop($Game) {
             'H' = (Get-GameText 'DepotHub.WasIstDerZugBuilder')
             '0' = (Get-GameText 'DepotHub.ZuruckZumDepot')
         })
-        Say ''
+        Write-GameMessage ''
         $choice = Read-Choice (Get-GameText 'DepotHub.Builder')
         $message = ''
 
         switch ($choice) {
             '1' {
                 if (@($Game.Player.OwnedWagons).Count -eq 0) {
-                    Say (Get-GameText 'DepotHub.DerWagenbestandIstLeerNeueWagenGibt')
-                    Pause-Info
+                    Write-GameMessage (Get-GameText 'DepotHub.DerWagenbestandIstLeerNeueWagenGibt')
+                    Wait-GameConfirmation
                     continue
                 }
                 $answer = Read-Choice (Get-GameText 'DepotHub.BestandsnummerZumMontieren')
-                if ($answer -match '^\d+$' -and
-                    (Equip-OwnedWagon $Game.Player ([int]$answer - 1))) {
+                $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($Game.Player.OwnedWagons).Count
+                if ($wagonIndex -ge 0 -and (Equip-OwnedWagon $Game.Player $wagonIndex)) {
                     $message = (Get-GameText 'DepotHub.WagenMontiert')
                 }
-                else { Say (Get-GameText 'DepotHub.UngultigeBestandsnummer'); Pause-Info }
+                else { Write-GameMessage (Get-GameText 'DepotHub.UngultigeBestandsnummer'); Wait-GameConfirmation }
             }
             '2' {
                 $answer = Read-Choice (Get-GameText 'DepotHub.MontierteWagennummerZumAbstellen')
-                if ($answer -match '^\d+$' -and
-                    (Store-Wagon $Game.Player ([int]$answer - 1))) {
+                $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($Game.Player.Wagons).Count
+                if ($wagonIndex -ge 0 -and (Store-Wagon $Game.Player $wagonIndex)) {
                     $message = (Get-GameText 'DepotHub.WagenInDenBestandGestellt')
                 }
                 else {
-                    Say (Get-GameText 'DepotHub.UngultigeNummerOderLetzterPersonenwagenDesZuges')
-                    Pause-Info
+                    Write-GameMessage (Get-GameText 'DepotHub.UngultigeNummerOderLetzterPersonenwagenDesZuges')
+                    Wait-GameConfirmation
                 }
             }
             '3' {
                 $sourceWagonNumber = Read-Choice (Get-GameText 'DepotHub.BisherigeWagennummer')
                 $destinationWagonNumber = Read-Choice (Get-GameText 'DepotHub.NeuePosition1Vorne')
-                if ($sourceWagonNumber -match '^\d+$' -and $destinationWagonNumber -match '^\d+$' -and
-                    (Move-Wagon $Game.Player ([int]$sourceWagonNumber - 1) ([int]$destinationWagonNumber - 1))) {
+                $sourceWagonIndex = ConvertTo-SelectionIndex -Text $sourceWagonNumber -Count @($Game.Player.Wagons).Count
+                $destinationWagonIndex = ConvertTo-SelectionIndex -Text $destinationWagonNumber -Count @($Game.Player.Wagons).Count
+                if ($sourceWagonIndex -ge 0 -and $destinationWagonIndex -ge 0 -and
+                    (Move-Wagon $Game.Player $sourceWagonIndex $destinationWagonIndex)) {
                     $message = (Get-GameText 'DepotHub.WagenreihenfolgeAktualisiert')
                 }
-                else { Say (Get-GameText 'DepotHub.UngultigePosition'); Pause-Info }
+                else { Write-GameMessage (Get-GameText 'DepotHub.UngultigePosition'); Wait-GameConfirmation }
             }
             '4' {
                 if (@($Game.Player.OwnedWagons).Count -eq 0) {
-                    Say (Get-GameText 'DepotHub.KeineWagenImLager')
-                    Pause-Info
+                    Write-GameMessage (Get-GameText 'DepotHub.KeineWagenImLager')
+                    Wait-GameConfirmation
                     continue
                 }
                 $answer = Read-Choice (Get-GameText 'DepotHub.BestandsnummerZumVerkaufen')
-                if ($answer -match '^\d+$' -and [int]$answer -ge 1 -and
-                    [int]$answer -le @($Game.Player.OwnedWagons).Count) {
-                    $wagon = $Game.Player.OwnedWagons[[int]$answer - 1]
+                $wagonIndex = ConvertTo-SelectionIndex -Text $answer -Count @($Game.Player.OwnedWagons).Count
+                if ($wagonIndex -ge 0) {
+                    $wagon = $Game.Player.OwnedWagons[$wagonIndex]
                     $definition = Get-WagonDefinition ([string]$wagon.Kind)
-                    $resale = Complete-WagonResale $Game ([int]$answer - 1) `
+                    $resale = Complete-WagonResale $Game $wagonIndex `
                         ([int]$definition.Price) 65
                     $message = (Get-GameText 'DepotHub.WagenVerkauft') + $resale + (Get-GameText 'DepotHub.ChfEnde')
                 }
-                else { Say (Get-GameText 'DepotHub.UngultigeBestandsnummer'); Pause-Info }
+                else { Write-GameMessage (Get-GameText 'DepotHub.UngultigeBestandsnummer'); Wait-GameConfirmation }
             }
             'H' { Show-GameHelp 'Builder'; continue }
             '0' { return }
-            default { Say (Get-GameText 'DepotHub.UngultigeEingabe'); Pause-Info }
+            default { Write-GameMessage (Get-GameText 'DepotHub.UngultigeEingabe'); Wait-GameConfirmation }
         }
 
         if ($message) {
             Add-GameLog $Game $message
             Save-Game $Game
-            Say $message
-            Pause-Info
+            Write-GameMessage $message
+            Wait-GameConfirmation
         }
     }
 }

@@ -68,25 +68,25 @@ function Show-Stage($Game) {
             # Format-InlineFields rechnet ohne ANSI; Marker erst danach einfärben.
             foreach ($routeLine in @(Format-InlineFields -Fields $stopFields -Indent 2)) {
                 $routeLine = $routeLine.Replace('■',(Format-CuiAccent '■' 'Gesundheit')).Replace('◆',(Format-CuiAccent '◆' 'Warnung')).Replace('□',(Format-CuiAccent '□' 'NebenText'))
-                Say $routeLine
+                Write-GameMessage $routeLine
             }
         }
         if ($null -eq $Game.Battle -or $null -eq $Game.Battle.Journey) {
-            Say ((Get-GameText 'Zuganzeigen.Halteplan012HalteGespeichert') -f
+            Write-GameMessage ((Get-GameText 'Zuganzeigen.Halteplan012HalteGespeichert') -f
                 $stops[0].Name, $stops[$stops.Count - 1].Name, $stops.Count)
         }
         else {
             $journey = $Game.Battle.Journey
             if ([int]$journey.StationWindowTurn -eq [int]$Game.Battle.Turn) {
-                Say ((Get-GameText 'Zuganzeigen.AmBahnhof0BahnhofJokerDieseRunde') -f
+                Write-GameMessage ((Get-GameText 'Zuganzeigen.AmBahnhof0BahnhofJokerDieseRunde') -f
                     $stops[[int]$journey.CurrentStopIndex].Name)
             }
             elseif ($journey.Finished -or [int]$journey.NextStopIndex -ge $stops.Count) {
-                Say ((Get-GameText 'Zuganzeigen.EndbahnhofErreicht0KampfWirdFortgesetzt') -f
+                Write-GameMessage ((Get-GameText 'Zuganzeigen.EndbahnhofErreicht0KampfWirdFortgesetzt') -f
                     $stops[$stops.Count - 1].Name)
             }
             else {
-                Say ((Get-GameText 'Zuganzeigen.NachsterHalt0In1Zugen') -f
+                Write-GameMessage ((Get-GameText 'Zuganzeigen.NachsterHalt0In1Zugen') -f
                     $stops[[int]$journey.NextStopIndex].Name,
                     $journey.TurnsToNextStop)
             }
@@ -101,7 +101,7 @@ function Show-Stage($Game) {
 function Show-JourneyStopList($Route) {
     $stops = @($Route.JourneyStops)
     if ($stops.Count -lt 2) {
-        Say (Get-GameText 'Zuganzeigen.KlassischeStreckeStationsangabenStehenInDenEtappen')
+        Write-GameMessage (Get-GameText 'Zuganzeigen.KlassischeStreckeStationsangabenStehenInDenEtappen')
         return
     }
 
@@ -114,7 +114,7 @@ function Show-JourneyStopList($Route) {
         else {
             $timing = ((Get-GameText 'Zuganzeigen.Nach0ZugenAbLetztemHalt') -f $stop.TurnsFromPrevious)
         }
-        Say ((Format-CuiAccent '    ◆' 'Auswahl') + (' {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing))
+        Write-GameMessage ((Format-CuiAccent '    ◆' 'Auswahl') + (' {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing))
     }
-    Say (Get-GameText 'Zuganzeigen.DerFahrplanBleibtFurDiesenSpielstandUnverandert')
+    Write-GameMessage (Get-GameText 'Zuganzeigen.DerFahrplanBleibtFurDiesenSpielstandUnverandert')
 }

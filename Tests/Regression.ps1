@@ -69,19 +69,19 @@ function Run-RegressionTests {
 
     # Fruehspiel-Balance: Spieler und alte Funktionsaufrufe bleiben bei 100%,
     # nur gegnerische Rundenangriffe erhalten die Stufen-Skalierung.
-    $balanceGame = New-Game (Offline-Route)
+    $balanceGame = New-Game (Get-OfflineRoute)
     $balanceEnemy = New-Enemy $balanceGame
     $enemyAttack = (Get-Stats $balanceEnemy).Attack
 
-    $fullyPoweredGame = New-Game (Offline-Route)
-    $fullAttackMessage = Action-Attack $balanceEnemy `
+    $fullyPoweredGame = New-Game (Get-OfflineRoute)
+    $fullAttackMessage = Invoke-TrainAttack $balanceEnemy `
         $fullyPoweredGame.Player $fullyPoweredGame.Route.Stages[0]
     $fullDamage = [int]([regex]::Match($fullAttackMessage, '(\d+) HP Schaden').Groups[1].Value)
     Assert-True ($fullDamage -le $enemyAttack -and $fullDamage -ge 0) `
         'Kampf: Alte Angriffsfunktion bleibt ohne Zusatzparameter verwendbar'
 
-    $levelOneGame = New-Game (Offline-Route)
-    $levelOneAttackMessage = Action-Attack $balanceEnemy `
+    $levelOneGame = New-Game (Get-OfflineRoute)
+    $levelOneAttackMessage = Invoke-TrainAttack $balanceEnemy `
         $levelOneGame.Player $levelOneGame.Route.Stages[0] 55
     $levelOneDamage = [int]([regex]::Match($levelOneAttackMessage, '(\d+) HP Schaden').Groups[1].Value)
     $levelOnePower = [Math]::Max(1, [int][Math]::Floor($enemyAttack * 0.55))
@@ -89,9 +89,9 @@ function Run-RegressionTests {
         'Kampf: Stufe 1 begrenzt normale Gegnerangriffe auf 55% Angriffskraft'
 
     # Der Spieler greift weiterhin mit 100% seines Angriffswerts an.
-    $playerGame = New-Game (Offline-Route)
+    $playerGame = New-Game (Get-OfflineRoute)
     $playerAttack = (Get-Stats $playerGame.Player).Attack
-    $playerMessage = Action-Attack $playerGame.Player `
+    $playerMessage = Invoke-TrainAttack $playerGame.Player `
         (New-Enemy $playerGame) $playerGame.Route.Stages[0]
     $playerDamage = [int]([regex]::Match($playerMessage, '(\d+) HP Schaden').Groups[1].Value)
     Assert-True ($playerDamage -le $playerAttack -and $playerDamage -ge 0) `
@@ -106,7 +106,7 @@ function Run-RegressionTests {
     )
 
     # Das neue Ergebnisobjekt muss Gameplay-Entscheidungen ohne Textvergleich erlauben.
-    $stationGame = New-Game (Offline-Route)
+    $stationGame = New-Game (Get-OfflineRoute)
     $stationGame.StationUnlocked = $true
     $stationGame.Battle = [pscustomobject]@{
         Enemy = (New-Enemy $stationGame)
@@ -133,7 +133,7 @@ function Run-RegressionTests {
         ($stationGame.Player.LastStationTurn -eq 1)
     ) 'Bahnhof: Gesperrte Aktion verbraucht keinen Zug'
 
-    $itemGame = New-Game (Offline-Route)
+    $itemGame = New-Game (Get-OfflineRoute)
     $itemGame.Player.SchoolGroups = 1
     $passengersBefore = [int]$itemGame.Player.Wagons[0].Passengers
 
@@ -154,7 +154,7 @@ function Run-RegressionTests {
 
     # Die bisherige Schnittstelle bleibt erhalten, falls andere Aufrufer
     # noch eine Zeichenkette statt eines Ergebnisobjekts erwarten.
-    $legacyGame = New-Game (Offline-Route)
+    $legacyGame = New-Game (Get-OfflineRoute)
     $legacyGame.Player.VIPGroups = 1
     $legacyMessage = Use-PassengerItem $legacyGame.Player 'V'
     Assert-True (
@@ -166,7 +166,7 @@ function Run-RegressionTests {
     $wagonDefinition = Get-WagonDefinition 'Second'
     $wagon = New-Wagon 'Second' 1 20
     Assert-True (
-        ((Wagon-EffectText $wagon) -eq $wagonDefinition.EffectDescription) -and
+        ((Get-WagonEffectText $wagon) -eq $wagonDefinition.EffectDescription) -and
         ($wagonDefinition.ShopDescription -like 'Robuster Standardwagen:*')
     ) 'Wagen: Anzeige und Depot haben gemeinsame Datendefinitionen'
 
@@ -189,7 +189,7 @@ function Run-RegressionTests {
         $repeatedSavePath = Join-Path $testFolder 'repeated.json'
         Set-SaveFile $repeatedSavePath
 
-        $repeatedGame = New-Game (Offline-Route)
+        $repeatedGame = New-Game (Get-OfflineRoute)
         $repeatedGame.InRun = $true
         $allRepeatedSavesValid = $true
         $numberOfStages = @($repeatedGame.Route.Stages).Count
@@ -244,7 +244,7 @@ function Run-RegressionTests {
         $testSavePath = Join-Path $testFolder 'regression.json'
         Set-SaveFile $testSavePath
 
-        $saveGame = New-Game (Offline-Route)
+        $saveGame = New-Game (Get-OfflineRoute)
         $saveGame.Player.Money = 234
         Save-Game $saveGame
         $saveGame.Player.Money = 345
@@ -257,7 +257,7 @@ function Run-RegressionTests {
         ) 'Speichern: Aktueller Spielstand und Backup 1 stimmen'
 
         # JSON-Schreibfehler simulieren: Das gueltige Backup muss erhalten bleiben.
-        Say '    [TEST] Erwarteter Lesefehler: Beschaedigtes JSON, danach Backup-Wiederherstellung.'
+        Write-GameMessage '    [TEST] Erwarteter Lesefehler: Beschaedigtes JSON, danach Backup-Wiederherstellung.'
         [System.IO.File]::WriteAllText($testSavePath, '{ unvollstaendiges JSON')
         $recovered = Load-Game
         Assert-True (
@@ -268,7 +268,7 @@ function Run-RegressionTests {
         # Auch bei einer neuen Speicherung darf das kaputte Hauptfile das
         # letzte gesunde Backup nicht ueberschreiben.
         $recovered.Player.Money = 456
-        Say '    [TEST] Erwartete Warnung: Beschädigte Hauptdatei nicht in die Sicherung übernehmen.'
+        Write-GameMessage '    [TEST] Erwartete Warnung: Beschädigte Hauptdatei nicht in die Sicherung übernehmen.'
         Save-Game $recovered
         $healthyBackup = Join-Path $testFolder 'backups\regression.backup1.json'
         $backupGame = Get-Content -LiteralPath $healthyBackup -Raw -Encoding UTF8 |
@@ -280,7 +280,7 @@ function Run-RegressionTests {
 
         # Eine unvollstaendige Eingabestruktur darf den vorhandenen
         # gueltigen Spielstand nicht zerstoeren.
-        $invalidGame = New-Game (Offline-Route)
+        $invalidGame = New-Game (Get-OfflineRoute)
         $invalidGame.Route = [pscustomobject]@{ Source = 'Kaputt' }
         $writeWasRejected = $false
         try {
@@ -297,7 +297,7 @@ function Run-RegressionTests {
 
         # Liegt nur das Backup vor, darf ein bestehender Slot wieder geladen
         # werden, ohne dass ein neuer Spielstand erstellt werden muss.
-        Say '    [TEST] Hauptdatei absichtlich entfernt: Wiederherstellung aus Backup.'
+        Write-GameMessage '    [TEST] Hauptdatei absichtlich entfernt: Wiederherstellung aus Backup.'
         Remove-Item -LiteralPath $testSavePath -Force
         $recoveredWithoutMain = Load-Game
         Assert-True (

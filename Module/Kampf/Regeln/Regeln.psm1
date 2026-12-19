@@ -22,3 +22,16 @@ Import-Module (Join-Path $PSScriptRoot '../../Wirtschaft/Wirtschaft.psd1') -Erro
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.
+
+# Kompatibilität für ältere Funktionsaufrufe; neuer Code benutzt Verb-Noun.
+Set-Alias -Name 'Action-Attack' -Value 'Invoke-TrainAttack'
+Set-Alias -Name 'Action-Eat' -Value 'Invoke-TrainHealing'
+Set-Alias -Name 'Action-Defend' -Value 'Invoke-TrainDefense'
+Set-Alias -Name 'Action-Retreat' -Value 'Stop-BattleRetreat'
+Set-Alias -Name 'Deal-Damage' -Value 'Add-TrainDamage'
+Set-Alias -Name 'Inspector-Check' -Value 'Invoke-TicketInspection'
+Set-Alias -Name 'Can-Inspect' -Value 'Get-TicketInspectionBlockReason'
+Set-Alias -Name 'Can-Use-Station' -Value 'Get-StationBlockReason'
+Set-Alias -Name 'Begin-Battle' -Value 'Start-Battle'
+Set-Alias -Name 'End-Battle' -Value 'Complete-Battle'
+Set-Alias -Name 'Advance-JourneyTurn' -Value 'Update-JourneyTurn'

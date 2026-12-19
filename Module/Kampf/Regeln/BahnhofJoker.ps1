@@ -7,8 +7,8 @@ Diese Implementierungsdatei wird von Regeln.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# Can-Use-Station: Prüft Joker-Freischaltung, Bahnhof in Stage und nicht-aufeinanderfolgende Aktionen.
-function Can-Use-Station($Game) {
+# Get-StationBlockReason: Prüft Joker-Freischaltung, Bahnhof in Stage und nicht-aufeinanderfolgende Aktionen.
+function Get-StationBlockReason($Game) {
     if (-not $Game.StationUnlocked) {
         return (Get-GameText 'BahnhofJoker.BahnhofJokerNochNichtFreigeschaltet')
     }
@@ -39,7 +39,7 @@ function Invoke-StationAction($Game, [string]$Action, [int]$WagonIndex = -1) {
         Message      = ''
     }
 
-    $reason = Can-Use-Station $Game
+    $reason = Get-StationBlockReason $Game
     if ($reason) {
         $outcome.Message = $reason
         return $outcome

@@ -22,6 +22,7 @@ $script:ShopDefinition = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/S
 . (Join-Path $PSScriptRoot 'DepotMenue.ps1')
 . (Join-Path $PSScriptRoot 'Shop/MarktMenue.ps1')
 . (Join-Path $PSScriptRoot 'Shop/VertragsMenue.ps1')
+. (Join-Path $PSScriptRoot 'Shop/KaufAktionen.ps1')
 . (Join-Path $PSScriptRoot 'Shop/KaufMenue.ps1')
 . (Join-Path $PSScriptRoot 'DepotHub.ps1')
 . (Join-Path $PSScriptRoot 'Ansichten/ZugBuilder.ps1')
@@ -31,3 +32,9 @@ $script:ShopDefinition = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/S
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.
+
+# Kompatibilität für ältere Funktionsaufrufe; neuer Code benutzt Verb-Noun.
+Set-Alias -Name 'Shop-Loop' -Value 'Start-ShopLoop'
+Set-Alias -Name 'Depot-Loop' -Value 'Start-DepotLoop'
+Set-Alias -Name 'Service-Loop' -Value 'Start-ServiceLoop'
+Set-Alias -Name 'Builder-Loop' -Value 'Start-BuilderLoop'

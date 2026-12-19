@@ -13,7 +13,7 @@ function Get-InspectorSegment($Game) {
     return [int]$Game.StageIndex
 }
 
-function Can-Inspect($Game, $Source) {
+function Get-TicketInspectionBlockReason($Game, $Source) {
     if (-not $Source.Inspector) { return (Get-GameText 'Billetkontrolle.KeinBilletkontrolleurVorhanden') }
     if ($null -ne $Game -and $null -ne $Game.Battle -and
         $null -ne $Game.Battle.Journey -and
@@ -26,8 +26,8 @@ function Can-Inspect($Game, $Source) {
     return ''
 }
 
-function Inspector-Check($Source, $Target, $Game = $null) {
-    $reason = Can-Inspect $Game $Source
+function Invoke-TicketInspection($Source, $Target, $Game = $null) {
+    $reason = Get-TicketInspectionBlockReason $Game $Source
     if ($reason) { return $reason }
     $Source.InspectorUsedSegment = Get-InspectorSegment $Game
     $invalid = 0
@@ -36,13 +36,13 @@ function Inspector-Check($Source, $Target, $Game = $null) {
     }
     if ($invalid -le 0) { return (Get-GameText 'Billetkontrolle.BilletkontrolleKeineUngultigenTicketsVorhanden') }
     $passengerCount = [Math]::Max(1, (Get-Stats $Target).Passengers)
-    $chance = Limit (40 + [int][Math]::Floor(100.0 * $invalid / $passengerCount) -
+    $chance = Limit-GameValue (40 + [int][Math]::Floor(100.0 * $invalid / $passengerCount) -
         ([int]$Target.InspectorUpgrade * 12)) 10 85
-    if ((Random-Number 1 100) -gt $chance) {
+    if ((Get-GameRandomNumber 1 100) -gt $chance) {
         return (Get-GameText 'Billetkontrolle.BilletkontrolleKeineVerstosseEntdeckt')
     }
     $maximumFound = [Math]::Min($invalid, 7)
-    $numberCaught = Random-Number 1 $maximumFound
+    $numberCaught = Get-GameRandomNumber 1 $maximumFound
     $ejected = Eject-Passengers $Target $numberCaught
     $fine = Get-InspectionFine $ejected ([int]$Target.Money)
     $Target.Money = [Math]::Max(0, [int]$Target.Money - $fine)

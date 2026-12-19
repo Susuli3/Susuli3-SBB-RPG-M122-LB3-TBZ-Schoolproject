@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Zug.psm1'
-    ModuleVersion     = '0.18.1'
+    ModuleVersion     = '0.19.0'
     GUID              = '381f6475-bb96-56cb-8a44-5d208c3be130'
     Author            = 'SBB-JRPG Team'
     Description       = 'Zuege, Wagen, Passagiere, Werte und Entgleisung.'
@@ -32,11 +32,11 @@
         'Get-TrainWagonLimit'
         'Equip-OwnedWagon'
         'Move-Wagon'
-        'Has-Restaurant'
-        'Random-Number'
-        'Limit'
+        'Test-ActiveRestaurant'
+        'Get-GameRandomNumber'
+        'Limit-GameValue'
         'Get-Stats'
-        'Clamp-HP'
+        'Limit-TrainHealth'
         'Eject-Passengers'
         'Add-Passengers'
         'Invoke-PassengerItemAction'
@@ -48,7 +48,12 @@
     )
     CmdletsToExport   = @()
     VariablesToExport = @()
-    AliasesToExport   = @()
+    AliasesToExport   = @(
+        'Has-Restaurant'
+        'Random-Number'
+        'Clamp-HP'
+        'Limit'
+    )
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(

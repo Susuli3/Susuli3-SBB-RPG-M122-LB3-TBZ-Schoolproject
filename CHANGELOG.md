@@ -1,3 +1,11 @@
+# v0.19 – Code-Professionalisierung
+
+- Persistierte Kampfphasen, strukturierte Aktionsresultate, getrennte Kaufregeln und sichere Menüeingaben.
+- Verb-Noun-Konvention mit Kompatibilitätsaliasen, erweiterte native Tests und optionale Entwicklerwerkzeuge.
+- Pixel-CUI und Balancing unverändert; siehe `Versions/v0.19-Code-Professionalisierung.md`.
+
+---
+
 # v0.18.1 – Kampfmenüs und Layout
 
 - Einheitlicher Kampfbildschirm mit Grund-, Spezial- und Bahnhofaktionen.

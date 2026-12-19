@@ -15,18 +15,18 @@ function Select-SaveSlot {
         Clear-ScreenSafe
         Show-Section (Get-GameText 'Hauptmenue.SpielstandWahlen')
         if ($saveFiles.Count -eq 0) {
-            Say (Get-GameText 'Hauptmenue.NochKeineSpielstandeVorhanden')
+            Write-GameMessage (Get-GameText 'Hauptmenue.NochKeineSpielstandeVorhanden')
         }
         else {
             for ($index = 0; $index -lt $saveFiles.Count; $index++) {
                 Show-MenuOption ([string]($index + 1)) $saveFiles[$index].BaseName
             }
         }
-        Say ''
+        Write-GameMessage ''
         Show-MenuOption 'N' (Get-GameText 'Hauptmenue.NeuenSpielstandErstellen')
         Show-MenuOption 'D' (Get-GameText 'Hauptmenue.SpielstandLoschenMitBestatigung')
         Show-MenuOption '0' (Get-GameText 'Hauptmenue.ZuruckZumHauptmenu')
-        Say ''
+        Write-GameMessage ''
         $choice = Read-Choice (Get-GameText 'Hauptmenue.Spielstand')
 
         if ($choice -eq '0' -or $choice -eq 'Q') { return $null }
@@ -34,14 +34,14 @@ function Select-SaveSlot {
             $saveName = Read-Host (Get-GameText 'Hauptmenue.NameDesNeuenSpielstandes')
             $cleanName = ([string]$saveName -replace '[^a-zA-Z0-9äöüÄÖÜ _\-]', '').Trim()
             if ([string]::IsNullOrWhiteSpace($cleanName)) {
-                Say (Get-GameText 'Hauptmenue.DerNameDarfNichtLeerSein')
-                Pause-Info
+                Write-GameMessage (Get-GameText 'Hauptmenue.DerNameDarfNichtLeerSein')
+                Wait-GameConfirmation
                 continue
             }
             $newPath = Join-Path $saveDirectory ($cleanName + '.json')
             if (Test-Path -LiteralPath $newPath) {
-                Say (Get-GameText 'Hauptmenue.EinSpielstandMitDiesemNamenExistiertBereits')
-                Pause-Info
+                Write-GameMessage (Get-GameText 'Hauptmenue.EinSpielstandMitDiesemNamenExistiertBereits')
+                Wait-GameConfirmation
                 continue
             }
             return $newPath
@@ -49,11 +49,10 @@ function Select-SaveSlot {
         if ($choice -eq 'D') {
             if ($saveFiles.Count -eq 0) { continue }
             $selectedNumber = Read-Choice (Get-GameText 'Hauptmenue.NummerDesZuLoschendenSpielstandes')
-            if ($selectedNumber -notmatch '^\d+$') { continue }
-            $index = [int]$selectedNumber - 1
+            $index = ConvertTo-SelectionIndex -Text $selectedNumber -Count $saveFiles.Count
             if ($index -lt 0 -or $index -ge $saveFiles.Count) { continue }
             $selectedSaveFile = $saveFiles[$index]
-            Say ((Get-GameText 'Hauptmenue.Ausgewahlt') + $selectedSaveFile.Name)
+            Write-GameMessage ((Get-GameText 'Hauptmenue.Ausgewahlt') + $selectedSaveFile.Name)
             $confirmation = Read-Choice (Get-GameText 'Hauptmenue.EndgultigLoschenJaNein')
             if ($confirmation -ne 'JA') { continue }
 
@@ -66,11 +65,7 @@ function Select-SaveSlot {
             }
             continue
         }
-        if ($choice -match '^\d+$') {
-            $index = [int]$choice - 1
-            if ($index -ge 0 -and $index -lt $saveFiles.Count) {
-                return $saveFiles[$index].FullName
-            }
-        }
+        $index = ConvertTo-SelectionIndex -Text $choice -Count $saveFiles.Count
+        if ($index -ge 0) { return $saveFiles[$index].FullName }
     }
 }

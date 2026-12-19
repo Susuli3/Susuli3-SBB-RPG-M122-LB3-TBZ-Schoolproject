@@ -3,20 +3,21 @@
 
 # Complete-BattleWithSummary: Eine sichtbare Ergebnisansicht verhindert,
 # dass Siegesmeldungen beim automatischen Depot-Wechsel verschwinden.
-# End-Battle bleibt die einzige Funktion, die Belohnungen/Strafen vergibt.
+# Complete-Battle bleibt die einzige Funktion, die Belohnungen/Strafen vergibt.
 function Complete-BattleWithSummary($Game) {
     $moneyBefore = [int]$Game.Player.Money
     $xpBefore = [int]$Game.XP
     $levelBefore = [int]$Game.Level
 
+    $battleResult = Complete-Battle -Game $Game -Quiet -PassThru
     Clear-ScreenSafe
-    $resultScene = if ($Game.Battle.Enemy.HP -le 0) { 'Sieg' } else { 'Niederlage' }
+    $resultScene = if ($battleResult.Victory) { 'Sieg' } else { 'Niederlage' }
     Show-SceneHeader (Get-GameText 'Kampfmenue.Kampfergebnis') $resultScene
-    End-Battle $Game
+    foreach ($resultMessage in $battleResult.Messages) { Write-GameMessage $resultMessage }
 
     $moneyDifference = [int]$Game.Player.Money - $moneyBefore
     $xpDifference = [int]$Game.XP - $xpBefore
-    Say ''
+    Write-GameMessage ''
     Show-Subsection (Get-GameText 'Kampfmenue.Fortschritt')
     $moneyDifferenceText = if ($moneyDifference -gt 0) {
         '+' + $moneyDifference
@@ -33,7 +34,7 @@ function Complete-BattleWithSummary($Game) {
         ((Get-GameText 'Kampfmenue.Stufe0') -f $Game.Level)
     )
     if ([int]$Game.Level -gt $levelBefore) {
-        Say ((Get-GameText 'Kampfmenue.NeueStufeErreicht0') -f $Game.Level)
+        Write-GameMessage ((Get-GameText 'Kampfmenue.NeueStufeErreicht0') -f $Game.Level)
     }
     if ($null -ne $Game.LastBattleSettlement) {
         $evaluation = $Game.LastBattleSettlement
@@ -47,10 +48,10 @@ function Complete-BattleWithSummary($Game) {
             ((Get-GameText 'Kampfmenue.Fahigkeiten0') -f $evaluation.AbilityModifierPercent)
             ((Get-GameText 'Kampfmenue.HalteEffizienz0') -f $evaluation.StationModifierPercent)
         )
-        Say ((Get-GameText 'Kampfmenue.Gesamtfaktor0') -f $evaluation.MultiplierPercent)
+        Write-GameMessage ((Get-GameText 'Kampfmenue.Gesamtfaktor0') -f $evaluation.MultiplierPercent)
     }
-    Say ''
-    Pause-Info (Get-GameText 'Kampfmenue.ZumDepotEnter')
+    Write-GameMessage ''
+    Wait-GameConfirmation (Get-GameText 'Kampfmenue.ZumDepotEnter')
 }
 
 

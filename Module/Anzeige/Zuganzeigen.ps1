@@ -7,14 +7,14 @@ Diese Implementierungsdatei wird von Anzeige.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# Wagon-Label: Bestehende Anzeige-Funktion fuer alle Spielansichten.
+# Format-WagonLabel: Bestehende Anzeige-Funktion fuer alle Spielansichten.
 # Die Bezeichnung kommt aus dem Zug-Modul; dort liegen auch die Wagentypen.
-function Wagon-Label($Wagon) {
+function Format-WagonLabel($Wagon) {
     return (Get-WagonLabel $Wagon)
 }
 
-# Wagon-EffectText: Liefert die Beschreibung eines Wagen-Effekts für das Depot.
-function Wagon-EffectText($Wagon) {
+# Get-WagonEffectText: Liefert die Beschreibung eines Wagen-Effekts für das Depot.
+function Get-WagonEffectText($Wagon) {
     $definition = Get-WagonDefinition ([string]$Wagon.Kind)
     if ($null -eq $definition) {
         return (Get-GameText 'Zuganzeigen.Spezialwagen')
@@ -27,8 +27,8 @@ function Wagon-EffectText($Wagon) {
     return [string]$definition.EffectDescription
 }
 
-# Person-ItemDescription: Erklärt die zwei derzeitigen Verbrauchsgegenstände für Passagiergruppen.
-function Person-ItemDescription([string]$Code) {
+# Get-PersonItemDescription: Erklärt die zwei derzeitigen Verbrauchsgegenstände für Passagiergruppen.
+function Get-PersonItemDescription([string]$Code) {
     $itemDefinition = Get-PassengerItemDefinition $Code
     if ($null -eq $itemDefinition) {
         return (Get-GameText 'Zuganzeigen.UnbekannterPersonentyp')
@@ -59,7 +59,7 @@ function Show-WagonGrid($Train) {
     $wagons = @($Train.Wagons)
 
     if ($wagons.Count -eq 0) {
-        Say (Get-GameText 'Zuganzeigen.KeineWagenVorhanden')
+        Write-GameMessage (Get-GameText 'Zuganzeigen.KeineWagenVorhanden')
         return
     }
 
@@ -76,7 +76,7 @@ function Show-WagonGrid($Train) {
 
         $wagonRows += [pscustomobject]@{
             Number     = $wagonNumber
-            Name       = (Wagon-Label $wagon)
+            Name       = (Format-WagonLabel $wagon)
             Passengers = ('{0}/{1}' -f $wagon.Passengers, $wagon.Capacity)
             Status     = $wagonStatus
             Repair     = $repairText
@@ -86,7 +86,7 @@ function Show-WagonGrid($Train) {
     }
 
     foreach ($line in @(Format-WagonRows -Rows $wagonRows)) {
-        Say $line
+        Write-GameMessage $line
     }
 }
 
@@ -100,10 +100,10 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
 
     Show-Subsection (Get-GameText 'Zuganzeigen.Kampfstatus')
     if ($player.VIPBoostAttacks -gt 0) {
-        Say ((Get-GameText 'Zuganzeigen.VipSponsoringAktivNoch0Angriffe') -f $player.VIPBoostAttacks)
+        Write-GameMessage ((Get-GameText 'Zuganzeigen.VipSponsoringAktivNoch0Angriffe') -f $player.VIPBoostAttacks)
     }
     if ($player.FirstClassDisruptionAttacks -gt 0) {
-        Say ((Get-GameText 'Zuganzeigen.KlassenchaosWirktAufDeine1KlasseNoch') -f $player.FirstClassDisruptionAttacks)
+        Write-GameMessage ((Get-GameText 'Zuganzeigen.KlassenchaosWirktAufDeine1KlasseNoch') -f $player.FirstClassDisruptionAttacks)
     }
 
     $enemyAttackLabel = (Get-GameText 'Zuganzeigen.Angriff0') -f $enemyStats.Attack
@@ -137,7 +137,7 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
         ))
         (Format-TrainArt -Train $enemy -MaxWidth $columnWidth -Compact:$compactArt -Styled -Mini:$miniArt -Enemy)
     )
-    foreach ($line in @(Format-CuiColumns -Left $playerLines -Right $enemyLines -MaxWidth $width -MinimumColumnWidth 40)) { Say $line }
+    foreach ($line in @(Format-CuiColumns -Left $playerLines -Right $enemyLines -MaxWidth $width -MinimumColumnWidth 40)) { Write-GameMessage $line }
 
 }
 
@@ -147,13 +147,13 @@ function Show-DepotTrainSummary($Train) {
     $stats = Get-Stats $Train
 
     Show-Subsection (Get-GameText 'Zuganzeigen.DeinZug')
-    Say ('    {0} [{1}]' -f $Train.Name, $Train.Category)
+    Write-GameMessage ('    {0} [{1}]' -f $Train.Name, $Train.Category)
     Show-TrainValuesGrid $Train $stats
     Show-TrainArt $Train
     Show-WagonGrid $Train
 
     if ($stats.Overcrowded -gt 0) {
-        Say ((Get-GameText 'Zuganzeigen.Uberfullung0PassagiereAngriffsAbwehrmalus') -f $stats.Overcrowded)
+        Write-GameMessage ((Get-GameText 'Zuganzeigen.Uberfullung0PassagiereAngriffsAbwehrmalus') -f $stats.Overcrowded)
     }
 }
 
@@ -162,15 +162,15 @@ function Show-DepotTrainSummary($Train) {
 function Show-Train($Train) {
     $stats = Get-Stats $Train
 
-    Say ('    {0} [{1}]' -f $Train.Name, $Train.Category)
+    Write-GameMessage ('    {0} [{1}]' -f $Train.Name, $Train.Category)
     Show-TrainValuesGrid $Train $stats
 
     if ($stats.Overcrowded -gt 0) {
-        Say ((Get-GameText 'Zuganzeigen.Uberfullt0PassagiereAngriffsAbwehrmalus') -f $stats.Overcrowded)
+        Write-GameMessage ((Get-GameText 'Zuganzeigen.Uberfullt0PassagiereAngriffsAbwehrmalus') -f $stats.Overcrowded)
     }
 
-    Say ''
-    Say (Get-GameText 'Zuganzeigen.Wagen')
+    Write-GameMessage ''
+    Write-GameMessage (Get-GameText 'Zuganzeigen.Wagen')
     Show-TrainArt $Train
     Show-WagonGrid $Train
 }
@@ -189,5 +189,5 @@ function Show-QuickTrainSummary($Train) {
         ((Get-GameText 'Zuganzeigen.Angriff0Passagiere12Wagen3') -f $stats.Attack, $stats.Passengers, $stats.Capacity, @($Train.Wagons).Count)
     )
     $trainLines = @(Format-TrainArt -Train $Train -MaxWidth $columnWidth -Compact:(Test-CompactTrainArt $Train $columnWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34))
-    foreach ($line in @(Format-CuiColumns -Left $statusLines -Right $trainLines -MaxWidth $width -MinimumColumnWidth 40)) { Say $line }
+    foreach ($line in @(Format-CuiColumns -Left $statusLines -Right $trainLines -MaxWidth $width -MinimumColumnWidth 40)) { Write-GameMessage $line }
 }

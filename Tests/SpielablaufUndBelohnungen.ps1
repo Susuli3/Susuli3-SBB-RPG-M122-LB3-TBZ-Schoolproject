@@ -18,11 +18,11 @@ function Run-GameplayQualityTests {
     try {
         Set-SaveFile (Join-Path $testDirectory 'belohnungen.json')
 
-        # Die Anzeige arbeitet nach Turn-Start mit aktuellen Ressourcen.
-        $roundGame = New-Game (Offline-Route)
+        # Die Anzeige arbeitet nach Initialize-BattleTurn mit aktuellen Ressourcen.
+        $roundGame = New-Game (Get-OfflineRoute)
         $roundGame.Player.Food = 0
         $roundGame.Player.InspectorCooldown = 2
-        Turn-Start $roundGame
+        Initialize-BattleTurn $roundGame
         Assert-True (
             ($roundGame.Player.Food -eq 1) -and
             ($roundGame.Player.InspectorCooldown -eq 1) -and
@@ -31,14 +31,14 @@ function Run-GameplayQualityTests {
 
         $roundGame.Player.Food = 5
         $logCount = @($roundGame.EventLog).Count
-        Turn-Start $roundGame
+        Initialize-BattleTurn $roundGame
         Assert-True (
             ($roundGame.Player.Food -eq 5) -and
             (@($roundGame.EventLog).Count -eq $logCount)
         ) 'Rundenstart: Kein falscher Essensbonus bei vollem Vorrat'
 
         # Einen vollständigen Sieg simulieren, ohne Zufall oder Eingaben.
-        $victoryGame = New-Game (Offline-Route)
+        $victoryGame = New-Game (Get-OfflineRoute)
         $enemy = New-Enemy $victoryGame
         $victoryGame.Battle = [pscustomobject]@{
             Enemy       = $enemy
@@ -51,7 +51,7 @@ function Run-GameplayQualityTests {
         $expectedMoney = 120 + [int]$expectedVictory.Money
         $expectedXP = [int]$expectedVictory.XP
         Set-TrainHealth $enemy 0
-        End-Battle $victoryGame
+        Complete-Battle $victoryGame
 
         Assert-True (
             ($victoryGame.Player.Money -eq $expectedMoney) -and
@@ -69,7 +69,7 @@ function Run-GameplayQualityTests {
         ) 'Sieg: Belohnungen bleiben im JSON-Spielstand erhalten'
 
         # Die Kampfabrechnung darf nicht versehentlich zweimal erfolgen.
-        End-Battle $victoryGame
+        Complete-Battle $victoryGame
         Assert-True (
             ($victoryGame.Player.Money -eq $expectedMoney) -and
             ($victoryGame.XP -eq $expectedXP) -and
@@ -77,7 +77,7 @@ function Run-GameplayQualityTests {
         ) 'Sieg: Mehrfaches Abschliessen zahlt keine doppelte Belohnung'
 
         # XP-Schwellen wie bisher, aber auch nach dem Speichern nachvollziehbar.
-        $levelGame = New-Game (Offline-Route)
+        $levelGame = New-Game (Get-OfflineRoute)
         $levelGame.XP = 45
         $levelGame.Battle = [pscustomobject]@{
             Enemy       = (New-Enemy $levelGame)
@@ -88,7 +88,7 @@ function Run-GameplayQualityTests {
         [void](Update-SaveSchema $levelGame)
         $expectedLevelXP = [int]$levelGame.XP + [int](Get-BattleSettlement $levelGame $true).XP
         Set-TrainHealth $levelGame.Battle.Enemy 0
-        End-Battle $levelGame
+        Complete-Battle $levelGame
         Assert-True (
             ($levelGame.XP -eq $expectedLevelXP) -and ($levelGame.Level -ge 2)
         ) 'Aufstieg: 50-XP-Schwelle wird erreicht und Stufe erhöht'

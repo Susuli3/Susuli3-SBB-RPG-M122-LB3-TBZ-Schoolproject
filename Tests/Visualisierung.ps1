@@ -15,7 +15,7 @@ function Run-VisualTests {
         $schemaPath = [System.IO.Path]::ChangeExtension($resourcePath,'.schema.json')
         Assert-True (Test-Json -Path $resourcePath -SchemaFile $schemaPath -ErrorAction Stop) ('Visuelles Schema: ' + $resource)
     }
-    $sampleGame = New-Game (Offline-Route)
+    $sampleGame = New-Game (Get-OfflineRoute)
     $originalState = $sampleGame.Player | ConvertTo-Json -Depth 50 -Compress
     foreach ($screenWidth in @(25,40,79,100,120,160,200)) {
         foreach ($facingRight in @($false,$true)) {

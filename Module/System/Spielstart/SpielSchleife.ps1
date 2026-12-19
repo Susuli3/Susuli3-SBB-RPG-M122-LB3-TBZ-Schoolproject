@@ -1,11 +1,11 @@
 ﻿#requires -Version 7.6
 # Wechsel zwischen Depot, Fahrt und gespeichertem Kampf.
 
-function Play-Game($Game) {
+function Start-GameSession($Game) {
     while ($true) {
         # Ein gespeichert begonnener Kampf wird unmittelbar fortgesetzt.
         if ($null -ne $Game.Battle) {
-            $battleResult = Battle-Loop $Game
+            $battleResult = Start-BattleLoop $Game
             if ($battleResult -eq 'Q') { return }
             continue
         }
@@ -14,10 +14,10 @@ function Play-Game($Game) {
             Save-Game $Game
         }
 
-        $destination = Depot-Loop $Game
+        $destination = Start-DepotLoop $Game
         switch ($destination) {
             'F' {
-                $journeyResult = Journey-Loop $Game
+                $journeyResult = Start-JourneyLoop $Game
                 if ($journeyResult -eq 'Q') { return }
             }
             'S' {

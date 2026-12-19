@@ -1,3 +1,11 @@
+# Aktuelle Konventionen ab v0.19
+
+Die folgende Ergänzung hat Vorrang vor historischen Abschnitten. Verwende genehmigte PowerShell-Verben, sprechende Variablennamen, klare Parameter und eine eindeutige Rückgabe. Neue zustandsändernde Befehle sollen ihre Eingaben prüfen, nicht die Konsole steuern und keine unbeabsichtigten Pipeline-Ausgaben erzeugen. Der Controller speichert erfolgreiche Aktionen vor Animation und Anzeige. Keine Hintergrund- oder UI-Funktion darf Spiellogik wiederholen.
+
+Die Kampfphasen und das Resultatobjekt sind in [Versions/v0.19-Code-Professionalisierung.md](Versions/v0.19-Code-Professionalisierung.md) beschrieben. Benutze `ConvertTo-SelectionIndex` für nummerierte Eingaben. Die alten öffentlichen Namen bleiben als Aliase erreichbar; neuen Code mit den neuen Namen schreiben. Format: PS1/PSM1 = Logik, PSD1 = Modulmanifest, JSON = Daten, Markdown = Bücher, TXT = Pixel-Sprites. UTF-8 mit genau einem BOM für alle PowerShell-Dateien.
+
+---
+
 # SBB JRPG – Code-Guide
 
 Dieser Guide beschreibt die Architektur mit historischen Abschnitten ab v0.10.

@@ -16,5 +16,5 @@ function Format-HealthBar([string]$Label, [int]$Value, [int]$Maximum, [switch]$S
 }
 
 function Show-HealthBar([string]$Label, [int]$Value, [int]$Maximum) {
-    Say (Format-HealthBar $Label $Value $Maximum -Styled)
+    Write-GameMessage (Format-HealthBar $Label $Value $Maximum -Styled)
 }

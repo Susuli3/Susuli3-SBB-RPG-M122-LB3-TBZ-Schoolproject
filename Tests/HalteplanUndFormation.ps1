@@ -82,38 +82,38 @@ function Run-JourneyAndFormationTests {
 
     $game = New-Game $route
     $game.StationUnlocked = $true
-    Begin-Battle $game
+    Start-Battle $game
     Assert-True (
         ($null -ne $game.Battle.Journey) -and
         ($game.Battle.Journey.TurnsToNextStop -eq 2) -and
-        ((Can-Use-Station $game) -like 'Noch kein Bahnhof*')
+        ((Get-StationBlockReason $game) -like 'Noch kein Bahnhof*')
     ) 'Bahnhof: Bahnhof-Joker ist vor der Ankunft gesperrt'
 
     # Runde 1: ein Spieler- und Gegnerzug vergehen.
-    [void](Advance-JourneyTurn $game)
+    [void](Update-JourneyTurn $game)
     $game.Battle.Turn++
     Assert-True (
         ($game.Battle.Journey.TurnsToNextStop -eq 1) -and
-        ((Can-Use-Station $game) -like 'Noch kein Bahnhof*')
+        ((Get-StationBlockReason $game) -like 'Noch kein Bahnhof*')
     ) 'Countdown: Nach einer vollen Runde sinkt der Zaehler genau um eins'
 
     # Runde 2: Aarau wird erreicht; Joker erst in Runde 3 freigegeben.
-    $arrival = Advance-JourneyTurn $game
+    $arrival = Update-JourneyTurn $game
     Assert-True (
         ($arrival -like '*Aarau*') -and
         ($game.Battle.Journey.StationWindowTurn -eq 3) -and
-        ((Can-Use-Station $game) -like 'Noch kein Bahnhof*')
+        ((Get-StationBlockReason $game) -like 'Noch kein Bahnhof*')
     ) 'Ankunft: Der Bahnhof wird erst in der nächsten Spielerrunde freigegeben'
 
     $game.Battle.Turn++
     $station = Invoke-StationAction $game 'P'
     Assert-True ($station.Success -and $station.ConsumesTurn) 'Bahnhof-Joker: Ankunft ist eine gültige Aktionsrunde'
 
-    [void](Advance-JourneyTurn $game)
+    [void](Update-JourneyTurn $game)
     $game.Battle.Turn++
     Assert-True (
         ($game.Battle.Journey.TurnsToNextStop -eq 2) -and
-        ((Can-Use-Station $game) -like 'Noch kein Bahnhof*')
+        ((Get-StationBlockReason $game) -like 'Noch kein Bahnhof*')
     ) 'Haltefenster: Nach einem Spielzug geht die Fahrt weiter'
 
     # Start-/Zielzeiten und Countdown sind reine Speicherdaten. Reload ohne API.
@@ -177,10 +177,10 @@ function Run-JourneyAndFormationTests {
         ($types[2] -eq 'Restaurant')
     ) 'Formation: Reale Sitzplatzfelder bestimmen Klassen und Wagenreihenfolge'
 
-    $classic = New-Game (Offline-Route)
+    $classic = New-Game (Get-OfflineRoute)
     $classic.Battle = [pscustomobject]@{ Enemy = (New-Enemy $classic); Turn = 1 }
     $classic.StationUnlocked = $true
-    Assert-True ((Can-Use-Station $classic) -eq '') 'Kompatibilitaet: Alte Etappen ohne Countdown bleiben nutzbar'
+    Assert-True ((Get-StationBlockReason $classic) -eq '') 'Kompatibilitaet: Alte Etappen ohne Countdown bleiben nutzbar'
 
     $offline = Get-Route $true
     Assert-True (

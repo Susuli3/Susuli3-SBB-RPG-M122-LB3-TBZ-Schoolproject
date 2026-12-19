@@ -26,3 +26,6 @@ $script:EnemyFormations = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.
+
+# Kompatibilität für ältere Funktionsaufrufe; neuer Code benutzt Verb-Noun.
+Set-Alias -Name 'Offline-Route' -Value 'Get-OfflineRoute'

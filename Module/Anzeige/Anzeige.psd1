@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Anzeige.psm1'
-    ModuleVersion     = '0.18.1'
+    ModuleVersion     = '0.19.0'
     GUID              = '13bfec30-79bf-5152-9578-059e35918969'
     Author            = 'SBB-JRPG Team'
     Description       = 'Konsolenausgabe, Zugansichten und getrennte Kampfmeldungen.'
@@ -11,7 +11,7 @@
     # Oeffentliche Funktionen sind explizit aufgelistet.
     # Einzige öffentliche Exportliste: die .psm1 wiederholt sie nicht.
     FunctionsToExport = @(
-        'Say'
+        'Write-GameMessage'
         'Clear-ScreenSafe'
         'Show-Section'
         'Show-Subsection'
@@ -22,8 +22,9 @@
         'Format-MenuOptions'
         'Format-WagonRows'
         'Show-MenuOptions'
-        'Pause-Info'
+        'Wait-GameConfirmation'
         'Read-Choice'
+        'ConvertTo-SelectionIndex'
         'Format-HealthBar'
         'Show-HealthBar'
         'Test-ConsoleAnimation'
@@ -52,9 +53,9 @@
         'Add-EnemyLog'
         'Show-BattleLogs'
         'Show-RecentLog'
-        'Wagon-Label'
-        'Wagon-EffectText'
-        'Person-ItemDescription'
+        'Format-WagonLabel'
+        'Get-WagonEffectText'
+        'Get-PersonItemDescription'
         'Show-BattleSummary'
         'Show-DepotTrainSummary'
         'Show-WagonGrid'
@@ -65,7 +66,13 @@
     )
     CmdletsToExport   = @()
     VariablesToExport = @()
-    AliasesToExport   = @()
+    AliasesToExport   = @(
+        'Say'
+        'Pause-Info'
+        'Wagon-Label'
+        'Wagon-EffectText'
+        'Person-ItemDescription'
+    )
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(

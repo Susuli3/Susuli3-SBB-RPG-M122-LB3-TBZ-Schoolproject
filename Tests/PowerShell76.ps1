@@ -53,7 +53,7 @@ function Run-PowerShell76Tests {
     Assert-True ($dateSample.OperationDate -is [string]) `
         'Alte JSON-Datumsangaben bleiben unveraenderte Strings'
 
-    $sample = New-Game (Offline-Route)
+    $sample = New-Game (Get-OfflineRoute)
     Assert-True ($sample.Version -eq 1) 'JSON-Save-Schema bleibt Version 1'
     Assert-True ([bool](Get-Command Format-HealthBar -ErrorAction SilentlyContinue)) `
         'Textbasierte Healthbars bleiben als CUI-Fallback erhalten'

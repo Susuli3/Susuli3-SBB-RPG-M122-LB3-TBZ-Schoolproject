@@ -35,7 +35,7 @@ function Eject-Passengers($Train, [int]$Count) {
         $remaining -= $removedPassengers
     }
     $totalRemoved = $Count - $remaining
-    Clamp-HP $Train
+    Limit-TrainHealth $Train
     return $totalRemoved
 }
 
@@ -51,11 +51,11 @@ function Add-Passengers($Train, [int]$Count, [bool]$AllowOvercrowding = $true) {
         $addedPassengers = [Math]::Min($space, $remaining)
         $oldMaximum = Get-WagonMaximumHP $wagon
         $wagon.Passengers = [int]$wagon.Passengers + $addedPassengers
-        $wagon.InvalidTickets = [int]$wagon.InvalidTickets + [int][Math]::Floor($addedPassengers * (Random-Number 5 20) / 100.0)
+        $wagon.InvalidTickets = [int]$wagon.InvalidTickets + [int][Math]::Floor($addedPassengers * (Get-GameRandomNumber 5 20) / 100.0)
         Update-WagonPassengerHealth $Train $wagon $oldMaximum
         $remaining -= $addedPassengers
     }
-    Clamp-HP $Train
+    Limit-TrainHealth $Train
     return ($Count - $remaining)
 }
 
@@ -101,7 +101,7 @@ function Invoke-PassengerItemAction($Train, [string]$Type) {
         $wagon.Passengers = [int]$wagon.Passengers + $addedPassengers
         $Train.$inventoryProperty = [int]$Train.$inventoryProperty - 1
         Update-WagonPassengerHealth $Train $wagon $oldMaximum
-        Clamp-HP $Train
+        Limit-TrainHealth $Train
 
         $outcome.Success = $true
         $outcome.ConsumesTurn = $true
@@ -126,7 +126,7 @@ function Use-PassengerItem($Train, [string]$Type) {
 # Durch Klassenchaos dauerhaft ungueltige Tickets bleiben zusaetzlich bestehen.
 # Ein Passagier darf nicht doppelt als Schwarzfahrer gezaehlt werden.
 function Shuffle-InvalidTickets($Train, [int]$Percent = -1) {
-    if ($Percent -lt 0) { $Percent = Random-Number 5 20 }
+    if ($Percent -lt 0) { $Percent = Get-GameRandomNumber 5 20 }
     foreach ($wagon in @($Train.Wagons)) {
         if ($wagon.Derailed -or [int]$wagon.Passengers -le 0) {
             $wagon.InvalidTickets = 0

@@ -7,8 +7,8 @@ Diese Implementierungsdatei wird von Strecke.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# Offline-Route: Liefert drei bewusst simulierte Etappen, die ohne Internet testbar sind.
-function Offline-Route {
+# Get-OfflineRoute: Liefert drei bewusst simulierte Etappen, die ohne Internet testbar sind.
+function Get-OfflineRoute {
     # Frische Etappenobjekte pro Aufruf: die Vorlage selbst bleibt unveraendert.
     $stages = foreach ($stageDefinition in $script:OfflineTrackDefinition.Stages) {
         New-Stage `

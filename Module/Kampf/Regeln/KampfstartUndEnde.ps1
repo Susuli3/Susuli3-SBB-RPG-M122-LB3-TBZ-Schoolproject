@@ -7,8 +7,8 @@ Diese Implementierungsdatei wird von Regeln.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# Begin-Battle: Erstellt den Gegner, setzt turnbezogene Werte zurück und autospeichert den Kampf.
-function Begin-Battle($Game) {
+# Start-Battle: Erstellt den Gegner, setzt turnbezogene Werte zurück und autospeichert den Kampf.
+function Start-Battle($Game) {
     [void](Update-SaveSchema $Game)
     $isBoss = [bool]$Game.NextBattleBoss
     $enemy = New-Enemy $Game
@@ -27,6 +27,7 @@ function Begin-Battle($Game) {
         Enemy = $enemy
         Turn = 1
         TurnStarted = 0
+        Phase = 'RoundStart'
         BattleLog = @()
         Journey = (New-BattleJourney $Game.Route)
         Performance = (New-PerformanceRecord $Game $enemy $isBoss)
@@ -44,15 +45,22 @@ function Begin-Battle($Game) {
 }
 
 
-# End-Battle: Vergibt die bisherigen Belohnungen bzw. Strafen EINMAL.
+# Complete-Battle: Vergibt die bisherigen Belohnungen bzw. Strafen EINMAL.
 # Auch nach einem Neustart darf ein abgeschlossener Kampf nicht erneut
 # Geld oder XP vergeben. Das Ergebnis steht zusätzlich im Ereignisprotokoll.
-function End-Battle($Game) {
+function Complete-Battle {
+    [CmdletBinding()]
+    param (
+        [Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $Game,
+        [switch] $Quiet,
+        [switch] $PassThru
+    )
     if ($null -eq $Game.Battle) { return }
     [void](Update-SaveSchema $Game)
     $player = $Game.Player
     $enemy = $Game.Battle.Enemy
     $victory = ([int]$enemy.HP -le 0)
+    $presentationMessages = @()
     $performance = $Game.Battle.Performance
     $settlement = Get-BattleSettlement $Game $victory
     $Game.LastBattleSettlement = $settlement
@@ -63,7 +71,7 @@ function End-Battle($Game) {
         $Game.Wins = [int]$Game.Wins + 1
         $message = ((Get-GameText 'KampfstartUndEnde.Sieg0Chf1XpLeistungsfaktor2') -f
             $settlement.Money, $settlement.XP, $settlement.MultiplierPercent)
-        Say $message
+        $presentationMessages += $message
         Add-GameLog $Game $message
         Add-GameLog $Game ((Get-GameText 'KampfstartUndEnde.Leistungsbewertung') -f
             $settlement.LevelModifierPercent, $settlement.StrengthModifierPercent,
@@ -72,7 +80,7 @@ function End-Battle($Game) {
         while ([int]$Game.XP -ge ([int]$Game.Level * 50)) {
             $Game.Level = [int]$Game.Level + 1
             $levelMessage = (Get-GameText 'KampfstartUndEnde.StufenaufstiegStufe') + $Game.Level
-            Say $levelMessage
+            $presentationMessages += $levelMessage
             Add-GameLog $Game $levelMessage
         }
         if ($performance.IsBoss) {
@@ -93,7 +101,7 @@ function End-Battle($Game) {
             $Game.Ending = 'SIEG: Strecke abgeschlossen!'
             $Game.InRun = $false
             $Game.StageIndex = 0
-            Say $Game.Ending
+            $presentationMessages += $Game.Ending
             Add-GameLog $Game $Game.Ending
         }
     }
@@ -106,7 +114,7 @@ function End-Battle($Game) {
         Set-TrainHealth $player 0
         $Game.ReturnToDepot = $true
         $message = ((Get-GameText 'KampfstartUndEnde.NiederlageZuruckZumDepot0Chf') -f $settlement.Money)
-        Say $message
+        $presentationMessages += $message
         Add-GameLog $Game $message
         Add-GameLog $Game (Get-GameText 'KampfstartUndEnde.ZugFahrunfaehig')
     }
@@ -118,4 +126,11 @@ function End-Battle($Game) {
     # weder nochmals abrechnen noch die seltene Beute erneut würfeln.
     $Game.Battle = $null
     Save-Game $Game
+    # Die Abrechnung steht bereits im Save, bevor die Konsole sie anzeigt.
+    if (-not $Quiet) {
+        foreach ($presentationMessage in $presentationMessages) { Write-GameMessage $presentationMessage }
+    }
+    if ($PassThru) {
+        return [pscustomobject]@{ Victory = $victory; Settlement = $settlement; Messages = $presentationMessages }
+    }
 }

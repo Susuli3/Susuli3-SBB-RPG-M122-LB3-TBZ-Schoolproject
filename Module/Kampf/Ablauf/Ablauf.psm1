@@ -15,8 +15,16 @@ Import-Module (Join-Path $PSScriptRoot '../../Wirtschaft/Wirtschaft.psd1') -Erro
 . (Join-Path $PSScriptRoot '../../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot 'Runden.ps1')
 . (Join-Path $PSScriptRoot 'Kampfauswahl.ps1')
+. (Join-Path $PSScriptRoot 'AktionsErgebnis.ps1')
+. (Join-Path $PSScriptRoot 'SpielerAktionen.ps1')
+. (Join-Path $PSScriptRoot 'Kampfphasen.ps1')
 . (Join-Path $PSScriptRoot 'Kampfmenue.ps1')
 . (Join-Path $PSScriptRoot 'Kampfergebnis.ps1')
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.
+
+# Kompatibilität für ältere Funktionsaufrufe; neuer Code benutzt Verb-Noun.
+Set-Alias -Name 'Battle-Loop' -Value 'Start-BattleLoop'
+Set-Alias -Name 'Turn-Start' -Value 'Initialize-BattleTurn'
+Set-Alias -Name 'Enemy-Turn' -Value 'Invoke-EnemyTurn'

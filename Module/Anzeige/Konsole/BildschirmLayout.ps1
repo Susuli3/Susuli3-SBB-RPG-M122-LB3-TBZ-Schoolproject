@@ -77,11 +77,11 @@ function Format-CuiCardGrid {
 function Show-CuiCardGrid {
     param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact, [switch]$Centered)
     foreach ($line in @(Format-CuiCardGrid -Cards $Cards -ColumnWidth $ColumnWidth -ColumnCount $ColumnCount -Compact:$Compact -Centered:$Centered)) {
-        Say $line
+        Write-GameMessage $line
     }
 }
 
 function Show-CenteredLine([string]$Text) {
     $indent = [Math]::Max(0,[int][Math]::Floor(((Get-DisplayWidth) - (Get-CuiTextWidth $Text)) / 2))
-    Say ((' ' * $indent) + $Text)
+    Write-GameMessage ((' ' * $indent) + $Text)
 }

@@ -7,10 +7,12 @@ Diese Implementierungsdatei wird von Ablauf.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# Turn-Start: Beginn eigener Runde: Restaurant produziert Essen; Cooldowns sinken.
-function Turn-Start($Game) {
+# Initialize-BattleTurn: Beginn eigener Runde: Restaurant produziert Essen; Cooldowns sinken.
+function Initialize-BattleTurn {
+    [CmdletBinding()]
+    param ([Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $Game)
     $player = $Game.Player
-    if (Has-Restaurant $player) {
+    if (Test-ActiveRestaurant $player) {
         $foodBefore = [int]$player.Food
         $player.Food = [Math]::Min(5, $foodBefore + 1)
         if ([int]$player.Food -gt $foodBefore) {
@@ -40,7 +42,7 @@ function Get-EnemyAttackPercentage([int]$PlayerLevel) {
 }
 
 
-# Enemy-Turn: Einfache Gegner-KI wählt zwischen Kontrolle, Wagenfähigkeiten, Essen und Angriff.
+# Invoke-EnemyTurn: Einfache Gegner-KI wählt zwischen Kontrolle, Wagenfähigkeiten, Essen und Angriff.
 function Get-RegionalEnemyAttackPercentage($Game) {
     $value = Get-EnemyAttackPercentage ([int]$Game.Level)
     if ($Game.Region -eq 'Alpenraum') { $value += 10 }
@@ -50,7 +52,14 @@ function Get-RegionalEnemyAttackPercentage($Game) {
     return [Math]::Min(100, $value)
 }
 
-function Enemy-Turn($Game) {
+function Invoke-EnemyTurn {
+    [CmdletBinding()]
+    param (
+        [Parameter(Mandatory)] [ValidateNotNull()] [pscustomobject] $Game,
+        [ValidateRange(1, 100)] [int] $DecisionRoll,
+        [switch] $Quiet,
+        [switch] $PassThru
+    )
     $enemy = $Game.Battle.Enemy
     $player = $Game.Player
     if ($enemy.HP -le 0 -or $player.HP -le 0) { return }
@@ -58,24 +67,29 @@ function Enemy-Turn($Game) {
     if ($enemy.ChaosAbilityCooldown -gt 0) { $enemy.ChaosAbilityCooldown-- }
     if ($enemy.InspectorCooldown -gt 0) { $enemy.InspectorCooldown-- }
     if ($enemy.FineTurns -gt 0) { $enemy.FineTurns-- }
-    if (Has-Restaurant $enemy) { $enemy.Food = [Math]::Min(5, [int]$enemy.Food + 1) }
+    if (Test-ActiveRestaurant $enemy) { $enemy.Food = [Math]::Min(5, [int]$enemy.Food + 1) }
     # 70% Grundwahrscheinlichkeit für einen Angriff; Spezialzüge seltener.
-    $action = Select-EnemyAction $Game (Random-Number 1 100)
+    if (-not $PSBoundParameters.ContainsKey('DecisionRoll')) {
+        $DecisionRoll = Get-GameRandomNumber 1 100
+    }
+    $action = Select-EnemyAction $Game $DecisionRoll
     $message = ''
     switch ($action) {
-        'Inspect' { $message = Inspector-Check $enemy $player $Game }
+        'Inspect' { $message = Invoke-TicketInspection $enemy $player $Game }
         'VIP' {
             $result = Invoke-WagonAbility $enemy $player 'V'
             if ($result.Success) { $message = $result.Message }
             else {
-                $message = Action-Attack $enemy $player $Game.Route.Stages[$Game.StageIndex] (Get-RegionalEnemyAttackPercentage $Game)
+                $action = 'Attack'
+                $message = Invoke-TrainAttack $enemy $player $Game.Route.Stages[$Game.StageIndex] (Get-RegionalEnemyAttackPercentage $Game)
             }
         }
         'Chaos' {
             $result = Invoke-WagonAbility $enemy $player 'S'
             if ($result.Success) { $message = $result.Message }
             else {
-                $message = Action-Attack $enemy $player $Game.Route.Stages[$Game.StageIndex] (Get-RegionalEnemyAttackPercentage $Game)
+                $action = 'Attack'
+                $message = Invoke-TrainAttack $enemy $player $Game.Route.Stages[$Game.StageIndex] (Get-RegionalEnemyAttackPercentage $Game)
             }
         }
         'Heal' {
@@ -92,7 +106,7 @@ function Enemy-Turn($Game) {
             # nur beim erfolgreichen Abschluss eines Kampfes.
             $attackPercentage = Get-RegionalEnemyAttackPercentage $Game
 
-            $message = Action-Attack $enemy $player `
+            $message = Invoke-TrainAttack $enemy $player `
                 $Game.Route.Stages[$Game.StageIndex] $attackPercentage
         }
     }
@@ -101,6 +115,9 @@ function Enemy-Turn($Game) {
     }
     # Separater Verlauf für Gegnerzüge; wird im Save mitgespeichert.
     $logEintrag = (Get-GameText 'Runden.GegnerPraefix') + $message
-    Say $logEintrag
     Add-EnemyLog $Game $logEintrag
+    if (-not $Quiet) { Write-GameMessage $logEintrag }
+    if ($PassThru) {
+        return [pscustomobject]@{ Action = $action; Message = $logEintrag }
+    }
 }

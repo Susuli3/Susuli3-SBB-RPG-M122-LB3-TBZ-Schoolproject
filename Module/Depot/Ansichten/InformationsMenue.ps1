@@ -2,7 +2,7 @@
 # Depot-Informationen und Bestandsansicht.
 
 # Selten benötigte Informationen müssen nicht das Hauptmenü überladen.
-function Depot-InformationMenu($Game) {
+function Show-DepotInformationMenu($Game) {
     while ($true) {
         Clear-ScreenSafe
         Show-Section (Get-GameText 'DepotHub.DepotWeitereInformationen')
@@ -18,19 +18,19 @@ function Depot-InformationMenu($Game) {
                 Show-Section (Get-GameText 'DepotHub.ZugstatusUndStrecke')
                 Show-Train $Game.Player
                 Show-Stage $Game
-                Pause-Info
+                Wait-GameConfirmation
             }
             '2' {
                 Clear-ScreenSafe
                 Show-Section (Get-GameText 'DepotHub.InventarUndPersonal')
-                Say (Get-GameText 'DepotHub.WagenInDeinemZugOderImLager')
-                Say (Get-GameText 'DepotHub.UpgradesDauerhafteEffekteKeineVerwendbarenGegenstande')
-                Say (Get-GameText 'DepotHub.FahigkeitenKommenAutomatischVonMontierten12')
-                Say ((Get-GameText 'DepotHub.Billetkontrolleur0EinEinsatzProAbschnitt') -f $Game.Player.Inspector)
-                Say ((Get-GameText 'DepotHub.MarktNachschub0Marktberuhigung1') -f
+                Write-GameMessage (Get-GameText 'DepotHub.WagenInDeinemZugOderImLager')
+                Write-GameMessage (Get-GameText 'DepotHub.UpgradesDauerhafteEffekteKeineVerwendbarenGegenstande')
+                Write-GameMessage (Get-GameText 'DepotHub.FahigkeitenKommenAutomatischVonMontierten12')
+                Write-GameMessage ((Get-GameText 'DepotHub.Billetkontrolleur0EinEinsatzProAbschnitt') -f $Game.Player.Inspector)
+                Write-GameMessage ((Get-GameText 'DepotHub.MarktNachschub0Marktberuhigung1') -f
                     $Game.Economy.CoolingSingle, $Game.Economy.CoolingAll)
-                Say (Get-GameText 'DepotHub.LieferantenvertrageUnterShopLieferanten')
-                Pause-Info
+                Write-GameMessage (Get-GameText 'DepotHub.LieferantenvertrageUnterShopLieferanten')
+                Wait-GameConfirmation
             }
             '3' {
                 Clear-ScreenSafe
@@ -44,11 +44,11 @@ function Depot-InformationMenu($Game) {
                     ((Get-GameText 'DepotHub.Region0') -f $Game.Region)
                 )
                 Show-RecentLog $Game
-                Pause-Info
+                Wait-GameConfirmation
             }
             'S' { Save-Game $Game; return 'S' }
             '0' { return }
-            default { Say (Get-GameText 'DepotHub.BitteEineAngezeigteTasteEingeben'); Pause-Info }
+            default { Write-GameMessage (Get-GameText 'DepotHub.BitteEineAngezeigteTasteEingeben'); Wait-GameConfirmation }
         }
     }
 }

@@ -8,9 +8,10 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
 # Buy-Item: Kontrolliert das Guthaben und zieht einen Preis nur bei ausreichendem Geld ab.
-function Buy-Item($Game, [int]$Cost) {
+function Buy-Item($Game, [int]$Cost, [switch]$Quiet) {
+    if ($Cost -lt 0) { throw 'Ein Kaufpreis darf nicht negativ sein.' }
     if ($Game.Player.Money -lt $Cost) {
-        Say ((Get-GameText 'DepotService.ZuTeuerBenotigtChf') + $Cost)
+        if (-not $Quiet) { Write-GameMessage ((Get-GameText 'DepotService.ZuTeuerBenotigtChf') + $Cost) }
         return $false
     }
     $Game.Player.Money -= $Cost

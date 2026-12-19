@@ -44,8 +44,8 @@ function Show-BattleLogs($Game) {
     if ($enemyEntries.Count -eq 0) { $enemyEntries = @((Get-GameText 'Kampfmenue.KeineKampfmeldungen')) }
     $leftLines = @( (Format-CuiAccent (Get-GameText 'Meldungen.LetzteMeldungenDeinZug') 'Auswahl'); foreach ($entry in $playerEntries) { '- ' + [string]$entry } )
     $rightLines = @( (Format-CuiAccent (Get-GameText 'Meldungen.LetzteMeldungenGegner') 'Gegner'); foreach ($entry in $enemyEntries) { '- ' + [string]$entry } )
-    Say ''
-    foreach ($line in @(Format-CuiColumns -Left $leftLines -Right $rightLines)) { Say $line }
+    Write-GameMessage ''
+    foreach ($line in @(Format-CuiColumns -Left $leftLines -Right $rightLines)) { Write-GameMessage $line }
 
 }
 

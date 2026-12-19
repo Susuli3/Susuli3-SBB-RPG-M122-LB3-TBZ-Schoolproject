@@ -80,9 +80,9 @@ function New-JourneyRoute(
 }
 
 # Offline-Snapshot zum Spielen ohne API. Nicht identisch mit der klassischen,
-# absichtlich dreiteiligen Offline-Teststrecke (Offline-Route).
+# absichtlich dreiteiligen Offline-Teststrecke (Get-OfflineRoute).
 function New-OfflineJourneyRoute {
-    $oldRoute = Offline-Route
+    $oldRoute = Get-OfflineRoute
     $originalStages = @($oldRoute.Stages)
 
     $start = [string]$originalStages[0].Name -replace ' \(Bahnhof\)$', ''

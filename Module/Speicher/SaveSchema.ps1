@@ -107,5 +107,18 @@ function Update-SaveSchema($Game) {
         $performance = New-PerformanceRecord $Game $Game.Battle.Enemy $false
         $Game.Battle | Add-Member -NotePropertyName Performance -NotePropertyValue $performance
     }
+    if ($null -ne $Game.Battle) {
+        if ($null -eq $Game.Battle.PSObject.Properties['TurnStarted']) {
+            $Game.Battle | Add-Member -NotePropertyName TurnStarted -NotePropertyValue 0
+        }
+        if ($null -eq $Game.Battle.PSObject.Properties['Phase']) {
+            # Alte Saves können nicht zwischen einem bereits ausgeführten
+            # Spielerzug und einer bloss geöffneten Aktionsauswahl unterscheiden.
+            $legacyPhase = if ($Game.Battle.TurnStarted -eq $Game.Battle.Turn) {
+                'AwaitingPlayer'
+            } else { 'RoundStart' }
+            $Game.Battle | Add-Member -NotePropertyName Phase -NotePropertyValue $legacyPhase
+        }
+    }
     return $Game
 }

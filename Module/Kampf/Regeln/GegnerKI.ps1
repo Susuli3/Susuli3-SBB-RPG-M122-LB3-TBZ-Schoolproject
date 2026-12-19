@@ -14,7 +14,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 function Select-EnemyAction($Game, [int]$Roll) {
     $enemy = $Game.Battle.Enemy
     $player = $Game.Player
-    if ($Roll -le 12 -and $enemy.Inspector -and -not (Can-Inspect $Game $enemy)) {
+    if ($Roll -le 12 -and $enemy.Inspector -and -not (Get-TicketInspectionBlockReason $Game $enemy)) {
         return 'Inspect'
     }
     if ($Roll -ge 13 -and $Roll -le 17 -and $enemy.VIPAbilityCooldown -eq 0 -and

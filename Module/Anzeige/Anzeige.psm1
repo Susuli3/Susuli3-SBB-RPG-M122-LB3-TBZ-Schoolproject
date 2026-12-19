@@ -30,3 +30,10 @@ Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -Dis
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.
+
+# Kompatibilität für ältere Funktionsaufrufe; neuer Code benutzt Verb-Noun.
+Set-Alias -Name 'Say' -Value 'Write-GameMessage'
+Set-Alias -Name 'Pause-Info' -Value 'Wait-GameConfirmation'
+Set-Alias -Name 'Wagon-Label' -Value 'Format-WagonLabel'
+Set-Alias -Name 'Wagon-EffectText' -Value 'Get-WagonEffectText'
+Set-Alias -Name 'Person-ItemDescription' -Value 'Get-PersonItemDescription'

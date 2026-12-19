@@ -6,12 +6,12 @@ Nach dem Laden befindet sich der Spieler im Depot, NICHT im Shop.
 Der Zug bleibt in allen Depot-Unteransichten sichtbar. Der Builder verwaltet
 montierte und gekaufte (noch nicht montierte) Wagen getrennt.
 
-Die Rueckgabe von Depot-Loop steuert den Launcher:
+Die Rueckgabe von Start-DepotLoop steuert den Launcher:
   'F' = Fahrtmenue, 'S' = anderen Spielstand waehlen,
   'Q' = zum Titelbildschirm zurueck.
 #>
 
-function Depot-Loop($Game) {
+function Start-DepotLoop($Game) {
     [void](Update-SaveSchema $Game)
     if (-not $Game.TutorialSeen) { Show-FirstJourneyGuide $Game }
     while ($true) {
@@ -20,19 +20,19 @@ function Depot-Loop($Game) {
         Show-SceneHeader (Get-GameText 'DepotHub.DepotDeinAusgangspunkt') 'Depot'
         Show-QuickTrainSummary $Game.Player
         $nextLevelXP = [int]$Game.Level * 50
-        Say ((Get-GameText 'DepotHub.Stufe0Xp12Siege3') -f
+        Write-GameMessage ((Get-GameText 'DepotHub.Stufe0Xp12Siege3') -f
             $Game.Level, $Game.XP, $nextLevelXP, $Game.Wins)
-        Say ''
+        Write-GameMessage ''
         if ($Game.Player.HP -le 0) {
-            Say (Get-GameText 'DepotHub.NachsterSchritt4ServiceDeinZugMuss')
+            Write-GameMessage (Get-GameText 'DepotHub.NachsterSchritt4ServiceDeinZugMuss')
         }
         elseif ($Game.Wins -eq 0) {
-            Say (Get-GameText 'DepotHub.NachsterSchritt1ErsteFahrtStarten')
+            Write-GameMessage (Get-GameText 'DepotHub.NachsterSchritt1ErsteFahrtStarten')
         }
         else {
-            Say (Get-GameText 'DepotHub.TippFahrtStartenOderWagenImShop')
+            Write-GameMessage (Get-GameText 'DepotHub.TippFahrtStartenOderWagenImShop')
         }
-        Say ''
+        Write-GameMessage ''
         Show-MenuGrid ([ordered]@{
             '1' = (Get-GameText 'DepotHub.FahrtStartenKampfFortsetzen')
             '2' = (Get-GameText 'DepotHub.ZugVerwaltenWagenMontierenAbstellen')
@@ -42,19 +42,19 @@ function Depot-Loop($Game) {
             'H' = (Get-GameText 'DepotHub.SpielhandbuchDepot')
             '0' = (Get-GameText 'DepotHub.ZumTitelbildschirm')
         })
-        Say ''
+        Write-GameMessage ''
         $choice = Read-Choice (Get-GameText 'DepotHub.Depot')
         switch ($choice) {
             '1' { return 'F' }
-            '2' { Builder-Loop $Game }
-            '3' { Shop-Loop $Game }
-            '4' { Service-Loop $Game }
+            '2' { Start-BuilderLoop $Game }
+            '3' { Start-ShopLoop $Game }
+            '4' { Start-ServiceLoop $Game }
             '5' {
-                if ((Depot-InformationMenu $Game) -eq 'S') { return 'S' }
+                if ((Show-DepotInformationMenu $Game) -eq 'S') { return 'S' }
             }
             'H' { Show-GameHelp 'Depot' }
             '0' { Save-Game $Game; return 'Q' }
-            default { Say (Get-GameText 'DepotHub.BitteEineAngezeigteTasteEingeben'); Pause-Info }
+            default { Write-GameMessage (Get-GameText 'DepotHub.BitteEineAngezeigteTasteEingeben'); Wait-GameConfirmation }
         }
     }
 }

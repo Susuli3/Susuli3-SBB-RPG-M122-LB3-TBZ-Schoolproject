@@ -10,8 +10,8 @@ in ihrer bestehenden Reihenfolge. Kein separates Spielmodul.
 # betreffen hier zusätzlich die Konsole; ohne Konsolenhost sind sie optional.
 $utf8Encoding = [System.Text.UTF8Encoding]::new($false)
 $OutputEncoding = $utf8Encoding
-try { [Console]::InputEncoding = $utf8Encoding } catch { }
-try { [Console]::OutputEncoding = $utf8Encoding } catch { }
+try { [Console]::InputEncoding = $utf8Encoding } catch { Write-Verbose ('Konsolenfunktion nicht verfügbar: ' + $_.Exception.Message) }
+try { [Console]::OutputEncoding = $utf8Encoding } catch { Write-Verbose ('Konsolenfunktion nicht verfügbar: ' + $_.Exception.Message) }
 
 # Importiere die Modulmanifeste relativ zu Module/System.
 $moduleRoot = Split-Path -Parent $PSScriptRoot

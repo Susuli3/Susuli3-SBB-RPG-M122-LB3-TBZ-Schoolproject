@@ -23,13 +23,13 @@ function Run-UsabilityTests {
     }
     finally { $env:SBB_JRPG_ANIMATIONS = $animationSetting }
 
-    $fresh = New-Game (Offline-Route)
+    $fresh = New-Game (Get-OfflineRoute)
     Assert-True (-not $fresh.TutorialSeen) 'Tutorial: Neues Spiel startet ohne Einführungsabschluss'
     $fresh.TutorialSeen = $true
     [void](Update-SaveSchema $fresh)
     Assert-True $fresh.TutorialSeen 'Tutorial: Abgeschlossener Status bleibt erhalten'
 
-    $old = New-Game (Offline-Route)
+    $old = New-Game (Get-OfflineRoute)
     $old.PSObject.Properties.Remove('TutorialSeen')
     [void](Update-SaveSchema $old)
     Assert-True $old.TutorialSeen 'Tutorial: Alte Saves erhalten keinen erzwungenen Erststart'
@@ -47,7 +47,7 @@ function Run-UsabilityTests {
     Assert-True ($wideColumns.Count -eq 1) 'CUI: Breiter Bildschirm nutzt beide Seiten'
 
     # Reale Backendpreise statt Duplikate in der Benutzeroberfläche.
-    $game = New-Game (Offline-Route)
+    $game = New-Game (Get-OfflineRoute)
     $second = Get-ShopPrice $game 'Second' 45
     Complete-MarketPurchase $game 'Second'
     $afterPurchase = Get-ShopPrice $game 'Second' 45
