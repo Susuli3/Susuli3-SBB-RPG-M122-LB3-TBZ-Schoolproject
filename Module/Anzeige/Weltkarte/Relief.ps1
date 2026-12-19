@@ -32,27 +32,29 @@ function Get-WorldMapArt {
 # Ansichtsgrösse und Netz bleiben beim Navigieren meist konstant. Die
 # aufwendigeren Schritte müssen nur bei einer Grössenänderung erneut laufen.
 function New-WorldMapCanvas {
-    param($Network, [string[]]$OpenRegions, [int]$Width, [int]$Rows)
+    param($Network, [string[]]$OpenRegions, [int]$Width, [int]$Rows, $View = $null)
+    if ($null -eq $View) { $View = Get-WorldMapView $Network '' }
     $art = Get-WorldMapArt
     $height = 2 * $Rows
     $pixels = [string[]]::new($Width * $height)
     $points = @{}
     for ($y = 0; $y -lt $height; $y++) {
-        $source = $art.Terrain[[int][Math]::Round(47 * $y / ($height - 1))]
+        $source = $art.Terrain[[int][Math]::Round($View.Top + $View.SpanY * $y / ($height - 1))]
         for ($x = 0; $x -lt $Width; $x++) {
-            $pixels[$y * $Width + $x] = [string]$source[[int][Math]::Round(119 * $x / ($Width - 1))]
+            $pixels[$y * $Width + $x] = [string]$source[[int][Math]::Round($View.Left + $View.SpanX * $x / ($Width - 1))]
         }
     }
-    Set-JrpgFlag $pixels $Width $Rows
+    if ($View.Depth -eq 0) { Set-JrpgFlag $pixels $Width $Rows }
     # Bei kleiner Auflösung können eng benachbarte Halte auf dieselbe Zelle
     # fallen. Zuerst die Hauptbahnhöfe platzieren, dann freie Nachbarzellen.
     $occupied = @{}
     $ordered = @($Network.Stations.Values | Sort-Object Detail -Stable)
     foreach ($station in $ordered) {
-        $x = [int][Math]::Round($station.X * ($Width - 1) / 119)
-        $y = [int][Math]::Round($station.Y * ($Rows - 1) / 47)
+        $x = [int][Math]::Round(($station.X - $View.Left) * ($Width - 1) / $View.SpanX)
+        $y = [int][Math]::Round(($station.Y - $View.Top) * ($Rows - 1) / $View.SpanY)
         $pos = $y * $Width + $x
-        if ($occupied[$pos]) {
+        $inside = $x -ge 0 -and $x -lt $Width -and $y -ge 0 -and $y -lt $Rows
+        if ($inside -and $occupied[$pos]) {
             for ($radius = 1; $occupied[$pos] -and $radius -lt $Width; $radius++) {
                 foreach ($dx in @($radius, -$radius)) {
                     if ($x + $dx -lt 1 -or $x + $dx -ge $Width - 1) { continue }
@@ -60,8 +62,9 @@ function New-WorldMapCanvas {
                 }
             }
         }
-        $occupied[$pos] = $true
+        if ($inside) { $occupied[$pos] = $true }
         $points[$station.Id] = [pscustomobject]@{
+            Inside = $inside
             X = $x
             Y = $y
             Open = $station.Region -in $OpenRegions
@@ -77,10 +80,13 @@ function New-WorldMapCanvas {
         $dx = $b.X - $a.X
         $dy = 2 * ($b.Y - $a.Y)
         $steps = [Math]::Max([Math]::Abs($dx),[Math]::Abs($dy))
-        if ($steps -eq 0) { throw "Zu wenig Abstand zwischen $($edge.From) und $($edge.To)." }
+        # Gleise ausserhalb des Ausschnitts dürfen bis zum Bildrand reichen.
+        # Auch bei zwei unsichtbaren Endpunkten kann die Linie das Bild kreuzen.
+        if ($steps -eq 0) { continue }
         $indices = @(for ($step = 0; $step -le $steps; $step++) {
             $x = $a.X + [int][Math]::Round($dx * $step / $steps)
             $y = 2 * $a.Y + [int][Math]::Round($dy * $step / $steps)
+            if ($x -lt 1 -or $x -ge $Width - 1 -or $y -lt 1 -or $y -ge $height - 1) { continue }
             $pos = $y * $Width + $x
             $pixels[$pos - 1] = 'ink'
             $pixels[$pos + 1] = 'ink'
@@ -100,11 +106,13 @@ function New-WorldMapCanvas {
     # Bei mehreren freien Positionen gewinnt die mit den wenigsten verdeckten Gleispixeln.
     $reserved = [bool[]]::new($Width * $Rows)
     foreach ($point in $points.Values) {
+        if (-not $point.Inside) { continue }
         $reserved[$point.Y * $Width + $point.X] = $true
     }
     $labels = @{}
     foreach ($station in $ordered) {
         $point = $points[$station.Id]
+        if (-not $point.Inside -or -not $View.Stations.Contains($station.Id)) { continue }
         $size = $station.Name.Length + 3
         $left = [Math]::Clamp($point.X - [int][Math]::Floor($size / 2), 0, ($Width - $size))
         $side = if ($station.Label -eq 'oben') { -1 } else { 1 }
@@ -134,7 +142,7 @@ function New-WorldMapCanvas {
     }
     return [pscustomobject]@{
         Width = $Width; Rows = $Rows; Art = $art; Pixels = $pixels
-        Points = $points; Tracks = $tracks; Labels = $labels; Network = $Network
+        Points = $points; Tracks = $tracks; Labels = $labels; Network = $Network; View = $View
     }
 }
 
@@ -155,7 +163,13 @@ function Format-WorldMapPixels {
     foreach ($station in $Canvas.Network.Stations.Values) {
         $id = $station.Id
         $point = $Canvas.Points[$id]
-        $node = if ($station.Detail) { '•' } else { '●' }
+        if (-not $point.Inside) { continue }
+        # Nachbarorte bleiben als Orientierungspunkte am selben Gleis sichtbar.
+        if (-not $Canvas.View.Stations.Contains($id) -and $id -ne $Start -and $id -notin $Plan.Path) {
+            $overlay[$point.Y * $width + $point.X] = @(($bg['ink'] + $fg['muted'] + '·'), 1)
+            continue
+        }
+        $node = if ($station.Detail -and $Canvas.View.Depth -eq 0) { '•' } else { '●' }
         $paper = 'ink'
         $pen = 'label'
         $prefix = '  '
@@ -171,7 +185,7 @@ function Format-WorldMapPixels {
         $label = $prefix + $station.Name + ' '
         $onRoute = $id -eq $Start -or $id -in $Plan.Path
         $showName = $id -eq $Focus -or ($onRoute -and $script:Prefs.Labels -ne 'Nur Fokus') -or
-            ($script:Prefs.Labels -eq 'Alle' -and -not $station.Detail)
+            ($script:Prefs.Labels -eq 'Alle' -and ($Canvas.View.Depth -gt 0 -or -not $station.Detail))
         if ($showName -and $Canvas.Labels.ContainsKey($id)) {
             $overlay[$Canvas.Labels[$id]] = @(($bg[$paper] + $fg[$pen] + $label), $label.Length)
         }

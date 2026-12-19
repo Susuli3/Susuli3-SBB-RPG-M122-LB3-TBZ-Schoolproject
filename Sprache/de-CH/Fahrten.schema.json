@@ -84,6 +84,7 @@
                 "Spielstand",
                 "Bedienung",
                 "Kompakt",
+                "HaltWaehlen",
                 "Liste",
                 "Bestaetigen",
                 "Uebernehmen",
@@ -169,6 +170,10 @@
                     "minLength": 1
                 },
                 "Kompakt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "HaltWaehlen": {
                     "type": "string",
                     "minLength": 1
                 },

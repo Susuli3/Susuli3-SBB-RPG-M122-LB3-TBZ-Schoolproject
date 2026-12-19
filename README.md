@@ -124,7 +124,7 @@ Mit `-VisualDemo` im Teststarter kannst du unter **Weltkarte · Fahrtverlauf ab 
 
 ## Steuerung und Darstellung
 
-Pfeiltasten wählen Karten, Enter oder Leertaste bestätigt. Esc führt zurück oder öffnet im Kampf das Pausenmenü. Im Titel erscheint eine Sicherheitsabfrage mit Nein als Vorgabe. Home/End springt zu erster/letzter Auswahl; Bild auf/ab blättert im Handbuch. Echte Texteingaben (z. B. Spielstandname) bleiben erhalten. Nicht unterstützte Hosts verwenden die ursprüngliche textbasierte Auswahl. In der aktiven Karte erscheinen Pfeil und Doppelrahmen gleichzeitig. Bei langen Menüs zeigt das Sichtfenster vollständige Kartenreihen und die Fusszeile bleibt separat; nach Grössenänderung kann die Fusszeile bis zum nächsten Aufbau als Fallback dienen.
+Pfeiltasten wählen Karten, Die Leertaste wählt ihn direkt, Enter bestätigt in der Stadtansicht. Esc führt zurück oder öffnet im Kampf das Pausenmenü. Im Titel erscheint eine Sicherheitsabfrage mit Nein als Vorgabe. Home/End springt zu erster/letzter Auswahl; Bild auf/ab blättert im Handbuch. Echte Texteingaben (z. B. Spielstandname) bleiben erhalten. Nicht unterstützte Hosts verwenden die ursprüngliche textbasierte Auswahl. In der aktiven Karte erscheinen Pfeil und Doppelrahmen gleichzeitig. Bei langen Menüs zeigt das Sichtfenster vollständige Kartenreihen und die Fusszeile bleibt separat; nach Grössenänderung kann die Fusszeile bis zum nächsten Aufbau als Fallback dienen.
 
 Die Detailgrafik nutzt zwei vertikale Farbpixel pro Terminalzelle. Die Standardgrösse bleibt 15 × 5 Zellen. Die fünf neuen Produkt-Icons belegen 8 × 4 Zellen; die Szenenbilder wurden neu gezeichnet. Grosse Züge werden bevorzugt umgebrochen. `SBB_JRPG_CLASSIC_PIXELS=1` wählt die ursprünglichen Vollblockmasken; `NO_COLOR=1` oder `SBB_JRPG_NO_COLOR=1` deaktiviert ANSI-Farben; `SBB_JRPG_ANIMATIONS=0` deaktiviert Animationen. Diese Variablen können vor dem Start in PowerShell gesetzt werden, z. B. `$env:SBB_JRPG_CLASSIC_PIXELS='1'`.
 
@@ -134,7 +134,7 @@ Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, de
 
 ## Neu in v0.23
 
-- **Fahrten → Weltkarte → Z** öffnet den Kantonszoom. Oben und unten wählen, rechts oder Enter vergrössert den Ausschnitt, links oder Esc geht eine Ebene zurück.
+- **Fahrten → Weltkarte** zeigt die Schweiz. Enter oder Z zoomt zuerst in den Kanton, dann in die Stadt. Pfeile und Tab wechseln den Bahnhof. Esc zoomt eine Ebene zurück.
 - **Fahrten → Fahrtenbuch** zeigt vier zusammenhängende Briefaufträge. Der erste geht nach Olten. Das Spiel schreibt die Prämie erst beim Abschluss am Ziel gut.
 - **Fahrten → Lokaler Fahrplan** liest Dateien aus `Module/Strecke/Daten/Import/`. Die fiktive Bahnpost von Zürich HB über Aarau nach Olten braucht elf Runden bis zum Ziel. Der reguläre Atlas verwendet bevorzugt die API.
 - **Fahrt fortsetzen** übernimmt bei einem frühen Sieg den Countdown und ein offenes Haltefenster. Wer eine andere Verbindung bestätigt, ersetzt die laufende Reise.
@@ -144,13 +144,13 @@ Die [technische Übersicht](Dokumentation/CODE-GUIDE.html#layout) erklärt die X
 ## Auf der Weltkarte fahren
 
 1. Öffne im Depot **Fahrt starten / Kampf fortsetzen** und wähle **Weltkarte · Strecke planen**.
-2. Wähle mit Pfeiltasten oder Tab einen Startbahnhof. Enter oder Leertaste bestätigt. Wähle danach das Ziel. Die goldene Linie zeigt den lokalen Vorschauweg. Bei bekanntem Standort beginnt die nächste Fahrt dort.
+2. Wähle mit Pfeiltasten oder Tab einen Startbahnhof. Die Leertaste wählt ihn direkt, Enter bestätigt in der Stadtansicht. Wähle danach das Ziel. Die goldene Linie zeigt den lokalen Vorschauweg. Bei bekanntem Standort beginnt die nächste Fahrt dort.
 3. Prüfe die tatsächlichen API-Halte oder die lokale Ersatzfahrt, Dauer und Zielregion. Erst die letzte Bestätigung ersetzt und speichert die Strecke, setzt die Etappe zurück und wählt die Zielregion. Esc geht jeweils einen Schritt zurück. H öffnet die Kartenhilfe.
 4. Starte im Fahrtenmenü den Kampf über **Aktuelle Strecke**. Öffne während des Kampfs mit Esc **Weltkarte · Fahrtverlauf**, um ohne Zugverbrauch den nächsten Halt zu prüfen.
 
 20 von 39 Bahnhöfen sind anfangs offen. Wähle einen gesperrten Bahnhof an, um die Voraussetzungen zu sehen. Kleine Fenster und farblose Terminals zeigen eine Liste. Die [Kartenhilfe](Handbuch/FahrtenUndKampf/FortschrittUndBosszuege/Weltkarte.md) erklärt Freischaltungen und Halterunden.
 
-Die Karte nutzt 39 Bahnhöfe und 56 lokale Vorschauverbindungen. In der Übersicht sind 15 Hauptbahnhöfe beschriftet, weitere Halte erscheinen als Punkte. Nach der Zielwahl fragt sie die Transport API für das gewählte Bahnhofspaar ab; ein standardmässig fünf Minuten gültiger Sitzungscache vermeidet Wiederholungsanfragen. Bei Offline-Modus oder Ausfall dient das XML-Netz als Ersatz. Echte Zwischenhalte sind im Fahrplan sichtbar, auch wenn sie nicht als Kartenmarkierungen vorliegen. Die API-Halte werden wieder mit dem früheren Zeitmassstab in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, ein bis acht Züge je Abschnitt. Haltefenster kosten eine zusätzliche Runde. Der Kampf endet durch Sieg oder Niederlage, nicht weil der Fahrplan abläuft. Der Kantonsatlas vergrössert Ausschnitte desselben schematischen Reliefs. Die Spielregionen bilden keine politischen Grenzen ab.
+Die Karte nutzt 39 Bahnhöfe und 56 lokale Vorschauverbindungen. In der Übersicht sind 15 Hauptbahnhöfe beschriftet, weitere Halte erscheinen als Punkte. Nach der Zielwahl fragt sie die Transport API für das gewählte Bahnhofspaar ab; ein standardmässig fünf Minuten gültiger Sitzungscache vermeidet Wiederholungsanfragen. Bei Offline-Modus oder Ausfall dient das XML-Netz als Ersatz. Echte Zwischenhalte sind im Fahrplan sichtbar, auch wenn sie nicht als Kartenmarkierungen vorliegen. Die API-Halte werden wieder mit dem früheren Zeitmassstab in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, ein bis acht Züge je Abschnitt. Haltefenster kosten eine zusätzliche Runde. Der Kampf endet durch Sieg oder Niederlage, nicht weil der Fahrplan abläuft. Alle Zoomstufen verwenden dasselbe Relief und Streckennetz. Die Spielregionen bilden keine politischen Grenzen ab.
 
 ## Karriere und Wirtschaft
 

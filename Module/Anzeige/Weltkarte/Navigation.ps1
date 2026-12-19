@@ -41,6 +41,8 @@ function Read-WorldMapStation {
     $confirm = $false
     $canvas = $null
     $clear = $true
+    $view = Get-WorldMapView $Network $Focus
+    $frames = [System.Collections.Queue]::new()
     $lastSize = ''
     try {
         if ($ansi) { Write-JrpgRaw ("`e[?25l") }
@@ -49,19 +51,20 @@ function Read-WorldMapStation {
             $width = Get-DisplayWidth
             $showMap = $ansi -and $width -ge 70 -and $height -ge 21
             $size = "$width/$height"
-            if ($lastSize -ne $size) { $canvas = $null; $clear = $true; $lastSize = $size }
+            if ($lastSize -ne $size) { $frames.Clear(); $canvas = $null; $clear = $true; $lastSize = $size }
             if ($clear -or -not $ansi) { Clear-ScreenSafe; $clear = $false }
             $plan = $Plans[$Focus]
             if ($showMap) {
                 if ($null -eq $canvas) {
                     $rows = [Math]::Min(30, [Math]::Min($height - 7, [int][Math]::Floor($width / 4.2)))
                     $mapWidth = [Math]::Min($width, [Math]::Min(148, 6 * $rows))
-                    $canvas = New-WorldMapCanvas $Network $Access.Open $mapWidth $rows
+                    $camera = if ($frames.Count) { $frames.Dequeue() } else { $view }
+                    $canvas = New-WorldMapCanvas $Network $Access.Open $mapWidth $rows $camera
                 }
                 $lines = @(Format-WorldMapScreen $canvas $Access $Focus $Start $plan $confirm)
             }
             else {
-                $lines = @(Format-WorldMapList $Network $Access $Focus $Start $plan $confirm $width $height $keyboard)
+                $lines = @(Format-WorldMapList $Network $Access $Focus $Start $plan $confirm $width $height $keyboard $view)
             }
 
             if ($ansi) {
@@ -75,6 +78,11 @@ function Read-WorldMapStation {
                 foreach ($line in $lines) {
                     [void]$frame.Append("`e[$top;1H`e[2K" + $indent + $line + $PSStyle.Reset)
                     $top++
+                }
+                if ($showMap -and $camera -ne $view) {
+                    Write-JrpgRaw ($frame.ToString()) -Frame
+                    $canvas = $null
+                    continue
                 }
                 Write-JrpgRaw ($frame.ToString())
             }
@@ -92,23 +100,25 @@ function Read-WorldMapStation {
                 elseif (-not $answer -or $answer -eq '0') { $key = 'Escape' }
                 elseif ($confirm) { $key = if ($answer -in @('J','Ja')) { 'Enter' } else { 'Escape' } }
                 else {
-                    $index = ConvertTo-SelectionIndex $answer $Network.Stations.Count
+                    $index = ConvertTo-SelectionIndex $answer $view.Stations.Count
                     if ($index -lt 0) { continue }
-                    $Focus = @($Network.Stations.Keys)[$index]
+                    $Focus = @($view.Stations.Keys)[$index]
                     $key = 'Enter'
                 }
             }
-            if ($key -eq 'Escape') {
-                if ($confirm) { $confirm = $false; continue }
-                return ''
-            }
-            if ($key -eq 'Z' -and -not $confirm) {
-                # Esc stellt den bisherigen Ausschnitt und die Auswahl wieder her.
-                $picked = Read-AtlasStation $Network $Access $Focus $Start $Plans
-                $clear = $true
-                if (-not $picked) { continue }
-                $Focus = $picked
-                $key = 'Enter'
+            if ($key -eq 'Escape' -and $confirm) { $confirm = $false; continue }
+            $zoomIn = -not $confirm -and $key -in @('Enter','Z') -and $view.Depth -lt 2
+            if ($zoomIn -or $key -eq 'Escape') {
+                if (-not $zoomIn -and $view.Depth -eq 0) { return '' }
+                $depth = if ($zoomIn) { $view.Depth + 1 } else { $view.Depth - 1 }
+                $next = Get-WorldMapView $Network $Focus $depth
+                if ($showMap -and (Test-ConsoleAnimation)) {
+                    foreach ($camera in (Get-WorldMapTransition $view $next)) { $frames.Enqueue($camera) }
+                }
+                # Der Fokus bleibt beim Zoom erhalten. Kein zweites Menü öffnen.
+                $view = $next
+                $canvas = $null
+                continue
             }
             if ($key -eq 'H') {
                 if ($ansi) { Write-JrpgRaw ("`e[?25h") }
@@ -125,7 +135,7 @@ function Read-WorldMapStation {
                 $confirm = $true
                 continue
             }
-            if (-not $confirm) { $Focus = Get-NextWorldMapStation $Network $Focus $key (-not $showMap) }
+            if (-not $confirm) { $Focus = Get-NextWorldMapStation $view $Focus $key (-not $showMap) }
         }
     }
     finally {

@@ -3,7 +3,7 @@
 ## Einmal von Zürich nach Bern
 
 1. Öffne im Depot Fahrt starten / Kampf fortsetzen und danach Weltkarte · Strecke planen.
-2. Wähle Zürich HB als Start, falls du noch keinen Standort hast. Bestätige mit Enter oder Leertaste.
+2. Wähle Zürich HB als Start, falls du noch keinen Standort hast. Mit der Leertaste wählst du den markierten Bahnhof direkt.
 3. Markiere Bern. Der goldene Vorschauweg kann über Olten führen. Unter der Karte stehen die Halte und die Reisedauer.
 4. Bestätige das Ziel. Prüfe die tatsächliche API-Verbindung oder lokale Ersatzfahrt. Bestätige bewusst mit Ja; erst dann ersetzt die bisherige Strecke, setzt die Etappe zurück und speichert die Zielregion.
 5. Wähle im Fahrtenmenü Aktuelle Strecke, um den Kampf zu beginnen.
@@ -20,9 +20,11 @@ Der Fahrplan läuft über mehrere Begegnungen. Bei einem frühen Sieg nimmst du 
 
 Ein Abschnitt dauert etwa eine Runde pro vier Fahrplanminuten, aufgerundet auf eine bis acht Runden. Bei fehlenden Zeiten gelten drei. Jeder Zwischenhalt kostet eine Halterunde. Der lokale Fahrplan verwendet hinterlegte Spielwerte.
 
-## Kantonsatlas und Bahnpost
+## Kartenzoom und Bahnpost
 
-Öffne die Weltkarte und drücke Z beim gewünschten Bahnhof. Die Karte zoomt über Kanton und Stadt bis zum Bahnhof. Mit Esc kommst du wieder zur ursprünglichen Auswahl. Mit oben und unten wechselst du die Auswahl. Rechts, Enter oder Leertaste öffnet die nächste Ebene. Links oder Esc geht zurück. Wähle etwa Zürich, dann die Stadt Zürich und schliesslich Zürich Oerlikon. Das goldene Kreuz zeigt die Auswahl, die goldene Linie den lokalen Weg. Die Karte ist schematisch. Die Region eines Bahnhofs bestimmt, welche EVO du brauchst.
+Markiere Zürich HB. Enter oder Z vergrössert den Kanton Zürich auf derselben Karte. Mit den Pfeiltasten oder Tab kannst du jetzt zwischen den Halten des Kantons wechseln. Drücke bei Zürich HB erneut Enter, um nur die Stadt Zürich zu erkunden. Wähle Zürich Oerlikon und bestätige mit Enter. Mit Esc zoomst du jeweils eine Ebene heraus. Der markierte Bahnhof bleibt ausgewählt.
+
+Die Leertaste wählt den Bahnhof auf jeder Zoomstufe direkt. Auch gesperrte Orte kannst du erkunden. Die Region des Bahnhofs bestimmt, welche EVO du für die Fahrt brauchst.
 
 Im Fahrtenbuch liegt der erste Brief für Olten. Nur eine abgeschlossene Fahrt mit diesem Ziel liefert ihn aus. Bei der Zustellung öffnet sich der nächste Brief. Ein Durchgangshalt zählt nicht. Die vier Prämien sind einmalig pro Spielstand.
 

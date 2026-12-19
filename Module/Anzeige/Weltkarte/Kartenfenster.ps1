@@ -42,9 +42,14 @@ function Format-WorldMapScreen {
     param($Canvas, $Access, [string]$Focus, [string]$Start, $Plan, [bool]$Confirm)
     $details = Get-WorldMapDetails $Canvas.Network $Access $Focus $Start $Plan $Confirm
     $width = $Canvas.Width
-    $count = @($Canvas.Network.Stations.Values | Where-Object { $_.Region -in $Access.Open }).Count
-    $status = (Get-GameText 'Weltkarte.Status') -f $count, $Canvas.Points.Count
-    $heading = Format-CuiAccent (Get-GameText 'Weltkarte.Titel') 'Titel'
+    $visible = $Canvas.View.Stations
+    $count = @($visible.Values | Where-Object { $_.Region -in $Access.Open }).Count
+    $status = (Get-GameText 'Weltkarte.Status') -f $count, $visible.Count
+    $title = $Canvas.View.Title
+    if ($title.Length -gt $width - 4) {
+        $title = $title.Substring((Get-GameText 'Weltkarte.Titel').Length + 5)
+    }
+    $heading = Format-CuiAccent $title 'Titel'
     Format-WorldMapBar $heading $status $width 'NebenText'
     Format-WorldMapPixels $Canvas $Focus $Start $Plan
 
@@ -57,7 +62,16 @@ function Format-WorldMapScreen {
     Format-WorldMapBar $legend $details.Summary $width 'Text'
 
     $step = Format-CuiAccent ('▶ ' + $details.Title) 'Key'
-    $destination = $details.Name + '   /   ' + $details.Region
+    $station = $Canvas.Network.Stations[$Focus]
+    $place = switch ($Canvas.View.Depth) {
+        0 { $station.Canton }
+        1 { $station.City }
+        2 { $details.Region }
+    }
+    $destination = $details.Name
+    if ($place -and $place -ne $details.Name -and ((Get-CuiTextWidth $step) + $destination.Length + $place.Length) -lt $width - 8) {
+        $destination += '   /   ' + $place
+    }
     Format-WorldMapBar $step $destination $width 'Text'
     # Im letzten Schritt muss der Hinweis zum Ersetzen immer sichtbar bleiben.
     if ($Confirm -and $details.Text.Length -gt $width - 4) {
@@ -77,6 +91,7 @@ function Format-WorldMapScreen {
     Format-CuiPanelLine ('  ' + $secondLine) $width $(if ($Confirm) { 'Warnung' } else { 'NebenText' })
 
     $control = if ($Confirm) { Get-GameText 'Weltkarte.Bestaetigen' }
+        elseif ($Canvas.View.Depth -eq 2) { Get-GameText 'Weltkarte.HaltWaehlen' }
         elseif ($width -ge 84) { Get-GameText 'Weltkarte.Bedienung' }
         else { Get-GameText 'Weltkarte.Kompakt' }
     Format-CuiPanelLine ('  ' + $control) $width 'Auswahl'
@@ -86,13 +101,15 @@ function Format-WorldMapScreen {
 # Halte und dieselben Freischaltungen über eine kompakte Liste zugänglich.
 function Format-WorldMapList {
     param($Network, $Access, [string]$Focus, [string]$Start, $Plan, [bool]$Confirm,
-          [int]$Width, [int]$Height, [bool]$Keyboard)
+          [int]$Width, [int]$Height, [bool]$Keyboard, $View = $null)
+    if ($null -eq $View) { $View = Get-WorldMapView $Network $Focus }
     $details = Get-WorldMapDetails $Network $Access $Focus $Start $Plan $Confirm
-    $ids = @($Network.Stations.Keys)
+    $ids = @($View.Stations.Keys)
     $index = [array]::IndexOf($ids, $Focus)
     $title = $details.Title + '  ' + ($index + 1) + '/' + $ids.Count
     Format-CuiAccent $title 'Auswahl'
     $note = if ($Confirm) { (Get-GameText 'Weltkarte.FahrtErsetzen') -f $details.Region }
+        elseif ($View.Depth -gt 0) { $View.Title.Substring((Get-GameText 'Weltkarte.Titel').Length + 5) }
         else { $details.Region }
     $display = @(
         Split-DisplayText $details.Text $Width
@@ -101,6 +118,7 @@ function Format-WorldMapList {
     )
     $control = if (-not $Keyboard) { '' }
         elseif ($Confirm) { Get-GameText 'Weltkarte.Kurz' }
+        elseif ($View.Depth -eq 2) { Get-GameText 'Weltkarte.KurzWahl' }
         elseif ($Width -ge 32) { Get-GameText 'Weltkarte.Liste' }
         else { Get-GameText 'Weltkarte.KurzWahl' }
     $rows = if ($Keyboard) { [Math]::Clamp($Height - 3 - $display.Count, 1, $ids.Count) } else { $ids.Count }
@@ -166,8 +184,10 @@ function Show-WorldMapProgress {
         Show-Section ('Fahrtverlauf · ' + $position)
         if ($point) {
             $rows = [Math]::Min(22, $height - 9)
-            $miniPlan = @{ Path = $knownPath }
-            foreach ($row in (Format-AtlasRelief $Network $point 1 ([Math]::Min(116,$width)) $rows $miniPlan $OpenRegions)) {
+            $miniPlan = @{ Path = $knownPath; Passed = $knownPath.IndexOf($point.Id) }
+            $view = Get-WorldMapView $Network $point.Id 1
+            $canvas = New-WorldMapCanvas $Network $OpenRegions ([Math]::Min(116,$width)) $rows $view
+            foreach ($row in (Format-WorldMapPixels $canvas $point.Id '' $miniPlan)) {
                 Show-CenteredLine $row
             }
             if ($anchor -ne $index) { Write-GameMessage ('Letzter Kartenpunkt · ' + $point.Name) }

@@ -12,7 +12,7 @@ Reduzierte Bewegung unterdrückt Animationen. Die Pfeile funktionieren auch bei 
 
 ## Weltkarte
 
-Drücke in der Weltkarte Z. Mit Enter wählst du Kanton, Stadt und Bahnhof. Esc geht eine Ebene zurück. Offline verwendet das lokale Netz. Bereits gewählte Fahrten ändern sich durch den Wechsel der Quelle nicht.
+Enter oder Z zoomt in der Weltkarte vom Land zum Kanton und weiter zur Stadt. Die Leertaste wählt den markierten Bahnhof direkt. Esc geht eine Ebene zurück. Offline verwendet das lokale Netz. Bereits gewählte Fahrten ändern sich durch den Wechsel der Quelle nicht.
 
 ## System
 
