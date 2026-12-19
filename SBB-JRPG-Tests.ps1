@@ -3,7 +3,8 @@
 SBB JRPG - Automated tests + demo (PowerShell 5.1)
 
 Run:
-    .\SBB-JRPG-Tests.ps1          # Checks game rules automatically
+    .\SBB-JRPG-Tests.ps1 -SelfTest  # Checks game rules automatically (original syntax)
+    .\SBB-JRPG-Tests.ps1            # Same checks, -SelfTest optional
     .\SBB-JRPG-Tests.ps1 -Demo    # Shows the mechanics without input
 
 All tests call the REAL functions from SBB-JRPG-Core.ps1.
@@ -13,6 +14,7 @@ Keep this file next to SBB-JRPG-Core.ps1.
 [CmdletBinding()]
 param(
     [switch]$Demo,
+    [switch]$SelfTest, # Preserved explicit test flag; tests also run by default.
     [string]$SavePath = ''
 )
 

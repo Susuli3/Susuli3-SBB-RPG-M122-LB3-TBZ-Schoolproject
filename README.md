@@ -22,6 +22,9 @@ Open **PowerShell** in the folder containing all three scripts:
 .\SBB-JRPG-Tests.ps1 -Demo
 
 # Run logical self-checks in the SEPARATE test script (temporary test save)
+.\SBB-JRPG-Tests.ps1 -SelfTest
+
+# Optional shorthand for exactly the same self-tests
 .\SBB-JRPG-Tests.ps1
 
 # Attempt Swiss public timetable lookup; falls back to offline route
@@ -87,7 +90,7 @@ The token is **not saved in the game JSON**. Avoid sharing tokens or embedding t
 - Live alert/construction matching is not yet implemented, and the automatic formation mapping is deliberately conservative.
 - Combat values, item prices, probabilities, station costs, passenger numbers, leveling and progression are **placeholder balancing**. The API does not supply fantasy RPG values or ticket validity.
 - Starting inspector is already equipped to allow quick testing. On another version, personnel can be purchased or assigned explicitly.
-- The original monolithic script passed its built-in self-test on the user's Windows PC. This split version has been statically inspected, but the refactored files have not been run in a PowerShell interpreter here. **Run `SBB-JRPG-Tests.ps1` on Windows to verify the split.**
+- The original monolithic script passed its built-in self-test on the user's Windows PC. This split version has been statically inspected, but the refactored files have not been run in a PowerShell interpreter here. **Run `SBB-JRPG-Tests.ps1 -SelfTest` on Windows to verify the split.**
 
 ## Suggested next step with your partner
 
@@ -100,4 +103,4 @@ Use the draw.io mockup to define the major screens (main menu, Depot, battle, wa
 - **Maintain one set of game rules:** both game and tests dot-source the same core; tests do not contain a second implementation of combat.
 - **Test save isolation:** automated checks use `SBB-JRPG-selftest.json` and delete it after success. Demo uses `SBB-JRPG-demo.json`. Neither uses `SBB-JRPG-save.json` unless you deliberately override `-SavePath`.
 
-Previously available `-SelfTest` and `-Demo` switches were removed from the game launcher. Use `SBB-JRPG-Tests.ps1` instead.
+The self-test switch is supported by the separate test script: run `SBB-JRPG-Tests.ps1 -SelfTest` (or simply `SBB-JRPG-Tests.ps1`). Run `SBB-JRPG-Tests.ps1 -Demo` for the demonstration. The game launcher is dedicated to gameplay.
