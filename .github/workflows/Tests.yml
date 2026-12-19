@@ -1,0 +1,23 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Tests aus Pull Requests erhalten weder Signierschlüssel noch Schreibrechte.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Alpenfenster bauen und Selbsttests ausführen
+        shell: pwsh
+        run: |
+          ./Module/System/Werkzeuge/Build-Release.ps1 -Tag v0.0 -OutputDirectory "$env:RUNNER_TEMP/test"

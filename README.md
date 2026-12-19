@@ -46,7 +46,7 @@ Entpacke das ZIP in einen leeren Ordner. Übernimm bei Bedarf deinen bisherigen 
 - PowerShell 7.6 LTS oder neuer (`pwsh`), vollständigen ZIP-Inhalt entpacken.
 - Für Farben, Halbpixel und Pfeiltasten: interaktiver ConsoleHost mit ANSI/VT-Unterstützung, geeigneter Monospace-Schrift und genügend Platz. Windows Terminal empfohlen. Linux und macOS sind vorgesehen, nicht vollständig abgenommen.
 - Im Terminal genügt PowerShell. Offline-Strecken sind enthalten.
-- Für die grafische Ansicht sind die kompilierten Avalonia-Bibliotheken dabei. Windows und Linux nutzen die .NET-Laufzeit von PowerShell 7.6. Unter Linux wird ein grafischer Desktop mit X11 oder XWayland und den üblichen Systembibliotheken für Schriften und Grafik benötigt. Auf macOS wird zusätzlich die .NET-10-Laufzeit mit dem Befehl `dotnet` benötigt.
+- Das Spiel-ZIP unter **Releases** enthält die kompilierten Avalonia-Bibliotheken. Bei einem Git-Checkout oder Quellcode-ZIP zuerst mit dem .NET-10-SDK `./Module/System/Werkzeuge/Build-Fenster.ps1` ausführen. Windows und Linux nutzen die .NET-Laufzeit von PowerShell 7.6. Unter Linux wird ein grafischer Desktop mit X11 oder XWayland und den üblichen Systembibliotheken für Schriften und Grafik benötigt. Auf macOS wird zusätzlich die .NET-10-Laufzeit mit dem Befehl `dotnet` benötigt.
 - Das Paket enthält Windows und Linux (glibc) für x64 und ARM64 sowie die macOS-Bibliotheken. Das Spiel lädt beim Start keine Grafikpakete aus dem Netz.
 - Windows PowerShell 5.1 dient nur als Startbrücke zur installierten PS7.6. Keine automatische Installation und keine Änderung der Execution Policy.
 
@@ -235,7 +235,11 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 
 ## Qualität, Signierung und Bereitstellung
 
-Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.24 wurden die Anzeige und mehrere Menüs unter Linux ohne Desktop gerendert. Die native Fensterbedienung auf den drei Systemen steht noch zur Abnahme aus. Nach Änderungen mit dem separaten, bereits vorhandenen `Build-Release.ps1` aus dem übergeordneten Ordner eine signierte Kopie bauen. Das Skript benötigt unter Windows das eigene Code-Signing-Zertifikat. Private Schlüssel und Saves bleiben ausserhalb des Releases; Testdateien vor dem Build entfernen, falls vorhanden. Die hier gelieferte Entwicklungs-ZIP ist nicht signiert.
+Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.24 wurden die Anzeige und mehrere Menüs unter Linux ohne Desktop gerendert. Die native Fensterbedienung auf den drei Systemen steht noch zur Abnahme aus.
+
+Der [Leitfaden zur Signierung](Dokumentation/Sicherheit/Signierung.md) beschreibt Einrichtung, Freigabe und Prüfung. GitHub Actions prüft Änderungen auf `main` und Pull Requests. Ein Versions-Tag wie `v0.24` startet den Releasebau. Die Umgebung `release` verlangt vor dem Signieren eine Freigabe. Historische Tags unter `archiv/` bleiben davon unberührt.
+
+Für Windows das angehängte Spiel-ZIP aus **Releases** wählen. Nur dort sind die PowerShell-Dateien signiert. Der Quellcode und lokale Testpakete bleiben unsigniert. Ein selbstsigniertes Zertifikat erfordert eine einmalige Vertrauensentscheidung.
 
 ## Fehlerbehebung und Grenzen
 
