@@ -3,9 +3,23 @@
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v1.6.1. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v1.6.2. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 
-## v1.6.1 – Fehlerbehebung bei wiederholtem Speichern (aktuell)
+## v1.6.2 – Klarere Testmeldungen (aktuell)
+
+**Grundlage:** v1.6.1; ausschliesslich Tests und Dokumentation geaendert.
+
+- Regressionstest-Ueberschrift nennt jetzt v1.6.2.
+- Erwartete Fehlermeldungen bei absichtlich beschaedigtem JSON werden
+  unmittelbar vorher als `[TEST]` angekuendigt.
+- Ebenso werden die erwartete Warnung beim Speichern nach der
+  Wiederherstellung und das Laden ohne Hauptdatei angekuendigt.
+- Die Tests bleiben unveraendert streng: Alle Assertions laufen wie zuvor.
+- Keine Aenderungen an Spiellogik, Saves, API, Layout oder Modulen.
+
+Einzelheiten: `Versions/AENDERUNGEN-v1.6.2.md`.
+
+## v1.6.1 – Fehlerbehebung bei wiederholtem Speichern
 
 **Grundlage:** v1.6; reines Speicher- und Regressionstest-Update.
 

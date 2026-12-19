@@ -8,7 +8,7 @@ werden nicht beruehrt, auch wenn ein Test fehlschlaegt.
 #>
 
 function Run-RegressionTests {
-    Show-Subsection 'REGRESSIONSTESTS V1.6'
+    Show-Subsection 'REGRESSIONSTESTS V1.6.2'
 
     # Parser-Pruefung ohne Zusatzprogramme: alle Quell- und Daten-Dateien.
     # Damit fallen versehentlich unvollstaendige Klammern oder Syntaxfehler
@@ -185,6 +185,7 @@ function Run-RegressionTests {
         ) 'Speichern: Aktueller Spielstand und Backup 1 stimmen'
 
         # JSON-Schreibfehler simulieren: Das gueltige Backup muss erhalten bleiben.
+        Say '    [TEST] Erwarteter Lesefehler: Beschaedigtes JSON, danach Backup-Wiederherstellung.'
         [System.IO.File]::WriteAllText($testSavePath, '{ unvollstaendiges JSON')
         $recovered = Load-Game
         Assert-True (
@@ -195,6 +196,7 @@ function Run-RegressionTests {
         # Auch bei einer neuen Speicherung darf das kaputte Hauptfile das
         # letzte gesunde Backup nicht ueberschreiben.
         $recovered.Player.Money = 456
+        Say '    [TEST] Erwartete Warnung: Beschaedigte Hauptdatei nicht ins Backup uebernehmen.'
         Save-Game $recovered
         $healthyBackup = Join-Path $testFolder 'backups\regression.backup1.json'
         $backupGame = Get-Content -LiteralPath $healthyBackup -Raw -Encoding UTF8 |
@@ -223,6 +225,7 @@ function Run-RegressionTests {
 
         # Liegt nur das Backup vor, darf ein bestehender Slot wieder geladen
         # werden, ohne dass ein neuer Spielstand erstellt werden muss.
+        Say '    [TEST] Hauptdatei absichtlich entfernt: Wiederherstellung aus Backup.'
         Remove-Item -LiteralPath $testSavePath -Force
         $recoveredWithoutMain = Load-Game
         Assert-True (

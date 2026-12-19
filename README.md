@@ -1,4 +1,4 @@
-# SBB JRPG v1.6.1 – PowerShell-Spiel (ICT M122)
+# SBB JRPG v1.6.2 – PowerShell-Spiel (ICT M122)
 
 Ein rundenbasiertes Zug-JRPG für **Windows PowerShell 5.1**. Du steuerst einen
 Zug, kämpfst gegen andere Züge, kaufst Wagen und Verbesserungen im Depot und
