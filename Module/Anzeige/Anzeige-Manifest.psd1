@@ -1,5 +1,5 @@
 ﻿@{
-    # Eindeutiger Modulname und konstante Identitaet fuer neue Releases.
+    # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Anzeige.psm1'
     ModuleVersion     = '1.0.0'
     GUID              = '13bfec30-79bf-5152-9578-059e35918969'
@@ -35,7 +35,7 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
-        'Anzeige.psd1'
+        'Anzeige-Manifest.psd1'
         'Anzeige.psm1'
         'Konsole.ps1'
         'Meldungen.ps1'

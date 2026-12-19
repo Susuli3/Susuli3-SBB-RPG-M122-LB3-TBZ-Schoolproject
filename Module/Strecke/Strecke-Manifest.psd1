@@ -1,5 +1,5 @@
 ﻿@{
-    # Eindeutiger Modulname und konstante Identitaet fuer neue Releases.
+    # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Strecke.psm1'
     ModuleVersion     = '1.0.0'
     GUID              = '216db411-b469-516a-b996-77919e8e51e7'
@@ -23,7 +23,9 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
-        'Strecke.psd1'
+        'Daten\OfflineStrecken.psd1'
+        'Daten\Gegnerformationen.psd1'
+        'Strecke-Manifest.psd1'
         'Strecke.psm1'
         'FahrplanAPI.ps1'
         'OfflineStrecken.ps1'

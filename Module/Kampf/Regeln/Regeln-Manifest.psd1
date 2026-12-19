@@ -1,5 +1,5 @@
 ﻿@{
-    # Eindeutiger Modulname und konstante Identitaet fuer neue Releases.
+    # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Regeln.psm1'
     ModuleVersion     = '1.0.0'
     GUID              = 'ed931541-5df1-5a87-9e03-c88b1963023f'
@@ -29,7 +29,7 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
-        'Regeln.psd1'
+        'Regeln-Manifest.psd1'
         'Regeln.psm1'
         'BahnhofJoker.ps1'
         'Billetkontrolle.ps1'

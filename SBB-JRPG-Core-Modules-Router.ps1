@@ -10,13 +10,13 @@ es für spätere GUIs unabhängig wiederverwenden.
 
 $moduleRoot = Join-Path $PSScriptRoot 'Module'
 $moduleFiles = @(
-    'Zug\Zug.psd1'
-    'Anzeige\Anzeige.psd1'
-    'Speicher\Speicher.psd1'
-    'Strecke\Strecke.psd1'
-    'Kampf\Regeln\Regeln.psd1'
-    'Kampf\Ablauf\Ablauf.psd1'
-    'Depot\Depot.psd1'
+    'Zug\Zug-Manifest.psd1'
+    'Anzeige\Anzeige-Manifest.psd1'
+    'Speicher\Speicher-Manifest.psd1'
+    'Strecke\Strecke-Manifest.psd1'
+    'Kampf\Regeln\Regeln-Manifest.psd1'
+    'Kampf\Ablauf\Ablauf-Manifest.psd1'
+    'Depot\Depot-Manifest.psd1'
 )
 foreach ($relativePath in $moduleFiles) {
     $modulePath = Join-Path $moduleRoot $relativePath

@@ -38,14 +38,16 @@ function Get-Stats($Train) {
         if ($passengers -gt [int]$wagon.Capacity) { $extraPassengers += ($passengers - [int]$wagon.Capacity) }
         switch ($wagon.Kind) {
             'Second' {
-                $hitPoints += $passengers * 2.0
-                $attackPower += $passengers * 0.35
+                $wagonDefinition = Get-WagonDefinition 'Second'
+                $hitPoints += $passengers * [double]$wagonDefinition.HitPointsPerPassenger
+                $attackPower += $passengers * [double]$wagonDefinition.AttackPerPassenger
             }
             'First' {
-                $hitPoints += $passengers * 1.3
-                $attackPower += $passengers * 1.05
+                $wagonDefinition = Get-WagonDefinition 'First'
+                $hitPoints += $passengers * [double]$wagonDefinition.HitPointsPerPassenger
+                $attackPower += $passengers * [double]$wagonDefinition.AttackPerPassenger
             }
-            'Restaurant' { } # Restaurant is support, not an attack wagon.
+            'Restaurant' { } # Restaurant bleibt ein reiner Supportwagen.
         }
     }
     # Überfüllung: der Zug erhält einen 25%-Angriffsmalus.

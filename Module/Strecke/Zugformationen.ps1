@@ -58,20 +58,18 @@ function New-Enemy($Game) {
         $kinds = @($Game.Route.Formation)
     }
     else {
-        switch -Regex ($category) {
-            '^S'  {
-                $kinds = @('Second','Second','First')
-                break
-            }
-            '^IR' {
-                $kinds = @('Second','First','Restaurant')
-                break
-            }
-            '^IC' {
-                $kinds = @('First','Second','Restaurant','First')
-                break
-            }
-            default { $kinds = @('Second','First','Restaurant') }
+        # Die Reihenfolge der Kategoriepruefung entspricht dem bisherigen switch -Regex.
+        if ($category -match '^S') {
+            $kinds = @($script:EnemyFormations.S)
+        }
+        elseif ($category -match '^IR') {
+            $kinds = @($script:EnemyFormations.IR)
+        }
+        elseif ($category -match '^IC') {
+            $kinds = @($script:EnemyFormations.IC)
+        }
+        else {
+            $kinds = @($script:EnemyFormations.Default)
         }
     }
     $wagons = @()

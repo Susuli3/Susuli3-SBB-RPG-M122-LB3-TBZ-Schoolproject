@@ -122,33 +122,99 @@ function Run-SelfTest {
     Assert-True (($probe.Player.HP -eq (Get-Stats $probe.Player).MaxHP) -and
         ($probe.Player.HP -gt 1) -and ((Get-Stats $probe.Player).Passengers -gt 0)) 'Depot-Service: HP und Passagiere wiederhergestellt'
 
-    # TEST 13: Alle sieben echten Module sind importiert.
-    $moduleNames = @('Zug','Anzeige','Speicher','Strecke','Regeln','Ablauf','Depot')
-    foreach ($moduleName in $moduleNames) {
-        Assert-True ($null -ne (Get-Module -Name $moduleName)) ('PowerShell-Modul geladen: ' + $moduleName)
-    }
-
-    # TEST 14: Jedes Modul besitzt ein gueltiges Manifest mit eigener Version.
+    # TEST 13-14: Alle sieben Module sind ueber ihre Manifeste geladen.
+    # Die expliziten -Manifest-Dateinamen aendern die Modul-Namensgebung.
+    # Darum pruefen wir ueber ModuleBase statt einen Namen hart zu codieren.
     $manifestPfade = @(
-        'Zug\Zug.psd1',
-        'Anzeige\Anzeige.psd1',
-        'Speicher\Speicher.psd1',
-        'Strecke\Strecke.psd1',
-        'Kampf\Regeln\Regeln.psd1',
-        'Kampf\Ablauf\Ablauf.psd1',
-        'Depot\Depot.psd1'
+        'Zug\Zug-Manifest.psd1'
+        'Anzeige\Anzeige-Manifest.psd1'
+        'Speicher\Speicher-Manifest.psd1'
+        'Strecke\Strecke-Manifest.psd1'
+        'Kampf\Regeln\Regeln-Manifest.psd1'
+        'Kampf\Ablauf\Ablauf-Manifest.psd1'
+        'Depot\Depot-Manifest.psd1'
     )
+
     foreach ($relativerPfad in $manifestPfade) {
         $manifestPfad = Join-Path (Join-Path $PSScriptRoot 'Module') $relativerPfad
         $manifestInfo = Test-ModuleManifest -Path $manifestPfad -ErrorAction Stop
-        $name = [System.IO.Path]::GetFileNameWithoutExtension($manifestPfad)
-        $geladen = Get-Module -Name $name
-        Assert-True (($null -ne $manifestInfo) -and
-            ($null -ne $geladen) -and
-            ($geladen.Version.ToString() -eq '1.0.0') -and
-            ($null -ne (Get-Command -Module $name -ErrorAction SilentlyContinue)))
-            ('Manifest und Exporte geladen: ' + $name)
+        $moduleOrdner = Split-Path -Parent $manifestPfad
+        $geladen = Get-Module | Where-Object { $_.ModuleBase -eq $moduleOrdner } |
+            Select-Object -First 1
+
+        Assert-True ($null -ne $geladen) ('Echtes Modul geladen: ' + $relativerPfad)
+        Assert-True (
+            ($null -ne $manifestInfo) -and
+            ($geladen.Version.ToString() -eq $manifestInfo.Version.ToString()) -and
+            (@($geladen.ExportedCommands.Keys).Count -gt 0)
+        ) ('Manifest und Exporte korrekt: ' + $relativerPfad)
     }
+
+    # TEST 15: Sechs Datentabellen koennen als reine Daten gelesen werden.
+    $datenDateien = @(
+        'Zug\Daten\Wagentypen.psd1'
+        'Zug\Daten\Zugtypen.psd1'
+        'Zug\Daten\Personengruppen.psd1'
+        'Strecke\Daten\OfflineStrecken.psd1'
+        'Strecke\Daten\Gegnerformationen.psd1'
+        'Depot\Daten\Upgrades.psd1'
+    )
+
+    foreach ($relativerPfad in $datenDateien) {
+        $dateiPfad = Join-Path (Join-Path $PSScriptRoot 'Module') $relativerPfad
+        $tabelle = Import-PowerShellDataFile -Path $dateiPfad -ErrorAction Stop
+        Assert-True ($null -ne $tabelle -and $tabelle.Count -gt 0) ('Datentabelle lesbar: ' + $relativerPfad)
+    }
+
+    # TEST 16: Die bestehenden Wagen- und Evolution-Werte gelten weiterhin.
+    $zweiteKlasse = Get-WagonDefinition 'Second'
+    $ersteKlasse = Get-WagonDefinition 'First'
+    Assert-True (
+        ($zweiteKlasse.CapacityPerDeck -eq 40) -and
+        ($ersteKlasse.CapacityPerDeck -eq 24) -and
+        ((New-Wagon 'Second').Capacity -eq 40) -and
+        ((New-Wagon 'First').Capacity -eq 24)
+    ) 'Wagenvorlagen liefern die bisherigen Kapazitaeten'
+
+    # Bekannte Passagierwerte sichern auch die unveraenderten HP-/ATK-Formeln.
+    $statsTrain = New-Train 'Wertetest' 'S' @(
+        (New-Wagon 'Second' 1 20),
+        (New-Wagon 'First' 1 20)
+    )
+    $stats = Get-Stats $statsTrain
+    Assert-True (($stats.MaxHP -eq 66) -and ($stats.Attack -eq 28)) 'HP und Angriff bleiben unveraendert'
+
+    $trainForEvolution = New-Train 'Testzug' 'S' @((New-Wagon 'Second'))
+    $evolution = Get-NextTrainEvolution $trainForEvolution
+    Assert-True (
+        $evolution.Available -and $evolution.Cost -eq 90 -and
+        $evolution.NextCategory -eq 'IR' -and
+        $evolution.NewName -eq 'InterRegio Helvetia'
+    ) 'Zugtypen-Tabelle liefert die bisherige Evolution'
+
+    # TEST 17: Gruppenwerte und Bildschirmbeschreibung haben eine Quelle.
+    $schoolGroup = Get-PassengerItemDefinition 'S'
+    $vipGroup = Get-PassengerItemDefinition 'V'
+    Assert-True (
+        ($schoolGroup.Passengers -eq 6) -and ($schoolGroup.Price -eq 12) -and
+        ($vipGroup.Passengers -eq 4) -and ($vipGroup.Price -eq 15) -and
+        ((Person-ItemDescription 'S') -eq $schoolGroup.Description)
+    ) 'Personen-Items und Anzeigen nutzen dieselben Daten'
+
+    # TEST 18: Die alte Offline-Route wurde verlustfrei uebernommen.
+    $testRoute = Offline-Route
+    Assert-True (
+        ($testRoute.Source -eq 'OFFLINE / SIMULIERT') -and
+        (@($testRoute.Stages).Count -eq 3) -and
+        ($testRoute.Stages[1].Construction) -and
+        ($testRoute.Stages[1].Delay -eq 5)
+    ) 'Offline-Streckentabelle erzeugt die bisherigen Etappen'
+
+    $formationGame = New-Game $testRoute
+    $formationGame.Route.Category = 'IC'
+    $formationEnemy = New-Enemy $formationGame
+    $enemyKinds = @($formationEnemy.Wagons | ForEach-Object { $_.Kind }) -join ','
+    Assert-True ($enemyKinds -eq 'First,Second,Restaurant,First') 'Gegnerformationen bleiben unveraendert'
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'

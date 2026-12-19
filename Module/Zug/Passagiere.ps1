@@ -19,7 +19,7 @@ function Eject-Passengers($Train, [int]$Count) {
         $removedPassengers = [Math]::Min($remaining, [int]$wagon.InvalidTickets)
         $wagon.Passengers = [int]$wagon.Passengers - $removedPassengers
         $wagon.InvalidTickets = [int]$wagon.InvalidTickets - $removedPassengers
-        $lostHitPoints += $removedPassengers * $(if ($wagon.Kind -eq 'Second') { 2.0 } else { 1.3 })
+        $lostHitPoints += $removedPassengers * (Get-PassengerHPValue $wagon.Kind)
         $remaining -= $removedPassengers
     }
     # 2) Falls nötig weitere Fahrgäste entfernen; HP und MaxHP sinken.
@@ -27,7 +27,7 @@ function Eject-Passengers($Train, [int]$Count) {
         if ($remaining -le 0) { break }
         $removedPassengers = [Math]::Min($remaining, [int]$wagon.Passengers)
         $wagon.Passengers = [int]$wagon.Passengers - $removedPassengers
-        $lostHitPoints += $removedPassengers * $(if ($wagon.Kind -eq 'Second') { 2.0 } else { 1.3 })
+        $lostHitPoints += $removedPassengers * (Get-PassengerHPValue $wagon.Kind)
         $remaining -= $removedPassengers
     }
     $totalRemoved = $Count - $remaining
@@ -49,7 +49,7 @@ function Add-Passengers($Train, [int]$Count, [bool]$AllowOvercrowding = $true) {
         $addedPassengers = [Math]::Min($space, $remaining)
         $wagon.Passengers = [int]$wagon.Passengers + $addedPassengers
         $wagon.InvalidTickets = [int]$wagon.InvalidTickets + [int][Math]::Floor($addedPassengers * (Random-Number 5 20) / 100.0)
-        $restored += $addedPassengers * $(if ($wagon.Kind -eq 'Second') { 2.0 } else { 1.3 })
+        $restored += $addedPassengers * (Get-PassengerHPValue $wagon.Kind)
         $remaining -= $addedPassengers
     }
     $Train.HP = [int]$Train.HP + [int][Math]::Ceiling($restored)
@@ -61,17 +61,13 @@ function Add-Passengers($Train, [int]$Count, [bool]$AllowOvercrowding = $true) {
 # Use-PassengerItem: Verbraucht eine Schüler-/VIP-Gruppe; fügt passend zur Klasse neue Fahrgäste hinzu.
 function Use-PassengerItem($Train, [string]$Type) {
     # Verbrauchbares Personen-Item: im Gegensatz zum Bahnhof überall nutzbar.
-    if ($Type -eq 'S') {
-        $kind = 'Second'
-        $amount = 6
-        $property = 'SchoolGroups'
+    $itemDefinition = Get-PassengerItemDefinition $Type
+    if ($null -eq $itemDefinition) {
+        return 'Unbekannter Personentyp.'
     }
-    elseif ($Type -eq 'V') {
-        $kind = 'First'
-        $amount = 4
-        $property = 'VIPGroups'
-    }
-    else { return 'Unbekannter Personentyp.' }
+    $kind = [string]$itemDefinition.WagonKind
+    $amount = [int]$itemDefinition.Passengers
+    $property = [string]$itemDefinition.InventoryProperty
     if ([int]$Train.$property -le 0) {
         return 'Keine solche Personengruppe im Inventar.'
     }
@@ -82,7 +78,7 @@ function Use-PassengerItem($Train, [string]$Type) {
         if ($addedPassengers -le 0) { continue }
         $wagon.Passengers = [int]$wagon.Passengers + $addedPassengers
         $Train.$property = [int]$Train.$property - 1
-        $unitHP = if ($kind -eq 'Second') { 2.0 } else { 1.3 }
+        $unitHP = Get-PassengerHPValue $kind
         $Train.HP = [int]$Train.HP + [int][Math]::Ceiling($addedPassengers * $unitHP)
         Clamp-HP $Train
         return ('Personen-Item: +' + $addedPassengers + ' Passagiere in ' + (Wagon-Label $wagon))

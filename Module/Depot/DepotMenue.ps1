@@ -13,6 +13,16 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 function Depot-Loop($Game) {
     while ($true) {
         $nextEvolution = Get-NextTrainEvolution $Game.Player
+
+        # Einmal pro Menueaufbau aus den Datentabellen lesen.
+        $secondClassPrice = [int]((Get-WagonDefinition 'Second').Price)
+        $firstClassPrice = [int]((Get-WagonDefinition 'First').Price)
+        $restaurantPrice = [int]((Get-WagonDefinition 'Restaurant').Price)
+        $doubleDeckPrice = [int]$script:DepotUpgrades.Doppelstock.Price
+        $compliancePrice = [int]$script:DepotUpgrades.Compliance.Price
+        $stationJokerPrice = [int]$script:DepotUpgrades.BahnhofJoker.Price
+        $schoolGroupPrice = [int]((Get-PassengerItemDefinition 'S').Price)
+        $vipGroupPrice = [int]((Get-PassengerItemDefinition 'V').Price)
         $stationStatus = if ($Game.StationUnlocked) {
             'Freigeschaltet'
         } else {
@@ -25,17 +35,17 @@ function Depot-Loop($Game) {
         Show-RecentLog $Game
 
         Show-Subsection 'WAGEN KAUFEN'
-        Say '    [1] 2. Klasse     CHF 45   Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.'
-        Say '    [2] 1. Klasse     CHF 55   Komfortwagen: weniger Plätze, dafür hoher Schaden pro Passagier.'
-        Say '    [3] Restaurant    CHF 75   Supportwagen: produziert 1 Essen pro Runde im Kampf.'
+        Say ('    [1] 2. Klasse     CHF ' + $secondClassPrice + '   Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.')
+        Say ('    [2] 1. Klasse     CHF ' + $firstClassPrice + '   Komfortwagen: weniger Plätze, dafür hoher Schaden pro Passagier.')
+        Say ('    [3] Restaurant    CHF ' + $restaurantPrice + '   Supportwagen: produziert 1 Essen pro Runde im Kampf.')
 
         Show-Subsection 'UPGRADES / EVOS'
-        Say '    [4] Doppelstock   CHF 65   1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.'
-        Say '    [5] Compliance    CHF 35   Weniger ungültige Tickets; Kontrollen werden sicherer.'
+        Say ('    [4] Doppelstock   CHF ' + $doubleDeckPrice + '   1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.')
+        Say ('    [5] Compliance    CHF ' + $compliancePrice + '   Weniger ungültige Tickets; Kontrollen werden sicherer.')
         Say ('   [6] Bahnhof-Joker ' + $(if ($Game.StationUnlocked) {
             '--- bereits frei'
         } else {
-            'CHF 50   Erlaubt Stationsaktionen in Bahnhof-Stages.'
+            ('CHF ' + $stationJokerPrice + '   Erlaubt Stationsaktionen in Bahnhof-Stages.')
         }))
         if ($nextEvolution.Available) {
             Say ('   [7] Zug-Evolution CHF ' + $nextEvolution.Cost + '   ' + $nextEvolution.Label + '   - ' + $nextEvolution.Description)
@@ -45,8 +55,8 @@ function Depot-Loop($Game) {
 
         Show-Subsection 'VERSORGUNG / PERSONEN'
         Say '    [8] Service gratis         Stellt HP, Energie, Wagons und Standard-Passagiere wieder her.'
-        Say '    [9] Schülergruppe CHF 12   Einsetzbares Personen-Item für 2.-Klasse-Wagen.'
-        Say '    [A] VIP-Gruppe    CHF 15   Einsetzbares Personen-Item für 1.-Klasse-Wagen.'
+        Say ('    [9] Schülergruppe CHF ' + $schoolGroupPrice + '   Einsetzbares Personen-Item für 2.-Klasse-Wagen.')
+        Say ('    [A] VIP-Gruppe    CHF ' + $vipGroupPrice + '   Einsetzbares Personen-Item für 1.-Klasse-Wagen.')
 
         Say ''
         Show-MenuOption 'D' 'Wagendetails anzeigen'
@@ -55,7 +65,7 @@ function Depot-Loop($Game) {
         $choice = Read-Choice '  Depot'
         switch ($choice) {
             '1' {
-                if (Buy-Item $Game 45) {
+                if (Buy-Item $Game $secondClassPrice) {
                     Attach-Wagon $Game.Player (New-Wagon 'Second')
                     $message = '2.-Klasse-Wagen gekauft.'
                     Say $message
@@ -63,7 +73,7 @@ function Depot-Loop($Game) {
                 }
             }
             '2' {
-                if (Buy-Item $Game 55) {
+                if (Buy-Item $Game $firstClassPrice) {
                     Attach-Wagon $Game.Player (New-Wagon 'First')
                     $message = '1.-Klasse-Wagen gekauft.'
                     Say $message
@@ -71,7 +81,7 @@ function Depot-Loop($Game) {
                 }
             }
             '3' {
-                if (Buy-Item $Game 75) {
+                if (Buy-Item $Game $restaurantPrice) {
                     Attach-Wagon $Game.Player (New-Wagon 'Restaurant')
                     $message = 'Restaurantwagen gekauft.'
                     Say $message
@@ -86,7 +96,7 @@ function Depot-Loop($Game) {
                     if ($index -ge 0 -and $index -lt @($Game.Player.Wagons).Count) {
                         $wagon = $Game.Player.Wagons[$index]
                         if ($wagon.Kind -ne 'Restaurant' -and $wagon.Decks -eq 1) {
-                            if (Buy-Item $Game 65) {
+                            if (Buy-Item $Game $doubleDeckPrice) {
                                 $wagon.Decks = 2
                                 $wagon.Capacity *= 2
                                 $message = 'Evolution! Doppelstock mit mehr Kapazität.'
@@ -102,7 +112,7 @@ function Depot-Loop($Game) {
             }
             '5' {
                 if ($Game.Player.InspectorUpgrade -lt 3) {
-                    if (Buy-Item $Game 35) {
+                    if (Buy-Item $Game $compliancePrice) {
                         $Game.Player.InspectorUpgrade++
                         foreach ($wagon in @($Game.Player.Wagons)) {
                             $wagon.InvalidTickets = [int][Math]::Floor($wagon.InvalidTickets * 0.75)
@@ -122,7 +132,7 @@ function Depot-Loop($Game) {
                     Say 'Schon freigeschaltet.'
                     Pause-Info
                 }
-                elseif (Buy-Item $Game 50) {
+                elseif (Buy-Item $Game $stationJokerPrice) {
                     $Game.StationUnlocked = $true
                     $message = 'Bahnhof-Joker freigeschaltet!'
                     Say $message
@@ -130,20 +140,12 @@ function Depot-Loop($Game) {
                 }
             }
             '7' {
-                if ($Game.Player.Category -eq 'S') {
-                    if (Buy-Item $Game 90) {
-                        $Game.Player.Category = 'IR'
-                        $Game.Player.Name = 'InterRegio Helvetia'
-                        $message = 'Zug evolviert zu InterRegio!'
-                        Say $message
-                        Add-GameLog $Game $message
-                    }
-                }
-                elseif ($Game.Player.Category -eq 'IR') {
-                    if (Buy-Item $Game 140) {
-                        $Game.Player.Category = 'IC'
-                        $Game.Player.Name = 'InterCity Helvetia'
-                        $message = 'Zug evolviert zu InterCity!'
+                # Preis, naechste Kategorie und Name stammen aus Zugtypen.psd1.
+                if ($nextEvolution.Available) {
+                    if (Buy-Item $Game $nextEvolution.Cost) {
+                        $Game.Player.Category = $nextEvolution.NextCategory
+                        $Game.Player.Name = $nextEvolution.NewName
+                        $message = $nextEvolution.BuyMessage
                         Say $message
                         Add-GameLog $Game $message
                     }
@@ -160,7 +162,7 @@ function Depot-Loop($Game) {
                 Add-GameLog $Game $message
             }
             '9' {
-                if (Buy-Item $Game 12) {
+                if (Buy-Item $Game $schoolGroupPrice) {
                     $Game.Player.SchoolGroups++
                     $message = 'Schülergruppe ins Inventar gelegt.'
                     Say $message
@@ -168,7 +170,7 @@ function Depot-Loop($Game) {
                 }
             }
             'A' {
-                if (Buy-Item $Game 15) {
+                if (Buy-Item $Game $vipGroupPrice) {
                     $Game.Player.VIPGroups++
                     $message = 'VIP-Gruppe ins Inventar gelegt.'
                     Say $message

@@ -9,18 +9,14 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 
 # New-Wagon: Erstellt einen Wagen als Objekt: Klasse, Etagen, Kapazität, Passagiere, Ticketstatus und Reparatur.
 function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {
-    $capacity = switch ($Kind) {
-        'Second' {
-            40
-        } 'First' {
-            24
-        } 'Restaurant' {
-            0
-        } default {
-            0
-        }
+    # Fuer bekannte Wagen kommt die Grundkapazitaet aus der Datentabelle.
+    # Bei unbekannten Typen bleibt der bisherige Fallback: 0 Plaetze.
+    $definition = Get-WagonDefinition $Kind
+    $capacityPerDeck = 0
+    if ($null -ne $definition) {
+        $capacityPerDeck = [int]$definition.CapacityPerDeck
     }
-    $capacity *= $Decks
+    $capacity = $capacityPerDeck * $Decks
     if ($Passengers -lt 0) { $Passengers = [int][Math]::Floor($capacity * 0.85) }
     [pscustomobject]@{
         Id = [guid]::NewGuid().ToString('N').Substring(0, 8)
@@ -38,37 +34,30 @@ function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {
 
 # Get-NextTrainEvolution: Berechnet Anzeige und Preis der NÄCHSTEN Zugklasse; nicht zufällig.
 function Get-NextTrainEvolution($Train) {
-    switch ([string]$Train.Category) {
-        'S'  {
-            return [pscustomobject]@{
-                Available = $true
-                Cost = 90
-                Label = 'S -> IR'
-                Result = 'InterRegio'
-                Description = 'Mehr Prestige; bessere Zugklasse.'
-            }
-        }
-        'IR' {
-            return [pscustomobject]@{
-                Available = $true
-                Cost = 140
-                Label = 'IR -> IC'
-                Result = 'InterCity'
-                Description = 'Höhere Zugklasse; letztes Haupt-Upgrade.'
-            }
-        }
-        default {
-            return [pscustomobject]@{
-                Available = $false
-                Cost = 0
-                Label = 'Maximal'
-                Result = 'Max'
-                Description = 'Höchste Klasse bereits erreicht.'
-            }
+    $category = [string]$Train.Category
+    $definition = $script:TrainEvolutions[$category]
+
+    if ($null -eq $definition) {
+        return [pscustomobject]@{
+            Available = $false
+            Cost = 0
+            Label = 'Maximal'
+            Result = 'Max'
+            Description = 'Höchste Klasse bereits erreicht.'
         }
     }
-}
 
+    return [pscustomobject]@{
+        Available = $true
+        Cost = [int]$definition.Cost
+        Label = [string]$definition.Label
+        Result = [string]$definition.Result
+        Description = [string]$definition.Description
+        NextCategory = [string]$definition.NextCategory
+        NewName = [string]$definition.NewName
+        BuyMessage = [string]$definition.BuyMessage
+    }
+}
 
 # New-Train: Setzt Wagen zu einem Zug zusammen und legt Ressourcen/Startwerte fest.
 function New-Train([string]$Name, [string]$Category, [object[]]$Wagons, [bool]$Inspector = $false) {
@@ -112,12 +101,11 @@ function Restore-Wagons($Train) {
     $restoredHP = 0
     foreach ($wagon in @($Train.Wagons)) {
         if ($wagon.Derailed) {
-            $hpMultiplier = if ($wagon.Kind -eq 'Second') {
-                2.0
-            } elseif ($wagon.Kind -eq 'First') {
-                1.3
-            } else {
-                0.0
+            # Ein entgleister Wagen gibt beim Wiederanhaengen seinen HP-Anteil zurueck.
+            $wagonDefinition = Get-WagonDefinition ([string]$wagon.Kind)
+            $hpMultiplier = 0.0
+            if ($null -ne $wagonDefinition) {
+                $hpMultiplier = [double]$wagonDefinition.HitPointsPerPassenger
             }
             $restoredHP += [int][Math]::Ceiling($wagon.Passengers * $hpMultiplier)
         }

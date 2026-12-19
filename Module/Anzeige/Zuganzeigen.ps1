@@ -9,16 +9,13 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 
 # Wagon-Label: Ersetzt interne englische Wagen-Typen durch lesbare deutsche Bezeichnungen.
 function Wagon-Label($Wagon) {
-    $name = switch ($Wagon.Kind) {
-        'Second' {
-            '2. Klasse'
-        } 'First' {
-            '1. Klasse'
-        } 'Restaurant' {
-            'Restaurant'
-        } default {
-            $Wagon.Kind
-        }
+    # Der sichtbare Name wird aus derselben Vorlage wie Kapazitaet und Preis gelesen.
+    $wagonDefinition = Get-WagonDefinition ([string]$Wagon.Kind)
+    if ($null -ne $wagonDefinition) {
+        $name = [string]$wagonDefinition.Name
+    }
+    else {
+        $name = [string]$Wagon.Kind
     }
     if ([int]$Wagon.Decks -gt 1) { $name += ' (Doppelstock)' }
     return $name
@@ -50,15 +47,11 @@ function Wagon-EffectText($Wagon) {
 
 # Person-ItemDescription: Erklärt die zwei derzeitigen Verbrauchsgegenstände für Passagiergruppen.
 function Person-ItemDescription([string]$Code) {
-    switch ($Code) {
-        'S' {
-            return 'Schülergruppe: füllt einen aktiven 2.-Klasse-Wagen mit bis zu 6 Passagieren.'
-        }
-        'V' {
-            return 'VIP-Gruppe: füllt einen aktiven 1.-Klasse-Wagen mit bis zu 4 Passagieren.'
-        }
-        default { return 'Unbekannter Personentyp.' }
+    $itemDefinition = Get-PassengerItemDefinition $Code
+    if ($null -eq $itemDefinition) {
+        return 'Unbekannter Personentyp.'
     }
+    return [string]$itemDefinition.Description
 }
 
 

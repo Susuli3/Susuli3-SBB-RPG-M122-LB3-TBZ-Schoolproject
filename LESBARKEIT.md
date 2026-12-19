@@ -1,4 +1,4 @@
-# SBB JRPG – Lesbarkeitsfassung (Basis: v1.1)
+﻿# SBB JRPG – Lesbarkeitsfassung (Basis: v1.1)
 
 ## Was geändert wurde
 

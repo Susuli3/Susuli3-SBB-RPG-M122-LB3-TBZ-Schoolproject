@@ -9,8 +9,12 @@ Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 $script:From = 'Zürich HB'
 $script:To = 'Bern'
 
-Import-Module (Join-Path $PSScriptRoot '..\Zug\Zug.psd1') -ErrorAction Stop -DisableNameChecking
-Import-Module (Join-Path $PSScriptRoot '..\Anzeige\Anzeige.psd1') -ErrorAction Stop -DisableNameChecking
+Import-Module (Join-Path $PSScriptRoot '..\Zug\Zug-Manifest.psd1') -ErrorAction Stop -DisableNameChecking
+Import-Module (Join-Path $PSScriptRoot '..\Anzeige\Anzeige-Manifest.psd1') -ErrorAction Stop -DisableNameChecking
+
+# Offline-Strecke und Gegner-Vorlagen sind reine Daten, keine HTTP-Abfragen.
+$script:OfflineTrackDefinition = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot 'Daten\OfflineStrecken.psd1') -ErrorAction Stop
+$script:EnemyFormations = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot 'Daten\Gegnerformationen.psd1') -ErrorAction Stop
 
 . (Join-Path $PSScriptRoot 'Streckenmodelle.ps1')
 . (Join-Path $PSScriptRoot 'OfflineStrecken.ps1')

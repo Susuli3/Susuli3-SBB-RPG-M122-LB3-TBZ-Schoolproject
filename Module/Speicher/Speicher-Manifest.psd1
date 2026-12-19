@@ -1,5 +1,5 @@
 ﻿@{
-    # Eindeutiger Modulname und konstante Identitaet fuer neue Releases.
+    # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Speicher.psm1'
     ModuleVersion     = '1.0.0'
     GUID              = 'ddd9838f-3f8a-5cad-be42-fcceb2f396e9'
@@ -24,7 +24,7 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
-        'Speicher.psd1'
+        'Speicher-Manifest.psd1'
         'Speicher.psm1'
         'NeuesSpiel.ps1'
         'SaveSchema.ps1'
