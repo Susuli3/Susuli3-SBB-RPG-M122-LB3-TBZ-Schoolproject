@@ -35,6 +35,35 @@ function Run-RegressionTests {
     }
     Assert-True $true ('Syntax aller ' + @($sourceFiles).Count + ' PowerShell-Dateien gueltig')
 
+    # Windows PowerShell 5.1 verarbeitet genau einen UTF-8-BOM am Dateianfang.
+    # Ein doppelter BOM macht aus dem nachfolgenden #requires ein unbekanntes
+    # Kommando. Das wurde in v1.8 bei DepotHub.ps1 uebersehen.
+    $filesWithDoubleBom = @()
+    foreach ($file in $sourceFiles) {
+        $fileBytes = [System.IO.File]::ReadAllBytes($file.FullName)
+        $hasDoubleBom = (
+            $fileBytes.Length -ge 6 -and
+            $fileBytes[0] -eq 239 -and $fileBytes[1] -eq 187 -and
+            $fileBytes[2] -eq 191 -and $fileBytes[3] -eq 239 -and
+            $fileBytes[4] -eq 187 -and $fileBytes[5] -eq 191
+        )
+        if ($hasDoubleBom) {
+            $filesWithDoubleBom += $file.FullName
+        }
+    }
+    if ($filesWithDoubleBom.Count -gt 0) {
+        throw ('Doppelter UTF-8-BOM gefunden: ' + ($filesWithDoubleBom -join ', '))
+    }
+    Assert-True $true 'UTF-8-Dateien besitzen keinen doppelten BOM'
+
+    # Das Speicher-Modul migriert alte Wagen ohne eigenes HP-Feld.
+    # Dazu muss Zug diese Funktion fuer den Modulaufruf bereitstellen.
+    $wagonHealthCommand = Get-Command -Name 'Initialize-WagonHealth' `
+        -CommandType Function -ErrorAction SilentlyContinue
+    Assert-True ($null -ne $wagonHealthCommand) (
+        'Modulvertrag: Wagen-HP-Initialisierung ist fuer Save-Migration exportiert'
+    )
+
     # Das neue Ergebnisobjekt muss Gameplay-Entscheidungen ohne Textvergleich erlauben.
     $stationGame = New-Game (Offline-Route)
     $stationGame.StationUnlocked = $true

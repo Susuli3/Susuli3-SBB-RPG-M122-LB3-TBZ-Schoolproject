@@ -1,4 +1,4 @@
-﻿﻿#requires -Version 5.1
+﻿#requires -Version 5.1
 <#
 DepotHub.ps1 - Depot als zentrale Spielumgebung.
 

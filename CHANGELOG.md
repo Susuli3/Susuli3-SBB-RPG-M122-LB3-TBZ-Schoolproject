@@ -3,9 +3,20 @@
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v1.8. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v1.8.1. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 
-## v1.8 – Halteplan, Countdown und Formationsdaten (aktuell)
+## v1.8.1 – Windows-PowerShell-Kompatibilitaet und Testkorrekturen (aktuell)
+
+- Fehlenden Export `Initialize-WagonHealth` in `Zug.psd1` ergaenzt.
+  Die Save-Migration kann damit auch aus `Speicher.psm1` ausgefuehrt werden.
+- Doppelten UTF-8-BOM am Anfang von `DepotHub.ps1` entfernt.
+  `#requires -Version 5.1` wird wieder richtig gelesen.
+- Main und Tests setzen bei klassischem Windows-Konsolenhost `chcp.com 65001`.
+- Selbsttests pruefen jetzt auch BOM-Duplikate und den Modulvertrag.
+- Kampfmechanik, Halteplan, Formationsdaten, Saveformat und Menues bleiben
+  unveraendert. Details in `Versions/AENDERUNGEN-v1.8.1.md`.
+
+## v1.8 – Halteplan, Countdown und Formationsdaten
 
 - Neue Live-Strecken bewahren die erkennbaren Zwischenhalte und Zugabschnitte
   statt sie in drei generische Etappen umzuwandeln.

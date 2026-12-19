@@ -18,6 +18,13 @@ param(
     [string]$SavePath = ''
 )
 
+# Windows PowerShell 5.1: Konsolencodepage fuer Umlaute auf UTF-8 setzen.
+# Die Quelltexte bleiben weiterhin als UTF-8 mit genau einem BOM gespeichert.
+if ([Environment]::OSVersion.Platform -eq 'Win32NT' -and
+    $Host.Name -eq 'ConsoleHost') {
+    & chcp.com 65001 | Out-Null
+}
+
 $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($SavePath)) {
     if ($Demo) { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-demo.json' }

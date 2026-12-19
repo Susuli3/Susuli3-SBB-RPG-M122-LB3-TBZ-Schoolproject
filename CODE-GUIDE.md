@@ -365,3 +365,15 @@ simulierte Formation aus `Daten/Gegnerformationen.psd1`.
 **Kompatibilitaet:** Alten `Route.Stages` und `Battle`-Objekten fehlt
 `JourneyStops` bzw. `Journey`: Sie werden deshalb weiterhin nach den alten
 Stage-/Stationsregeln behandelt. Die gespeicherte JSON-Version bleibt 1.
+
+## Hinweise zur Kompatibilitaet in v1.8.1
+
+- Die aus `Speicher/SaveSchema.ps1` aufgerufene Funktion `Initialize-WagonHealth`
+  wird im Manifest `Zug/Zug.psd1` bewusst exportiert. Funktionen in einem
+  anderen Modul koennen private Hilfsfunktionen nicht direkt aufrufen.
+- Alle PowerShell-Quelldateien besitzen **genau einen UTF-8-BOM**. Zwei BOMs
+  koennen Windows PowerShell 5.1 dazu bringen, `#requires` als Befehl statt
+  als Kommentar zu lesen. Der Selbsttest prueft dies automatisch.
+- Beide ausfuehrbaren Einstiegsskripte (Main und Tests) setzen die
+  Windows-Konsolencodepage per `chcp.com 65001` auf UTF-8. Interne
+  dot-sourced Dateien veraendern die Codepage nicht separat.

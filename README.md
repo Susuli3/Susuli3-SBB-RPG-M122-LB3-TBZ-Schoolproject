@@ -1,4 +1,4 @@
-﻿# SBB JRPG v1.8 – Halteplan und Bahnhofs-Countdown
+﻿# SBB JRPG v1.8.1 – Halteplan und Bahnhofs-Countdown
 
 Rundenbasiertes Zug-JRPG für **Windows PowerShell 5.1**. Die CLI bleibt die
 vollständige Benutzeroberfläche; WPF und Weltkarte sind **noch nicht eingebaut**.
@@ -7,6 +7,7 @@ vollständige Benutzeroberfläche; WPF und Weltkarte sind **noch nicht eingebaut
 
 Die ZIP in einen eigenen Ordner entpacken. Windows PowerShell 5.1 im Ordner
 `SBB-JRPG` öffnen:
+Der Start und die Selbsttests stellen die Windows-Konsolencodepage mit `chcp.com 65001` auf UTF-8 um.
 
 ```powershell
 .\SBB-JRPG-Main.ps1

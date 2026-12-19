@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Zug.psm1'
-    ModuleVersion     = '1.2.0'
+    ModuleVersion     = '1.2.1'
     GUID              = '381f6475-bb96-56cb-8a44-5d208c3be130'
     Author            = 'SBB-JRPG Team'
     Description       = 'Zuege, Wagen, Passagiere, Werte und Entgleisung.'
@@ -13,6 +13,8 @@
         'Get-WagonDefinition'
         'Get-WagonLabel'
         'Get-WagonMaximumHP'
+        # Benoetigt fuer die Migration alter Spielstaende im Speicher-Modul.
+        'Initialize-WagonHealth'
         'Sync-TrainHealth'
         'Set-TrainHealth'
         'Add-WagonDamage'
