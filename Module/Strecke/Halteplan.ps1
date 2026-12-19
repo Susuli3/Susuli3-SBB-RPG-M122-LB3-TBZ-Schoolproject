@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 <#
 Halteplan.ps1 - Gespeicherte Bahnhofhalte und Spielzug-Abstaende
 
@@ -36,18 +36,18 @@ function Convert-StopTime([string]$Value) {
     return $null
 }
 
-# 24 Fahrplanminuten pro Spielzug; pro Abschnitt ein bis zwei Runden.
-# Bei fehlenden Zeiten gilt eine Runde.
+# Etwa vier Fahrplanminuten entsprechen einem Spielzug; pro Halt mindestens
+# ein und höchstens acht Züge. Bei fehlenden Zeiten gelten drei Züge.
 # Diese Skalierung ist GAMEPLAY und kein Echtzeit-Taktgeber.
 function Get-StopTurnInterval([string]$PreviousDeparture, [string]$NextArrival) {
     $fromTime = Convert-StopTime $PreviousDeparture
     $toTime = Convert-StopTime $NextArrival
 
-    if ($null -eq $fromTime -or $null -eq $toTime) { return 1 }
+    if ($null -eq $fromTime -or $null -eq $toTime) { return 3 }
     $minutes = ($toTime - $fromTime).TotalMinutes
-    if ($minutes -le 0) { return 1 }
+    if ($minutes -le 0) { return 3 }
 
-    return [int][Math]::Max(1, [Math]::Min(2, [Math]::Ceiling($minutes / 24.0)))
+    return [int][Math]::Max(1, [Math]::Min(8, [Math]::Ceiling($minutes / 4.0)))
 }
 
 # Ein durchgehender Kampf entlang einer Fahrplan-Snapshot-Route.
@@ -64,9 +64,6 @@ function New-JourneyRoute(
         throw (Get-GameText 'Halteplan.EineFahrtBenotigtMindestensStartUndZiel')
     }
 
-    # Haltezeiten bleiben im Snapshot; das Kampftempo erhält ein eigenes Budget.
-    $totalTurns = ($Stops | Measure-Object TurnsFromPrevious -Sum).Sum + $Stops.Count - 2
-    $battleTurns = [Math]::Max(5,[Math]::Min(14,[int]($totalTurns * 2)))
     $departure = [string]$Stops[0].Name
     $destination = [string]$Stops[$Stops.Count - 1].Name
     return [pscustomobject]@{
@@ -75,7 +72,6 @@ function New-JourneyRoute(
         Formation       = @()
         FormationSource = 'SIMULIERT'
         JourneyStops    = @($Stops)
-        BattleTravelTurns = $battleTurns
         SnapshotTakenAt = (Get-Date).ToString('o')
         OperationDate   = ''
         # Die drei bisherigen Kampfbedingungen werden weiter angewendet.

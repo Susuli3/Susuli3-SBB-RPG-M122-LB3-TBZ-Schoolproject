@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 <#
 HaltEreignisse.ps1 - Rundenbasiertes Ankommen an Bahnhöfen.
 
@@ -12,11 +12,7 @@ function New-BattleJourney($Route) {
     $stops = @($Route.JourneyStops)
     if ($stops.Count -lt 2) { return $null }
 
-    if ($Route.BattleTravelTurns -gt 0) {
-        # Die Fahrtzeit wird auf höchstens vierzehn Kampfrunden verteilt.
-        # Bei mehreren Halten in einer Runde bleibt ein Joker-Fenster.
-        $schedule = @(Get-CompressedJourneySchedule $Route)
-        return [pscustomobject]@{
+    return [pscustomobject]@{
             CurrentStopIndex=0; NextStopIndex=1; TurnsToNextStop=$schedule[0]
             StationWindowTurn=0; Finished=$false; Schedule=$schedule; TravelRound=0
         }
@@ -40,29 +36,6 @@ function Update-JourneyTurn($Game) {
     $stops = @($Game.Route.JourneyStops)
     if ($journey.Finished) {
         if ($journey.StationWindowTurn -le $Game.Battle.Turn) { $journey.StationWindowTurn = 0 }
-        return ''
-    }
-
-    if ($journey.Schedule) {
-        $journey.TravelRound++
-        $journey.StationWindowTurn = 0
-        $last = $journey.CurrentStopIndex
-        while ($journey.NextStopIndex -lt $stops.Count -and
-            $journey.Schedule[$journey.NextStopIndex-1] -le $journey.TravelRound) {
-            $journey.CurrentStopIndex = $journey.NextStopIndex
-            $journey.NextStopIndex++
-        }
-        if ($journey.NextStopIndex -ge $stops.Count) {
-            $journey.Finished = $true
-            $journey.TurnsToNextStop = 0
-        } else {
-            $journey.TurnsToNextStop = $journey.Schedule[$journey.NextStopIndex-1] - $journey.TravelRound
-        }
-        if ($journey.CurrentStopIndex -gt $last) {
-            $journey.StationWindowTurn = $Game.Battle.Turn + 1
-            if ($Game.StationUnlocked -and $Game.Battle.Performance) { $Game.Battle.Performance.StationOpportunities++ }
-            return ('Halt · ' + $stops[$journey.CurrentStopIndex].Name)
-        }
         return ''
     }
 

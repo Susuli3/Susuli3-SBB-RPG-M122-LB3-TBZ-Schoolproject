@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 # Ein lokaler Spielplan mit zwei Richtungen pro Gleis. Es wird weder eine
 # API abgefragt noch eine XML-Anweisung als PowerShell ausgeführt.
 function Get-WorldMapNetwork {
@@ -55,8 +55,8 @@ function Get-WorldMapNetwork {
         if ($a.Id -eq $b.Id -or $a.Neighbours.Contains($b.Id)) {
             throw "Ungültige oder doppelte Verbindung: $($a.Name) – $($b.Name)"
         }
-        $a.Neighbours[$b.Id] = [Math]::Max(1,[int][Math]::Ceiling([int]$edge.zuege / 3.0))
-        $b.Neighbours[$a.Id] = [Math]::Max(1,[int][Math]::Ceiling([int]$edge.zuege / 3.0))
+        $a.Neighbours[$b.Id] = [Math]::Max(1,[int]$edge.zuege)
+        $b.Neighbours[$a.Id] = [Math]::Max(1,[int]$edge.zuege)
         [pscustomobject]@{ From = $a.Id; To = $b.Id }
     }
     [pscustomobject]@{ Stations = $stations; Edges = @($edges) }
@@ -105,7 +105,7 @@ function Get-WorldMapPlans {
         while ($path[0] -ne $Start) {
             $path = @($previous[$path[0]]) + $path
         }
-        $plans[$id] = [pscustomobject]@{ Path = $path; Turns = [Math]::Max(5,[Math]::Min(14,2*$cost[$id])) }
+        $plans[$id] = [pscustomobject]@{ Path = $path; Turns = $cost[$id] }
     }
     return $plans
 }

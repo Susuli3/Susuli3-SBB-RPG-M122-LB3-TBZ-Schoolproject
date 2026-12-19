@@ -1,4 +1,4 @@
-﻿#requires -Version 7.6
+#requires -Version 7.6
 <#
 HalteplanUndFormation.ps1 - Regressionstests fuer v0.8.
 
@@ -77,7 +77,7 @@ function Run-JourneyAndFormationTests {
     Assert-True (
         ($route.JourneyStops[1].TurnsFromPrevious -eq 1) -and
         ($route.JourneyStops[2].TurnsFromPrevious -eq 1) -and
-        ($route.JourneyStops[3].TurnsFromPrevious -eq 1) -and ($route.BattleTravelTurns -eq 5)
+        ($route.JourneyStops[3].TurnsFromPrevious -eq 1) -and ($null -eq $route.PSObject.Properties['BattleTravelTurns'])
     ) 'Fahrplan: Spielzug-Abstaende folgen skalierten Fahrplanminuten'
 
     # Historische Fahrt ohne Budget prüft den alten Countdown unverändert.

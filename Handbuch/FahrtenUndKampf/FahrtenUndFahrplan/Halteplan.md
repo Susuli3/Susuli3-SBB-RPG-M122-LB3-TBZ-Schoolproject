@@ -1,5 +1,5 @@
 # Halte und Countdown
 
-Die Ankunftsabstände aus dem Fahrplan werden für den Kampf skaliert: Eine Fahrt dauert mindestens fünf und höchstens vierzehn Kampfrunden. Lange API-Routen erhalten mehr Runden als kurze Verbindungen. Zwischenhalte werden proportional verteilt; nahe Halte können zusammenfallen.
+Echte API-Ankunfts- und Abfahrtszeiten werden wie vor der Verkürzung in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, je Abschnitt mindestens ein und höchstens acht Züge. Fehlen Zeiten, gelten drei Züge. Am Zwischenhalt bleibt der Zug für die Bahnhofaktion eine Runde stehen; danach läuft der Countdown für den nächsten Abschnitt weiter.
 
-Nach einer Ankunft ist der Bahnhof-Joker in der folgenden eigenen Runde verfügbar, sofern erworben. Bei einem früheren Sieg erreichst du das Ziel direkt. Dauert der Kampf länger als die Fahrt, geht der Kampf weiter. Alte gespeicherte Kämpfe nutzen ihre bisherigen Haltefenster.
+Die Route wird nicht auf ein pauschales Kampfzeitbudget zusammengestaucht. Der Fahrplan endet nicht automatisch den Kampf: Sieg und Niederlage entscheiden den Kampf. Dadurch können Kämpfe auf langen Routen stattfinden, ohne dass die Reise nach wenigen Runden als abgeschlossen gilt.

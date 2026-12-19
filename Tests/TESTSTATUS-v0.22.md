@@ -43,3 +43,7 @@ Referenzdaten: [Einzelkampf-CSV](Balance-Ergebnis.csv), [Karriere-CSV](Karriere-
     ./SBB-JRPG-Tests.ps1 -Career
 
 Optional: -SimulationOutput mit CSV-Zielpfad angeben. Offline-Simulationen können je nach Rechner einige Minuten dauern. Die Beispiele umfassen auch absichtliche Stressfälle, die nicht als regulärer Kaufzustand erreichbar sein müssen. Die unbeschränkte Menge möglicher späterer Formationen, Zufallswürfe, Vertragsentscheidungen, Positionen und Aktionsfolgen wurde nicht vollständig enumeriert. Insbesondere menschliche Spielweise, Windows-Terminaldarstellung und alle Live-API-Paare bleiben offen.
+
+## v0.22.2 – Fahrtskalierung
+
+Die frühere Fahrtskalierung wurde aus v0.21 wiederhergestellt: 4 Minuten je Spielrunde, Abschnittsgrenzen 1–8, Fallback 3. Die künstliche Verdoppelung und Obergrenze 14 wurden entfernt. Keine Kampfsimulationen durchgeführt. Die bestehende Selbsttest-Suite ist nach dieser Änderung noch auszuführen.
