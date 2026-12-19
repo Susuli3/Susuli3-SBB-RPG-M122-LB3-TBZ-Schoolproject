@@ -1,6 +1,6 @@
 # Details, Speichern und Rückzug
 
-[8] zeigt Zugdetails, [9] speichert und verlässt den Kampf. [0] bricht den Kampf ohne Belohnung ab. Ein gespeicherter Kampf wird beim Laden fortgesetzt. [H] öffnet das Handbuch ohne Zugverbrauch.
+[5] zeigt Zugdetails, [6] speichert und verlässt den Kampf. [0] im Grundmenü fragt, ob du den Kampf ohne Belohnung abbrechen willst. Bestätige mit J; N kehrt zum Kampf zurück. In den Untermenüs führt [0] eine Ebene zurück. Ein gespeicherter Kampf wird beim Laden fortgesetzt. [H] öffnet das Handbuch ohne Zugverbrauch.
 
 ## Fahrplan
 

@@ -393,7 +393,10 @@
                 "ZumHauptmenuEnter",
                 "UngultigeEingabeKeinZugVerbraucht",
                 "Gegnerzug",
-                "Gegnerzug2"
+                "Gegnerzug2",
+                "WagenauswahlAbbrechen",
+                "RueckzugBestaetigen",
+                "KeineKampfmeldungen"
             ],
             "properties": {
                 "Kampfergebnis": {
@@ -657,6 +660,18 @@
                     "minLength": 1
                 },
                 "Gegnerzug2": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenauswahlAbbrechen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RueckzugBestaetigen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeineKampfmeldungen": {
                     "type": "string",
                     "minLength": 1
                 }

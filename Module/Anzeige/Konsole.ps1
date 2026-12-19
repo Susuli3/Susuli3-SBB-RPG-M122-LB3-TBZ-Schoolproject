@@ -14,7 +14,16 @@ function Say([string]$Message) {
         if ($line.Length -eq 0) { Write-Host ''; continue }
         # Sehr lange Fremdtexte bleiben lesbar und erhalten keinen zusätzlichen Rand.
         if ((Get-CuiTextWidth $line) -gt (Get-DisplayWidth)) { Write-Host $line }
-        else { Write-Host ($margin + $line) }
+        else {
+            $outputLine = $margin + $line
+            # Ein neutrales Zeichen hinter farbigen Panels verhindert Hintergrundfarbe
+            # bis zum Terminalrand (auch wenn ein Host Leerzeichen beim Zeilenende behandelt).
+            if ((Test-CuiAnsiSupport) -and $line.Contains("`e[")) {
+                $outputLine += $PSStyle.Reset
+                if ((Get-CuiTextWidth $outputLine) -lt (Get-CuiPhysicalWidth)) { $outputLine += ' ' }
+            }
+            Write-Host $outputLine
+        }
     }
 }
 

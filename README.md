@@ -1,4 +1,4 @@
-# SBB JRPG v0.18 – Pixel-CUI und Spielverständnis
+# SBB JRPG v0.18.1 – Kampfmenüs und Layout
 
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
@@ -86,7 +86,7 @@ der JSON-Schemawert bleibt aus Kompatibilitätsgründen `Version = 1`.
 1. `SBB-JRPG-Main.ps1` starten, Spielstand erstellen.
 2. Die dreistufige Kurzeinführung ansehen oder direkt überspringen.
 3. Im **Depot `[1]`** eine Fahrt starten. Der nächste Schritt wird angezeigt.
-4. Im Kampf zuerst **`[1]` Angriff**, **`[6]` Verteidigung** oder **`[4]` Essen** nutzen. Mit **`[A]`** öffnet sich das Untermenü für weitere Aktionen.
+4. Im Kampf zuerst **`[1]` Angriff**, **`[2]` Verteidigung** oder **`[3]` Essen** nutzen. Mit **`[4]`** öffnet sich das Untermenü für weitere Aktionen.
 5. Nach dem Kampf Depot-Service **`[4]`** für kostenlose Reparatur nutzen.
 6. Wagen im **Shop `[3]` -> Wagen `[1]`** kaufen und anschliessend im **Zug-Builder `[2]`** montieren.
 
@@ -101,7 +101,7 @@ Warenpreisen sind in dieser Version nicht beabsichtigt.
 | --- | --- | --- |
 | **Wagen (Ausrüstung)** | Für den Zug gekauft, zunächst im Lager | Shop -> Wagen / Zug-Builder |
 | **Verbesserungen (Upgrades)** | Dauerhaft, müssen nicht eingesetzt werden | Shop -> Zug verbessern |
-| **Wagenfähigkeiten** | Durch aktive 1.-/2.-Klasse-Wagen verfügbar, kein Kauf-Item | Kampf -> `[A]` |
+| **Wagenfähigkeiten** | Durch aktive 1.-/2.-Klasse-Wagen verfügbar, kein Kauf-Item | Kampf -> `[4]` |
 | **Marktbeute (Verbrauch)** | Verbraucht zur Reduktion der Nachfrage | Shop -> Markt |
 | **Lieferantenverträge** | Freiwillige Ziele mit zeitlich begrenztem Einkaufsbonus | Shop -> Lieferanten |
 

@@ -12,6 +12,12 @@ function Add-GameLog($Game, [string]$Message) {
     if ($null -eq $Game) { return }
     if ($null -eq $Game.EventLog) { $Game | Add-Member -NotePropertyName EventLog -NotePropertyValue @() -Force }
     $Game.EventLog = @($Message) + @($Game.EventLog | Select-Object -First 9)
+    if ($null -ne $Game.Battle) {
+        if ($null -eq $Game.Battle.PSObject.Properties['BattleLog']) {
+            $Game.Battle | Add-Member -NotePropertyName BattleLog -NotePropertyValue @()
+        }
+        $Game.Battle.BattleLog = @($Message) + @($Game.Battle.BattleLog | Select-Object -First 9)
+    }
 }
 
 
@@ -32,9 +38,10 @@ function Show-BattleLogs($Game) {
     if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
         $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
     }
-    $playerEntries = @($Game.EventLog | Select-Object -First 2)
+    $playerEntries = @(if ($null -ne $Game.Battle -and $null -ne $Game.Battle.PSObject.Properties['BattleLog']) { $Game.Battle.BattleLog | Select-Object -First 2 })
     $enemyEntries = @($Game.EnemyEventLog | Select-Object -First 2)
-    if ($playerEntries.Count -eq 0 -and $enemyEntries.Count -eq 0) { return }
+    if ($playerEntries.Count -eq 0) { $playerEntries = @((Get-GameText 'Kampfmenue.KeineKampfmeldungen')) }
+    if ($enemyEntries.Count -eq 0) { $enemyEntries = @((Get-GameText 'Kampfmenue.KeineKampfmeldungen')) }
     $leftLines = @( (Format-CuiAccent (Get-GameText 'Meldungen.LetzteMeldungenDeinZug') 'Auswahl'); foreach ($entry in $playerEntries) { '- ' + [string]$entry } )
     $rightLines = @( (Format-CuiAccent (Get-GameText 'Meldungen.LetzteMeldungenGegner') 'Gegner'); foreach ($entry in $enemyEntries) { '- ' + [string]$entry } )
     Say ''

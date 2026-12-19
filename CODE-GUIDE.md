@@ -514,7 +514,7 @@ keine zweite Auszahlung.
 **interner Anzeigehelfer**: Erst verrechnet `End-Battle` den Kampf, dann
 zeigt er ein dauerhaft lesbares Ergebnis, bis ENTER gedrückt wird.
 
-Die Kampfmenüoption `[9]` speichert den noch aktiven Kampf und gibt
+Die Kampfmenüoption `[6]` speichert den noch aktiven Kampf und gibt
 `'Q'` an die aufrufenden Menüs zurück. Der Launcher beendet die aktive
 Spielsitzung. Beim erneuten Laden ruft `Play-Game` direkt `Battle-Loop`
 mit dem vorhandenen `Game.Battle` auf. Ein Rückzug `[0]` bleibt eine
@@ -557,3 +557,8 @@ im Ereignislog statt vor einer gelöschten Bildschirmansicht.
 ## Pixel-CUI ab v0.18
 
 `Assets/Sprites/` enthält Standard-, Kompakt-, Mikro- und Umgebungsmasken. `Konsole.ps1` definiert Inhaltsbreite und Rand, `BildschirmLayout.ps1` Karten und Spalten, `ZugArt.ps1` die Pixelmasken. `Handbuch/Einfuehrung` enthält die drei separat lesbaren Einführungsseiten. Die Shopansicht `KaufMenue.ps1` vereint die Produkte, ohne Kaufregeln zu duplizieren.
+
+
+## Kampfmenü ab v0.18.1
+
+`Module/Kampf/Ablauf/Kampfauswahl.ps1` verwaltet die drei Menüzustände und ordnet Tasten stabilen Aktionsnamen zu. `Kampfmenue.ps1` führt die gewählte Aktion aus. Ein Menüwechsel oder das Handbuch ändern keine Spielwerte. `Format-CuiCardGrid` liefert ANSI-farbige Zeilen mit festgelegten Spaltenbreiten; nicht vorhandene Fortsetzungszeilen bleiben neutral. Das bestehende `BattleLog` enthält nur Meldungen des aktuellen Kampfes, während `EventLog` den allgemeinen Verlauf behält.

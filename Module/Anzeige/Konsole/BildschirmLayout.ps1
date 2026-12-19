@@ -44,24 +44,40 @@ function Show-MenuGrid {
     Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount -Compact:((Get-DisplayHeight) -lt 38) -Centered:$Centered
 }
 
-# Jede Karte enthält umgebrochene Zeilen; ANSI zählt nicht zur Breite.
-function Show-CuiCardGrid {
-    param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact, [switch]$Centered)
+# Reine Formatierung: jede Kartenzeile bleibt innerhalb ihrer Spalte.
+function Format-CuiCardGrid {
+    param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact, [switch]$Centered, [int]$MaxWidth = 0)
+    if ($MaxWidth -le 0) { $MaxWidth = Get-DisplayWidth }
     for ($firstCard = 0; $firstCard -lt $Cards.Count; $firstCard += $ColumnCount) {
         $lastCard = [Math]::Min($Cards.Count - 1, $firstCard + $ColumnCount - 1)
-        $group = @($Cards[$firstCard..$lastCard])
+        $group = @(foreach ($card in $Cards[$firstCard..$lastCard]) {
+            $lines = @(foreach ($line in $card.Lines) {
+                if ((Get-CuiTextWidth $line) -gt $ColumnWidth) {
+                    Split-DisplayText -Text (Remove-CuiStyle $line) -Width $ColumnWidth
+                } else { [string]$line }
+            })
+            [pscustomobject]@{ Lines = $lines }
+        })
         $rowCount = 0
         foreach ($card in $group) { $rowCount = [Math]::Max($rowCount, @($card.Lines).Count) }
         $groupWidth = $group.Count * $ColumnWidth + 3 * ($group.Count - 1)
-        $indent = if ($Centered) { ' ' * [Math]::Max(0,[int][Math]::Floor(((Get-DisplayWidth) - $groupWidth) / 2)) } else { '' }
+        $indent = if ($Centered) { ' ' * [Math]::Max(0,[int][Math]::Floor(($MaxWidth - $groupWidth) / 2)) } else { '' }
         for ($rowIndex = 0; $rowIndex -lt $rowCount; $rowIndex++) {
             $columns = @(foreach ($card in $group) {
-                $line = if ($rowIndex -lt $card.Lines.Count) { [string]$card.Lines[$rowIndex] } else { '' }
-                Format-CuiPanelLine -Text $line -Width $ColumnWidth
+                # Eine kurze Karte endet hier; keinen Hintergrund in leere Folgezeilen malen.
+                if ($rowIndex -ge $card.Lines.Count) { ' ' * $ColumnWidth }
+                else { Format-CuiPanelLine -Text ([string]$card.Lines[$rowIndex]) -Width $ColumnWidth }
             })
-            Say ($indent + ($columns -join '   '))
+            $indent + ($columns -join '   ')
         }
-        if (-not $Compact) { Say '' }
+        if (-not $Compact) { '' }
+    }
+}
+
+function Show-CuiCardGrid {
+    param([object[]]$Cards, [int]$ColumnWidth, [int]$ColumnCount, [switch]$Compact, [switch]$Centered)
+    foreach ($line in @(Format-CuiCardGrid -Cards $Cards -ColumnWidth $ColumnWidth -ColumnCount $ColumnCount -Compact:$Compact -Centered:$Centered)) {
+        Say $line
     }
 }
 

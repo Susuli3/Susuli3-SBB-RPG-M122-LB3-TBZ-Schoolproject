@@ -7,9 +7,9 @@ Das Spiel ist eine farbige Terminal-Oberfläche (CUI). Wähle eine angezeigte Za
 ## Wiederkehrende Tasten
 
 - [H] Spielhandbuch zum aktuellen Menü.
-- [0] zurück, im Titelbildschirm beenden. Im Kampf ist [0] ein Rückzug ohne Belohnung.
+- [0] zurück, im Titelbildschirm beenden. Im Kampf-Grundmenü fragt [0] nach einem Rückzug ohne Belohnung. In Spezialaktionen und Bahnhofmenü führt [0] eine Ebene zurück.
 - [Q] schliesst das gesamte Handbuch, wenn du dich in einem Kapitel befindest.
-- [8] Kampfdetails, [9] Kampf speichern und verlassen.
+- [5] Kampfdetails, [6] Kampf speichern und verlassen.
 
 ## Visuelle Hinweise
 

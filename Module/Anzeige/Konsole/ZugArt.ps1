@@ -125,7 +125,7 @@ function Show-GameTitleScreen([System.Collections.IDictionary]$Options) {
     Show-TitleArt
     Say ''
     Show-CenteredLine (Get-GameText 'Visual.TitelUnterzeile')
-    Show-CenteredLine (Format-CuiAccent 'v0.18   •   PowerShell 7.6 LTS' 'NebenText')
+    Show-CenteredLine (Format-CuiAccent 'v0.18.1   •   PowerShell 7.6 LTS' 'NebenText')
     Say ''
     Show-MenuGrid -Options $Options -MaxWidth ([Math]::Min(82,(Get-DisplayWidth))) -Centered
     Say ''

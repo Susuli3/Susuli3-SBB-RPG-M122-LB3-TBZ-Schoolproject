@@ -113,6 +113,10 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
     }
     $width = Get-DisplayWidth
     $columnWidth = if ($width -ge 89) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
+    # Beide Züge erhalten denselben Massstab, auch bei unterschiedlicher Wagenzahl.
+    $largestTrain = if (@($player.Wagons).Count -ge @($enemy.Wagons).Count) { $player } else { $enemy }
+    $compactArt = Test-CompactTrainArt $largestTrain $columnWidth (Get-DisplayHeight)
+    $miniArt = -not $compactArt -and ((Get-DisplayHeight) -lt 34 -or ((@($largestTrain.Wagons).Count + 1) * 16 - 1) -gt $columnWidth)
     $playerLines = @(
         (Format-CuiAccent ((Get-GameText 'Zuganzeigen.Du01') -f $player.Name, $player.Category) 'Auswahl')
         (Format-HealthBar 'HP' ([int]$player.HP) ([int]$playerStats.MaxHP) -Styled)
@@ -121,7 +125,7 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
             ((Get-GameText 'Zuganzeigen.Passagiere01') -f $playerStats.Passengers, $playerStats.Capacity)
             ((Get-GameText 'Zuganzeigen.Essen0') -f $player.Food)
         ))
-        (Format-TrainArt -Train $player -MaxWidth $columnWidth -Compact:(Test-CompactTrainArt $player $columnWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34) -FacingRight)
+        (Format-TrainArt -Train $player -MaxWidth $columnWidth -Compact:$compactArt -Styled -Mini:$miniArt -FacingRight)
     )
     $enemyLines = @(
         (Format-CuiAccent ((Get-GameText 'Zuganzeigen.Gegner01') -f $enemy.Name, $enemy.Category) 'Gegner')
@@ -131,7 +135,7 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
             ((Get-GameText 'Zuganzeigen.Passagiere01') -f $enemyStats.Passengers, $enemyStats.Capacity)
             ((Get-GameText 'Zuganzeigen.Essen0') -f $enemy.Food)
         ))
-        (Format-TrainArt -Train $enemy -MaxWidth $columnWidth -Compact:(Test-CompactTrainArt $enemy $columnWidth (Get-DisplayHeight)) -Styled -Mini:((Get-DisplayHeight) -lt 34) -Enemy)
+        (Format-TrainArt -Train $enemy -MaxWidth $columnWidth -Compact:$compactArt -Styled -Mini:$miniArt -Enemy)
     )
     foreach ($line in @(Format-CuiColumns -Left $playerLines -Right $enemyLines -MaxWidth $width -MinimumColumnWidth 40)) { Say $line }
 

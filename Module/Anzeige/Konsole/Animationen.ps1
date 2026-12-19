@@ -64,8 +64,10 @@ function Show-TrainActionAnimation {
     if (-not (Test-ConsoleAnimation)) { return }
     $animationName = if ($Derailment) { 'Entgleisung' } elseif ($Enemy) { 'Gegner' } else {
         switch ($Action) {
-            '1' { 'Angriff' }; '3' { 'Kontrolle' }; '4' { 'Heilung' }
-            '5' { 'Bahnhof' }; '6' { 'Verteidigung' }; '7' { 'Faehigkeit' }; default { 'Angriff' }
+            'Attack' { 'Angriff' }; 'Inspect' { 'Kontrolle' }; 'Eat' { 'Heilung' }
+            'StationPassengers' { 'Bahnhof' }; 'StationRepair' { 'Bahnhof' }
+            'Defend' { 'Verteidigung' }; 'Chaos' { 'Faehigkeit' }; 'VIP' { 'Faehigkeit' }
+            '4' { 'Heilung' }; '6' { 'Verteidigung' }; default { 'Angriff' }
         }
     }
     $definition = $script:VisualAnimations[$animationName]

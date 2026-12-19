@@ -1,3 +1,11 @@
+# v0.18.1 – Kampfmenüs und Layout
+
+- Einheitlicher Kampfbildschirm mit Grund-, Spezial- und Bahnhofaktionen.
+- Fortlaufende Tasten pro Menü; stabile interne Aktionsnamen; Hilfe und Zurück ohne Zugverbrauch.
+- Keine farbigen leeren Fortsetzungszeilen; einheitlicher Sprite-Massstab für beide Züge.
+- Handbuch, Einführung und aktuelle Dokumentation auf neue Tasten aktualisiert.
+- Kampfprotokoll vom allgemeinen Verlauf getrennt; Rückzug mit Bestätigung; sichere Wagennummer-Eingabe.
+
 # v0.18 – Pixel-CUI und Spielverständnis
 
 - Zentrierter Pixel-Titel, RGB-Panels, drei Zugauflösungen und Szenenbilder.

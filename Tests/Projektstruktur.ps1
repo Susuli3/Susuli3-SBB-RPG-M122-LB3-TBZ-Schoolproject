@@ -22,6 +22,7 @@ function Run-ProjectStructureTests {
         'Assets/Animationen/Kampf.json'
         'Assets/Sprites/Kompakt/LokRechts.txt'
         'Tests/Visualisierung.ps1'
+        'Module/Kampf/Ablauf/Kampfauswahl.ps1'
         'Module/System/VollbildStart.ps1'
         'Module/System/Spielstart/SpielstandAuswahl.ps1'
         'Module/System/Spielstart/FahrtenMenue.ps1'

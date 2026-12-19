@@ -10,7 +10,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 
 # Battle-Loop: Eine Menüwahl verbraucht genau dann einen Spielzug,
 # wenn $actionUsed auf $true gesetzt wurde. Falsche Eingaben, Details und
-# das Speichern/Verlassen über [9] verändern den Rundenstand nicht.
+# das Speichern/Verlassen über [6] verändern den Rundenstand nicht.
 # TurnStarted verhindert doppelte Ressourceneffekte nach einem Neustart.
 function Battle-Loop($Game) {
     while ($null -ne $Game.Battle) {
@@ -33,98 +33,34 @@ function Battle-Loop($Game) {
             Save-Game $Game
         }
 
-        Clear-ScreenSafe
-        Show-Section ((Get-GameText 'Kampfmenue.KampfRunde') + $Game.Battle.Turn)
-        Show-Stage $Game
-        # Effektive Angriffskraft anzeigen, nicht den unskalierten Rohwert.
-        $enemyAttackPercentage = Get-RegionalEnemyAttackPercentage $Game
-        Show-BattleSummary $Game $enemyAttackPercentage
-        Show-BattleLogs $Game  # Getrennte und kompakte Spieler-/Gegner-Meldungen
-        $inspectorMenuText = if (-not $player.Inspector) {
-            (Get-GameText 'Kampfmenue.BilletkontrolleurNichtVorhanden')
-        }
-        elseif (Can-Inspect $Game $player) {
-            (Get-GameText 'Kampfmenue.BilletkontrolleurBereitsEingesetztOderAmBahnhof')
-        }
-        else {
-            (Get-GameText 'Kampfmenue.BilletkontrolleurBereit')
-        }
-
-        $stationMenuText = if (-not $Game.StationUnlocked) {
-            (Get-GameText 'Kampfmenue.BahnhofJokerGesperrt')
-        }
-        elseif (Can-Use-Station $Game) {
-            (Get-GameText 'Kampfmenue.BahnhofJokerNochNichtBereit')
-        }
-        else {
-            (Get-GameText 'Kampfmenue.BahnhofJokerBereit')
-        }
-
-        if ($Game.Wins -eq 0 -and $Game.Battle.Turn -eq 1) {
-            Say (Get-GameText 'Kampfmenue.TippMit1AngreifenHOffnetDas')
-        }
-        Show-Subsection (Get-GameText 'Kampfmenue.DeinZugGrundaktionen')
-        Show-MenuGrid ([ordered]@{
-            '1' = (Get-GameText 'Kampfmenue.AngreifenKeineEnergie')
-            '6' = (Get-GameText 'Kampfmenue.VerteidigenNachsterTrefferHalbiert')
-            '4' = $(if ($player.Food -gt 0) { (Get-GameText 'Kampfmenue.Essen20HpVorhanden0') -f $player.Food } else { Get-GameText 'Visual.KeinEssen' })
-            'A' = (Get-GameText 'Kampfmenue.WeitereAktionenWagenfahigkeitenKontrolleBahnhof')
-            '8' = (Get-GameText 'Kampfmenue.ZugUndGegnerImDetailAnsehen')
-            '9' = (Get-GameText 'Kampfmenue.KampfSpeichernUndVerlassen')
-            'H' = (Get-GameText 'Kampfmenue.SpielhandbuchKampfOhneZugverbrauch')
-            '0' = (Get-GameText 'Kampfmenue.RuckzugKampfAufgeben')
-        })
-        Say ''
-        $choice = Read-Choice (Get-GameText 'Kampfmenue.Aktion')
-        if ($choice -eq 'H') {
-            Show-GameHelp 'Kampf'
-            continue
-        }
-        if ($choice -eq 'A') {
-            do {
-                Clear-ScreenSafe
-                Show-Section (Get-GameText 'Kampfmenue.Spezialaktionen')
-                Say (Get-GameText 'Kampfmenue.GultigeAktionenVerbrauchenEinenZugDerVersuch')
-                Show-MenuOption '3' $inspectorMenuText
-                Show-MenuOption '5' $stationMenuText
-                Show-MenuOption '7' (Get-GameText 'Kampfmenue.WagenfahigkeitenKlassenchaosVipSponsoring')
-                Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
-                Show-MenuOption '0' (Get-GameText 'Kampfmenue.ZuruckZumKampf')
-                $choice = Read-Choice (Get-GameText 'Kampfmenue.Spezialaktion')
-                if ($choice -eq 'H') { Show-GameHelp 'Spezialaktionen' }
-            } while ($choice -eq 'H')
-            if ($choice -eq '0') { continue }
-            if ($choice -notin @('3','5','7')) {
-                Say (Get-GameText 'Kampfmenue.UngultigeSpezialaktion')
-                Pause-Info
-                continue
-            }
-        }
+        # Die Auswahl kann zwischen Ansichten wechseln, ohne einen Spielzug auszulösen.
+        $selection = Read-BattleAction $Game
+        $choice = $selection.Action
         $previousPlayerHealth = [int]$player.HP
         $previousEnemyHealth = [int]$enemy.HP
-        $previousPlayerDerailments = @($player.Wagons | Where-Object { $_.Derailed }).Count
         $previousEnemyDerailments = @($enemy.Wagons | Where-Object { $_.Derailed }).Count
         $actionUsed = $false
         switch ($choice) {
-            '1' {
+            'Attack' {
                 $message = Action-Attack $player $enemy $stage
                 Say $message
                 Add-GameLog $Game $message
                 $actionUsed = $true
             }
-            '3' {
-                if (-not (Can-Inspect $Game $player)) {
+            'Inspect' {
+                $inspectionReason = Can-Inspect $Game $player
+                if (-not $inspectionReason) {
                     $message = Inspector-Check $player $enemy $Game
                     Say $message
                     Add-GameLog $Game $message
                     $actionUsed = $true
                 }
                 else {
-                    Say (Get-GameText 'Kampfmenue.KontrolleurNichtBereit')
+                    Say $inspectionReason
                     Pause-Info
                 }
             }
-            '4' {
+            'Eat' {
                 # Zustandsänderung ist in den Regeln; hier nur Wahl und Ausgabe.
                 if ($player.Food -gt 0) {
                     $message = Action-Eat $player
@@ -137,60 +73,23 @@ function Battle-Loop($Game) {
                     Pause-Info
                 }
             }
-            '5' {
-                $reason = Can-Use-Station $Game
-                if ($reason) {
-                    Say $reason
-                    Pause-Info
-                }
-                else {
-                    do {
-                        Clear-ScreenSafe
-                        Show-SceneHeader (Get-GameText 'Kampfmenue.BahnhofJoker') 'Bahnhof'
-                        Show-Stage $Game
-                        Show-MenuOption 'P' (Get-GameText 'Kampfmenue.PassagiereAufnehmen12Bis125ProWagen')
-                        Show-MenuOption 'R' (Get-GameText 'Kampfmenue.EntgleistenWagenSchrittweiseWiederAnhangen')
-                        Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
-                        Say ''
-                        $option = Read-Choice (Get-GameText 'Kampfmenue.Bahnhofaktion')
-                        if ($option -eq 'H') { Show-GameHelp 'Bahnhof' }
-                    } while ($option -eq 'H')
-                    $index = -1
-                    if ($option -eq 'R') {
-                        Show-Train $player
-                        $answer = Read-Choice (Get-GameText 'Kampfmenue.EigeneWagennummer')
-                        if ($answer -match '^\d+$') { $index = [int]$answer - 1 }
-                    }
-                    $result = Invoke-StationAction $Game $option $index
-                    Say $result.Message
-                    if ($result.ConsumesTurn) {
-                        Add-GameLog $Game $result.Message
-                        $actionUsed = $true
-                    }
-                    else {
-                        Pause-Info
-                    }
-                }
+            { $_ -in @('StationPassengers','StationRepair') } {
+                $stationAction = if ($choice -eq 'StationRepair') { 'R' } else { 'P' }
+                $result = Invoke-StationAction $Game $stationAction $selection.WagonIndex
+                Say $result.Message
+                if ($result.ConsumesTurn) {
+                    Add-GameLog $Game $result.Message
+                    $actionUsed = $true
+                } else { Pause-Info }
             }
-            '6' {
+            'Defend' {
                 $message = Action-Defend $player
                 Say $message
                 Add-GameLog $Game $message
                 $actionUsed = $true
             }
-            '7' {
-                do {
-                    Clear-ScreenSafe
-                    Show-Section (Get-GameText 'Kampfmenue.Wagenfahigkeiten')
-                    Say (Get-GameText 'Kampfmenue.DieseFahigkeitenKommenVonDenMontiertenWagen')
-                    Say (Get-GameText 'Kampfmenue.SieBrauchenKeineGekauftenPersonenItems')
-                    Show-MenuOption 'S' (Get-GameText 'Kampfmenue.Klassenchaos15UngultigeBilletteGegnerische1Klasse')
-                    Show-MenuOption 'V' (Get-GameText 'Kampfmenue.VipSponsoring20UmklassierungEigene2Klasse')
-                    Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
-                    Say ''
-                    $type = Read-Choice (Get-GameText 'Kampfmenue.Fahigkeit')
-                    if ($type -eq 'H') { Show-GameHelp 'Spezialaktionen' }
-                } while ($type -eq 'H')
+            { $_ -in @('Chaos','VIP') } {
+                $type = if ($choice -eq 'Chaos') { 'S' } else { 'V' }
                 $result = Invoke-WagonAbility $player $enemy $type
                 Say $result.Message
                 if ($result.ConsumesTurn) {
@@ -200,7 +99,7 @@ function Battle-Loop($Game) {
                 }
                 else { Pause-Info }
             }
-            '8' {
+            'Details' {
                 Clear-ScreenSafe
                 Show-Section (Get-GameText 'Kampfmenue.Details')
                 Show-Subsection (Get-GameText 'Kampfmenue.DeinZug')
@@ -209,7 +108,7 @@ function Battle-Loop($Game) {
                 Show-Train $enemy
                 Pause-Info
             }
-            '9' {
+            'SaveExit' {
                 # Ein Spielzug wird NICHT verbraucht. Sämtliche Kampfwerte,
                 # Gegner, Halte und Countdown stehen bereits im Saveobjekt.
                 Add-GameLog $Game (Get-GameText 'Kampfmenue.KampfPausiertUndSpielstandGespeichert')
@@ -218,7 +117,7 @@ function Battle-Loop($Game) {
                 Pause-Info (Get-GameText 'Kampfmenue.ZumHauptmenuEnter')
                 return 'Q'
             }
-            '0' {
+            'Retreat' {
                 $message = Action-Retreat $Game
                 Say $message
                 Add-GameLog $Game $message
@@ -252,7 +151,6 @@ function Battle-Loop($Game) {
         $previousPlayerHealth = [int]$player.HP
         $previousEnemyHealth = [int]$enemy.HP
         $previousPlayerDerailments = @($player.Wagons | Where-Object { $_.Derailed }).Count
-        $previousEnemyDerailments = @($enemy.Wagons | Where-Object { $_.Derailed }).Count
         Enemy-Turn $Game
         Show-TrainActionAnimation $enemy -Enemy
         if (@($player.Wagons | Where-Object { $_.Derailed }).Count -gt $previousPlayerDerailments) {
