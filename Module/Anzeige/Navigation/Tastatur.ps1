@@ -153,9 +153,39 @@ function Read-MenuSelection {
     Show-MenuGrid $Options
     return (Read-Choice -Prompt $Prompt -CancelKey $CancelKey -InitialIndex $InitialIndex)
 }
+# Die Wagenkarten behalten ihre ursprüngliche Reihenfolge und Pixelgrösse.
+# Die Rahmen und der Fokus gehören weiterhin zum gemeinsamen Kartenraster.
+function Get-WagonSelectionCards {
+    param([object[]]$Wagons, [int]$ColumnWidth, [switch]$DerailedOnly)
+    for ($wagonIndex = 0; $wagonIndex -lt $Wagons.Count; $wagonIndex++) {
+        $wagon = $Wagons[$wagonIndex]
+        if ($DerailedOnly -and -not $wagon.Derailed) { continue }
+        $visual = Get-WagonVisual $wagon
+        $label = ('Wagen {0}: {1}' -f ($wagonIndex + 1),(Get-WagonLabel $wagon))
+        $lines = @(Split-DisplayText -Text $label -Width ($ColumnWidth - 4))
+        $lines += ''
+        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini:($ColumnWidth -lt 19))
+        $lines += ''
+        $lines += @(Split-DisplayText -Text ('HP {0}/{1} | P {2}/{3}' -f $wagon.HP,(Get-WagonMaximumHP $wagon),$wagon.Passengers,$wagon.Capacity) -Width ($ColumnWidth - 4))
+        [pscustomobject]@{ Key = [string]($wagonIndex + 1); Label = $label; Lines = $lines }
+    }
+}
+
 function Read-WagonSelection {
-    param([object[]]$Wagons, [string]$Prompt, [switch]$DerailedOnly)
+    param(
+        [object[]]$Wagons,
+        [string]$Prompt,
+        [switch]$DerailedOnly,
+        $Formation,
+        [int]$MovingWagonIndex = -1
+    )
+    $hasFormation = $null -ne $Formation
     if (-not (Test-KeyboardNavigation)) {
+        if ($hasFormation) {
+            Clear-ScreenSafe
+            Show-Section (Get-GameText 'DepotHub.WagenUmpositionierenReihenfolgeBestimmtTrefferziel')
+            Show-TrainArt $Formation
+        }
         $options = [ordered]@{}
         for ($wagonIndex = 0; $wagonIndex -lt $Wagons.Count; $wagonIndex++) {
             if ($DerailedOnly -and -not $Wagons[$wagonIndex].Derailed) { continue }
@@ -165,26 +195,32 @@ function Read-WagonSelection {
         return (Read-MenuSelection -Options $options -Prompt $Prompt)
     }
     Clear-ScreenSafe
-    Show-Section $Prompt
+    if ($hasFormation) {
+        # Beim Umpositionieren bleibt der Zug wie in der ursprünglichen Builder-Ansicht sichtbar.
+        # Beide Auswahlschritte verwenden dieselbe Darstellung und dieselben Wagenpositionen.
+        Show-Section (Get-GameText 'DepotHub.WagenUmpositionierenReihenfolgeBestimmtTrefferziel')
+        Show-TrainArt $Formation
+        if ($MovingWagonIndex -ge 0 -and $MovingWagonIndex -lt $Wagons.Count) {
+            Write-GameMessage ((Get-GameText 'DepotHub.UmpositionierungAusgewaehlterWagen') -f ($MovingWagonIndex + 1),(Get-WagonLabel $Wagons[$MovingWagonIndex]))
+        }
+        Show-Subsection $Prompt
+    }
+    else { Show-Section $Prompt }
     $width = Get-DisplayWidth
     $columnCount = [Math]::Max(1,[int][Math]::Floor(($width + 3) / 32))
     $columnWidth = [int][Math]::Floor(($width - 3 * ($columnCount - 1)) / $columnCount)
-    $cards = @(for ($wagonIndex = 0; $wagonIndex -lt $Wagons.Count; $wagonIndex++) {
-        $wagon = $Wagons[$wagonIndex]
-        if ($DerailedOnly -and -not $wagon.Derailed) { continue }
-        $visual = Get-WagonVisual $wagon
-        $label = ('Wagen {0}: {1}' -f ($wagonIndex + 1),(Get-WagonLabel $wagon))
-        $lines = @(Split-DisplayText -Text $label -Width ($columnWidth - 4))
-        $lines += ''
-        $lines += @(Format-VisualSprite $visual.Name $visual.Role -Styled -Mini:($columnWidth -lt 19))
-        $lines += ''
-        $lines += ('HP {0}/{1} | P {2}/{3}' -f $wagon.HP,(Get-WagonMaximumHP $wagon),$wagon.Passengers,$wagon.Capacity)
-        [pscustomobject]@{ Key = [string]($wagonIndex + 1); Label = $label; Lines = $lines }
-    })
-    if ($cards.Count -gt 0) { Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount }
+    $cards = @(Get-WagonSelectionCards -Wagons $Wagons -ColumnWidth $columnWidth -DerailedOnly:$DerailedOnly)
+    if ($cards.Count -gt 0) {
+        Show-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount $columnCount
+    }
     else { Write-GameMessage 'Keine passenden Wagen vorhanden.' }
     Show-MenuOption '0' 'Zurück'
-    return (Read-Choice -Prompt $Prompt)
+    # Das Ziel beginnt beim gewählten Wagen. Ein versehentliches Bestätigen verschiebt ihn nicht.
+    $initialIndex = 0
+    if ($hasFormation -and $MovingWagonIndex -ge 0 -and $MovingWagonIndex -lt $cards.Count) {
+        $initialIndex = $MovingWagonIndex
+    }
+    return (Read-Choice -Prompt $Prompt -InitialIndex $initialIndex)
 }
 function Read-SafeConfirmation([string]$Prompt) {
     $answer = Read-MenuSelection -Options ([ordered]@{ '0' = 'Nein / abbrechen'; 'JA' = 'Ja' }) -Prompt $Prompt

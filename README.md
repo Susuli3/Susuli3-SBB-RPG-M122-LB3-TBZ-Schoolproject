@@ -1,4 +1,4 @@
-# SBB JRPG v0.19.4 – Sichtbarer Auswahlfokus
+# SBB JRPG v0.19.5 – Wagen umpositionieren
 
 Ein rundenbasiertes Eisenbahn-JRPG mit farbiger Pixel-CUI. Die Spiellogik und die Darstellung bleiben vollständig in PowerShell 7.6 LTS.
 

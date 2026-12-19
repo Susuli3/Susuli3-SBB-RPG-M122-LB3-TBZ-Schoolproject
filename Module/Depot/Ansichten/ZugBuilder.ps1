@@ -61,13 +61,18 @@ function Start-BuilderLoop($Game) {
                 }
             }
             '3' {
-                $sourceWagonNumber = Read-WagonSelection -Wagons @($Game.Player.Wagons) -Prompt 'Wagen zum Verschieben wählen'
+                $sourceWagonNumber = Read-WagonSelection -Wagons @($Game.Player.Wagons) -Prompt 'Wagen zum Verschieben wählen' -Formation $Game.Player
                 if ($sourceWagonNumber -eq '0') { continue }
-                $destinationWagonNumber = Read-WagonSelection -Wagons @($Game.Player.Wagons) -Prompt 'Neue Position wählen (1 = vorne)'
-                if ($destinationWagonNumber -eq '0') { continue }
                 $sourceWagonIndex = ConvertTo-SelectionIndex -Text $sourceWagonNumber -Count @($Game.Player.Wagons).Count
+                if ($sourceWagonIndex -lt 0) {
+                    Write-GameMessage (Get-GameText 'DepotHub.UngultigePosition')
+                    Wait-GameConfirmation
+                    continue
+                }
+                $destinationWagonNumber = Read-WagonSelection -Wagons @($Game.Player.Wagons) -Prompt 'Neue Position wählen (1 = vorne)' -Formation $Game.Player -MovingWagonIndex $sourceWagonIndex
+                if ($destinationWagonNumber -eq '0') { continue }
                 $destinationWagonIndex = ConvertTo-SelectionIndex -Text $destinationWagonNumber -Count @($Game.Player.Wagons).Count
-                if ($sourceWagonIndex -ge 0 -and $destinationWagonIndex -ge 0 -and
+                if ($destinationWagonIndex -ge 0 -and
                     (Move-Wagon $Game.Player $sourceWagonIndex $destinationWagonIndex)) {
                     $message = (Get-GameText 'DepotHub.WagenreihenfolgeAktualisiert')
                 }

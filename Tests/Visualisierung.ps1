@@ -86,6 +86,24 @@ function Run-VisualTests {
     Assert-True $cardResults.SmallCardCorrect 'Kleine Karte: Pfeil, geschlossener Rahmen und Textumbruch'
     Assert-True ($cardResults.PageCorrect -and $cardResults.ScrollDown -eq 25 -and $cardResults.ScrollUp -eq 2) 'Seitenmodell erhält Inhalt und scrollt zur Auswahl'
 
+    # Wagen umpositionieren: dieselben Wagenkarten, gleiche Reihenfolge, keine Zustandsänderung.
+    $wagonSelectionState = $sampleGame.Player | ConvertTo-Json -Depth 50 -Compress
+    $wagonSelectionResults = & $displayModule {
+        param($Train)
+        $checks = @(foreach ($columnWidth in @(24,32,40,55)) {
+            $cards = @(Get-WagonSelectionCards -Wagons @($Train.Wagons) -ColumnWidth $columnWidth)
+            $expectedKeys = @(for ($wagonIndex = 0; $wagonIndex -lt $Train.Wagons.Count; $wagonIndex++) { [string]($wagonIndex + 1) })
+            $lines = @(Format-CuiCardGrid -Cards $cards -ColumnWidth $columnWidth -ColumnCount 1 -MaxWidth $columnWidth -Compact -SelectedIndex 0)
+            ($cards.Count -eq $Train.Wagons.Count -and
+                ($cards.Key -join ',') -eq ($expectedKeys -join ',') -and
+                @($lines | Where-Object { (Get-CuiTextWidth $_) -ne $columnWidth }).Count -eq 0 -and
+                (Remove-CuiStyle $lines[1]).StartsWith('║▶ '))
+        })
+        return (@($checks | Where-Object { -not $_ }).Count -eq 0)
+    } $sampleGame.Player
+    Assert-True $wagonSelectionResults 'Wagenauswahl: alte Reihenfolge, vollständiger Rahmen und Pfeil bei unterschiedlichen Breiten'
+    Assert-True (($sampleGame.Player | ConvertTo-Json -Depth 50 -Compress) -ceq $wagonSelectionState) 'Wagenauswahl verändert die Zugformation nicht'
+
     $battleModule = Get-Module -Name Ablauf | Select-Object -First 1
     $sampleGame.Player.Inspector = $false
     $sampleGame.StationUnlocked = $false

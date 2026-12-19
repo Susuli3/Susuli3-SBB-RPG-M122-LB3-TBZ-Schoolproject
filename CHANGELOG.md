@@ -1,3 +1,10 @@
+# v0.19.5 – Wagen umpositionieren
+
+- Beide Schritte zeigen wieder den montierten Zug und die Wagen in ihrer bisherigen Reihenfolge.
+- Rahmen, Pfeil und scrollsicheres Sichtfenster bleiben erhalten.
+- Bei der Zielauswahl bleibt der gewählte Wagen sichtbar beschrieben; seine bisherige Position ist vorausgewählt.
+- Kauf, Kampf, Spielstände und andere Ansichten bleiben unverändert.
+
 # v0.19.4 – Sichtbarer Auswahlfokus
 
 - Geschlossene Rahmen, cyanfarbener Doppelrahmen und Pfeil gemeinsam.

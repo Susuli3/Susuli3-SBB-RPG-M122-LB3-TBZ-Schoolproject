@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Speicher.psm1'
-    ModuleVersion     = '0.19.4'
+    ModuleVersion     = '0.19.5'
     GUID              = 'ddd9838f-3f8a-5cad-be42-fcceb2f396e9'
     Author            = 'SBB-JRPG Team'
     Description       = 'Spielstaende, JSON-Speicherung, Backups und Save-Kompatibilitaet.'

@@ -23,6 +23,7 @@
         "UngultigeNummerOderLetzterPersonenwagenDesZuges": "Ungültige Nummer oder letzter Personenwagen des Zuges.",
         "BisherigeWagennummer": "Bisherige Wagennummer",
         "NeuePosition1Vorne": "Neue Position (1 = vorne)",
+        "UmpositionierungAusgewaehlterWagen": "Ausgewählter Wagen: {0} – {1}. Wähle seine neue Position.",
         "WagenreihenfolgeAktualisiert": "Wagenreihenfolge aktualisiert.",
         "UngultigePosition": "Ungültige Position.",
         "KeineWagenImLager": "Keine Wagen im Lager.",
