@@ -3,7 +3,27 @@
 Gemeinsamer Datenlader. JSON enthaelt ausschliesslich statische Werte.
 Module stellen Spiellogik bereit, diese Datei fuehrt keine Daten als Code aus.
 #>
-function Import-JrpgStaticData([string]$Path) {
+# Ehemalige PSD1-Tabellen waren nicht zwischen Gross-/Kleinschreibung unterscheidend.
+# Nur diese migrierten Tabellen erhalten dieselbe Hashtable-Semantik.
+function ConvertTo-JrpgLegacyData($Value) {
+    if ($Value -is [System.Collections.IDictionary]) {
+        $convertedTable = @{}
+        foreach ($entryKey in $Value.Keys) {
+            $convertedTable[$entryKey] = ConvertTo-JrpgLegacyData $Value[$entryKey]
+        }
+        return $convertedTable
+    }
+    if ($Value -is [array]) {
+        $convertedArray = @(foreach ($arrayEntry in $Value) {
+            # Ein verschachteltes Array darf nicht durch die Pipeline abgeflacht werden.
+            ,(ConvertTo-JrpgLegacyData $arrayEntry)
+        })
+        return ,$convertedArray
+    }
+    return $Value
+}
+
+function Import-JrpgStaticData([string]$Path, [switch]$LegacyHashtable) {
     if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
         throw ('Statische Datendatei fehlt: ' + $Path)
     }
@@ -21,7 +41,7 @@ function Import-JrpgStaticData([string]$Path) {
 
     # -AsHashtable erhaelt die bisherige Tabellenschnittstelle.
     # Speicherdaten bleiben absichtlich PSCustomObject, nicht Hashtable.
-    $data = ConvertFrom-Json -InputObject $json -AsHashtable -Depth 32 -ErrorAction Stop
+    $data = ConvertFrom-Json -InputObject $json -AsHashtable -DateKind String -Depth 32 -ErrorAction Stop
     if ($null -eq $data -or $data.Count -eq 0) {
         throw ('Statische Tabelle ist leer: ' + $Path)
     }
@@ -36,5 +56,6 @@ function Import-JrpgStaticData([string]$Path) {
             }
         }
     }
+    if ($LegacyHashtable) { return (ConvertTo-JrpgLegacyData $data) }
     return $data
 }

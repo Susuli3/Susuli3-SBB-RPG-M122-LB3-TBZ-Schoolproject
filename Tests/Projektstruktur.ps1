@@ -5,8 +5,12 @@ function Run-ProjectStructureTests {
     Show-Subsection 'PROJEKTSTRUKTUR'
     $projectRoot = Split-Path -Parent $PSScriptRoot
     $requiredFiles = @(
-        'Module/Anzeige/Handbuch/Struktur.json'
-        'Module/Anzeige/Handbuch/de-CH.json'
+        'Handbuch/Struktur.json'
+        'Handbuch/Bibliothek.md'
+        'Handbuch/Gemeinsam/NiederlageUndWiederherstellung.md'
+        'Sprache/de-CH/Kampf.json'
+        'Module/Gemeinsam/MarkdownDaten.ps1'
+        'Handbuch/Navigation.json'
         'Module/Anzeige/Handbuch/HandbuchDaten.ps1'
         'Module/Anzeige/Handbuch/HandbuchNavigation.ps1'
         'Module/Anzeige/Handbuch/Handbuch.ps1'

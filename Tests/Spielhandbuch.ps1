@@ -1,47 +1,70 @@
 ﻿#requires -Version 7.6
 function Run-HandbookTests {
     Show-Subsection 'SPRACHE UND SPIELHANDBUCH'
-    $path = Join-Path $PSScriptRoot '../Module/Anzeige/Sprache/de-CH.json'
-    $schema = [System.IO.Path]::ChangeExtension($path, '.schema.json')
-    Assert-True (Test-Json -Path $path -SchemaFile $schema -ErrorAction Stop) 'Sprachdatei entspricht dem JSON-Schema'
+    $projectRoot = Split-Path -Parent $PSScriptRoot
+    $languageDirectory = Join-Path $projectRoot 'Sprache/de-CH'
+    $catalog = @{}
+    $languageFiles = @(Get-ChildItem -LiteralPath $languageDirectory -File -Filter '*.json' |
+        Where-Object { $_.Name -notlike '*.schema.json' })
+    Assert-True ($languageFiles.Count -eq 7) 'Sieben getrennte Sprachressourcen'
+    foreach ($languageFile in $languageFiles) {
+        $schemaPath = [System.IO.Path]::ChangeExtension($languageFile.FullName, '.schema.json')
+        Assert-True (Test-Json -Path $languageFile.FullName -SchemaFile $schemaPath -ErrorAction Stop) ('Sprachschema: ' + $languageFile.Name)
+        $languageGroups = Get-Content -LiteralPath $languageFile.FullName -Raw | ConvertFrom-Json -AsHashtable -DateKind String
+        foreach ($groupName in $languageGroups.Keys) {
+            Assert-True (-not $catalog.ContainsKey($groupName)) ('Eindeutige Sprachkategorie: ' + $groupName)
+            $catalog[$groupName] = $languageGroups[$groupName]
+        }
+    }
     $chapters = @(Get-GameGuideChapters)
     Assert-True ($chapters.Count -ge 11) 'Spielhandbuch enthält alle aktuellen Themen'
     Assert-True (@($chapters.Id | Select-Object -Unique).Count -eq $chapters.Count) 'Text-IDs sind eindeutig'
-    $catalog = ConvertFrom-Json (Get-Content -LiteralPath $path -Raw) -AsHashtable
-    $handbookDirectory = Join-Path $PSScriptRoot '../Module/Anzeige/Handbuch'
-    foreach ($fileName in @('Struktur.json', 'de-CH.json')) {
+    $handbookDirectory = Join-Path $projectRoot 'Handbuch'
+    foreach ($fileName in @('Struktur.json', 'Navigation.json')) {
         $filePath = Join-Path $handbookDirectory $fileName
         $schemaPath = [System.IO.Path]::ChangeExtension($filePath, '.schema.json')
         Assert-True (Test-Json -Path $filePath -SchemaFile $schemaPath -ErrorAction Stop) ('Handbuchschema: ' + $fileName)
     }
     $structure = ConvertFrom-Json (Get-Content -LiteralPath (Join-Path $handbookDirectory 'Struktur.json') -Raw) -AsHashtable
-    $translations = ConvertFrom-Json (Get-Content -LiteralPath (Join-Path $handbookDirectory 'de-CH.json') -Raw) -AsHashtable
-    Assert-True (-not $catalog.Contains('Handbuch')) 'Sprachdatei enthält keine Handbuchstruktur mehr'
-    Assert-True ($structure.Knoten.Count -eq $translations.Knoten.Count) 'Struktur und Texte besitzen gleich viele Knoten'
+    $translations = @{
+        Knoten = @{}
+        Navigation = ConvertFrom-Json (Get-Content -LiteralPath (Join-Path $handbookDirectory 'Navigation.json') -Raw) -AsHashtable
+    }
+    Assert-True (-not $catalog.Contains('Handbuch')) 'Sprachdateien enthalten keine Handbuchstruktur'
+    $chapterPaths = @($structure.Knoten.Values | ForEach-Object { $_.Datei })
+    Assert-True (@($chapterPaths | Select-Object -Unique).Count -eq $chapterPaths.Count) 'Eine Datei je Handbuchknoten'
     foreach ($nodeIdentifier in $structure.Knoten.Keys) {
-        Assert-True ($translations.Knoten.Contains($nodeIdentifier)) ('Handbuchtext vorhanden: ' + $nodeIdentifier)
+        $chapterPath = Join-Path $handbookDirectory $structure.Knoten[$nodeIdentifier].Datei
+        Assert-True (Test-Path -LiteralPath $chapterPath -PathType Leaf) ('Markdown-Datei vorhanden: ' + $nodeIdentifier)
+        $fileLines = @(Get-Content -LiteralPath $chapterPath -Encoding utf8)
+        Assert-True ($fileLines[0] -match '^#\s+\S') ('Markdown-Titel vorhanden: ' + $nodeIdentifier)
+        $bodyText = ($fileLines | Select-Object -Skip 1) -join "`n"
+        $translations.Knoten[$nodeIdentifier] = @{
+            Titel = $fileLines[0].Substring(2).Trim()
+            Abschnitte = @($bodyText.Trim() -split '\n[ \t]*\n(?:[ \t]*\n)*' | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
+        }
     }
     $nodes = $structure.Knoten
     # Prüft auch geteilte Kapitel aus jedem Elternpfad. Keine Zyklen zulassen.
-    $pending = [System.Collections.Generic.Queue[string]]::new()
-    $pending.Enqueue('Bibliothek')
-    $visited = [System.Collections.Generic.HashSet[string]]::new()
-    while ($pending.Count -gt 0) {
-        $current = $pending.Dequeue()
-        $parts = $current.Split('/')
-        $id = $parts[-1]
-        Assert-True ($nodes.Contains($id)) ('Knoten vorhanden: ' + $current)
-        if (-not $nodes.Contains($id)) { throw ('Fehlender Knoten: ' + $id) }
-        [void]$visited.Add($id)
-        foreach ($child in $nodes[$id].Kinder) {
-            Assert-True ($child -cnotin $parts) ('Kein Zyklus: ' + $current + '/' + $child)
-            if ($child -cin $parts) { throw ('Zyklus im Handbuch: ' + $child) }
-            $pending.Enqueue($current + '/' + $child)
+    $pendingPaths = [System.Collections.Generic.Queue[string]]::new()
+    $pendingPaths.Enqueue('Bibliothek')
+    $visitedNodes = [System.Collections.Generic.HashSet[string]]::new()
+    while ($pendingPaths.Count -gt 0) {
+        $currentPath = $pendingPaths.Dequeue()
+        $pathSegments = $currentPath.Split('/')
+        $nodeIdentifier = $pathSegments[-1]
+        Assert-True ($nodes.Contains($nodeIdentifier)) ('Knoten vorhanden: ' + $currentPath)
+        if (-not $nodes.Contains($nodeIdentifier)) { throw ('Fehlender Knoten: ' + $nodeIdentifier) }
+        [void]$visitedNodes.Add($nodeIdentifier)
+        foreach ($childIdentifier in $nodes[$nodeIdentifier].Kinder) {
+            Assert-True ($childIdentifier -cnotin $pathSegments) ('Kein Zyklus: ' + $currentPath + '/' + $childIdentifier)
+            if ($childIdentifier -cin $pathSegments) { throw ('Zyklus im Handbuch: ' + $childIdentifier) }
+            $pendingPaths.Enqueue($currentPath + '/' + $childIdentifier)
         }
     }
-    Assert-True ($visited.Count -eq $nodes.Count) 'Alle Knoten sind erreichbar'
-    $anzeige = Get-Module Anzeige | Select-Object -First 1
-    $navigation = & $anzeige {
+    Assert-True ($visitedNodes.Count -eq $nodes.Count) 'Alle Knoten sind erreichbar'
+    $displayModule = Get-Module Anzeige | Select-Object -First 1
+    $navigation = & $displayModule {
         $fight = Get-GameGuideStartPath 'Kampf'
         $book = Get-GameGuideNextPath $fight '0'
         $root = Get-GameGuideNextPath $book '0'
@@ -62,6 +85,7 @@ function Run-HandbookTests {
             CloseSub = Get-GameGuideNextPath $sub 'Q'
             CloseBook = Get-GameGuideNextPath $book 'Q'
             CloseRoot = Get-GameGuideNextPath $root '0'
+            CloseRootShortcut = Get-GameGuideNextPath $root 'Q'
             Enter = Get-GameGuideNextPath $sub ''
             LegacyHelp = Get-GameGuideNextPath $sub 'H'
             Invalid = Get-GameGuideNextPath $sub '9999'
@@ -80,7 +104,7 @@ function Run-HandbookTests {
     Assert-True ($navigation.Market -eq 'Bibliothek/Depotbuch/Markt') 'Markt öffnet passendes Kapitel'
     Assert-True ($navigation.Book -eq 'Bibliothek/Kampfbuch' -and $navigation.Root -eq 'Bibliothek') '0 geht jeweils einen Knoten zurück'
     Assert-True ($navigation.Sub -eq 'Bibliothek/Kampfbuch/Kampf/Grundaktionen' -and $navigation.SubBack -eq $navigation.Fight) 'Unterkapitel auswählen und zurückkehren'
-    Assert-True ($navigation.CloseSub -eq '' -and $navigation.CloseBook -eq '' -and $navigation.CloseRoot -eq '') 'Handbuch aus verschiedenen Tiefen schliessen'
+    Assert-True ($navigation.CloseSub -eq '' -and $navigation.CloseBook -eq '' -and $navigation.CloseRoot -eq '' -and $navigation.CloseRootShortcut -eq '') 'Handbuch aus verschiedenen Tiefen schliessen'
     Assert-True ($navigation.Enter -eq $navigation.Fight -and $navigation.LegacyHelp -eq 'Bibliothek') 'ENTER und H behalten ihre Bedeutung'
     Assert-True ($navigation.Invalid -eq $navigation.Sub) 'Ungültige Auswahl ändert den Pfad nicht'
     Assert-True ($navigation.SharedContent) 'Niederlage verwendet dieselbe Textressource'
@@ -98,13 +122,35 @@ function Run-HandbookTests {
     }
     Assert-True ((Get-GameText 'Handbuch.Titel') -ceq $translations.Navigation.Titel) 'Alter Textschlüssel bleibt kompatibel'
 
-    foreach ($group in $catalog.Keys) {
-        foreach ($key in $catalog[$group].Keys) {
-            if ($catalog[$group][$key] -isnot [string]) { continue }
-            $id = $group + '.' + $key
-            Assert-True ((Get-GameText $id) -ceq $catalog[$group][$key]) ('Textschlüssel: ' + $id)
+    foreach ($groupName in $catalog.Keys) {
+        foreach ($textKey in $catalog[$groupName].Keys) {
+            if ($catalog[$groupName][$textKey] -isnot [string]) { continue }
+            $nodeIdentifier = $groupName + '.' + $textKey
+            Assert-True ((Get-GameText $nodeIdentifier) -ceq $catalog[$groupName][$textKey]) ('Textschlüssel: ' + $nodeIdentifier)
         }
     }
     Assert-True ((Get-WagonDefinition 'Second').Name -eq (Get-GameText 'DatenWagentypen.SecondName')) 'Wagentext aus zentraler Ressource'
     Assert-True ((Get-WagonDefinition 'Second').Price -eq 45) 'Lokalisierung verändert keine Preise'
+    $markdownHtmlSample = ConvertFrom-Markdown -InputObject '**Spielhandbuch**' -ErrorAction Stop
+    $markdownTerminalSample = ConvertFrom-Markdown -InputObject '**Spielhandbuch**' -AsVT100EncodedString -ErrorAction Stop
+    Assert-True ($markdownHtmlSample.Html -match '<strong>Spielhandbuch</strong>') 'PowerShell-Markdown erzeugt HTML'
+    Assert-True ($markdownTerminalSample.VT100EncodedString -match 'Spielhandbuch') 'PowerShell-Markdown erzeugt Terminaltext'
+    $depotModule = Get-Module Depot | Select-Object -First 1
+    $catalogueValid = & $depotModule {
+        $valid = $true
+        foreach ($tutorialStep in $script:TutorialDefinition.Schritte) {
+            if (-not (Get-GameText $tutorialStep.Titel)) { $valid = $false }
+            foreach ($paragraphKey in $tutorialStep.Text) {
+                if (-not (Get-GameText $paragraphKey)) { $valid = $false }
+            }
+        }
+        foreach ($categoryKey in $script:ShopDefinition.Kategorien.Keys) {
+            if (-not (Get-GameText $script:ShopDefinition.Kategorien[$categoryKey])) { $valid = $false }
+        }
+        foreach ($wagonType in $script:ShopDefinition.Wagen.Values) {
+            if (-not (Get-GameText "Produkte.$wagonType")) { $valid = $false }
+        }
+        return $valid
+    }
+    Assert-True $catalogueValid 'Tutorial- und Shoptexte sind vollständig referenziert' 
 }

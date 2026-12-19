@@ -1,0 +1,130 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "Speicherdateien",
+        "Meldungen",
+        "Raster",
+        "Konsole"
+    ],
+    "properties": {
+        "Speicherdateien": {
+            "type": "object",
+            "required": [
+                "SavePfadDarfNichtLeerSein",
+                "UnbekannteOderFehlendeSaveVersion",
+                "SpielerOderStreckeFehlenImSpielstand",
+                "WagenlisteOderStreckenabschnitteFehlenImSpielstand",
+                "WichtigeZugwerteFehlenImSpielstand",
+                "DerGespeicherteKampfHatKeinenGegner",
+                "SavePfadFehltZuerstSetSavefileAufrufen",
+                "BackupGeladen",
+                "SpielstandKonnteNichtGelesenWerden"
+            ],
+            "properties": {
+                "SavePfadDarfNichtLeerSein": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UnbekannteOderFehlendeSaveVersion": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielerOderStreckeFehlenImSpielstand": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenlisteOderStreckenabschnitteFehlenImSpielstand": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WichtigeZugwerteFehlenImSpielstand": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DerGespeicherteKampfHatKeinenGegner": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SavePfadFehltZuerstSetSavefileAufrufen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BackupGeladen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielstandKonnteNichtGelesenWerden": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Meldungen": {
+            "type": "object",
+            "required": [
+                "LetzteMeldungenDeinZug",
+                "LetzteMeldungenGegner",
+                "LetzteMeldungen"
+            ],
+            "properties": {
+                "LetzteMeldungenDeinZug": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LetzteMeldungenGegner": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LetzteMeldungen": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Raster": {
+            "type": "object",
+            "required": [
+                "Wagen01",
+                "Status",
+                "PassagierePraefix"
+            ],
+            "properties": {
+                "Wagen01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Status": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "PassagierePraefix": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Konsole": {
+            "type": "object",
+            "required": [
+                "WeiterMitEnter",
+                "Aktion"
+            ],
+            "properties": {
+                "WeiterMitEnter": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Aktion": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

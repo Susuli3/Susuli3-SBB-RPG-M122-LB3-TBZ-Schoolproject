@@ -1,10 +1,33 @@
 # SBB JRPG – Code-Guide
 
 Dieser Guide beschreibt die Architektur mit historischen Abschnitten ab v0.10.
-Für die aktuelle Struktur gilt v0.14; ältere Abschnitte sind historische Referenz. Lernweg: erst Zugobjekte, dann Spielzustand, danach
+Für die aktuelle Struktur gilt v0.15; ältere Abschnitte sind historische Referenz. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
 
-## v0.14: Struktur und Konventionen
+## v0.15: Inhalte und Konventionen
+
+| Bearbeitung | Ort |
+|---|---|
+| Buch oder Kapitel schreiben | `Handbuch/<Buch>/<Kapitel>/` (Markdown) |
+| Handbuchpfade und Reihenfolge | `Handbuch/Struktur.json` |
+| Handbuch-Navigationstexte | `Handbuch/Navigation.json` |
+| Spieltexte | `Sprache/de-CH/` (sieben Dateien, alte Schlüssel) |
+| Tutorial-Schritte | `Module/Depot/Daten/Einstieg.json` (Textschlüssel) |
+| Statische Shop-Optionen | `Module/Depot/Daten/Shop.json` (Tasten und IDs) |
+| Wirtschaft, Offline-Strecken, Gegnerformationen | Jeweils `Daten/*.json` mit Schema im eigenen Modul |
+
+Markdown: Erste Zeile `# Titel`, danach Leerzeile und Inhalt. Die CUI nutzt
+`ConvertFrom-Markdown -AsVT100EncodedString` nur bei ANSI-Unterstützung;
+ansonsten wird lesbarer, umgebrochener Quelltext ausgegeben. Kapitel-IDs bleiben
+unabhängig vom Titel stabil. Mehrfach referenzierte Kapitel werden nur einmal gespeichert.
+Der Root-Pfad zeigt nur [0], in Unterknoten bleibt [Q] sichtbar.
+
+Die JSON-Schemas der Sprache werden durch native Tests geprüft, die statischen
+Spieldaten und die Handbuchstruktur beim Laden. Daten werden nicht ausgeführt.
+Keine separate Engine für dynamische Menüs: Zustandswechsel bleiben in PowerShell.
+Bestehende Abkürzungen im öffentlichen Datenmodell bleiben unverändert.
+
+## v0.14: Struktur und Konventionen (Basis, Handbuchpfade oben aktualisiert)
 
 **Öffentliche Einstiege:** `SBB-JRPG-Main.ps1` und `SBB-JRPG-Tests.ps1`.
 Beide wechseln bei Bedarf von Windows PowerShell 5.1 zu PS 7.6 und laden
@@ -14,7 +37,7 @@ anschliessend die unveränderten acht öffentlichen Modulgrenzen.
 |---|---|
 | Spielstart | `Module/System/Spielstart/`: SpielstandAuswahl, SpielstandStart, Einstellungen, FahrtenMenue, SpielSchleife. Gemeinsamer Script-Scope des Main-Einstiegs. |
 | Anzeige | `Konsole.ps1` für Eingabe/Ausgabe; `Konsole/` für TerminalStil, Gesundheitsanzeige und Animationen; `Raster.ps1` / `WagenRaster.ps1` für Layout; `Zuganzeigen.ps1` / `Streckenanzeigen.ps1` für Ansichten. |
-| Handbuch | `Module/Anzeige/Handbuch/`: Struktur.json für Knoten und Kontexte, de-CH.json für Inhalte, je ein Schema; HandbuchDaten.ps1 für Laden/Validieren, HandbuchNavigation.ps1 für Pfade, Handbuch.ps1 für CUI. |
+| Handbuch | `Module/Anzeige/Handbuch/`: HandbuchDaten.ps1 für Laden/Validieren, HandbuchNavigation.ps1 für Pfade, Handbuch.ps1 für CUI. Inhalte im Root-Ordner `Handbuch/`. |
 | Depot | DepotHub.ps1 als Hub; `Ansichten/` für Builder, Service, Einführung und Informationen; `Shop/` für Kategorien, Käufe, Markt und Verträge. DepotService.ps1 enthält Service-Regeln. |
 | Kampf | Kampfmenue.ps1 bleibt der aktive Ablauf; Kampfergebnis.ps1 enthält die Abschlussansicht. Regeln bleiben im Regeln-Modul. |
 | Speicher | Speicherdateien.ps1 verwaltet den Pfad; Sicherungen.ps1 die Rotation; SpielstandLesen.ps1 und SpielstandSchreiben.ps1 den Dateizugriff. SaveSchema.ps1 bleibt die Migration. |

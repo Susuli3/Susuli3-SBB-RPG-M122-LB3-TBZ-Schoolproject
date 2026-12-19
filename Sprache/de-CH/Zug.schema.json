@@ -1,0 +1,487 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "Passagiere",
+        "Wagen",
+        "Zuganzeigen",
+        "DatenWagentypen",
+        "DatenZugtypen",
+        "DatenPersonengruppen",
+        "Definitionen"
+    ],
+    "properties": {
+        "Passagiere": {
+            "type": "object",
+            "required": [
+                "UnbekannterPersonentyp",
+                "KeineSolchePersonengruppeImInventar",
+                "PersonenItem",
+                "PassagiereIn",
+                "KeinGeeigneterAktiverWagenMitPlatz"
+            ],
+            "properties": {
+                "UnbekannterPersonentyp": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeineSolchePersonengruppeImInventar": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "PersonenItem": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "PassagiereIn": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeinGeeigneterAktiverWagenMitPlatz": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Wagen": {
+            "type": "object",
+            "required": [
+                "HochsteKlasseBereitsErreicht",
+                "Maximal"
+            ],
+            "properties": {
+                "HochsteKlasseBereitsErreicht": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Maximal": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Zuganzeigen": {
+            "type": "object",
+            "required": [
+                "UnbekannterPersonentyp",
+                "Hp01",
+                "Angriff0",
+                "Passagiere01",
+                "Energie01",
+                "Essen0",
+                "GuthabenChf0",
+                "KeineWagenVorhanden",
+                "WagenHp01",
+                "Wiederanhangen01Aktionen",
+                "Kampfstatus",
+                "VipSponsoringAktivNoch0Angriffe",
+                "KlassenchaosWirktAufDeine1KlasseNoch",
+                "Du01",
+                "Gegner01",
+                "Angriff01Von2",
+                "DeinZug",
+                "Uberfullung0PassagiereAngriffsAbwehrmalus",
+                "Uberfullt0PassagiereAngriffsAbwehrmalus",
+                "Wagen",
+                "LiveApiFahrplan",
+                "OfflineApiFallback",
+                "OfflineManuell",
+                "OfflineSimuliert",
+                "Strecke012",
+                "JaAnkunft",
+                "NeinUnterwegs",
+                "Bahnhof0",
+                "Verspatung0Min",
+                "Auslastungsstufe0",
+                "Baustelle0",
+                "Quelle0",
+                "Zugformation0",
+                "Halteplan012HalteGespeichert",
+                "AmBahnhof0BahnhofJokerDieseRunde",
+                "EndbahnhofErreicht0KampfWirdFortgesetzt",
+                "NachsterHalt0In1Zugen",
+                "KlassischeStreckeStationsangabenStehenInDenEtappen",
+                "Halteplan0Halte",
+                "Nach0ZugenAbLetztemHalt",
+                "DerFahrplanBleibtFurDiesenSpielstandUnverandert",
+                "0Chf1Energie23",
+                "Angriff0Passagiere12Wagen3",
+                "Entgleist",
+                "Aktiv",
+                "Ja",
+                "Nein",
+                "Unbekannt",
+                "Spezialwagen",
+                "FahrplanStart"
+            ],
+            "properties": {
+                "UnbekannterPersonentyp": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Hp01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Angriff0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Passagiere01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Energie01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Essen0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "GuthabenChf0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeineWagenVorhanden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenHp01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Wiederanhangen01Aktionen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Kampfstatus": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VipSponsoringAktivNoch0Angriffe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KlassenchaosWirktAufDeine1KlasseNoch": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Du01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gegner01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Angriff01Von2": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DeinZug": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Uberfullung0PassagiereAngriffsAbwehrmalus": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Uberfullt0PassagiereAngriffsAbwehrmalus": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Wagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LiveApiFahrplan": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "OfflineApiFallback": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "OfflineManuell": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "OfflineSimuliert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Strecke012": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "JaAnkunft": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NeinUnterwegs": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Bahnhof0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Verspatung0Min": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Auslastungsstufe0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Baustelle0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Quelle0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Zugformation0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Halteplan012HalteGespeichert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AmBahnhof0BahnhofJokerDieseRunde": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EndbahnhofErreicht0KampfWirdFortgesetzt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NachsterHalt0In1Zugen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KlassischeStreckeStationsangabenStehenInDenEtappen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Halteplan0Halte": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Nach0ZugenAbLetztemHalt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DerFahrplanBleibtFurDiesenSpielstandUnverandert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "0Chf1Energie23": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Angriff0Passagiere12Wagen3": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Entgleist": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Aktiv": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Ja": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Nein": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Unbekannt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Spezialwagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FahrplanStart": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "DatenWagentypen": {
+            "type": "object",
+            "required": [
+                "SecondName",
+                "SecondShopDescription",
+                "SecondEffectDescription",
+                "SecondDoubleDeckDescription",
+                "FirstName",
+                "FirstShopDescription",
+                "FirstEffectDescription",
+                "FirstDoubleDeckDescription",
+                "RestaurantName",
+                "RestaurantShopDescription",
+                "RestaurantEffectDescription"
+            ],
+            "properties": {
+                "SecondName": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SecondShopDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SecondEffectDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SecondDoubleDeckDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FirstName": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FirstShopDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FirstEffectDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FirstDoubleDeckDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RestaurantName": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RestaurantShopDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RestaurantEffectDescription": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "DatenZugtypen": {
+            "type": "object",
+            "required": [
+                "SLabel",
+                "SResult",
+                "SDescription",
+                "SBuyMessage",
+                "IRLabel",
+                "IRResult",
+                "IRDescription",
+                "IRBuyMessage"
+            ],
+            "properties": {
+                "SLabel": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SResult": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SBuyMessage": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "IRLabel": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "IRResult": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "IRDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "IRBuyMessage": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "DatenPersonengruppen": {
+            "type": "object",
+            "required": [
+                "SName",
+                "SDescription",
+                "SShopDescription",
+                "VName",
+                "VDescription",
+                "VShopDescription"
+            ],
+            "properties": {
+                "SName": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SShopDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VName": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VShopDescription": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Definitionen": {
+            "type": "object",
+            "required": [
+                "DoppelstockZusatz"
+            ],
+            "properties": {
+                "DoppelstockZusatz": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

@@ -9,8 +9,10 @@ Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -Dis
 
 . (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
+. (Join-Path $PSScriptRoot '../Gemeinsam/MarkdownDaten.ps1')
 . (Join-Path $PSScriptRoot 'Konsole.ps1')
 . (Join-Path $PSScriptRoot 'Konsole/TerminalStil.ps1')
+. (Join-Path $PSScriptRoot 'Konsole/MarkdownAnzeige.ps1')
 . (Join-Path $PSScriptRoot 'Konsole/Gesundheitsanzeige.ps1')
 . (Join-Path $PSScriptRoot 'Konsole/Animationen.ps1')
 . (Join-Path $PSScriptRoot 'Raster.ps1')

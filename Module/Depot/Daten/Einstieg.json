@@ -1,0 +1,27 @@
+{
+    "Schritte": [
+        {
+            "Titel": "DepotHub.Schritt13Depot",
+            "Text": [
+                "DepotHub.DiesIstDeineBasisHierKannstDu",
+                "DepotHub.FurDenErstenKampfBrauchstDuNoch"
+            ]
+        },
+        {
+            "Titel": "DepotHub.Schritt23Kampf",
+            "Text": [
+                "DepotHub.ImKampfSindAngriff1UndVerteidigung",
+                "DepotHub.Essen4HeiltSofernVerfugbar",
+                "DepotHub.WeitereAktionenFindestDuUnterA"
+            ]
+        },
+        {
+            "Titel": "DepotHub.Schritt33Fortschritt",
+            "Text": [
+                "DepotHub.SiegeBringenGeldUndXpShopwagenLanden",
+                "DepotHub.ImZugBuilderMontierstDuGekaufteWagen",
+                "DepotHub.0FuhrtZuruckHOffnetInVielen"
+            ]
+        }
+    ]
+}

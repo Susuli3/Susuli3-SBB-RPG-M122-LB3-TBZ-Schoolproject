@@ -5,13 +5,15 @@
                 "Grundlagen",
                 "Kampfbuch",
                 "Depotbuch"
-            ]
+            ],
+            "Datei": "Bibliothek.md"
         },
         "Grundlagen": {
             "Kinder": [
                 "Einstieg",
                 "Speichern"
-            ]
+            ],
+            "Datei": "Grundlagen/Buch.md"
         },
         "Kampfbuch": {
             "Kinder": [
@@ -21,7 +23,8 @@
                 "Bahnhof",
                 "Fortschritt",
                 "Niederlage"
-            ]
+            ],
+            "Datei": "FahrtenUndKampf/Buch.md"
         },
         "Depotbuch": {
             "Kinder": [
@@ -31,63 +34,79 @@
                 "Markt",
                 "Vertraege",
                 "Niederlage"
-            ]
+            ],
+            "Datei": "DepotUndWirtschaft/Buch.md"
         },
         "Spielstart": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "Grundlagen/ErsteSchritte/Spielstart.md"
         },
         "Steuerung": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "Grundlagen/ErsteSchritte/Steuerung.md"
         },
         "Spielziel": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "Grundlagen/ErsteSchritte/Spielziel.md"
         },
         "Einstieg": {
             "Kinder": [
                 "Spielstart",
                 "Steuerung",
                 "Spielziel"
-            ]
+            ],
+            "Datei": "Grundlagen/ErsteSchritte/Kapitel.md"
         },
         "Spielstaende": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "Grundlagen/SpielstaendeUndEinstellungen/Spielstaende.md"
         },
         "Einstellungen": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "Grundlagen/SpielstaendeUndEinstellungen/Einstellungen.md"
         },
         "Speichern": {
             "Kinder": [
                 "Spielstaende",
                 "Einstellungen"
-            ]
+            ],
+            "Datei": "Grundlagen/SpielstaendeUndEinstellungen/Kapitel.md"
         },
         "Depotmenue": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Depot/Depotmenue.md"
         },
         "Service": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Depot/Service.md"
         },
         "Detailansicht": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Depot/Detailansicht.md"
         },
         "Depot": {
             "Kinder": [
                 "Depotmenue",
                 "Service",
                 "Detailansicht"
-            ]
+            ],
+            "Datei": "DepotUndWirtschaft/Depot/Kapitel.md"
         },
         "Montage": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Zugbau/Montage.md"
         },
         "Wagenklassen": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Zugbau/Wagenklassen.md"
         },
         "Wageneffekte": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Zugbau/Wageneffekte.md"
         },
         "Wagenzustand": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Zugbau/Wagenzustand.md"
         },
         "Builder": {
             "Kinder": [
@@ -95,16 +114,20 @@
                 "Wagenklassen",
                 "Wageneffekte",
                 "Wagenzustand"
-            ]
+            ],
+            "Datei": "DepotUndWirtschaft/Zugbau/Kapitel.md"
         },
         "Grundaktionen": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/AktiverKampf/Grundaktionen.md"
         },
         "Kampfrunde": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/AktiverKampf/Kampfrunde.md"
         },
         "KampfNavigation": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/AktiverKampf/KampfNavigation.md"
         },
         "Kampf": {
             "Kinder": [
@@ -114,19 +137,24 @@
                 "Spezialaktionen",
                 "Bahnhof",
                 "Niederlage"
-            ]
+            ],
+            "Datei": "FahrtenUndKampf/AktiverKampf/Kapitel.md"
         },
         "Entgleisen": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/Spezialaktionen/Entgleisen.md"
         },
         "Billetkontrolle": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/Spezialaktionen/Billetkontrolle.md"
         },
         "VIP": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/Spezialaktionen/VIP.md"
         },
         "Klassenchaos": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/Spezialaktionen/Klassenchaos.md"
         },
         "Spezialaktionen": {
             "Kinder": [
@@ -134,89 +162,111 @@
                 "Billetkontrolle",
                 "VIP",
                 "Klassenchaos"
-            ]
+            ],
+            "Datei": "FahrtenUndKampf/Spezialaktionen/Kapitel.md"
         },
         "Fahrten": {
             "Kinder": [
                 "Streckenwahl",
                 "Halteplan"
-            ]
+            ],
+            "Datei": "FahrtenUndKampf/FahrtenUndFahrplan/Kapitel.md"
         },
         "Streckenwahl": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/FahrtenUndFahrplan/Streckenwahl.md"
         },
         "Halteplan": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/FahrtenUndFahrplan/Halteplan.md"
         },
         "Bahnhof": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/Bahnhof.md"
         },
         "Einkauf": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Shop/Einkauf.md"
         },
         "Upgrades": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Shop/Upgrades.md"
         },
         "Evolution": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Shop/Evolution.md"
         },
         "Shop": {
             "Kinder": [
                 "Einkauf",
                 "Upgrades",
                 "Evolution"
-            ]
+            ],
+            "Datei": "DepotUndWirtschaft/Shop/Kapitel.md"
         },
         "Nachfrage": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Markt/Nachfrage.md"
         },
         "Wiederverkauf": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Markt/Wiederverkauf.md"
         },
         "Marktgegenstaende": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Markt/Marktgegenstaende.md"
         },
         "Markt": {
             "Kinder": [
                 "Nachfrage",
                 "Wiederverkauf",
                 "Marktgegenstaende"
-            ]
+            ],
+            "Datei": "DepotUndWirtschaft/Markt/Kapitel.md"
         },
         "Vertragsregeln": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Lieferantenvertraege/Vertragsregeln.md"
         },
         "Vertragsbeispiele": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Lieferantenvertraege/Vertragsbeispiele.md"
         },
         "Rahmenvertrag": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "DepotUndWirtschaft/Lieferantenvertraege/Rahmenvertrag.md"
         },
         "Vertraege": {
             "Kinder": [
                 "Vertragsregeln",
                 "Vertragsbeispiele",
                 "Rahmenvertrag"
-            ]
+            ],
+            "Datei": "DepotUndWirtschaft/Lieferantenvertraege/Kapitel.md"
         },
         "Belohnungen": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/FortschrittUndBosszuege/Belohnungen.md"
         },
         "Regionen": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/FortschrittUndBosszuege/Regionen.md"
         },
         "Weltkarte": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "FahrtenUndKampf/FortschrittUndBosszuege/Weltkarte.md"
         },
         "Fortschritt": {
             "Kinder": [
                 "Belohnungen",
                 "Regionen",
                 "Weltkarte"
-            ]
+            ],
+            "Datei": "FahrtenUndKampf/FortschrittUndBosszuege/Kapitel.md"
         },
         "Niederlage": {
-            "Kinder": []
+            "Kinder": [],
+            "Datei": "Gemeinsam/NiederlageUndWiederherstellung.md"
         }
     },
     "Kontexte": {

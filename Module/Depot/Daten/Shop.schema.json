@@ -1,0 +1,59 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "Kategorien",
+        "Wagen"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "Kategorien": {
+            "type": "object",
+            "required": [
+                "1",
+                "2",
+                "3",
+                "4"
+            ],
+            "properties": {
+                "1": {
+                    "type": "string",
+                    "pattern": "^DepotMenue\\.[A-Za-z0-9]+$"
+                },
+                "2": {
+                    "type": "string",
+                    "pattern": "^DepotMenue\\.[A-Za-z0-9]+$"
+                },
+                "3": {
+                    "type": "string",
+                    "pattern": "^DepotMenue\\.[A-Za-z0-9]+$"
+                },
+                "4": {
+                    "type": "string",
+                    "pattern": "^DepotMenue\\.[A-Za-z0-9]+$"
+                }
+            },
+            "additionalProperties": false
+        },
+        "Wagen": {
+            "type": "object",
+            "required": [
+                "1",
+                "2",
+                "3"
+            ],
+            "properties": {
+                "1": {
+                    "const": "Second"
+                },
+                "2": {
+                    "const": "First"
+                },
+                "3": {
+                    "const": "Restaurant"
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}

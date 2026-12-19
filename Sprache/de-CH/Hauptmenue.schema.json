@@ -1,0 +1,313 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "Hauptmenue"
+    ],
+    "properties": {
+        "Hauptmenue": {
+            "type": "object",
+            "required": [
+                "SpielstandWahlen",
+                "NochKeineSpielstandeVorhanden",
+                "NeuenSpielstandErstellen",
+                "SpielstandLoschenMitBestatigung",
+                "ZuruckZumHauptmenu",
+                "Spielstand",
+                "NameDesNeuenSpielstandes",
+                "DerNameDarfNichtLeerSein",
+                "EinSpielstandMitDiesemNamenExistiertBereits",
+                "NummerDesZuLoschendenSpielstandes",
+                "Ausgewahlt",
+                "EndgultigLoschenJaNein",
+                "RouteGeladenQuelle",
+                "SpielstandKonnteNichtGeladenWerden",
+                "VorhandeneDateienUndBackupsWurdenNichtUberschrieben",
+                "Einstellungen",
+                "OfflineErzwingen",
+                "ApiZuerstOfflineFallback",
+                "Streckenquelle",
+                "DarstellungNativeKonsoleWpfNochNichtEingebaut",
+                "StreckenquelleUmschaltenGiltFurNeuGeladeneRouten",
+                "EinFallsKonsoleGeeignet",
+                "KurzeAnimationen",
+                "Hilfe",
+                "Einstellungen2",
+                "UngultigeEingabe",
+                "FahrtenUndKampfe",
+                "AktuelleStreckeNachstenKampfBeginnenFortsetzen",
+                "ZufallsfahrtStreckeNeuLadenApiZuerstOffline",
+                "OfflineTeststreckeLaden",
+                "FahrplanMitAllenHaltenAnzeigen",
+                "RegionalerFortschritt",
+                "BosszugAufAktuellerStreckeHerausfordern",
+                "SpielhandbuchFahrten",
+                "ZuruckZumDepot",
+                "Fahrt",
+                "DerZugIstFahrunfahigZuerstDenDepot",
+                "RouteNeuGeladenQuelle",
+                "OfflineTeststreckeGeladen",
+                "Fahrplan",
+                "RegionenFreischaltungen",
+                "0AbStufe1Ruf2",
+                "NeueRegionenBenotigenStufeReputationUndDen",
+                "DieAuswahlVerandertZunachstNurRegionaleBegegnungen",
+                "EineGeografischeWeltkarteWirdSpaterEingebaut",
+                "RegionWahlen",
+                "RegionFreigeschaltet",
+                "RegionNochGesperrtOderUngultigeEingabe",
+                "BosszugErstAbStufe2UndMindestens",
+                "LaufendenKampfZuerstAbschliessen",
+                "SbbJrpgHauptmenu",
+                "SpielStarten",
+                "Einstellungen3",
+                "Spielhandbuch",
+                "SpielBeenden",
+                "Hauptmenu",
+                "Fehler",
+                "Ort",
+                "AnimationAus"
+            ],
+            "properties": {
+                "SpielstandWahlen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NochKeineSpielstandeVorhanden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NeuenSpielstandErstellen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielstandLoschenMitBestatigung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuruckZumHauptmenu": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Spielstand": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NameDesNeuenSpielstandes": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DerNameDarfNichtLeerSein": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EinSpielstandMitDiesemNamenExistiertBereits": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NummerDesZuLoschendenSpielstandes": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Ausgewahlt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EndgultigLoschenJaNein": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RouteGeladenQuelle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielstandKonnteNichtGeladenWerden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VorhandeneDateienUndBackupsWurdenNichtUberschrieben": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Einstellungen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "OfflineErzwingen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ApiZuerstOfflineFallback": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Streckenquelle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DarstellungNativeKonsoleWpfNochNichtEingebaut": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "StreckenquelleUmschaltenGiltFurNeuGeladeneRouten": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EinFallsKonsoleGeeignet": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KurzeAnimationen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Hilfe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Einstellungen2": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigeEingabe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FahrtenUndKampfe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AktuelleStreckeNachstenKampfBeginnenFortsetzen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZufallsfahrtStreckeNeuLadenApiZuerstOffline": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "OfflineTeststreckeLaden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FahrplanMitAllenHaltenAnzeigen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RegionalerFortschritt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BosszugAufAktuellerStreckeHerausfordern": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielhandbuchFahrten": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuruckZumDepot": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fahrt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DerZugIstFahrunfahigZuerstDenDepot": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RouteNeuGeladenQuelle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "OfflineTeststreckeGeladen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fahrplan": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RegionenFreischaltungen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "0AbStufe1Ruf2": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NeueRegionenBenotigenStufeReputationUndDen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DieAuswahlVerandertZunachstNurRegionaleBegegnungen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EineGeografischeWeltkarteWirdSpaterEingebaut": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RegionWahlen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RegionFreigeschaltet": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RegionNochGesperrtOderUngultigeEingabe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BosszugErstAbStufe2UndMindestens": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LaufendenKampfZuerstAbschliessen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SbbJrpgHauptmenu": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielStarten": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Einstellungen3": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Spielhandbuch": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielBeenden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Hauptmenu": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fehler": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Ort": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AnimationAus": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

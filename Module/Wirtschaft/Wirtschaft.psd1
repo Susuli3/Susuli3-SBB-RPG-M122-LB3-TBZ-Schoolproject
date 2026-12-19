@@ -1,6 +1,6 @@
 ﻿@{
     RootModule = 'Wirtschaft.psm1'
-    ModuleVersion = '0.14.0'
+    ModuleVersion = '0.15.0'
     GUID = 'b177de12-9d6a-4458-8209-0b61115a450c'
     Author = 'SBB-JRPG Team'
     Description = 'Dynamische Preise, Marktbestand, Auftraege, Ruf und Kampfabrechnung.'
@@ -19,7 +19,8 @@
     VariablesToExport = @()
     AliasesToExport = @()
     FileList = @(
-        'Daten/Wirtschaft.psd1'
+        'Daten/Wirtschaft.json'
+        'Daten/Wirtschaft.schema.json'
         'Logik/Auftraege.ps1'
         'Logik/Kampfabrechnung.ps1'
         'Logik/Markt.ps1'

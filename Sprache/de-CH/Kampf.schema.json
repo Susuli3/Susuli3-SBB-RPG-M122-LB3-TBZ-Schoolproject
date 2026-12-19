@@ -1,0 +1,691 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "Wagenfaehigkeiten",
+        "SchadenUndAktionen",
+        "HaltEreignisse",
+        "Billetkontrolle",
+        "KampfstartUndEnde",
+        "BahnhofJoker",
+        "Kampfmenue",
+        "Runden"
+    ],
+    "properties": {
+        "Wagenfaehigkeiten": {
+            "type": "object",
+            "required": [
+                "VipFahigkeitNochInAbklingzeit",
+                "VipSponsoringBenotigtMindestens4PassagiereDer",
+                "ZuWenigFreiePlatzeInDer2",
+                "VipTransferNichtVollstandigDieAktionWurde",
+                "VipSponsoring0PersonenUmklassiert30Angriff",
+                "KlassenchaosNochInAbklingzeit",
+                "GegnerBesitztKeinenAktiven1KlasseWagen",
+                "KlassenchaosBenotigtMindestens6PassagiereDer2",
+                "ZuWenigeFahrgasteMitGultigenTickets",
+                "Klassenchaos0TicketsUngultigGegnerischer1Klasse",
+                "UnbekannteWagenfahigkeit"
+            ],
+            "properties": {
+                "VipFahigkeitNochInAbklingzeit": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VipSponsoringBenotigtMindestens4PassagiereDer": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuWenigFreiePlatzeInDer2": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VipTransferNichtVollstandigDieAktionWurde": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VipSponsoring0PersonenUmklassiert30Angriff": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KlassenchaosNochInAbklingzeit": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "GegnerBesitztKeinenAktiven1KlasseWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KlassenchaosBenotigtMindestens6PassagiereDer2": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuWenigeFahrgasteMitGultigenTickets": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Klassenchaos0TicketsUngultigGegnerischer1Klasse": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UnbekannteWagenfahigkeit": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "SchadenUndAktionen": {
+            "type": "object",
+            "required": [
+                "0GreiftAn1HpSchaden",
+                "NichtGenugEnergie2Erforderlich",
+                "UngultigesZiel",
+                "Rangiermanover",
+                "EntgleistAlleEffekteAus",
+                "RangiermanoverGescheitertNur",
+                "HpSchaden",
+                "KeinEssenVorhanden",
+                "Essen20HpBisMaximum",
+                "DefensiveHaltungNachsterTrefferHalbiert",
+                "RuckzugKampfOhneBelohnungAbgebrochen",
+                "HpSchadenEnde"
+            ],
+            "properties": {
+                "0GreiftAn1HpSchaden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NichtGenugEnergie2Erforderlich": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigesZiel": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Rangiermanover": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EntgleistAlleEffekteAus": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RangiermanoverGescheitertNur": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "HpSchaden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeinEssenVorhanden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Essen20HpBisMaximum": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DefensiveHaltungNachsterTrefferHalbiert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RuckzugKampfOhneBelohnungAbgebrochen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "HpSchadenEnde": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "HaltEreignisse": {
+            "type": "object",
+            "required": [
+                "BahnhofErreicht",
+                "BahnhofJokerNaechsteRunde"
+            ],
+            "properties": {
+                "BahnhofErreicht": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJokerNaechsteRunde": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Billetkontrolle": {
+            "type": "object",
+            "required": [
+                "KeinBilletkontrolleurVorhanden",
+                "AmBahnhofKeineKontrolleErstAufDem",
+                "BilletkontrolleurWurdeAufDiesemStreckenabschnittBereitsEingese",
+                "BilletkontrolleKeineUngultigenTicketsVorhanden",
+                "BilletkontrolleKeineVerstosseEntdeckt",
+                "Billetkontrolle0SchwarzfahrerAusgeworfenDauerhafterHpAngriffsv"
+            ],
+            "properties": {
+                "KeinBilletkontrolleurVorhanden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AmBahnhofKeineKontrolleErstAufDem": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BilletkontrolleurWurdeAufDiesemStreckenabschnittBereitsEingese": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BilletkontrolleKeineUngultigenTicketsVorhanden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BilletkontrolleKeineVerstosseEntdeckt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Billetkontrolle0SchwarzfahrerAusgeworfenDauerhafterHpAngriffsv": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "KampfstartUndEnde": {
+            "type": "object",
+            "required": [
+                "Sieg0Chf1XpLeistungsfaktor2",
+                "StufenaufstiegStufe",
+                "NiederlageZuruckZumDepot0Chf",
+                "NeuerKampf",
+                "Gestartet",
+                "Leistungsbewertung",
+                "BossBesiegt",
+                "BossBelohnung",
+                "Marktbeute",
+                "ZugFahrunfaehig"
+            ],
+            "properties": {
+                "Sieg0Chf1XpLeistungsfaktor2": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "StufenaufstiegStufe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NiederlageZuruckZumDepot0Chf": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NeuerKampf": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gestartet": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Leistungsbewertung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BossBesiegt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BossBelohnung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Marktbeute": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZugFahrunfaehig": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "BahnhofJoker": {
+            "type": "object",
+            "required": [
+                "BahnhofJokerNochNichtFreigeschaltet",
+                "NochKeinBahnhofErreichtNachstenHaltAbwarten",
+                "KeineStationInDiesemStreckenabschnitt",
+                "BahnhofJokerDarfNichtInAufeinanderfolgendenEigenen",
+                "Bahnhof",
+                "PassagiereMaximal125JeWagen",
+                "BahnhofEnergieVollstandigAufgefullt",
+                "UngultigerAktiverWagen",
+                "BahnhofWagenWiederAngehangtAlleEffekteSind",
+                "BahnhofWiederanhangen",
+                "NochKeineWaggoneffekte",
+                "UnbekannteBahnhofaktion"
+            ],
+            "properties": {
+                "BahnhofJokerNochNichtFreigeschaltet": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NochKeinBahnhofErreichtNachstenHaltAbwarten": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeineStationInDiesemStreckenabschnitt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJokerDarfNichtInAufeinanderfolgendenEigenen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Bahnhof": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "PassagiereMaximal125JeWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofEnergieVollstandigAufgefullt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigerAktiverWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofWagenWiederAngehangtAlleEffekteSind": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofWiederanhangen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NochKeineWaggoneffekte": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UnbekannteBahnhofaktion": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Kampfmenue": {
+            "type": "object",
+            "required": [
+                "Kampfergebnis",
+                "Fortschritt",
+                "Geld0Chf",
+                "GuthabenChf0",
+                "Xp0Gesamt1",
+                "Stufe0",
+                "NeueStufeErreicht0",
+                "Leistungsbewertung",
+                "Gegnerstufe0",
+                "Gegnerstarke0",
+                "Restgesundheit0",
+                "Fahigkeiten0",
+                "HalteEffizienz0",
+                "Gesamtfaktor0",
+                "ZumDepotEnter",
+                "KampfRunde",
+                "BilletkontrolleurNichtVorhanden",
+                "BilletkontrolleurBereitsEingesetztOderAmBahnhof",
+                "BilletkontrolleurBereit",
+                "BahnhofJokerGesperrt",
+                "BahnhofJokerNochNichtBereit",
+                "BahnhofJokerBereit",
+                "TippMit1AngreifenHOffnetDas",
+                "DeinZugGrundaktionen",
+                "AngreifenKeineEnergie",
+                "VerteidigenNachsterTrefferHalbiert",
+                "Essen20HpVorhanden0",
+                "WeitereAktionenWagenfahigkeitenKontrolleBahnhof",
+                "ZugUndGegnerImDetailAnsehen",
+                "KampfSpeichernUndVerlassen",
+                "SpielhandbuchKampfOhneZugverbrauch",
+                "RuckzugKampfAufgeben",
+                "Aktion",
+                "Spezialaktionen",
+                "GultigeAktionenVerbrauchenEinenZugDerVersuch",
+                "GegnerischenWagenEntgleisen2Energie",
+                "WagenfahigkeitenKlassenchaosVipSponsoring",
+                "ZuruckZumKampf",
+                "Spezialaktion",
+                "UngultigeSpezialaktion",
+                "GegnerWagennummer",
+                "NichtGenugEnergieOderUngultigerEntgleisterWagen",
+                "BitteEineGultigeGegnerWagennummerEingeben",
+                "KontrolleurNichtBereit",
+                "KeinEssenVorhanden",
+                "BahnhofJoker",
+                "PassagiereAufnehmen12Bis125ProWagen",
+                "EnergieVollstandigAuffullen",
+                "EntgleistenWagenSchrittweiseWiederAnhangen",
+                "Bahnhofaktion",
+                "EigeneWagennummer",
+                "Wagenfahigkeiten",
+                "DieseFahigkeitenKommenVonDenMontiertenWagen",
+                "SieBrauchenKeineGekauftenPersonenItems",
+                "Klassenchaos15UngultigeBilletteGegnerische1Klasse",
+                "VipSponsoring20UmklassierungEigene2Klasse",
+                "Fahigkeit",
+                "Details",
+                "DeinZug",
+                "Gegner",
+                "KampfPausiertUndSpielstandGespeichert",
+                "SpielstandGespeichertDerselbeKampfWirdBeimLaden",
+                "ZumHauptmenuEnter",
+                "UngultigeEingabeKeinZugVerbraucht",
+                "Gegnerzug",
+                "Gegnerzug2"
+            ],
+            "properties": {
+                "Kampfergebnis": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fortschritt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Geld0Chf": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "GuthabenChf0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Xp0Gesamt1": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Stufe0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NeueStufeErreicht0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Leistungsbewertung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gegnerstufe0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gegnerstarke0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Restgesundheit0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fahigkeiten0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "HalteEffizienz0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gesamtfaktor0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZumDepotEnter": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KampfRunde": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BilletkontrolleurNichtVorhanden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BilletkontrolleurBereitsEingesetztOderAmBahnhof": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BilletkontrolleurBereit": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJokerGesperrt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJokerNochNichtBereit": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJokerBereit": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "TippMit1AngreifenHOffnetDas": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DeinZugGrundaktionen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AngreifenKeineEnergie": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VerteidigenNachsterTrefferHalbiert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Essen20HpVorhanden0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WeitereAktionenWagenfahigkeitenKontrolleBahnhof": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZugUndGegnerImDetailAnsehen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KampfSpeichernUndVerlassen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielhandbuchKampfOhneZugverbrauch": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RuckzugKampfAufgeben": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Aktion": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Spezialaktionen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "GultigeAktionenVerbrauchenEinenZugDerVersuch": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "GegnerischenWagenEntgleisen2Energie": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenfahigkeitenKlassenchaosVipSponsoring": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuruckZumKampf": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Spezialaktion": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigeSpezialaktion": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "GegnerWagennummer": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NichtGenugEnergieOderUngultigerEntgleisterWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BitteEineGultigeGegnerWagennummerEingeben": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KontrolleurNichtBereit": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeinEssenVorhanden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJoker": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "PassagiereAufnehmen12Bis125ProWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EnergieVollstandigAuffullen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EntgleistenWagenSchrittweiseWiederAnhangen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Bahnhofaktion": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EigeneWagennummer": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Wagenfahigkeiten": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DieseFahigkeitenKommenVonDenMontiertenWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SieBrauchenKeineGekauftenPersonenItems": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Klassenchaos15UngultigeBilletteGegnerische1Klasse": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VipSponsoring20UmklassierungEigene2Klasse": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fahigkeit": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Details": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DeinZug": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gegner": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KampfPausiertUndSpielstandGespeichert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielstandGespeichertDerselbeKampfWirdBeimLaden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZumHauptmenuEnter": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigeEingabeKeinZugVerbraucht": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gegnerzug": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Gegnerzug2": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Runden": {
+            "type": "object",
+            "required": [
+                "Restaurant15Hp",
+                "EssenProduziert",
+                "GegnerPraefix"
+            ],
+            "properties": {
+                "Restaurant15Hp": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EssenProduziert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "GegnerPraefix": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

@@ -1,20 +1,31 @@
 ﻿#requires -Version 7.6
-# Zentrale, nicht ausführbare Textressource. Jeder Modul-Scope lädt sie einmal.
-$languagePath = Join-Path $PSScriptRoot '../Anzeige/Sprache/de-CH.json'
-$script:JrpgLanguage = Get-Content -LiteralPath $languagePath -Raw -Encoding utf8 -ErrorAction Stop |
-    ConvertFrom-Json -AsHashtable -DateKind String -ErrorAction Stop
+# Die Dateien werden pro Modul-Scope einmal zu einem Textkatalog zusammengeführt.
+$languageDirectory = Join-Path $PSScriptRoot '../../Sprache/de-CH'
+$script:JrpgLanguage = [ordered]@{}
+$languageFileNames = @(
+    'Allgemein.json', 'Hauptmenue.json', 'Depot.json', 'Kampf.json',
+    'Zug.json', 'Fahrten.json', 'Wirtschaft.json'
+)
+foreach ($languageFileName in $languageFileNames) {
+    $languageFilePath = Join-Path $languageDirectory $languageFileName
+    $languageGroups = Get-Content -LiteralPath $languageFilePath -Raw -Encoding utf8 -ErrorAction Stop |
+        ConvertFrom-Json -AsHashtable -DateKind String -ErrorAction Stop
+    foreach ($groupName in $languageGroups.Keys) {
+        if ($script:JrpgLanguage.Contains($groupName)) { throw "Doppelte Sprachkategorie: $groupName" }
+        $script:JrpgLanguage[$groupName] = $languageGroups[$groupName]
+    }
+}
 
 $script:JrpgHandbookLegacyTexts = $null
+$script:JrpgHandbookLanguagePath = Join-Path $PSScriptRoot '../../Handbuch/Navigation.json'
 
 function Get-GameText([string]$Key) {
-    # Alte Handbuch-Textschlüssel bleiben als kompatibler Lesezugriff verfügbar.
-    # Die Ressource liegt getrennt und wird nur bei einem solchen Aufruf geladen.
+    # Alte Schlüssel bleiben kompatibel, obwohl die Texte neu organisiert sind.
     if ($Key.StartsWith('Handbuch.')) {
         $handbookKey = $Key.Substring('Handbuch.'.Length)
         if ($null -eq $script:JrpgHandbookLegacyTexts) {
-            $handbookLanguagePath = Join-Path $PSScriptRoot '../Anzeige/Handbuch/de-CH.json'
-            $script:JrpgHandbookLegacyTexts = (Get-Content -LiteralPath $handbookLanguagePath -Raw -Encoding utf8 |
-                ConvertFrom-Json -AsHashtable -DateKind String).Navigation
+            $script:JrpgHandbookLegacyTexts = Get-Content -LiteralPath $script:JrpgHandbookLanguagePath -Raw -Encoding utf8 -ErrorAction Stop |
+                ConvertFrom-Json -AsHashtable -DateKind String -ErrorAction Stop
         }
         if ($script:JrpgHandbookLegacyTexts.Contains($handbookKey)) {
             return [string]$script:JrpgHandbookLegacyTexts[$handbookKey]

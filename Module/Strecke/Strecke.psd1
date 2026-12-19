@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Strecke.psm1'
-    ModuleVersion     = '0.14.0'
+    ModuleVersion     = '0.15.0'
     GUID              = '216db411-b469-516a-b996-77919e8e51e7'
     Author            = 'SBB-JRPG Team'
     Description       = 'Schweizer Fahrplan-API, Offline-Fallback und Gegnerformationen.'
@@ -30,8 +30,10 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
-        'Daten/Gegnerformationen.psd1'
-        'Daten/OfflineStrecken.psd1'
+        'Daten/Gegnerformationen.json'
+        'Daten/Gegnerformationen.schema.json'
+        'Daten/OfflineStrecken.json'
+        'Daten/OfflineStrecken.schema.json'
         'FahrplanAPI.ps1'
         'Halteplan.ps1'
         'OfflineStrecken.ps1'

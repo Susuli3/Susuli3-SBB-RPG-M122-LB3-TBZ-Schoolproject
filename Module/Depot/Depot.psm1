@@ -15,6 +15,8 @@ Import-Module (Join-Path $PSScriptRoot '../Wirtschaft/Wirtschaft.psd1') -ErrorAc
 
 # Depot-Preise werden zentral verwaltet, nicht mehr im Menue dupliziert.
 $script:DepotUpgrades = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/Upgrades.json')
+$script:TutorialDefinition = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/Einstieg.json')
+$script:ShopDefinition = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/Shop.json')
 
 . (Join-Path $PSScriptRoot 'DepotService.ps1')
 . (Join-Path $PSScriptRoot 'DepotMenue.ps1')

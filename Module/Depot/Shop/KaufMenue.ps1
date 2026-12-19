@@ -22,11 +22,13 @@ function Shop-CategoryLoop($Game, [string]$Category) {
         Show-QuickTrainSummary $player
         Say ''
 
-        $wagonOptions = @(
-            New-DepotOption '1' (Get-GameText 'Produkte.Second') ((Get-GameText 'DepotMenue.Chf') + $prices.Second) ((Get-GameText 'DepotMenue.Bestand') + (Get-ShopStock $Game 'Second') + ' | ' + (Get-WagonDefinition 'Second').ShopDescription)
-            New-DepotOption '2' (Get-GameText 'Produkte.First') ((Get-GameText 'DepotMenue.Chf') + $prices.First) ((Get-GameText 'DepotMenue.Bestand') + (Get-ShopStock $Game 'First') + ' | ' + (Get-WagonDefinition 'First').ShopDescription)
-            New-DepotOption '3' (Get-GameText 'Produkte.Restaurant') ((Get-GameText 'DepotMenue.Chf') + $prices.Restaurant) ((Get-GameText 'DepotMenue.Bestand') + (Get-ShopStock $Game 'Restaurant') + ' | ' + (Get-WagonDefinition 'Restaurant').ShopDescription)
-        )
+        $wagonOptions = @(foreach ($wagonOptionKey in ($script:ShopDefinition.Wagen.Keys | Sort-Object)) {
+            $wagonType = $script:ShopDefinition.Wagen[$wagonOptionKey]
+            $wagonPrice = (Get-GameText 'DepotMenue.Chf') + $prices.$wagonType
+            $wagonDescription = (Get-GameText 'DepotMenue.Bestand') + (Get-ShopStock $Game $wagonType) +
+                ' | ' + (Get-WagonDefinition $wagonType).ShopDescription
+            New-DepotOption $wagonOptionKey (Get-GameText "Produkte.$wagonType") $wagonPrice $wagonDescription
+        })
         $upgradeOptions = @(
             New-DepotOption '4' (Get-GameText 'Produkte.Doppelstock') ((Get-GameText 'DepotMenue.Chf') + $prices.Doppelstock) ([string]$script:DepotUpgrades.Doppelstock.ShopDescription)
             New-DepotOption '5' (Get-GameText 'Produkte.Compliance') $(if ($player.InspectorUpgrade -ge $maximumComplianceLevel) { (Get-GameText 'DepotMenue.Maximum') } else { (Get-GameText 'DepotMenue.Chf') + $prices.Compliance }) ([string]$script:DepotUpgrades.Compliance.ShopDescription)

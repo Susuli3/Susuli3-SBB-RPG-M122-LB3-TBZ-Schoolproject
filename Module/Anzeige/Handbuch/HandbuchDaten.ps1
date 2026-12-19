@@ -5,23 +5,23 @@ function Import-GameGuideData {
     param([string]$Directory)
 
     $structure = Import-JrpgStaticData (Join-Path $Directory 'Struktur.json')
-    $translations = Import-JrpgStaticData (Join-Path $Directory 'de-CH.json')
+    $navigationTexts = Import-JrpgStaticData (Join-Path $Directory 'Navigation.json')
     $combinedNodes = [ordered]@{}
+    $chapterFiles = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
 
     foreach ($nodeIdentifier in $structure.Knoten.Keys) {
-        if (-not $translations.Knoten.Contains($nodeIdentifier)) {
-            throw "Handbuchtext fehlt: $nodeIdentifier"
+        $nodeDefinition = $structure.Knoten[$nodeIdentifier]
+        $relativeChapterPath = [string]$nodeDefinition.Datei
+        if (-not $chapterFiles.Add($relativeChapterPath)) {
+            throw "Doppelte Kapiteldatei: $relativeChapterPath"
         }
-        $nodeTranslation = $translations.Knoten[$nodeIdentifier]
+        $chapterPath = Join-Path $Directory $relativeChapterPath
+        $chapterDocument = Import-JrpgMarkdownDocument -LiteralPath $chapterPath
         $combinedNodes[$nodeIdentifier] = [ordered]@{
-            Titel = $nodeTranslation.Titel
-            Abschnitte = $nodeTranslation.Abschnitte
-            Kinder = $structure.Knoten[$nodeIdentifier].Kinder
-        }
-    }
-    foreach ($nodeIdentifier in $translations.Knoten.Keys) {
-        if (-not $structure.Knoten.Contains($nodeIdentifier)) {
-            throw "Handbuchstruktur fehlt: $nodeIdentifier"
+            Titel = $chapterDocument.Titel
+            Abschnitte = $chapterDocument.Abschnitte
+            Markdown = $chapterDocument.Markdown
+            Kinder = $nodeDefinition.Kinder
         }
     }
 
@@ -64,12 +64,13 @@ function Import-GameGuideData {
     return @{
         Knoten = $combinedNodes
         Kontexte = $structure.Kontexte
-        Navigation = $translations.Navigation
+        Navigation = $navigationTexts
     }
 }
 
 # Daten werden einmal pro Anzeige-Modul geladen; keine Spielzustände speichern.
-$script:GameGuideData = Import-GameGuideData -Directory $PSScriptRoot
+$handbookDirectory = Join-Path $PSScriptRoot '../../../Handbuch'
+$script:GameGuideData = Import-GameGuideData -Directory $handbookDirectory
 
 function Get-GameGuideText([string]$Key) {
     if (-not $script:GameGuideData.Navigation.Contains($Key)) {

@@ -1,0 +1,71 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "Zugformationen",
+        "FahrplanAPI",
+        "Halteplan"
+    ],
+    "properties": {
+        "Zugformationen": {
+            "type": "object",
+            "required": [
+                "FormationApiKeineNutzbareFormation"
+            ],
+            "properties": {
+                "FormationApiKeineNutzbareFormation": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "FahrplanAPI": {
+            "type": "object",
+            "required": [
+                "StartUndZielSindErforderlich",
+                "KeineVerwertbareZugfahrtMitMindestensZweiHalten",
+                "KeinePassendeZugverbindungInDerApiAntwort",
+                "ApiFahrplanNichtVerfugbar",
+                "ApiOfflineStreckeWirdVerwendet"
+            ],
+            "properties": {
+                "StartUndZielSindErforderlich": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeineVerwertbareZugfahrtMitMindestensZweiHalten": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeinePassendeZugverbindungInDerApiAntwort": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ApiFahrplanNichtVerfugbar": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ApiOfflineStreckeWirdVerwendet": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Halteplan": {
+            "type": "object",
+            "required": [
+                "EineFahrtBenotigtMindestensStartUndZiel"
+            ],
+            "properties": {
+                "EineFahrtBenotigtMindestensStartUndZiel": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

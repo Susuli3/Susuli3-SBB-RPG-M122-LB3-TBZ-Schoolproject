@@ -7,7 +7,7 @@ function Show-GameHelp([string]$Topic = 'Start') {
     while ($path -ne '') {
         $currentNode = Get-GameGuideNode $path
         Clear-ScreenSafe
-        Show-Section (Get-GameGuideText 'Titel')
+        Show-Section $guideNodes['Bibliothek'].Titel
         if ($path -eq 'Bibliothek') {
             Say (Get-GameGuideText 'Einleitung')
         }
@@ -17,17 +17,18 @@ function Show-GameHelp([string]$Topic = 'Start') {
             foreach ($displayLine in @(Split-DisplayText -Text $breadcrumb -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) { Say ('    ' + $displayLine) }
             Show-Subsection $currentNode.Titel
         }
-        foreach ($sectionParagraph in $currentNode.Abschnitte) {
-            foreach ($displayLine in @(Split-DisplayText -Text ([string]$sectionParagraph) -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) { Say ('    ' + $displayLine) }
-            Say ''
-        }
+        Show-JrpgMarkdownText -Markdown $currentNode.Markdown
         for ($childIndex = 0; $childIndex -lt @($currentNode.Kinder).Count; $childIndex++) {
             Show-MenuOption ([string]($childIndex + 1)) $guideNodes[$currentNode.Kinder[$childIndex]].Titel
         }
         Say ''
-        if ($path -ne 'Bibliothek') { Show-MenuOption '0' (Get-GameGuideText 'Zurueck') }
-        else { Show-MenuOption '0' (Get-GameGuideText 'Schliessen') }
-        Show-MenuOption 'Q' (Get-GameGuideText 'Schliessen')
+        if ($path -ne 'Bibliothek') {
+            Show-MenuOption '0' (Get-GameGuideText 'Zurueck')
+            Show-MenuOption 'Q' (Get-GameGuideText 'Schliessen')
+        }
+        else {
+            Show-MenuOption '0' (Get-GameGuideText 'Schliessen')
+        }
         $path = Get-GameGuideNextPath -Path $path -Choice (Read-Choice (Get-GameGuideText 'KapitelNavigation'))
     }
 }

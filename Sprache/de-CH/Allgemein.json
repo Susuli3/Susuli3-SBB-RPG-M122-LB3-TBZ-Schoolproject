@@ -1,0 +1,27 @@
+{
+    "Speicherdateien": {
+        "SavePfadDarfNichtLeerSein": "Save-Pfad darf nicht leer sein.",
+        "UnbekannteOderFehlendeSaveVersion": "Unbekannte oder fehlende Save-Version.",
+        "SpielerOderStreckeFehlenImSpielstand": "Spieler oder Strecke fehlen im Spielstand.",
+        "WagenlisteOderStreckenabschnitteFehlenImSpielstand": "Wagenliste oder Streckenabschnitte fehlen im Spielstand.",
+        "WichtigeZugwerteFehlenImSpielstand": "Wichtige Zugwerte fehlen im Spielstand.",
+        "DerGespeicherteKampfHatKeinenGegner": "Der gespeicherte Kampf hat keinen Gegner.",
+        "SavePfadFehltZuerstSetSavefileAufrufen": "Save-Pfad fehlt. Zuerst Set-SaveFile aufrufen.",
+        "BackupGeladen": "Backup geladen: ",
+        "SpielstandKonnteNichtGelesenWerden": "Spielstand konnte nicht gelesen werden: "
+    },
+    "Meldungen": {
+        "LetzteMeldungenDeinZug": "LETZTE MELDUNGEN - DEIN ZUG",
+        "LetzteMeldungenGegner": "LETZTE MELDUNGEN - GEGNER",
+        "LetzteMeldungen": "LETZTE MELDUNGEN"
+    },
+    "Raster": {
+        "Wagen01": "Wagen {0}: {1}",
+        "Status": "Status: ",
+        "PassagierePraefix": "Passagiere "
+    },
+    "Konsole": {
+        "WeiterMitEnter": "Weiter mit ENTER",
+        "Aktion": "Aktion"
+    }
+}

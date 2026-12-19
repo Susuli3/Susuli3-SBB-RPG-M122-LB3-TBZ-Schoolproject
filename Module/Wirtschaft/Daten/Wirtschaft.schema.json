@@ -1,0 +1,233 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "DemandGrowthPercent",
+        "DemandRecoveryEveryBattles",
+        "StockRestockEveryBattles",
+        "Stock",
+        "UpgradeGrowthPercent",
+        "FinePerEjectedPassenger",
+        "FineMaximumPercentOfMoney",
+        "BaseVictoryCHF",
+        "BaseVictoryXP",
+        "BaseDefeatCHF",
+        "RewardLevelBonusPercent",
+        "MaxLevelBonusPercent",
+        "MaxHealthBonusPercent",
+        "MaxAbilityBonusPercent",
+        "MaxStationBonusPercent",
+        "MaximumRewardMultiplierPercent",
+        "MinimumRewardMultiplierPercent",
+        "MarketDropPercent",
+        "DropGuaranteeAfterMisses",
+        "SingleCoolingPoints",
+        "GlobalCoolingPoints",
+        "ResalePercent",
+        "Upgrades"
+    ],
+    "properties": {
+        "DemandGrowthPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "DemandRecoveryEveryBattles": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "StockRestockEveryBattles": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "Stock": {
+            "type": "object",
+            "required": [
+                "Second",
+                "First",
+                "Restaurant"
+            ],
+            "properties": {
+                "Second": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "First": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "Restaurant": {
+                    "type": "integer",
+                    "minimum": 0
+                }
+            },
+            "additionalProperties": false
+        },
+        "UpgradeGrowthPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "FinePerEjectedPassenger": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "FineMaximumPercentOfMoney": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "BaseVictoryCHF": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "BaseVictoryXP": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "BaseDefeatCHF": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "RewardLevelBonusPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "MaxLevelBonusPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "MaxHealthBonusPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "MaxAbilityBonusPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "MaxStationBonusPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "MaximumRewardMultiplierPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "MinimumRewardMultiplierPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "MarketDropPercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "DropGuaranteeAfterMisses": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "SingleCoolingPoints": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "GlobalCoolingPoints": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "ResalePercent": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "Upgrades": {
+            "type": "object",
+            "required": [
+                "Traktion",
+                "Energie"
+            ],
+            "properties": {
+                "Traktion": {
+                    "type": "object",
+                    "required": [
+                        "BasePrice",
+                        "BonusPercent",
+                        "MaxByCategory"
+                    ],
+                    "properties": {
+                        "BasePrice": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "BonusPercent": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "MaxByCategory": {
+                            "type": "object",
+                            "required": [
+                                "S",
+                                "IR",
+                                "IC"
+                            ],
+                            "properties": {
+                                "S": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                },
+                                "IR": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                },
+                                "IC": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "Energie": {
+                    "type": "object",
+                    "required": [
+                        "BasePrice",
+                        "EnergyPerLevel",
+                        "MaxByCategory"
+                    ],
+                    "properties": {
+                        "BasePrice": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "EnergyPerLevel": {
+                            "type": "integer",
+                            "minimum": 0
+                        },
+                        "MaxByCategory": {
+                            "type": "object",
+                            "required": [
+                                "S",
+                                "IR",
+                                "IC"
+                            ],
+                            "properties": {
+                                "S": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                },
+                                "IR": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                },
+                                "IC": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

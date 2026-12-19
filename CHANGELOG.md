@@ -1,3 +1,13 @@
+## v0.15 - Handbuch und Datenorganisation
+
+- 50 Markdown-Knoten in einer physischen Bibliothek; 14 einleitende Abschnitte ergänzt.
+- Sieben Sprachressourcen nach Fachbereich, bestehende Textschlüssel unverändert.
+- Wirtschaft, Offline-Strecken und Gegnerformationen aus PSD1 nach JSON mit Schema migriert.
+- Tutorial-Schritte und statischer Shop-Katalog aus dem ausführbaren Code getrennt.
+- Native PS7-Markdown-Konvertierung mit Text-Fallback; redundantes Q im Handbuch-Index entfernt.
+- Saveformat, öffentliche Module und Spielregeln nicht absichtlich verändert.
+- Native PowerShell-Abnahme ausstehend; keine Python-Dateien im Release.
+
 ## v0.14 - Architektur und Lesbarkeit
 
 - Handbuchstruktur und lokalisierte Inhalte getrennt; eigene Navigation, Datenladung und Darstellung.

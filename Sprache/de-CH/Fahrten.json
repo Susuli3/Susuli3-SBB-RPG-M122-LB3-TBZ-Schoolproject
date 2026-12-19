@@ -1,0 +1,15 @@
+{
+    "Zugformationen": {
+        "FormationApiKeineNutzbareFormation": "[Formation API] Keine nutzbare Formation: "
+    },
+    "FahrplanAPI": {
+        "StartUndZielSindErforderlich": "Start und Ziel sind erforderlich.",
+        "KeineVerwertbareZugfahrtMitMindestensZweiHalten": "Keine verwertbare Zugfahrt mit mindestens zwei Halten gefunden.",
+        "KeinePassendeZugverbindungInDerApiAntwort": "Keine passende Zugverbindung in der API-Antwort.",
+        "ApiFahrplanNichtVerfugbar": "[API] Fahrplan nicht verfügbar: ",
+        "ApiOfflineStreckeWirdVerwendet": "[API] Offline-Strecke wird verwendet."
+    },
+    "Halteplan": {
+        "EineFahrtBenotigtMindestensStartUndZiel": "Eine Fahrt benötigt mindestens Start und Ziel."
+    }
+}

@@ -1,0 +1,65 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "S",
+        "IR",
+        "IC",
+        "Default"
+    ],
+    "properties": {
+        "S": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                    "Second",
+                    "First",
+                    "Restaurant"
+                ]
+            },
+            "minItems": 1
+        },
+        "IR": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                    "Second",
+                    "First",
+                    "Restaurant"
+                ]
+            },
+            "minItems": 1
+        },
+        "IC": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                    "Second",
+                    "First",
+                    "Restaurant"
+                ]
+            },
+            "minItems": 1
+        },
+        "Default": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                    "Second",
+                    "First",
+                    "Restaurant"
+                ]
+            },
+            "minItems": 1
+        }
+    },
+    "additionalProperties": false
+}

@@ -1,0 +1,77 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "Source",
+        "Category",
+        "Formation",
+        "FormationSource",
+        "SnapshotTurnsToDestination",
+        "Stages"
+    ],
+    "properties": {
+        "Source": {
+            "type": "string",
+            "minLength": 1
+        },
+        "Category": {
+            "type": "string",
+            "minLength": 1
+        },
+        "Formation": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "Second",
+                    "First",
+                    "Restaurant"
+                ]
+            }
+        },
+        "FormationSource": {
+            "type": "string",
+            "minLength": 1
+        },
+        "SnapshotTurnsToDestination": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "Stages": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "Name",
+                    "Station",
+                    "Delay",
+                    "Occupancy",
+                    "Construction"
+                ],
+                "properties": {
+                    "Name": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "Station": {
+                        "type": "boolean"
+                    },
+                    "Delay": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "Occupancy": {
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "Construction": {
+                        "type": "boolean"
+                    }
+                },
+                "additionalProperties": false
+            },
+            "minItems": 1
+        }
+    },
+    "additionalProperties": false
+}

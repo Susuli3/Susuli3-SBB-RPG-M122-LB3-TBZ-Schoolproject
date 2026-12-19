@@ -116,25 +116,17 @@ function Run-SelfTest {
         ) ('Manifest und Exporte korrekt: ' + $relativerPfad)
     }
 
-    # TEST 15: Drei PSD1-Datentabellen koennen als reine Daten gelesen werden.
-    $datenDateien = @(
-        'Strecke\Daten\OfflineStrecken.psd1'
-        'Strecke\Daten\Gegnerformationen.psd1'
-        'Wirtschaft\Daten\Wirtschaft.psd1'
-    )
-
-    foreach ($relativerPfad in $datenDateien) {
-        $dateiPfad = Join-Path (Join-Path $script:TestProjectRoot 'Module') $relativerPfad
-        $tabelle = Import-PowerShellDataFile -Path $dateiPfad -ErrorAction Stop
-        Assert-True ($null -ne $tabelle -and $tabelle.Count -gt 0) ('Datentabelle lesbar: ' + $relativerPfad)
-    }
-
-    # Vier neue JSON-Tabellen werden mit ihren Schemas validiert.
+    # TEST 15: Statische JSON-Tabellen und ihre Schemas, ohne ausführbare Daten.
     $jsonFiles = @(
         'Zug/Daten/Wagentypen.json'
         'Zug/Daten/Zugtypen.json'
         'Zug/Daten/Personengruppen.json'
         'Depot/Daten/Upgrades.json'
+        'Depot/Daten/Einstieg.json'
+        'Depot/Daten/Shop.json'
+        'Strecke/Daten/OfflineStrecken.json'
+        'Strecke/Daten/Gegnerformationen.json'
+        'Wirtschaft/Daten/Wirtschaft.json'
     )
     foreach ($relativePath in $jsonFiles) {
         $jsonPath = Join-Path (Join-Path $script:TestProjectRoot 'Module') $relativePath

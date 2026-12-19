@@ -2,7 +2,7 @@
 # Deterministische Offline-Demonstration der Spielmechaniken.
 
 function Run-Demo {
-    Show-Section 'SBB JRPG v0.14 - SPIELREGEL-DEMO (OFFLINE)'
+    Show-Section 'SBB JRPG v0.15 - SPIELREGEL-DEMO (OFFLINE)'
     Say '    Keine Spielereingaben, keine Internetverbindung.'
     Say '    Das Demo prüft neue Wirtschaft und Wagenfähigkeiten, keine echten UI-Klicks.'
     $game = New-Game (Offline-Route)
@@ -92,12 +92,19 @@ function Run-Demo {
         ((Get-GameGuideNextPath $path 'Q') -eq '')
     }
     Assert-Demo $navigationOk 'Kontextnavigation: zurück zum Buch oder direkt schliessen'
-    $handbookDirectory = Join-Path $script:TestProjectRoot 'Module/Anzeige/Handbuch'
+    $handbookDirectory = Join-Path $script:TestProjectRoot 'Handbuch'
     Assert-Demo ((Test-Path -LiteralPath (Join-Path $handbookDirectory 'Struktur.json')) -and
-        (Test-Path -LiteralPath (Join-Path $handbookDirectory 'de-CH.json'))) `
-        'Handbuchstruktur und Handbuchtexte liegen getrennt vor' 
+        (Test-Path -LiteralPath (Join-Path $handbookDirectory 'Bibliothek.md'))) `
+        'Handbuchstruktur und Markdown-Kapitel liegen getrennt vor' 
     Assert-Demo ((Get-WagonDefinition 'Second').Name -eq (Get-GameText 'DatenWagentypen.SecondName')) 'Wagentext stammt aus der Sprachdatei'
     Say ''
     Say ('Demo-Spielstand: ' + (Get-SaveFile))
+    $depotModule = Get-Module Depot | Select-Object -First 1
+    $catalogueValid = & $depotModule {
+        @($script:TutorialDefinition.Schritte).Count -eq 3 -and
+            $script:ShopDefinition.Kategorien.Count -eq 4 -and
+            $script:ShopDefinition.Wagen.Count -eq 3
+    }
+    Assert-Demo $catalogueValid 'Tutorial und Shop-Katalog sind als Daten geladen'
     Say 'Demo bestanden. Native UI-/Klickabläufe werden durch -Demo nicht getestet.'
 }

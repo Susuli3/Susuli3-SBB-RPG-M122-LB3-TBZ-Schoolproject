@@ -1,0 +1,184 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "Auftraege",
+        "Markt",
+        "DatenUpgrades",
+        "Produkte",
+        "Vertraege"
+    ],
+    "properties": {
+        "Auftraege": {
+            "type": "object",
+            "required": [
+                "2SiegeOhneEigeneWagenentgleisungDanach3",
+                "EinenGegnerMindestens2StufenUberDir",
+                "4SiegeOhneEigeneAuswurfeDurchBilletkontrolle",
+                "LieferantenauftragKeineFortschrittsanderung",
+                "LieferantenauftragDefinitionNichtGefunden",
+                "Lieferantenauftrag01Erfullt",
+                "AuftragAbgeschlossen",
+                "LieferantenvorteilFreigeschaltet"
+            ],
+            "properties": {
+                "2SiegeOhneEigeneWagenentgleisungDanach3": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EinenGegnerMindestens2StufenUberDir": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "4SiegeOhneEigeneAuswurfeDurchBilletkontrolle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LieferantenauftragKeineFortschrittsanderung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LieferantenauftragDefinitionNichtGefunden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Lieferantenauftrag01Erfullt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AuftragAbgeschlossen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LieferantenvorteilFreigeschaltet": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Markt": {
+            "type": "object",
+            "required": [
+                "UnbekannteWarenId",
+                "UnbekanntesUpgrade",
+                "AusverkaufterArtikelDarfNichtGekauftWerden"
+            ],
+            "properties": {
+                "UnbekannteWarenId": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UnbekanntesUpgrade": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AusverkaufterArtikelDarfNichtGekauftWerden": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "DatenUpgrades": {
+            "type": "object",
+            "required": [
+                "DoppelstockShopDescription",
+                "ComplianceShopDescription",
+                "BahnhofJokerShopDescription",
+                "ServiceShopDescription"
+            ],
+            "properties": {
+                "DoppelstockShopDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ComplianceShopDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJokerShopDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ServiceShopDescription": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Produkte": {
+            "type": "object",
+            "required": [
+                "Second",
+                "First",
+                "Restaurant",
+                "Doppelstock",
+                "Compliance",
+                "BahnhofJoker",
+                "Traktion",
+                "Energie"
+            ],
+            "properties": {
+                "Second": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "First": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Restaurant": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Doppelstock": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Compliance": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJoker": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Traktion": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Energie": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "Vertraege": {
+            "type": "object",
+            "required": [
+                "Ersatzteillieferung",
+                "Liefergarantie",
+                "Rahmenvertrag"
+            ],
+            "properties": {
+                "Ersatzteillieferung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Liefergarantie": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Rahmenvertrag": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

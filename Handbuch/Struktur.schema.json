@@ -19,7 +19,8 @@
             "additionalProperties": {
                 "type": "object",
                 "required": [
-                    "Kinder"
+                    "Kinder",
+                    "Datei"
                 ],
                 "properties": {
                     "Kinder": {
@@ -29,6 +30,10 @@
                             "pattern": "^[A-Za-z][A-Za-z0-9]*$"
                         },
                         "uniqueItems": true
+                    },
+                    "Datei": {
+                        "type": "string",
+                        "pattern": "^(?:[A-Za-z][A-Za-z0-9-]*/)*[A-Za-z][A-Za-z0-9-]*\\.md$"
                     }
                 },
                 "additionalProperties": false

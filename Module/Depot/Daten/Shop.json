@@ -1,0 +1,13 @@
+{
+    "Kategorien": {
+        "1": "DepotMenue.WagenKaufenLandenZunachstImLager",
+        "2": "DepotMenue.ZugVerbessernDauerhafteUpgrades",
+        "3": "DepotMenue.MarktlagerNachfragepreiseSenken",
+        "4": "DepotMenue.LieferantenvertrageFreiwilligeAuftrage"
+    },
+    "Wagen": {
+        "1": "Second",
+        "2": "First",
+        "3": "Restaurant"
+    }
+}

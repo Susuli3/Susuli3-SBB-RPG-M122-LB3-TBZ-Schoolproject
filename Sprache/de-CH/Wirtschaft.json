@@ -1,0 +1,38 @@
+{
+    "Auftraege": {
+        "2SiegeOhneEigeneWagenentgleisungDanach3": "2 Siege ohne eigene Wagenentgleisung. Danach 3 Käufe 2. Klasse mit 15% Rabatt.",
+        "EinenGegnerMindestens2StufenUberDir": "Einen Gegner mindestens 2 Stufen über dir besiegen. 1.-Klasse-Nachschub und Preisgarantie für 3 Käufe.",
+        "4SiegeOhneEigeneAuswurfeDurchBilletkontrolle": "4 Siege ohne eigene Auswürfe durch Billetkontrolle. Danach 5 Käufe mit 10% Rabatt.",
+        "LieferantenauftragKeineFortschrittsanderung": "Lieferantenauftrag: keine Fortschrittsänderung.",
+        "LieferantenauftragDefinitionNichtGefunden": "Lieferantenauftrag: Definition nicht gefunden.",
+        "Lieferantenauftrag01Erfullt": "Lieferantenauftrag: {0}/{1} erfüllt.",
+        "AuftragAbgeschlossen": "Auftrag abgeschlossen: ",
+        "LieferantenvorteilFreigeschaltet": ". Lieferantenvorteil freigeschaltet!"
+    },
+    "Markt": {
+        "UnbekannteWarenId": "Unbekannte Waren-ID: ",
+        "UnbekanntesUpgrade": "Unbekanntes Upgrade.",
+        "AusverkaufterArtikelDarfNichtGekauftWerden": "Ausverkaufter Artikel darf nicht gekauft werden."
+    },
+    "DatenUpgrades": {
+        "DoppelstockShopDescription": "1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.",
+        "ComplianceShopDescription": "Weniger ungültige Tickets; Kontrollen werden sicherer.",
+        "BahnhofJokerShopDescription": "Erlaubt Stationsaktionen in Bahnhof-Etappen.",
+        "ServiceShopDescription": "Stellt HP, Energie, Wagen und Standard-Passagiere wieder her."
+    },
+    "Produkte": {
+        "Second": "2. Klasse",
+        "First": "1. Klasse",
+        "Restaurant": "Restaurant",
+        "Doppelstock": "Doppelstock",
+        "Compliance": "Billetgültigkeit (Compliance)",
+        "BahnhofJoker": "Bahnhof-Joker",
+        "Traktion": "Traktion",
+        "Energie": "Energie"
+    },
+    "Vertraege": {
+        "Ersatzteillieferung": "Ersatzteillieferung",
+        "Liefergarantie": "Liefergarantie",
+        "Rahmenvertrag": "Rahmenvertrag"
+    }
+}

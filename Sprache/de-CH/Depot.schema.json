@@ -1,0 +1,861 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "DepotHub",
+        "DepotMenue",
+        "DepotService"
+    ],
+    "properties": {
+        "DepotHub": {
+            "type": "object",
+            "required": [
+                "WagenbestandNichtMontiert",
+                "NochKeineAbmontiertenOderNeuGekauftenWagen",
+                "Passagiere01",
+                "WagenHp01",
+                "DepotZugBuilder",
+                "AktiveWagenKampfenLagerwagenMusstDuErst",
+                "AktiveWagen01",
+                "WagenAusDemBestandMontieren",
+                "MontiertenWagenInDenBestandAbstellen",
+                "WagenUmpositionierenReihenfolgeBestimmtTrefferziel",
+                "AbgestelltenWagenZumRucknahmepreisVerkaufen",
+                "WasIstDerZugBuilder",
+                "ZuruckZumDepot",
+                "Builder",
+                "DerWagenbestandIstLeerNeueWagenGibt",
+                "BestandsnummerZumMontieren",
+                "WagenMontiert",
+                "UngultigeBestandsnummer",
+                "MontierteWagennummerZumAbstellen",
+                "WagenInDenBestandGestellt",
+                "UngultigeNummerOderLetzterPersonenwagenDesZuges",
+                "BisherigeWagennummer",
+                "NeuePosition1Vorne",
+                "WagenreihenfolgeAktualisiert",
+                "UngultigePosition",
+                "KeineWagenImLager",
+                "BestandsnummerZumVerkaufen",
+                "WagenVerkauft",
+                "UngultigeEingabe",
+                "DepotServiceGratis",
+                "NachEinerNiederlageDenKomplettservice1Wahlen",
+                "KomplettserviceWagenPassagiereUndEnergie",
+                "WagenReparierenUndWiederAnhangen",
+                "PassagiereAufStandardbelegungAuffullen",
+                "EnergieAuffullen",
+                "Service",
+                "WillkommenBeiSbbJrpg",
+                "DuSteuerstEinenZugGegenAndereZuge",
+                "ZielGewinneDeineErsteFahrtDanachKannst",
+                "KurzeEinfuhrung3Schritte",
+                "DirektLosspielen",
+                "Start",
+                "Schritt13Depot",
+                "DiesIstDeineBasisHierKannstDu",
+                "FurDenErstenKampfBrauchstDuNoch",
+                "Schritt23Kampf",
+                "ImKampfSindAngriff1UndVerteidigung",
+                "Essen4HeiltSofernVerfugbar",
+                "WeitereAktionenFindestDuUnterA",
+                "Schritt33Fortschritt",
+                "SiegeBringenGeldUndXpShopwagenLanden",
+                "ImZugBuilderMontierstDuGekaufteWagen",
+                "0FuhrtZuruckHOffnetInVielen",
+                "DepotDeinAusgangspunkt",
+                "Stufe0Xp12Siege3",
+                "NachsterSchritt4ServiceDeinZugMuss",
+                "NachsterSchritt1ErsteFahrtStarten",
+                "TippFahrtStartenOderWagenImShop",
+                "FahrtStartenKampfFortsetzen",
+                "ZugVerwaltenWagenMontierenAbstellen",
+                "ShopWagenUndVerbesserungen",
+                "ServiceKostenlosReparieren",
+                "WeitereInformationenStatusInventarSpielstand",
+                "SpielhandbuchDepot",
+                "ZumTitelbildschirm",
+                "Depot",
+                "BitteEineAngezeigteTasteEingeben",
+                "DepotWeitereInformationen",
+                "ZugstatusUndStreckeAlleWerte",
+                "InventarUndPersonalErklarungen",
+                "FortschrittUndReputation",
+                "AnderenSpielstandAuswahlen",
+                "Informationen",
+                "ZugstatusUndStrecke",
+                "InventarUndPersonal",
+                "WagenInDeinemZugOderImLager",
+                "UpgradesDauerhafteEffekteKeineVerwendbarenGegenstande",
+                "FahigkeitenKommenAutomatischVonMontierten12",
+                "Billetkontrolleur0EinEinsatzProAbschnitt",
+                "MarktNachschub0Marktberuhigung1",
+                "LieferantenvertrageUnterShopLieferanten",
+                "Fortschritt",
+                "Stufe0",
+                "Xp01",
+                "Siege0",
+                "Niederlagen0",
+                "Reputation0100",
+                "Region0",
+                "ChfEnde"
+            ],
+            "properties": {
+                "WagenbestandNichtMontiert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NochKeineAbmontiertenOderNeuGekauftenWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Passagiere01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenHp01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DepotZugBuilder": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AktiveWagenKampfenLagerwagenMusstDuErst": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AktiveWagen01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenAusDemBestandMontieren": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "MontiertenWagenInDenBestandAbstellen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenUmpositionierenReihenfolgeBestimmtTrefferziel": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AbgestelltenWagenZumRucknahmepreisVerkaufen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WasIstDerZugBuilder": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuruckZumDepot": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Builder": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DerWagenbestandIstLeerNeueWagenGibt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BestandsnummerZumMontieren": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenMontiert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigeBestandsnummer": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "MontierteWagennummerZumAbstellen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenInDenBestandGestellt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigeNummerOderLetzterPersonenwagenDesZuges": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BisherigeWagennummer": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NeuePosition1Vorne": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenreihenfolgeAktualisiert": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigePosition": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeineWagenImLager": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BestandsnummerZumVerkaufen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenVerkauft": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigeEingabe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DepotServiceGratis": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NachEinerNiederlageDenKomplettservice1Wahlen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KomplettserviceWagenPassagiereUndEnergie": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenReparierenUndWiederAnhangen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "PassagiereAufStandardbelegungAuffullen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EnergieAuffullen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Service": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WillkommenBeiSbbJrpg": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DuSteuerstEinenZugGegenAndereZuge": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZielGewinneDeineErsteFahrtDanachKannst": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KurzeEinfuhrung3Schritte": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DirektLosspielen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Start": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Schritt13Depot": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DiesIstDeineBasisHierKannstDu": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FurDenErstenKampfBrauchstDuNoch": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Schritt23Kampf": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ImKampfSindAngriff1UndVerteidigung": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Essen4HeiltSofernVerfugbar": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WeitereAktionenFindestDuUnterA": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Schritt33Fortschritt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SiegeBringenGeldUndXpShopwagenLanden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ImZugBuilderMontierstDuGekaufteWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "0FuhrtZuruckHOffnetInVielen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DepotDeinAusgangspunkt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Stufe0Xp12Siege3": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NachsterSchritt4ServiceDeinZugMuss": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NachsterSchritt1ErsteFahrtStarten": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "TippFahrtStartenOderWagenImShop": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FahrtStartenKampfFortsetzen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZugVerwaltenWagenMontierenAbstellen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ShopWagenUndVerbesserungen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ServiceKostenlosReparieren": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WeitereInformationenStatusInventarSpielstand": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielhandbuchDepot": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZumTitelbildschirm": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Depot": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BitteEineAngezeigteTasteEingeben": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DepotWeitereInformationen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZugstatusUndStreckeAlleWerte": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "InventarUndPersonalErklarungen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FortschrittUndReputation": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AnderenSpielstandAuswahlen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Informationen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZugstatusUndStrecke": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "InventarUndPersonal": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenInDeinemZugOderImLager": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UpgradesDauerhafteEffekteKeineVerwendbarenGegenstande": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "FahigkeitenKommenAutomatischVonMontierten12": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Billetkontrolleur0EinEinsatzProAbschnitt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "MarktNachschub0Marktberuhigung1": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LieferantenvertrageUnterShopLieferanten": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Fortschritt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Stufe0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Xp01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Siege0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Niederlagen0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Reputation0100": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Region0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ChfEnde": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "DepotMenue": {
+            "type": "object",
+            "required": [
+                "MarktNachfrageUndLieferungen",
+                "Nachschublieferungen0",
+                "Marktberuhigungen0",
+                "LieferantenFullenWarenbestandeNachJedemZweitenKampf",
+                "NachschubReduziertDenNachfrageaufschlagNichtDenBasispreis",
+                "AktuelleWarennachfrage",
+                "012Nachfragepunkte",
+                "MarktberuhigungAlleProdukte1Nachfrage",
+                "ZuruckZumShop",
+                "Markt",
+                "MarktberuhigungErfolgreichEingesetzt",
+                "KeinePassendeLieferungOderNachfrageVorhanden",
+                "Lieferantenauftrage",
+                "Reputation0100",
+                "LaufenderAuftrag0Fortschritt1",
+                "AktiverVorteil01KaufeVerbleibend",
+                "Ruf",
+                "Auftrag",
+                "UngultigeAuswahl",
+                "AuftragAngenommen",
+                "NochNichtVerfugbarOderBereitsVertragVorteil",
+                "ShopWasBrauchstDu",
+                "WagenKaufenLandenZunachstImLager",
+                "ZugVerbessernDauerhafteUpgrades",
+                "MarktlagerNachfragepreiseSenken",
+                "LieferantenvertrageFreiwilligeAuftrage",
+                "SpielhandbuchShop",
+                "ZuruckZumDepot",
+                "Shopkategorie",
+                "BitteEineAngezeigteTasteEingeben",
+                "ShopWagenKaufen",
+                "NachDemKaufDepotZugVerwaltenWagen",
+                "ShopZugVerbessern",
+                "VerbesserungenWirkenDauerhaftDuMusstSieNicht",
+                "Chf",
+                "Bestand",
+                "Maximum",
+                "Erworben",
+                "ZugEvolution",
+                "Traktionsantrieb",
+                "5AngriffJeStufeStufe01",
+                "Energiereserve",
+                "1MaximaleEnergieJeStufeStufe0",
+                "WagendetailsMontierteWagen",
+                "ZuruckZuShopkategorien",
+                "Shop",
+                "BitteEineAufDieserSeiteAngezeigteTaste",
+                "2KlasseIstAusverkauft",
+                "2KlasseWagenGekauftUndImBestand",
+                "1KlasseIstAusverkauft",
+                "1KlasseWagenGekauftUndImBestand",
+                "RestaurantwagenSindAusverkauft",
+                "RestaurantwagenGekauftUndImBestandAbgelegt",
+                "Wagennummer12KlasseNochEinstockig",
+                "DoppelstockErfolgreichEingebaut",
+                "DieserWagenKannNichtWeiterAufgestocktWerden",
+                "UngultigeWagennummer",
+                "ComplianceBereitsMaximal",
+                "ComplianceVerbessertWenigerSchwarzfahrerProRunde",
+                "BahnhofJokerBereitsFreigeschaltet",
+                "BahnhofJokerFreigeschaltet",
+                "HochsteZugklasseErreicht",
+                "TraktionsantriebFurDieseZugklasseMaximal",
+                "TraktionsantriebAufStufe",
+                "EnergiereserveFurDieseZugklasseMaximal",
+                "EnergiereserveAufStufe",
+                "Wagendetails",
+                "Wagen01",
+                "UngultigeEingabe",
+                "ZuruckZumShopEnter",
+                "Verbessert"
+            ],
+            "properties": {
+                "MarktNachfrageUndLieferungen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Nachschublieferungen0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Marktberuhigungen0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LieferantenFullenWarenbestandeNachJedemZweitenKampf": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NachschubReduziertDenNachfrageaufschlagNichtDenBasispreis": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AktuelleWarennachfrage": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "012Nachfragepunkte": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "MarktberuhigungAlleProdukte1Nachfrage": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuruckZumShop": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Markt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "MarktberuhigungErfolgreichEingesetzt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "KeinePassendeLieferungOderNachfrageVorhanden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Lieferantenauftrage": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Reputation0100": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LaufenderAuftrag0Fortschritt1": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AktiverVorteil01KaufeVerbleibend": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Ruf": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Auftrag": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigeAuswahl": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AuftragAngenommen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NochNichtVerfugbarOderBereitsVertragVorteil": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ShopWasBrauchstDu": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagenKaufenLandenZunachstImLager": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZugVerbessernDauerhafteUpgrades": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "MarktlagerNachfragepreiseSenken": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "LieferantenvertrageFreiwilligeAuftrage": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "SpielhandbuchShop": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuruckZumDepot": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Shopkategorie": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BitteEineAngezeigteTasteEingeben": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ShopWagenKaufen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "NachDemKaufDepotZugVerwaltenWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ShopZugVerbessern": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "VerbesserungenWirkenDauerhaftDuMusstSieNicht": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Chf": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Bestand": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Maximum": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Erworben": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZugEvolution": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Traktionsantrieb": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "5AngriffJeStufeStufe01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Energiereserve": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "1MaximaleEnergieJeStufeStufe0": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "WagendetailsMontierteWagen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuruckZuShopkategorien": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Shop": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BitteEineAufDieserSeiteAngezeigteTaste": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "2KlasseIstAusverkauft": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "2KlasseWagenGekauftUndImBestand": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "1KlasseIstAusverkauft": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "1KlasseWagenGekauftUndImBestand": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RestaurantwagenSindAusverkauft": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "RestaurantwagenGekauftUndImBestandAbgelegt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Wagennummer12KlasseNochEinstockig": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DoppelstockErfolgreichEingebaut": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "DieserWagenKannNichtWeiterAufgestocktWerden": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigeWagennummer": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ComplianceBereitsMaximal": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ComplianceVerbessertWenigerSchwarzfahrerProRunde": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJokerBereitsFreigeschaltet": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "BahnhofJokerFreigeschaltet": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "HochsteZugklasseErreicht": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "TraktionsantriebFurDieseZugklasseMaximal": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "TraktionsantriebAufStufe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EnergiereserveFurDieseZugklasseMaximal": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EnergiereserveAufStufe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Wagendetails": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Wagen01": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "UngultigeEingabe": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZuruckZumShopEnter": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Verbessert": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        },
+        "DepotService": {
+            "type": "object",
+            "required": [
+                "ZuTeuerBenotigtChf",
+                "ZugInstandgesetztUndPassagiereNeuAufgenommen",
+                "AlleWagenRepariertUndWiederAngehangt",
+                "PassagiereAufStandardbelegungAufgefullt",
+                "EnergieVollstandigAufgefullt"
+            ],
+            "properties": {
+                "ZuTeuerBenotigtChf": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "ZugInstandgesetztUndPassagiereNeuAufgenommen": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "AlleWagenRepariertUndWiederAngehangt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "PassagiereAufStandardbelegungAufgefullt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "EnergieVollstandigAufgefullt": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

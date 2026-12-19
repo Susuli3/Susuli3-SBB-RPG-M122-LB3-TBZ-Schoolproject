@@ -1,4 +1,4 @@
-# SBB JRPG v0.14 - Architektur und Lesbarkeit
+# SBB JRPG v0.15 - Handbuch und Datenorganisation
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
 Diese Ausgabe enthaelt den gesamten spielbaren CUI-Stand aus v0.11 sowie die
@@ -37,13 +37,13 @@ Die CUI bleibt textbasiert, ohne GUI-Pflicht. Beim ersten Start ein neues Save a
 
 ## Struktur und Kompatibilitaet
 
-- `.ps1`/`.psm1`: Spiellogik und CUI, `.psd1`: Modulmanifeste und komplexe
-  PowerShell-Daten, `.json`: statische Definitionen und Spielstaende.
+- `.ps1`/`.psm1`: Spiellogik und CUI, `.psd1`: Modulmanifeste, `.json`: statische Definitionen und Spielstaende,
+  `.md`: Handbuch und Dokumentation.
 - `*.schema.json` validieren statische JSON-Tabellen schon beim Modulimport.
 - Bestehende Spielstaende behalten `Version = 1`; vor Migration bitte die
   eigenen Dateien und Backups separat sichern.
 - JSON-Definitionen sind die einzige Quelle fuer Wagen, Zugtypen, historische
-  Passagiergruppen und Depot-Upgrades. Keine doppelten PSD1-Tabellen.
+  Passagiergruppen, Depot-Upgrades, Wirtschaft, Offline-Strecken und Gegnerformationen. Keine doppelten PSD1-Tabellen.
 - `SBB_JRPG_ANIMATIONS=0` deaktiviert Animationen, `NO_COLOR=1` Farben.
 - `-Demo` und `-SelfTest` laufen ohne Online-API; reale Laufzeitpruefungen
   muessen auf einem System mit PowerShell 7.6 ausgefuehrt werden.
@@ -217,17 +217,18 @@ besitzen eigene Einstiege. [0] oder ENTER geht eine Ebene zurück,
 Spielansicht zurück. [H] führt innerhalb des Handbuchs zum Gesamtindex.
 Es werden keine Kampfzüge verbraucht und keine Spielstände verändert.
 
-Allgemeine Spieltexte: `Module/Anzeige/Sprache/de-CH.json`.
-Das Handbuch ist davon getrennt:
+Allgemeine Spieltexte: `Sprache/de-CH/` (sieben fachlich getrennte JSON-Dateien).
+Die Schlüssel bleiben identisch. Die zugehörigen Schemas werden durch -SelfTest geprüft.
 
-- `Module/Anzeige/Handbuch/de-CH.json`: Navigationstexte, Titel und Abschnitte.
-- `Module/Anzeige/Handbuch/Struktur.json`: Kinder-IDs und Kontextpfade.
-- Je eine `.schema.json`-Datei validiert die beiden Datenressourcen.
+- `Handbuch/Grundlagen/`, `Handbuch/FahrtenUndKampf/`, `Handbuch/DepotUndWirtschaft/`: Bücher und Kapitel als Markdown.
+- `Handbuch/Gemeinsam/`: gemeinsam verwendete Kapitel, z. B. Niederlage.
+- `Handbuch/Struktur.json`: Reihenfolge, Kinder-IDs, Kontextpfade und Markdown-Dateipfade.
+- `Handbuch/Navigation.json`: kurze Navigationstexte, mit eigenem Schema.
+- `Module/Anzeige/Handbuch/`: nur ausführbare Logik; die Inhalte liegen im Projektordner.
+- `Module/Depot/Daten/Einstieg.json` und `Shop.json`: Tutorialablauf und statische Shop-Optionen.
 
 Mehrere Bücher können dieselbe ID referenzieren, z. B. Niederlage. Der
-aktuelle Pfad bestimmt die Elternansicht. Neue Knoten müssen in beiden
-Handbuchdateien dieselbe stabile ID erhalten. Keine Zyklen oder fehlenden
-Verweise anlegen. Platzhalter wie `{0}` beibehalten. Spiel neu starten.
+aktuelle Pfad bestimmt die Elternansicht. Neue Knoten brauchen eine stabile ID in Struktur.json und eine Markdown-Datei mit einem `# Titel` in der ersten Zeile. Keine Zyklen oder fehlenden Verweise anlegen. Platzhalter wie `{0}` in der Sprache beibehalten. Spiel neu starten. Bei deaktivierter ANSI-Ausgabe erscheint der Markdown-Quelltext als umgebrochener Text.
 
 Die öffentlichen Einstiege bleiben Main und Tests. Interne Menüabläufe,
 Testfunktionen, Ansichten und Dateizugriffe sind in eigene Dateien getrennt.

@@ -1,0 +1,49 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+        "Titel",
+        "Einleitung",
+        "Kapitelwahl",
+        "KapitelNavigation",
+        "Uebersicht",
+        "Zurueck",
+        "Schliessen",
+        "Pfad"
+    ],
+    "properties": {
+        "Titel": {
+            "type": "string",
+            "minLength": 1
+        },
+        "Einleitung": {
+            "type": "string",
+            "minLength": 1
+        },
+        "Kapitelwahl": {
+            "type": "string",
+            "minLength": 1
+        },
+        "KapitelNavigation": {
+            "type": "string",
+            "minLength": 1
+        },
+        "Uebersicht": {
+            "type": "string",
+            "minLength": 1
+        },
+        "Zurueck": {
+            "type": "string",
+            "minLength": 1
+        },
+        "Schliessen": {
+            "type": "string",
+            "minLength": 1
+        },
+        "Pfad": {
+            "type": "string",
+            "minLength": 1
+        }
+    },
+    "additionalProperties": false
+}
