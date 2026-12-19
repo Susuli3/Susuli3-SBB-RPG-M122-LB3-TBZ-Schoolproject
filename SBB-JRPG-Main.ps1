@@ -95,6 +95,14 @@ try {
     # Hauptmenü-Schleife. Ein gespeicherter Kampf wird direkt fortgesetzt.
     while ($true) {
         if ($null -ne $game.Battle) { Battle-Loop $game; continue }
+        # Nach einer Niederlage direkt zum Depot statt erst ins Hauptmenü.
+        # Das Flag ist im Savefile, daher funktioniert dies auch nach Neustart.
+        if ($game.ReturnToDepot) {
+            Depot-Loop $game
+            $game.ReturnToDepot = $false
+            Save-Game $game
+            continue
+        }
         Clear-ScreenSafe
         Show-Section 'HAUPTMENÜ'
         Say ('    Savefile: ' + [System.IO.Path]::GetFileName($script:SaveFile))
@@ -114,6 +122,15 @@ try {
         $choice = Read-Choice 'Auswahl'
         switch ($choice) {
             '1' {
+                # Ein Zug mit 0 HP darf erst nach dem Depot-Service kämpfen.
+                if ($game.Player.HP -le 0) {
+                    Clear-ScreenSafe
+                    Show-Section 'ZUG FAHRUNFÄHIG'
+                    Say '    Dein Zug hat 0 HP. Im Depot kannst du ihn mit [8] instandsetzen.'
+                    Pause-Info
+                    Depot-Loop $game
+                    continue
+                }
                 if (-not $game.InRun) { $game.StageIndex = 0; $game.InRun = $true; $game.Ending = '' }
                 Begin-Battle $game; Battle-Loop $game
             }

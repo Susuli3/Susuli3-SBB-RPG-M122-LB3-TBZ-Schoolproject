@@ -45,12 +45,12 @@ PowerShell im Projektordner öffnen:
 
 ## Was wurde angepasst?
 
-- **Niederlage:** Beim Rücktransport ins Depot werden die HP wieder auf den *aktuellen* Maximalwert gesetzt, **bevor** das Ergebnis automatisch gespeichert wird. Andere Ressourcen werden nicht pauschal zurückgesetzt.
+- **Niederlage:** Der Zug wird sofort ins Depot gebracht. Seine HP bleiben bei 0, bis du im Depot **[8] Service** wählst. Passagiere werden nicht automatisch ergänzt.
 - **Wichtige Unterscheidung:** HP-Schaden verändert den Angriff nicht. Werden Passagiere entfernt, sinken HP-Obergrenze und möglicherweise Angriff.
 - **Gut lesbare Begriffe:** In der Anzeige steht ausgeschrieben **Passagiere**.
 - **Module:** Regeln, Benutzeroberfläche, API, Speichern und Depot sind getrennte Dateien.
 - **Kommentare:** Jede Funktion ist mit ihrer Aufgabe dokumentiert; komplizierte Regeln sind auch im Funktionskörper erklärt.
-- **Tests:** Ein neuer Test prüft, dass eine Niederlage volle HP erzeugt **und dass der Zustand im JSON gespeichert ist**.
+- **Tests:** Prüfen die Depot-Rückkehr bei 0 HP, den manuellen Service, die Gegner-KI sowie die Save-Kompatibilität.
 - **Keine Bildschirm-Löschung in Tests:** Die Konsole wird nur in der spielbaren CLI geleert.
 
 ## Spielregeln (der derzeitige Prototyp)
@@ -68,7 +68,7 @@ PowerShell im Projektordner öffnen:
 | Wiederanhängen | 2 erfolgreiche Joker-Nutzungen, die nicht aufeinanderfolgen dürfen |
 | Doppeldecker | Verdoppelt die Kapazität eines 1.-/2.-Klasse-Wagens |
 | Zug-Evolution | S -> IR: CHF 90; IR -> IC: CHF 140; im PoC vor allem Kategorie/Name |
-| Niederlage | CHF 10 Strafe, zurück ins Depot, alle Wagen wieder aktiv, HP voll |
+| Niederlage | CHF 10 Strafe, direkt ins Depot, 0 HP bis zum kostenlosen Service |
 
 Wagen besitzen **noch keine einzelnen HP-Leisten**. Die Entgleisung folgt derzeit aus dem Spezialangriff und nicht aus einem individuellen „Wagen stirbt“-Ereignis.
 
@@ -93,6 +93,17 @@ Wagen besitzen **noch keine einzelnen HP-Leisten**. Die Entgleisung folgt derzei
 .\SBB-JRPG-Tests.ps1 -SelfTest
 ```
 
-Die Tests prüfen die wichtigsten Einzelregeln und die neue Niederlagen-Regeneration. Sie ersetzen **keinen vollständigen spielerischen Test**. Bei Problemen bitte die Fehlermeldung mitsamt Funktionsname angeben.
+Die Tests prüfen die wichtigsten Einzelregeln, die Depot-Rückkehr und das neue Gegner-Balancing. Sie ersetzen **keinen vollständigen spielerischen Test**. Bei Problemen bitte die Fehlermeldung mitsamt Funktionsname angeben.
 
 **Ausführung:** Die Dateien sind für Windows PowerShell 5.1 als UTF-8 mit BOM gespeichert. Das Refactoring wurde statisch geprüft; eine echte Ausführung ist in dieser Umgebung nicht möglich. Vor der Abgabe muss der Selbsttest auf deinem Windows-PC laufen.
+
+## Gegner-Balancing und Meldungen
+
+- **Grundproblem:** Die frühere KI griff nur in etwa 52% der Züge normal an.
+- **Neue KI:** Mindestens 70% reguläre Angriffe. Bei möglichen Sonderaktionen: bis zu 12% Kontrolle, 12% Entgleisung und 6% Essen. Unmögliche Sonderaktionen führen stattdessen zu normalen Angriffen.
+- **Angriffskraft:** Der Gegner erhält einmal beim Kampfstart einen `AttackMultiplier`. Die Berechnung richtet sich nach Spieler-Angriff (Ziel rund 125%), Spieler-Level und Streckenabschnitt, mit Begrenzung 0.90 bis 2.25. Wagen und Passagiere bleiben unverändert.
+- **Anzeige:** Zwei separate Abschnitte `LETZTE MELDUNGEN - DEIN ZUG` und `LETZTE MELDUNGEN - GEGNER`, je maximal zwei Einträge. Gegneraktionen werden im neuen `EnemyEventLog` gespeichert.
+- **Verlustfolge:** Der Zug fährt direkt ins Depot. Der kostenlose **[8] Service** füllt die Passagiere wieder auf 85% und heilt. Ohne Service kann ein Zug mit 0 HP nicht in den nächsten Kampf.
+- **Spielstände:** Vorhandene JSON-Dateien der Version 1 werden weiterhin gelesen; fehlende zusätzliche Eigenschaften werden beim Laden ergänzt.
+
+Die Schadenswerte sind bewusst **vorläufig**: Diese Version hat Tests für den Skalierungsfaktor und die KI-Entscheidung, aber noch keine grosse Kampfstatistik über Hunderte Runden.

@@ -59,7 +59,7 @@ Der Prototyp speichert den Zustand in `PSCustomObject`-Objekten. Punktnotation l
 - `Save-Game` serialisiert das Game-Objekt mit `ConvertTo-Json` in eine `.json`-Datei.
 - `Load-Game` lädt es mittels `ConvertFrom-Json`.
 - `Write-SaveBackup` verschiebt die **vorherigen** drei Speicherstände (`backup1` ist der jüngste).
-- Nach einer Niederlage ruft `End-Battle` erst die Regeneration und dann `Save-Game` auf. Der geladene Zustand hat deshalb volle HP.
+- Nach einer Niederlage speichert `End-Battle` den Zug mit 0 HP und markiert `ReturnToDepot = true`. Erst der Depot-Service füllt HP und Passagiere auf.
 
 ### `05-Kampfregeln.ps1`
 
@@ -68,7 +68,7 @@ Der Prototyp speichert den Zustand in `PSCustomObject`-Objekten. Punktnotation l
 - `Action-Derail`: kostet 2 Energie; der Zielwagen entgleist derzeit mit 60% Chance.
 - `Use-Station`: führt Bahnhof-Joker aus. Der Joker darf nicht in zwei aufeinanderfolgenden **eigenen** Runden verwendet werden.
 - `Enemy-Turn`: einfacher KI-Zufallsentscheid.
-- `End-Battle`: verarbeitet Sieg/Niederlage. **Neu: Nach Niederlage `HP = MaxHP`.**
+- `End-Battle`: verarbeitet Sieg/Niederlage. Bei Verlust bleiben 0 HP, bis der Spieler den Depot-Service ausführt.
 
 ### `06-Kampfablauf.ps1`
 
@@ -95,14 +95,16 @@ Geld −10 CHF, Niederlage +1, Route endet
          ↓
 Restore-Wagons: alle entgleisten Wagen wieder aktivieren
          ↓
-Spieler-HP = aktuell berechnetes MaxHP
+Spieler-HP = 0, ReturnToDepot = true
          ↓
 Battle = null, Save-Game schreibt JSON (+ Backup)
          ↓
-Hauptmenü / Depot: HP ist wieder voll
+Main erkennt ReturnToDepot und öffnet Depot sofort
+         ↓
+Depot [8]: Passagiere/HP/Energie auffüllen (manuell)
 ```
 
-Es werden **keine Passagiere neu erfunden**: Die HP werden relativ zur vorhandenen Passagierzahl restauriert. Will man Fahrgäste nachfüllen, gibt es weiterhin die Depot-Service-Funktion.
+Die Niederlage ergänzt **keine Passagiere**. Nur der explizit gewählte Depot-Service füllt sie wieder auf (85% Kapazität), danach werden die HP auf den daraus errechneten Maximalwert gesetzt. Wer ohne Service das Depot verlässt, kann mit 0 HP keinen neuen Kampf starten.
 
 ## 5. Wie funktionieren die Tests?
 
@@ -111,7 +113,7 @@ Es werden **keine Passagiere neu erfunden**: Die HP werden relativ zur vorhanden
 - Beispiel: HP-Schaden verändert Angriff nicht.
 - Beispiel: Auswurf vermindert Fahrgäste und Angriff.
 - Beispiel: Wiederanhängen erfordert zwei nicht-konsekutive Joker-Aktionen.
-- **Neuer Test:** Nach `End-Battle` im Verlustfall sind HP voll. Anschliessend wird auch der **gespeicherte** Spielstand geladen und kontrolliert.
+- **Neuer Test:** Nach `End-Battle` im Verlustfall bleiben 0 HP. Der gespeicherte Zustand leitet ins Depot, und erst der Service heilt.
 
 Ein bestandener Selbsttest beweist nur die **abgedeckten Regeln**, nicht das komplette Spiel.
 
@@ -138,3 +140,16 @@ Ein bestandener Selbsttest beweist nur die **abgedeckten Regeln**, nicht das kom
 - Umfassende Balance- und Integrationstests.
 
 **Projektziel:** Erst die Funktionen verstehen und stabilisieren, danach die grafische Oberfläche anhand des draw.io-Mockups aufbauen.
+
+## 8. Depot-Rückkehr und neue Gegner-KI
+
+**Niederlage:** In `05-Kampfregeln.ps1` setzt `End-Battle` den Wert `ReturnToDepot = true`, hält HP auf 0 und speichert. `Main.ps1` erkennt das Flag und öffnet sofort `Depot-Loop` — auch nach Neustart. Ausserhalb eines Kampfes verhindert die Main-Schleife, dass ein Zug mit 0 HP einen neuen Kampf beginnt. Der kostenlose `[8] Service` ruft `Repair-TrainAtDepot` in `07-Depot.ps1` auf, füllt wieder Passagiere auf 85% der Kapazität, reaktiviert Wagen und setzt HP/Energie auf Maximalwerte. Geld und Upgrades bleiben erhalten.
+
+**Gegner-Stärke:** In `02-ZugUndPassagiere.ps1` besitzt jeder Zug `AttackMultiplier` (normal 1.0), und `Get-Stats` bezieht ihn in den sichtbaren Angriffswert ein. In `03-StreckenUndAPI.ps1` bestimmt `New-Enemy` den Faktor beim Kampfbeginn anhand von Spielerangriff, Level und Strecke; er bleibt während des Kampfs konstant. Die Grenzen sind 0.90 bis 2.25.
+
+**KI:** `Select-EnemyAction` in `05-Kampfregeln.ps1` nimmt eine Ganzzahl 1–100 entgegen. 1–12: Billetkontrolle, 13–24: Entgleisung, 25–30: Restaurant, 31–100: Angriff. Ist die Spezialaktion nicht verfügbar, greift der Gegner normal an. Die Entscheidung ist dadurch deterministisch testbar.
+
+**Gegner-Meldungen:** `Enemy-Turn` schreibt die Aktion in das eigene `EnemyEventLog` mittels `Add-EnemyLog` (in `01-KonsolenUI.ps1`). `Show-BattleLogs` zeigt je zwei eigene und gegnerische Meldungen getrennt. `EnemyEventLog` wird mit JSON gespeichert; alte Saves ohne dieses Feld erhalten beim Laden ein leeres Array. `EventLog` für den Spieler wird nicht gelöscht.
+
+**Tests:** `SBB-JRPG-Tests.ps1 -SelfTest` überprüft Niederlage/Depot, manuelle Wiederherstellung, Gegner-Meldungen, KI-Entscheidung und Angriffs-Balancing sowie alte Save-Versionen. Die Tests ändern ihre Anzeige nicht und löschen den Bildschirm nicht.
+

@@ -3,7 +3,7 @@
 KAMPFMECHANIKEN UND KAMPFENDE
 Funktionen verändern den Zustand von Spieler, Gegner und Wagen.
 Keine Read-Host-Menüs hier: Diese gehören zu 06-Kampfablauf.ps1.
-Nach einer Niederlage im Depot werden die aktuellen maximalen HP restauriert.
+Nach einer Niederlage wird der Zug ins Depot geleitet; erst der Depot-Service stellt ihn wieder her.
 #>
 
 # Deal-Damage: Rechnet Schaden, Schutz und Überfüllungs-Effekte ein; ändert NUR HP, nicht Angriff.
@@ -21,6 +21,8 @@ function Begin-Battle($Game) {
     $Game.Player.LastStationTurn = -99
     $Game.Player.Guard = $false
     $Game.Battle = [pscustomobject]@{ Enemy = $enemy; Turn = 1; TurnStarted = 0; BattleLog = @() }
+    # Gegner-Meldungen gelten nur für den aktuellen Kampf.
+    $Game.EnemyEventLog = @()
     Add-GameLog $Game ('Neuer Kampf gegen ' + $enemy.Name + ' gestartet.')
     Save-Game $Game
 }
@@ -142,6 +144,20 @@ function Turn-Start($Game) {
     if ($p.FineTurns -gt 0) { $p.FineTurns-- }
 }
 
+# Select-EnemyAction: Testbare KI-Entscheidung anhand eines Würfels (1..100).
+# 1..12: Kontrolle, 13..24: Entgleisung, 25..30: Essen, 31..100: Angriff.
+# Falls eine Spezialaktion nicht möglich ist, wird direkt angegriffen.
+# So greift der Gegner mindestens in 70% seiner eigenen Züge an.
+function Select-EnemyAction($Game, [int]$Roll) {
+    $enemy = $Game.Battle.Enemy
+    $player = $Game.Player
+    $active = @($player.Wagons | Where-Object { -not $_.Derailed })
+    if ($Roll -le 12 -and $enemy.Inspector -and $enemy.InspectorCooldown -eq 0) { return 'Inspect' }
+    if ($Roll -ge 13 -and $Roll -le 24 -and $enemy.Energy -ge 2 -and $active.Count -gt 1) { return 'Derail' }
+    if ($Roll -ge 25 -and $Roll -le 30 -and $enemy.Food -gt 0 -and $enemy.HP -lt ((Get-Stats $enemy).MaxHP - 12)) { return 'Heal' }
+    return 'Attack'
+}
+
 # Enemy-Turn: Einfache Gegner-KI wählt zwischen Kontrolle, Entgleisung, Essen und Angriff.
 function Enemy-Turn($Game) {
     $e = $Game.Battle.Enemy
@@ -150,24 +166,28 @@ function Enemy-Turn($Game) {
     if ($e.InspectorCooldown -gt 0) { $e.InspectorCooldown-- }
     if ($e.FineTurns -gt 0) { $e.FineTurns-- }
     if (Has-Restaurant $e) { $e.Food = [Math]::Min(5, [int]$e.Food + 1) }
-    $active = @($p.Wagons | Where-Object { -not $_.Derailed })
-    # Ein gemeinsamer Zufallswurf wählt einen Zweig der Gegner-KI.
-    $roll = Random-Number 1 100
-    if ($roll -le 18 -and $e.InspectorCooldown -eq 0) {
-        Say ('[Gegner] ' + (Inspector-Check $e $p))
+    # 70% Grundwahrscheinlichkeit für einen Angriff; Spezialzüge seltener.
+    $aktion = Select-EnemyAction $Game (Random-Number 1 100)
+    $meldung = ''
+    switch ($aktion) {
+        'Inspect' { $meldung = Inspector-Check $e $p }
+        'Derail' {
+            $candidates = @()
+            for ($i=0; $i -lt @($p.Wagons).Count; $i++) { if (-not $p.Wagons[$i].Derailed) { $candidates += $i } }
+            $target = $candidates | Get-Random
+            $meldung = Action-Derail $e $p $target
+        }
+        'Heal' {
+            $e.Food--
+            $e.HP = Limit ([int]$e.HP + 15) 0 (Get-Stats $e).MaxHP
+            $meldung = 'Restaurant: +15 HP.'
+        }
+        default { $meldung = Action-Attack $e $p $Game.Route.Stages[$Game.StageIndex] }
     }
-    elseif ($roll -le 38 -and $e.Energy -ge 2 -and $active.Count -gt 1) {
-        $candidates = @()
-        for ($i=0; $i -lt @($p.Wagons).Count; $i++) { if (-not $p.Wagons[$i].Derailed) { $candidates += $i } }
-        $target = $candidates | Get-Random
-        Say ('[Gegner] ' + (Action-Derail $e $p $target))
-    }
-    elseif ($roll -le 48 -and $e.Food -gt 0 -and $e.HP -lt (Get-Stats $e).MaxHP - 12) {
-        $e.Food--
-        $e.HP = Limit ([int]$e.HP + 15) 0 (Get-Stats $e).MaxHP
-        Say '[Gegner] Restaurant: +15 HP.'
-    }
-    else { Say ('[Gegner] ' + (Action-Attack $e $p $Game.Route.Stages[$Game.StageIndex])) }
+    # Separater Verlauf für Gegnerzüge; wird im Save mitgespeichert.
+    $logEintrag = '[Gegner] ' + $meldung
+    Say $logEintrag
+    Add-EnemyLog $Game $logEintrag
 }
 
 # End-Battle: Gibt Belohnung oder Niederlagenstrafe, repariert temporäre Entgleisungen und speichert.
@@ -175,6 +195,7 @@ function End-Battle($Game) {
     $p = $Game.Player
     $e = $Game.Battle.Enemy
     if ($e.HP -le 0) {
+        $Game.ReturnToDepot = $false
         Say 'SIEG! +35 CHF / +25 XP.'
         $p.Money = [int]$p.Money + 35
         $Game.XP = [int]$Game.XP + 25
@@ -196,10 +217,17 @@ function End-Battle($Game) {
         $Game.InRun = $false
         $Game.StageIndex = 0
         $Game.Ending = 'NIEDERLAGE'
+        # Entgleisungen sind nur für den Kampf gültig: Wagen sind im Depot
+        # wieder angebracht. Fahrgäste kommen dadurch NICHT zurück.
         Restore-Wagons $p
-        # Niederlage = Rückkehr ins Depot: HP vollständig auffüllen.
-        # Passagierzahl, Geld, Upgrades und Inventar bleiben sonst unverändert.
-        $p.HP = (Get-Stats $p).MaxHP
+        # Die HP bleiben nach einer Niederlage bei 0. Der Spieler entscheidet
+        # im Depot selbst, wann er die kostenlose Wiederherstellung verwendet.
+        # Wichtig: Ohne Passagiere ist MaxHP/ATK weiter nur 1 (kein Bug).
+        $p.HP = 0
+        # Der Launcher öffnet nach dem Kampf automatisch das Depot.
+        # Das Flag wird gespeichert, damit es einen Neustart übersteht.
+        $Game.ReturnToDepot = $true
+        Add-GameLog $Game 'Niederlage: Zug fahrunfähig. Im Depot mit [8] instandsetzen.'
     }
     $Game.Battle = $null
     Save-Game $Game

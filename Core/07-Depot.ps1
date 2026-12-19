@@ -13,13 +13,33 @@ function Buy-Item($Game, [int]$Cost) {
     return $true
 }
 
-# Depot-Loop: Beinhaltet den Depot-Shop; jede Menüaktion wird über Funktionen verarbeitet und gespeichert.
+# Repair-TrainAtDepot: Kostenloser Depot-Service für manuelle Genesung.
+# Stellt Fahrgäste, HP und Energie wieder her, ohne Upgrades oder Geld zu ändern.
+# Wird sowohl vom Depot-Menü [8] als auch von den Selbsttests verwendet.
+function Repair-TrainAtDepot($Game) {
+    Restore-Wagons $Game.Player
+    foreach ($w in @($Game.Player.Wagons)) {
+        # Der Service setzt die Standardbelegung auf 85% der Sitzplätze.
+        $w.Passengers = [int][Math]::Floor($w.Capacity * 0.85)
+        $w.InvalidTickets = [int][Math]::Floor($w.Passengers * 0.10)
+    }
+    $Game.Player.HP = (Get-Stats $Game.Player).MaxHP
+    $Game.Player.Energy = $Game.Player.MaxEnergy
+    $meldung = 'Zug instandgesetzt und Passagiere neu aufgenommen.'
+    Add-GameLog $Game $meldung
+    return $meldung
+}
+
+# Depot-Loop: Shop-Menü, Gratis-Service, Upgrades und Autosave.
 function Depot-Loop($Game) {
     while ($true) {
         $evo = Get-NextTrainEvolution $Game.Player
         $stationStatus = if ($Game.StationUnlocked) { 'Freigeschaltet' } else { 'Gesperrt' }
         Clear-ScreenSafe
         Show-Section 'DEPOT / SHOP'
+        if ($Game.ReturnToDepot) {
+            Say '    Nach der Niederlage angekommen: [8] Service stellt den Zug wieder her.'
+        }
         Show-DepotTrainSummary $Game.Player
         Say ('    Bahnhof-Joker: ' + $stationStatus + '   |   Billet-Compliance-Stufe: ' + $Game.Player.InspectorUpgrade)
         Show-RecentLog $Game
@@ -86,13 +106,8 @@ function Depot-Loop($Game) {
                 else { Say 'Höchste Klasse erreicht.'; Pause-Info }
             }
             '8' {
-                Restore-Wagons $Game.Player
-                foreach ($w in @($Game.Player.Wagons)) { $w.Passengers = [int][Math]::Floor($w.Capacity * 0.85); $w.InvalidTickets = [int][Math]::Floor($w.Passengers * 0.10) }
-                $Game.Player.HP = (Get-Stats $Game.Player).MaxHP
-                $Game.Player.Energy = $Game.Player.MaxEnergy
-                $msg = 'Zug instandgesetzt und Passagiere neu aufgenommen.'
+                $msg = Repair-TrainAtDepot $Game
                 Say $msg
-                Add-GameLog $Game $msg
             }
             '9' { if (Buy-Item $Game 12) { $Game.Player.SchoolGroups++; $msg = 'Schülergruppe ins Inventar gelegt.'; Say $msg; Add-GameLog $Game $msg } }
             'A' { if (Buy-Item $Game 15) { $Game.Player.VIPGroups++; $msg = 'VIP-Gruppe ins Inventar gelegt.'; Say $msg; Add-GameLog $Game $msg } }

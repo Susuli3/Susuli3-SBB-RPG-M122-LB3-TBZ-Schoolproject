@@ -43,10 +43,32 @@ function Add-GameLog($Game, [string]$Message) {
 }
 
 # Show-RecentLog: Zeigt die vier aktuellsten Spielereignisse (z.B. Kauf oder Angriff).
-function Show-RecentLog($Game) {
+function Show-RecentLog($Game, [int]$Count = 4) {
     if ($null -eq $Game -or $null -eq $Game.EventLog -or @($Game.EventLog).Count -eq 0) { return }
     Show-Subsection 'LETZTE MELDUNGEN'
-    foreach ($entry in @($Game.EventLog | Select-Object -First 4)) { Say ('    - ' + $entry) }
+    foreach ($entry in @($Game.EventLog | Select-Object -First $Count)) { Say ('    - ' + $entry) }
+}
+
+# Add-EnemyLog: Separater Verlauf der Gegneraktionen (maximal 10 Nachrichten).
+function Add-EnemyLog($Game, [string]$Message) {
+    if ($null -eq $Game) { return }
+    if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
+        $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
+    }
+    $Game.EnemyEventLog = @($Message) + @($Game.EnemyEventLog | Select-Object -First 9)
+}
+
+# Show-BattleLogs: Spieler- und Gegneraktionen jeweils mit eigener Überschrift.
+# Maximal zwei pro Zug halten die Kampfoberfläche kompakt.
+function Show-BattleLogs($Game) {
+    Show-Subsection 'LETZTE MELDUNGEN - DEIN ZUG'
+    $spielerMeldungen = @($Game.EventLog | Select-Object -First 2)
+    if ($spielerMeldungen.Count -eq 0) { Say '    (noch keine)' }
+    else { foreach ($meldung in $spielerMeldungen) { Say ('    - ' + $meldung) } }
+    Show-Subsection 'LETZTE MELDUNGEN - GEGNER'
+    $gegnerMeldungen = @($Game.EnemyEventLog | Select-Object -First 2)
+    if ($gegnerMeldungen.Count -eq 0) { Say '    (noch keine)' }
+    else { foreach ($meldung in $gegnerMeldungen) { Say ('    - ' + $meldung) } }
 }
 
 # Wagon-Label: Ersetzt interne englische Wagen-Typen durch lesbare deutsche Bezeichnungen.

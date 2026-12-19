@@ -44,6 +44,7 @@ function New-Train([string]$Name, [string]$Category, [object[]]$Wagons, [bool]$I
     $train = [pscustomobject]@{
         Name = $Name; Category = $Category; Wagons = @($Wagons)
         HP = 1; Energy = 6; MaxEnergy = 6; Food = 1; Money = 0
+        AttackMultiplier = 1.0 # Gegner-Balancing; Spieler starten mit Faktor 1.0.
         Inspector = $Inspector; InspectorUpgrade = 0; InspectorCooldown = 0
         SchoolGroups = 0; VIPGroups = 0
         Guard = $false; FineTurns = 0; LastStationTurn = -99
@@ -75,6 +76,14 @@ function Get-Stats($Train) {
     # Überfüllung: der Zug erhält einen 25%-Angriffsmalus.
     if ($excess -gt 0) { $damage *= 0.75 }
     if ([int]$Train.FineTurns -gt 0) { $damage *= 0.85 }
+    # Gegner können einen höheren Schadensfaktor haben. Der Faktor wird
+    # beim Gegner-Spawn gesetzt und bleibt innerhalb des Kampfs konstant.
+    # Alte Saves ohne AttackMultiplier werden wie Faktor 1.0 behandelt.
+    $faktor = 1.0
+    if ($null -ne $Train.PSObject.Properties['AttackMultiplier']) {
+        if ([double]$Train.AttackMultiplier -gt 0) { $faktor = [double]$Train.AttackMultiplier }
+    }
+    $damage *= $faktor
     [pscustomobject]@{
         MaxHP = [Math]::Max(1, [int][Math]::Ceiling($hp))
         Attack = [Math]::Max(1, [int][Math]::Floor($damage))

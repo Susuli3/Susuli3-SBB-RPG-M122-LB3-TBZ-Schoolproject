@@ -15,7 +15,7 @@ function Battle-Loop($Game) {
         Show-Section ('KAMPF - RUNDE ' + $Game.Battle.Turn)
         Show-Stage $Game
         Show-BattleSummary $Game
-        Show-RecentLog $Game
+        Show-BattleLogs $Game  # Getrennte und kompakte Spieler-/Gegner-Meldungen
         # Beim Wiederladen nicht doppelt Essen produzieren oder Cooldowns senken.
         if ($Game.Battle.TurnStarted -ne $Game.Battle.Turn) {
             Turn-Start $Game
