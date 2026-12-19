@@ -4,7 +4,7 @@ SBB JRPG - Game logic (shared by the game and the test runner).
 Contains only function definitions. No gameplay begins when this is dot-sourced.
 
 Edit combat, wagons, Depot, API and save logic here.
-Run the game with SBB-JRPG-PoC.ps1.
+Run the game with SBB-JRPG-Main.ps1.
 Run tests with SBB-JRPG-Tests.ps1.
 #>
 

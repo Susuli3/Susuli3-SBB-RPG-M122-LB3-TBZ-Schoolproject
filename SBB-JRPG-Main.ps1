@@ -7,8 +7,8 @@ Automated tests and the demonstration have been moved to SBB-JRPG-Tests.ps1.
 Keep all three .ps1 files together in the same folder.
 
 Examples:
-    .\SBB-JRPG-PoC.ps1 -Offline -NewGame
-    .\SBB-JRPG-PoC.ps1 -NewGame -From 'Zürich HB' -To 'Bern'
+    .\SBB-JRPG-Main.ps1 -Offline -NewGame
+    .\SBB-JRPG-Main.ps1 -NewGame -From 'Zürich HB' -To 'Bern'
 #>
 [CmdletBinding()]
 param(
