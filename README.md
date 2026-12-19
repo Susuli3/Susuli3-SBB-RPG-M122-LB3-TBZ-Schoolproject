@@ -247,7 +247,7 @@ Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -
 
 ## Mitwirkende
 
-Martim Lopes Mena und Loris Mariotti – ICT M122 LB3. Technische Umsetzung und Projektentwicklung mit KI-Unterstützung; die native Abnahme und schulische Verantwortung verbleiben beim Projektteam.
+Martim Lopes Mena und eigentlich Loris Mariotti – ICT M122 LB3. Technische Umsetzung und Projektentwicklung mit KI-Unterstützung; die native Abnahme und schulische Verantwortung verbleiben beim Projektteam.
 
 
 ## Neu bauen
