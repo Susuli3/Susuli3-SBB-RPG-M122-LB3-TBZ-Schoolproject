@@ -67,25 +67,12 @@ function Set-WorldMapJourney {
     return $message
 }
 
-function Show-WorldMapPlanner($Game, [switch]$Random, [switch]$Atlas) {
+function Show-WorldMapPlanner($Game, [switch]$Random) {
     try {
         if ($null -ne $Game.Battle) { throw (Get-GameText 'Weltkarte.Blockiert') }
-        if (-not $Random -and -not $PSBoundParameters.ContainsKey('Atlas')) {
-            $mode = if ($script:Prefs.Map -eq 'Zuletzt benutzt') { $script:Prefs.LastMap } else { $script:Prefs.Map }
-            $Atlas = $mode -eq 'Kantonsatlas'
-        }
-        $network = Get-WorldMapNetwork -Atlas:$Atlas
-        # Bei einem lokalen Bahnhof darf der Wechsel zur Übersicht den Zug
-        # nicht unbemerkt versetzen. Auch Zufallsfahrten beginnen am Standort.
-        if (-not $Atlas -and $Game.CurrentStation -and $Game.CurrentStation -notin $network.Stations.Values.Name) {
-            $network = Get-WorldMapNetwork -Atlas
-            $Atlas = $true
-        }
+        # Übersicht und Zoom verwenden dieselben Stations-IDs, Freigaben und Routen.
+        $network = Get-WorldMapNetwork -Atlas
         $access = Get-WorldMapAccess $Game
-        if (-not $Random) {
-            $script:Prefs.LastMap = if ($Atlas) { 'Kantonsatlas' } else { 'Übersicht' }
-            Save-JrpgPreferences
-        }
         $current = @($Game.Route.JourneyStops)
         $origin = 'ZH'
         $target = ''
@@ -100,8 +87,7 @@ function Show-WorldMapPlanner($Game, [switch]$Random, [switch]$Atlas) {
         if ($location.Count) { $origin = $location[0].Id }
         while ($true) {
             if (-not $location.Count -and -not $Random) {
-                $origin = if ($Atlas) { Read-AtlasStation $network $access $origin }
-                    else { Read-WorldMapStation -Network $network -Access $access -Focus $origin }
+                $origin = Read-WorldMapStation -Network $network -Access $access -Focus $origin
                 if (-not $origin) { return }
             }
             $plans = Get-WorldMapPlans $network $origin $access.Open
@@ -111,7 +97,6 @@ function Show-WorldMapPlanner($Game, [switch]$Random, [switch]$Atlas) {
                     Where-Object { $plans.ContainsKey($_) } | Select-Object -First 1
             }
             $selection = if ($Random) { @($plans.Keys) | Get-Random }
-                elseif ($Atlas) { Read-AtlasStation $network $access $target $origin $plans }
                 else { Read-WorldMapStation -Network $network -Access $access -Focus $target -Start $origin -Plans $plans -PickOnly }
             if (-not $selection) { if ($location.Count) { return }; continue }
             Clear-ScreenSafe

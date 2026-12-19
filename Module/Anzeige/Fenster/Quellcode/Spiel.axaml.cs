@@ -38,16 +38,20 @@ public sealed class Anwendung : Application
     }
 }
 
-public record Nachricht(string Art, string Text, int Spalten, int Zeilen, string Fenster, bool Statistik);
+public record Nachricht(string Art, string Text, int Spalten, int Zeilen, string Fenster, bool Statistik, int Tempo);
 
 public partial class Spiel : Window
 {
     bool ending, confirmExit, waiting, entering;
-    string mode = "";
+    bool initialized, f11Down;
+    WindowState restoreState = WindowState.Normal;
     public Spiel()
     {
         InitializeComponent();
         AddHandler(KeyDownEvent, OnKey, RoutingStrategies.Tunnel);
+        AddHandler(KeyUpEvent, (_, e) => { if (e.Key == Key.F11) f11Down = false; }, RoutingStrategies.Tunnel);
+        Deactivated += (_, _) => f11Down = false;
+        Closed += (_, _) => Display.StopMotion();
         Closing += (_, e) =>
         {
             if (ending) return;
@@ -85,17 +89,11 @@ public partial class Spiel : Window
     string question = "";
     void Apply(Nachricht m)
     {
-        if (mode != m.Fenster)
+        // Nur das erste Bild legt den Startmodus fest. F11 gilt für die Sitzung.
+        if (!initialized)
         {
-            mode = m.Fenster;
-            WindowState = WindowState.Normal;
-            SystemDecorations = mode == "Rahmenlos" ? SystemDecorations.None : SystemDecorations.Full;
-            WindowState = mode switch
-            {
-                "Vollbild" => WindowState.FullScreen,
-                "Rahmenlos" => WindowState.Maximized,
-                _ => WindowState.Normal
-            };
+            initialized = true;
+            if (m.Fenster == "Vollbild") WindowState = WindowState.FullScreen;
         }
         if (m.Art == "Eingabe")
         {
@@ -105,7 +103,7 @@ public partial class Spiel : Window
             ShowPrompt();
             return;
         }
-        Display.Write(m.Text, m.Spalten, m.Zeilen, m.Statistik);
+        Display.Write(m.Text, m.Spalten, m.Zeilen, m.Statistik, m.Tempo);
         if (m.Art == "Taste") waiting = true;
     }
 
@@ -121,6 +119,19 @@ public partial class Spiel : Window
 
     void OnKey(object? sender, KeyEventArgs e)
     {
+        if (e.Key == Key.F11)
+        {
+            e.Handled = true;
+            if (f11Down) return;
+            f11Down = true;
+            if (WindowState == WindowState.FullScreen) WindowState = restoreState;
+            else
+            {
+                restoreState = WindowState;
+                WindowState = WindowState.FullScreen;
+            }
+            return;
+        }
         if (confirmExit)
         {
             e.Handled = true;

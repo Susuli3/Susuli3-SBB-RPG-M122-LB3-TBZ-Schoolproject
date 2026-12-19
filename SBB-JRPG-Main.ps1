@@ -50,7 +50,7 @@ if (-not $Renderer) { $Renderer = $script:Prefs.Renderer }
 
 try {
     Start-JrpgDisplay $Renderer ([bool]$Windowed)
-    if ($Renderer -eq 'PowerShell' -and $script:Prefs.Window -eq 'Vollbild') {
+    if ($Renderer -eq 'PowerShell' -and -not $Windowed) {
         . (Join-Path $PSScriptRoot 'Module/System/VollbildStart.ps1')
         if (Start-GameFullscreen -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters) { return }
     }

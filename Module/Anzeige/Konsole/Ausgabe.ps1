@@ -7,13 +7,15 @@ function Send-JrpgFrame([string]$Kind, [string]$Prompt = '') {
     $body = $state.Buffer.ToString()
     [void]$state.Buffer.Clear()
     if ($Kind -eq 'Eingabe') { $body = $Prompt }
-    $window = if ($state.Windowed) { 'Fenster' } else { $script:Prefs.Window }
+    $window = if ($state.Windowed) { 'Fenster' } else { 'Vollbild' }
     $packet = @{
         Art = $Kind
         Text = $body
         Spalten = $state.Columns
         Zeilen = $state.Rows
         Fenster = $window
+        # Ein einziger lokaler Takt im Fenster, keine zusätzlichen PowerShell-Bilder.
+        Tempo = if ($Kind -eq 'Taste' -and (Test-ConsoleAnimation)) { [int]($script:Prefs.Speed -split ' ')[0] } else { 0 }
         Statistik = $script:Prefs.Stats -eq 'Ein'
     }
     try {
@@ -73,6 +75,8 @@ function Update-JrpgStyle {
     $factor = if ($script:Prefs.Scale -eq 'Auto') { 100 } else { [int]($script:Prefs.Scale -split ' ')[0] }
     $session.Columns = [int](15600 / $factor)
     $session.Rows = [int](4400 / $factor)
+    $session.BaseColumns = $session.Columns
+    $session.BaseRows = $session.Rows
     $script:VisualTheme = @{} + $script:NormalTheme
     $script:WorldMapArt = $null
     switch ($script:Prefs.Theme) {

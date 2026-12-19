@@ -6,11 +6,6 @@ function Start-JourneyLoop($Game) {
         Clear-ScreenSafe
 
         $progress = $Game.Route.JourneyProgress
-        # Die bevorzugte Karte steht zuerst. Die andere bleibt erreichbar.
-        $preferredMap = if ($script:Prefs.Map -eq 'Zuletzt benutzt') { $script:Prefs.LastMap } else { $script:Prefs.Map }
-        $preferAtlas = $preferredMap -eq 'Kantonsatlas'
-        $overviewLabel = Get-GameText 'Weltkarte.Menue'
-        $atlasLabel = 'Kantonsatlas · Städte und Bahnhöfe'
         $importDirectory = Join-Path $PSScriptRoot '../../Strecke/Daten/Import'
         $imports = @(Get-ChildItem -LiteralPath $importDirectory -Filter '*.railml' -File)
         Show-JrpgScreen 'Fahrten' @{
@@ -25,8 +20,7 @@ function Start-JourneyLoop($Game) {
             Continue = if ($Game.RouteCompleted) { 'Nächste Fahrt planen' }
                 elseif ($progress) { 'Fahrt fortsetzen · nächste Zugbegegnung' }
                 else { Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen' }
-            Map = if ($preferAtlas) { $atlasLabel } else { $overviewLabel }
-            Atlas = if ($preferAtlas) { $overviewLabel } else { $atlasLabel }
+            Map = Get-GameText 'Weltkarte.Menue'
             Missions = 'Fahrtenbuch · Bahnpost'
             Random = Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline'
             Stops = Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen'
@@ -62,7 +56,6 @@ function Start-JourneyLoop($Game) {
                 return
             }
             'W' { Show-WorldMapPlanner $Game }
-            'A' { Show-WorldMapPlanner $Game -Atlas:(-not $preferAtlas) }
             'M' { Show-JourneyLetters $Game }
             'R' { if ($imports.Count) { Show-LocalTimetable $Game $imports } }
             '2' { Show-WorldMapPlanner $Game -Random }

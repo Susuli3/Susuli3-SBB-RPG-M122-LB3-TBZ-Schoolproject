@@ -4,6 +4,9 @@ Aktuelle Entwicklungsversion: **v0.24**. Die Einträge beschreiben historische �
 
 ## v0.24 – Alpenfenster und Einstellungen
 
+- F11 schaltet den Fenstermodus in Avalonia um. Die Weltkarte enthält den Kantonszoom unter Z. Die bisherigen Einstellungen für Fenster und Startkarte entfallen.
+- Automatische Skalierung für die nebeneinander angeordneten Kampfzüge und animierte Lichtreflexe auf den Fenstern.
+
 - UTF-8-BOM in 29 PowerShell-Dateien ergänzt. Der Selbsttest prüft die langen Fahrplanintervalle, die aktuelle Chronik und die Syntax externer Installationslinks.
 
 - Die sieben Projektordner aus v0.22 bleiben im Hauptverzeichnis. Fenster, Konfiguration, Importe und Werkzeuge liegen bei ihren Modulen. Die XML-Ansichten und Schemas liegen unter Assets/Oberflaeche.
@@ -11,8 +14,8 @@ Aktuelle Entwicklungsversion: **v0.24**. Die Einträge beschreiben historische �
 - README und technisches Handbuch erklären die manuelle macOS-Installation, die Wahl zwischen Arm64 und x64 sowie den Start mit und ohne Grafikfenster.
 
 - Das Spiel lässt sich über dieselben PowerShell-Module im Terminal und im neuen Avalonia-Fenster bedienen. Die bisherigen separaten Stationsfenster entfallen.
-- Fünf Gruppen mit 40 Einstellungen, einem lokalen Profil und einem eigenen JSON-Schema. Die Auswahl zeigt Hilfetexte und eine Zugvorschau.
-- Zusätzliche Tastenbelegungen, Kaufbestätigung, Animationstempo, Kartenansicht und API-Cache lassen sich anpassen.
+- Fünf Gruppen mit 38 Einstellungen, einem lokalen Profil und einem eigenen JSON-Schema. Die Auswahl zeigt Hilfetexte und eine Zugvorschau.
+- Zusätzliche Tastenbelegungen, Kaufbestätigung, Animationstempo, Kartendetails und API-Cache lassen sich anpassen.
 - Sicherungen rotieren in drei, fünf oder zehn Ständen. Die Spielstandauswahl kann eine gültige Sicherung in eine eigene Datei kopieren.
 - Detailgrafiken für die fünf Shopartikel werden jetzt über ihre lesbaren Dateinamen geladen. Die Archivpalette bleibt erhalten.
 - Die Version des Spielstands, der Streckenmassstab und die Kampfwerte bleiben unverändert.

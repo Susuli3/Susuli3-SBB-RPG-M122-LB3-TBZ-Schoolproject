@@ -1,6 +1,5 @@
 {
     "Renderer": "Automatisch",
-    "Window": "Vollbild",
     "Scale": "Auto",
     "Pixels": "Detail",
     "Size": "Gross",
@@ -25,7 +24,6 @@
     "LongText": "Ein",
     "Logs": "2",
     "Source": "API zuerst",
-    "Map": "Übersicht",
     "Terrain": "Detail",
     "Labels": "Alle",
     "Highlight": "Ein",
@@ -41,6 +39,5 @@
     "Log": "Aus",
     "Version": 1,
     "LastFile": "",
-    "LastMap": "Übersicht",
     "Replay": false
 }

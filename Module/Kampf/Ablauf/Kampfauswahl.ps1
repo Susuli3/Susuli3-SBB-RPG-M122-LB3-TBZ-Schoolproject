@@ -56,7 +56,8 @@ function Get-BattleMenu($Game, [string]$Mode) {
 function Read-BattleAction($Game) {
     $menuMode = 'Basic'
     while ($true) {
-        Clear-ScreenSafe
+        $cars = [Math]::Max(@($Game.Player.Wagons).Count, @($Game.Battle.Enemy.Wagons).Count)
+        Clear-ScreenSafe -BattleCars $cars
         $pressure = if ($Game.Battle.Turn -gt 12) { ' · Langkampf +' + [Math]::Min(150,10 * ($Game.Battle.Turn - 12)) + '%' } else { '' }
         Show-Section ((Get-GameText 'Kampfmenue.KampfRunde') + $Game.Battle.Turn + $pressure)
         Show-Stage $Game

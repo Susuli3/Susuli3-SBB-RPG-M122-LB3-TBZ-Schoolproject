@@ -30,9 +30,19 @@ function Write-GameMessage([string]$Message) {
 
 # Clear-ScreenSafe: Räumt das Terminal. try/catch verhindert Absturz in nicht-interaktiven Hosts.
 function Clear-ScreenSafe {
+    param([int]$BattleCars = 0)
     Reset-MenuNavigation
     $script:MenuPageLines.Clear()
     if ($script:DisplaySession.Active -eq 'Avalonia') {
+        # Das alte Zweispaltenlayout benötigt 16 Zeichen pro Segment.
+        # Die eigene Skalierung bleibt vorrangig. Beim Seitenwechsel zurücksetzen.
+        $view = $script:DisplaySession
+        $view.Columns = $view.BaseColumns
+        $view.Rows = $view.BaseRows
+        if ($BattleCars -gt 0 -and $script:Prefs.Scale -eq 'Auto') {
+            $view.Columns = [Math]::Clamp(32 * ($BattleCars + 1) + 16, 180, 212)
+            $view.Rows = [int]($view.Columns * 9 / 32)
+        }
         [void]$script:DisplaySession.Buffer.Clear()
         Write-JrpgRaw "`e[2J`e[H"
         return

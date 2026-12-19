@@ -24,7 +24,11 @@ function Format-VisualSprite {
     param([string]$Name, [string]$Role, [switch]$Styled, [switch]$Mini, [switch]$Micro)
     $colorRows = if ($Micro) { $script:VisualMicroSprites[$Name] } elseif ($Mini) { $script:VisualMiniSprites[$Name] } else { $script:VisualSprites[$Name] }
     $folder = if ($Micro) { 'Mikro' } elseif ($Mini) { 'Kompakt' } else { 'Zuege' }
-    Format-DetailSprite -Original $colorRows -Detail $script:VisualDetail[$folder][$Name] -Role $Role -Styled:$Styled
+    $rows = Format-DetailSprite -Original $colorRows -Detail $script:VisualDetail[$folder][$Name] -Role $Role -Styled:$Styled
+    if ($script:DisplaySession.Active -eq 'Avalonia' -and $Styled) {
+        # Breitenneutrale Markierung für den Lichtreflex. Nie ans Terminal senden.
+        foreach ($row in $rows) { "`e[901m$row`e[902m" }
+    } else { $rows }
 }
 
 # Der Wagentyp bestimmt die Farbe; Doppelstock und Entgleisung überschreiben nur die visuelle Maske.
@@ -113,7 +117,10 @@ function Show-TitleArt {
     $width = Get-DisplayWidth
     $height = Get-DisplayHeight
     if ($width -ge $script:VisualTitle[0].Length -and $height -ge 36) {
-        foreach ($row in @(Format-DetailSprite -Original $script:VisualTitle -Detail $script:VisualDetail.Umgebung.Titel -Role 'Spieler' -Styled)) { Show-CenteredLine $row }
+        foreach ($row in @(Format-DetailSprite -Original $script:VisualTitle -Detail $script:VisualDetail.Umgebung.Titel -Role 'Spieler' -Styled)) {
+            if ($script:DisplaySession.Active -eq 'Avalonia') { $row = "`e[901m$row`e[902m" }
+            Show-CenteredLine $row
+        }
     }
     else {
         $mini = $height -lt 24 -or $width -lt 48

@@ -1,13 +1,12 @@
 # Einstellungen
 
-Das Netz im Kantonsatlas enthält 39 Bahnhöfe. Die Optionen gelten für alle Spielstände.
+Die Weltkarte mit Kantonszoom enthält 39 Bahnhöfe. Die Optionen gelten für alle Spielstände.
 
 ## Darstellung
 
 | Einstellung | Auswahl | Funktion |
 |---|---|---|
 | Grafikmodus | Automatisch / PowerShell / Avalonia | Automatisch startet das Grafikfenster, falls verfügbar. Wechsel beim nächsten Start. |
-| Fenster | Vollbild / Fenster / Rahmenlos | In Avalonia sofort. Der Terminalstart unterstützt Vollbild unter Windows. |
 | Skalierung | Auto / 75 % / 100 % / 125 % / 150 % / 175 % / 200 % | Das Grafikfenster passt den Inhalt an die Fenstergrösse an. Grössere Schrift zeigt weniger Zeilen. |
 | Pixelstil | Detail / Klassisch | Detail zeichnet zwei Bildpunkte je Zelle. Klassisch verwendet die ursprünglichen Masken. |
 | Zuggrösse | Gross / Adaptiv / Mittel / Klein | Grosse Züge belegen bei Platzmangel mehrere Reihen. |
@@ -47,7 +46,6 @@ Das Netz im Kantonsatlas enthält 39 Bahnhöfe. Die Optionen gelten für alle Sp
 | Einstellung | Auswahl | Funktion |
 |---|---|---|
 | Fahrplandaten | API zuerst / Offline | Gilt für neue Fahrten. Lokale railML-Dateien können separat gewählt werden. |
-| Standardkarte | Übersicht / Kantonsatlas / Zuletzt benutzt | Die nächste Planung öffnet die gewählte Ansicht. Detailhalte benötigen den Atlas. |
 | Relief | Detail / Einfach | Einfach reduziert die Landschaft auf einen ruhigen Hintergrund. |
 | Bahnhofsnamen | Alle / Route und Fokus / Nur Fokus | Reduziert Beschriftungen in der Übersicht. Punkte bleiben erreichbar. |
 | Strecke hervorheben | Ein / Aus | Markiert den gewählten Weg auf der Karte. |

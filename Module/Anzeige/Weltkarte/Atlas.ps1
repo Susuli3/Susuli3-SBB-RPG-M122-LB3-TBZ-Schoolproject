@@ -103,7 +103,7 @@ function Read-AtlasStation {
             else { "Start in $($point.Name) wählen" }
             $side = if ($Start) { 'ZIEL' } else { 'START' }
             $lines = @(
-                Format-WorldMapBar "ATLAS · $side" "$level  $($index + 1) / $($groups.Count)" $width 'NebenText'
+                Format-WorldMapBar "WELTKARTE · $side" "$level  $($index + 1) / $($groups.Count)" $width 'NebenText'
                 Format-CuiAccent $crumb 'Titel'
                 if ($visual) {
                     $rows = [Math]::Min(23, [Math]::Min($height - 13, [int]($width / 4)))
@@ -163,7 +163,7 @@ function Read-AtlasStation {
                 { $_ -in @('DownArrow','Tab') } { $index = ($index + 1) % $groups.Count }
                 'Home' { $index = 0 }
                 'End' { $index = $groups.Count - 1 }
-                'H' { Show-GameHelp 'Weltkarte' }
+                'H' { Show-GameHelp 'Weltkarte'; Clear-ScreenSafe }
             }
         }
     }

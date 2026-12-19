@@ -7,7 +7,6 @@
     <Grid>
         <Card key="1" source="Continue"/>
         <Card key="W" source="Map"/>
-        <Card key="A" source="Atlas"/>
         <Card key="M" source="Missions"/>
         <Card key="2" source="Random"/>
         <Card key="4" source="Stops"/>

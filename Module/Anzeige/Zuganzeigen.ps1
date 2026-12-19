@@ -113,7 +113,8 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
     }
     $width = Get-DisplayWidth
     $minimumBattleWidth = [Math]::Max(89, 2 * (([Math]::Max(@($player.Wagons).Count,@($enemy.Wagons).Count) + 1) * 16 - 1) + 9)
-    $sideBySide = $width -ge $minimumBattleWidth
+    # Auch lange Formationen stehen einander gegenüber und brechen je Seite um.
+    $sideBySide = $width -ge [Math]::Min(135, $minimumBattleWidth)
     $columnWidth = if ($sideBySide) { [int][Math]::Floor(($width - 9) / 2) } else { $width }
     # Beide Züge erhalten denselben Massstab, auch bei unterschiedlicher Wagenzahl.
     $largestTrain = if (@($player.Wagons).Count -ge @($enemy.Wagons).Count) { $player } else { $enemy }

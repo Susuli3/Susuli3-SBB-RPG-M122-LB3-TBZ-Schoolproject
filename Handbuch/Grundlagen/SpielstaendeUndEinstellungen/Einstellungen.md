@@ -4,7 +4,7 @@
 
 ## Darstellung
 
-Automatisch öffnet nach Möglichkeit das Grafikfenster. PowerShell öffnet das Spiel direkt im Terminal. Den Grafikmodus wechselst du beim nächsten Start. Über 100 % siehst du grössere Schrift und weniger Zeilen im Grafikfenster. Die Vorschau zeigt, wie sich die Zuggrösse auswirkt.
+Automatisch öffnet nach Möglichkeit das Grafikfenster. F11 wechselt dort jederzeit zwischen Fenster und Vollbild. PowerShell öffnet das Spiel direkt im Terminal. Den Grafikmodus wechselst du beim nächsten Start. Über 100 % siehst du grössere Schrift und weniger Zeilen im Grafikfenster. Die Vorschau zeigt, wie sich die Zuggrösse auswirkt.
 
 ## Bewegung und Bedienung
 
@@ -12,7 +12,7 @@ Reduzierte Bewegung unterdrückt Animationen. Die Pfeile funktionieren auch bei 
 
 ## Weltkarte
 
-Die bevorzugte Karte steht im Fahrtenmenü zuerst. Im Atlas öffnet Enter zuerst den Kanton, dann die Stadt und schliesslich den Bahnhof. Offline verwendet das lokale Netz. Bereits gewählte Fahrten ändern sich durch den Wechsel der Quelle nicht.
+Drücke in der Weltkarte Z. Mit Enter wählst du Kanton, Stadt und Bahnhof. Esc geht eine Ebene zurück. Offline verwendet das lokale Netz. Bereits gewählte Fahrten ändern sich durch den Wechsel der Quelle nicht.
 
 ## System
 

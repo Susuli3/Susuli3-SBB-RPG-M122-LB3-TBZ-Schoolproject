@@ -88,7 +88,7 @@ function Read-WorldMapStation {
             else {
                 $prompt = if ($confirm) { Get-GameText 'Weltkarte.JaNein' } else { Get-GameText 'Weltkarte.Auswahl' }
                 $answer = ([string](Read-JrpgText $prompt)).Trim()
-                if ($answer -eq 'H') { $key = 'H' }
+                if ($answer -in @('H','Z')) { $key = $answer }
                 elseif (-not $answer -or $answer -eq '0') { $key = 'Escape' }
                 elseif ($confirm) { $key = if ($answer -in @('J','Ja')) { 'Enter' } else { 'Escape' } }
                 else {
@@ -101,6 +101,14 @@ function Read-WorldMapStation {
             if ($key -eq 'Escape') {
                 if ($confirm) { $confirm = $false; continue }
                 return ''
+            }
+            if ($key -eq 'Z' -and -not $confirm) {
+                # Esc stellt den bisherigen Ausschnitt und die Auswahl wieder her.
+                $picked = Read-AtlasStation $Network $Access $Focus $Start $Plans
+                $clear = $true
+                if (-not $picked) { continue }
+                $Focus = $picked
+                $key = 'Enter'
             }
             if ($key -eq 'H') {
                 if ($ansi) { Write-JrpgRaw ("`e[?25h") }

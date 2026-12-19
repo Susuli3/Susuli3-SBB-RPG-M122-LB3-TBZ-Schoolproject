@@ -22,7 +22,7 @@ Ein Abschnitt dauert etwa eine Runde pro vier Fahrplanminuten, aufgerundet auf e
 
 ## Kantonsatlas und Bahnpost
 
-Öffne im Fahrtenmenü den Kantonsatlas. Mit oben und unten wechselst du die Auswahl. Rechts, Enter oder Leertaste öffnet die nächste Ebene. Links oder Esc geht zurück. Wähle etwa Zürich, dann die Stadt Zürich und schliesslich Zürich Oerlikon. Das goldene Kreuz zeigt die Auswahl, die goldene Linie den lokalen Weg. Die Karte ist schematisch. Die Region eines Bahnhofs bestimmt, welche EVO du brauchst.
+Öffne die Weltkarte und drücke Z beim gewünschten Bahnhof. Die Karte zoomt über Kanton und Stadt bis zum Bahnhof. Mit Esc kommst du wieder zur ursprünglichen Auswahl. Mit oben und unten wechselst du die Auswahl. Rechts, Enter oder Leertaste öffnet die nächste Ebene. Links oder Esc geht zurück. Wähle etwa Zürich, dann die Stadt Zürich und schliesslich Zürich Oerlikon. Das goldene Kreuz zeigt die Auswahl, die goldene Linie den lokalen Weg. Die Karte ist schematisch. Die Region eines Bahnhofs bestimmt, welche EVO du brauchst.
 
 Im Fahrtenbuch liegt der erste Brief für Olten. Nur eine abgeschlossene Fahrt mit diesem Ziel liefert ihn aus. Bei der Zustellung öffnet sich der nächste Brief. Ein Durchgangshalt zählt nicht. Die vier Prämien sind einmalig pro Spielstand.
 
@@ -34,7 +34,7 @@ Der Planer sucht lokal den kürzesten offenen Weg. Erst die Zielauswahl fragt di
 
 ## Weitere Bahnhöfe öffnen
 
-- In der Übersicht sind anfangs acht Bahnhöfe offen. Der Atlas zeigt weitere Halte.
+- Anfangs sind 20 von 39 Bahnhöfen offen. Mit Tab erreichst du auch die kleinen Punkte.
 - Alpenraum braucht RE, Stufe 3, Ruf 8 und einen Sieg über den Boss des Mittellands.
 - Ostschweiz braucht IR, Stufe 6, Ruf 18 und einen Sieg über den Boss des Alpenraums.
 

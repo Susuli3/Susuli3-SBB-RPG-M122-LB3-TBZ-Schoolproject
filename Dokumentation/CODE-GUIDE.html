@@ -435,7 +435,7 @@ Tod nach Aktion -&gt; Completed</code></pre>
                     <h3>Weltkarte und Streckennetz</h3>
                     <p>
                         Die Karte plant Fahrten für die Transport API mit lokalem Fallback. Schweiz.xml beschreibt 39 Bahnhöfe und 56 Gleise in 26 Kantonen.
-                        Die Übersicht filtert auf 15 Bahnhöfe und 19 Gleise. Im Atlas öffnet die Tastatur
+                        Die Weltkarte beschriftet 15 Hauptbahnhöfe und zeigt die Detailhalte als Punkte. Z öffnet den Zoom. Enter wählt
                         nacheinander Kanton, Stadt und Bahnhof. Der Ausschnitt folgt dem gewählten Punkt. Get-WorldMapNetwork lädt die
                         Daten mit XmlReader. Das lokale Schema Schweiz.xsd prüft Kennungen, Verweise und Fahrzeiten.
                         Externe XML-Ressourcen sind gesperrt. Die PowerShell-Funktion ergänzt die Gegenrichtung.
@@ -883,7 +883,11 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                         ausserhalb des UI-Threads und übergibt Änderungen an den Dispatcher. Raster.cs interpretiert
                         Cursorbewegungen, RGB-Farben und Halbpixel. Bei der Skalierung 100 % stehen 156 Spalten
                         und 44 Zeilen zur Verfügung. Die verfügbare Fläche bestimmt die Zellgrösse.
-                        Spielregeln und Eingabefolgen sind in PowerShell definiert.
+                        Die automatische Kampfansicht nutzt 180 bis 212 Spalten für zwei gegenüberliegende Züge.
+                        F11 wechselt den Fenstermodus lokal. Das Startpaket gibt nur die erste Fenstergrösse vor.
+                        In Avalonia markieren die Steuerfolgen 901 und 902 die Sprites. Ein DispatcherTimer
+                        verschiebt den Lichtreflex auf den Fenstern, solange Animationen aktiv sind.
+                        Spielregeln und Menüauswahl bleiben in PowerShell.
                     </p>
                     <figure>
                         <img src="Vorschau/Darstellung.png" alt="Einstellungen mit Zugvorschau und aktiver Auswahl" width="960" style="max-width:100%;height:auto" />

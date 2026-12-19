@@ -74,17 +74,23 @@ Für eine Vorführung im Modul M122 startest du mit `./SBB-JRPG-Main.ps1 -Render
 
 [Vorschau des Titels](Dokumentation/Vorschau/Titel.png) · [Einstellungen](Dokumentation/Vorschau/Darstellung.png) · [Depot](Dokumentation/Vorschau/Depot.png) · [Shop](Dokumentation/Vorschau/Shop.png) · [Weltkarte](Dokumentation/Vorschau/Weltkarte.png)
 
+## Tastatur im Grafikfenster
+
+**F11** wechselt in jeder Ansicht zwischen Vollbild und Fenster. Mit **-Windowed** startest du im Fenster. Im Terminal übernimmt der jeweilige Terminalhost den Vollbildwechsel.
+
+Die automatische Skalierung gibt den beiden Zügen im Kampf mehr Platz nebeneinander. Auf den Zugfenstern wandert ein Lichtreflex. Unter Bewegung schaltest du ihn mit Animationen oder Reduzierte Bewegung aus.
+
 ## Einstellungen in v0.24
 
 Wähle im Titelmenü **Einstellungen**. Mit ↑ und ↓ wechselst du die Zeile, mit ← und → den Wert. Enter und Leertaste wählen den nächsten Wert. Esc geht zurück. Das Profil speichert Änderungen direkt. Ein anderer Grafikmodus wirkt ab dem nächsten Start. Die Vorschau unter Darstellung zeigt den Zug bei ausreichender Höhe und aktiven Farben.
 
-- **Darstellung** steuert Fenster, Skalierung, Pixel, Zuggrösse, Abstände, Ausrichtung und Farben. Das Terminal behält die vom Host gesetzte Schriftgrösse. Im Grafikfenster passt sich das Raster an die Fenstergrösse an. 125 % vergrössert die Schrift und verringert die gleichzeitig sichtbaren Zeilen.
+- **Darstellung** steuert Skalierung, Pixel, Zuggrösse, Abstände, Ausrichtung und Farben. Das Terminal behält die vom Host gesetzte Schriftgrösse. Im Grafikfenster passt sich das Raster an die Fenstergrösse an. 125 % vergrössert die Schrift und verringert die gleichzeitig sichtbaren Zeilen.
 - **Bewegung** steuert Abfahrt, Tempo, Kampfanimationen und die Anzeige von HP-Änderungen. Reduzierte Bewegung pausiert Animationen und bewahrt die übrigen Werte.
 - **Bedienung** ergänzt Pfeile auf Wunsch um WASD oder IJKL. Standardmässig fragt das Spiel ab CHF 100 vor einem Kauf nach. Bestätigungen für Rückzug und Spielende sind einzeln einstellbar.
-- **Weltkarte** steuert Startansicht, Landschaft, Beschriftungen, Routenmarkierung, Zeiten, Quelle, Wartezeit und Cache. Die zweite Karte bleibt direkt wählbar. Ein lokaler Halt kann den Atlas erfordern.
+- **Weltkarte** steuert Landschaft, Beschriftungen, Routenmarkierung, Zeiten, Quelle, Wartezeit und Cache. Mit Z öffnest du den Kantonszoom direkt in der Weltkarte.
 - **System** steuert Sicherungen, Vorwahl des Spielstands, Speicherhinweis und Diagnose. Die Einführung lässt sich für den nächsten Depotbesuch erneut aktivieren.
 
-[Alle 40 Einstellungen mit Werten](Dokumentation/Einstellungen.md) · [Technische Details](Dokumentation/CODE-GUIDE.html#layout)
+[Alle 38 Einstellungen mit Werten](Dokumentation/Einstellungen.md) · [Technische Details](Dokumentation/CODE-GUIDE.html#layout)
 
 Das Profil liegt unter `[Environment]::GetFolderPath('LocalApplicationData')` im Unterordner `SBB-JRPG` als `Einstellungen.json`. Unter Windows ist das normalerweise `%LOCALAPPDATA%\SBB-JRPG`. Die optionale Diagnose schreibt nur Zeit, Anzeige und Ereignis in `Diagnose.log`. Standardwerte zurücksetzen betrifft alle Einstellungen, deine Spielstände bleiben bestehen.
 
@@ -128,7 +134,7 @@ Spielstand auswählen oder anlegen. Im Depot den dreiteiligen Einstieg lesen, de
 
 ## Neu in v0.23
 
-- **Fahrten → Kantonsatlas** öffnet 26 Kantone und 39 Bahnhöfe. Oben und unten wählen, rechts oder Enter vergrössert den Ausschnitt, links oder Esc geht eine Ebene zurück. Die Übersicht mit 15 Halten bleibt verfügbar.
+- **Fahrten → Weltkarte → Z** öffnet den Kantonszoom. Oben und unten wählen, rechts oder Enter vergrössert den Ausschnitt, links oder Esc geht eine Ebene zurück.
 - **Fahrten → Fahrtenbuch** zeigt vier zusammenhängende Briefaufträge. Der erste geht nach Olten. Das Spiel schreibt die Prämie erst beim Abschluss am Ziel gut.
 - **Fahrten → Lokaler Fahrplan** liest Dateien aus `Module/Strecke/Daten/Import/`. Die fiktive Bahnpost von Zürich HB über Aarau nach Olten braucht elf Runden bis zum Ziel. Der reguläre Atlas verwendet bevorzugt die API.
 - **Fahrt fortsetzen** übernimmt bei einem frühen Sieg den Countdown und ein offenes Haltefenster. Wer eine andere Verbindung bestätigt, ersetzt die laufende Reise.
@@ -142,9 +148,9 @@ Die [technische Übersicht](Dokumentation/CODE-GUIDE.html#layout) erklärt die X
 3. Prüfe die tatsächlichen API-Halte oder die lokale Ersatzfahrt, Dauer und Zielregion. Erst die letzte Bestätigung ersetzt und speichert die Strecke, setzt die Etappe zurück und wählt die Zielregion. Esc geht jeweils einen Schritt zurück. H öffnet die Kartenhilfe.
 4. Starte im Fahrtenmenü den Kampf über **Aktuelle Strecke**. Öffne während des Kampfs mit Esc **Weltkarte · Fahrtverlauf**, um ohne Zugverbrauch den nächsten Halt zu prüfen.
 
-Acht von 15 Bahnhöfen sind anfangs offen. Wähle einen gesperrten Bahnhof an, um die Voraussetzungen zu sehen. Kleine Fenster und farblose Terminals zeigen eine Liste. Die [Kartenhilfe](Handbuch/FahrtenUndKampf/FortschrittUndBosszuege/Weltkarte.md) erklärt Freischaltungen und Halterunden.
+20 von 39 Bahnhöfen sind anfangs offen. Wähle einen gesperrten Bahnhof an, um die Voraussetzungen zu sehen. Kleine Fenster und farblose Terminals zeigen eine Liste. Die [Kartenhilfe](Handbuch/FahrtenUndKampf/FortschrittUndBosszuege/Weltkarte.md) erklärt Freischaltungen und Halterunden.
 
-Die Karte nutzt 15 Bahnhöfe und 19 lokale Vorschauverbindungen. Nach der Zielwahl fragt sie die Transport API für das gewählte Bahnhofspaar ab; ein standardmässig fünf Minuten gültiger Sitzungscache vermeidet Wiederholungsanfragen. Bei Offline-Modus oder Ausfall dient das XML-Netz als Ersatz. Echte Zwischenhalte sind im Fahrplan sichtbar, auch wenn sie nicht als Kartenmarkierungen vorliegen. Die API-Halte werden wieder mit dem früheren Zeitmassstab in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, ein bis acht Züge je Abschnitt. Haltefenster kosten eine zusätzliche Runde. Der Kampf endet durch Sieg oder Niederlage, nicht weil der Fahrplan abläuft. Der Kantonsatlas vergrössert Ausschnitte desselben schematischen Reliefs. Die Spielregionen bilden keine politischen Grenzen ab.
+Die Karte nutzt 39 Bahnhöfe und 56 lokale Vorschauverbindungen. In der Übersicht sind 15 Hauptbahnhöfe beschriftet, weitere Halte erscheinen als Punkte. Nach der Zielwahl fragt sie die Transport API für das gewählte Bahnhofspaar ab; ein standardmässig fünf Minuten gültiger Sitzungscache vermeidet Wiederholungsanfragen. Bei Offline-Modus oder Ausfall dient das XML-Netz als Ersatz. Echte Zwischenhalte sind im Fahrplan sichtbar, auch wenn sie nicht als Kartenmarkierungen vorliegen. Die API-Halte werden wieder mit dem früheren Zeitmassstab in Spielzüge übersetzt: ungefähr vier Fahrplanminuten pro Zug, ein bis acht Züge je Abschnitt. Haltefenster kosten eine zusätzliche Runde. Der Kampf endet durch Sieg oder Niederlage, nicht weil der Fahrplan abläuft. Der Kantonsatlas vergrössert Ausschnitte desselben schematischen Reliefs. Die Spielregionen bilden keine politischen Grenzen ab.
 
 ## Karriere und Wirtschaft
 

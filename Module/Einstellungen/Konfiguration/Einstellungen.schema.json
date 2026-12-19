@@ -10,14 +10,6 @@
                 "Avalonia"
             ]
         },
-        "Window": {
-            "type": "string",
-            "enum": [
-                "Vollbild",
-                "Fenster",
-                "Rahmenlos"
-            ]
-        },
         "Scale": {
             "type": "string",
             "enum": [
@@ -203,14 +195,6 @@
                 "Offline"
             ]
         },
-        "Map": {
-            "type": "string",
-            "enum": [
-                "Übersicht",
-                "Kantonsatlas",
-                "Zuletzt benutzt"
-            ]
-        },
         "Terrain": {
             "type": "string",
             "enum": [
@@ -315,12 +299,6 @@
         "LastFile": {
             "type": "string"
         },
-        "LastMap": {
-            "enum": [
-                "Übersicht",
-                "Kantonsatlas"
-            ]
-        },
         "Replay": {
             "type": "boolean"
         }
@@ -328,7 +306,6 @@
     "additionalProperties": false,
     "required": [
         "Renderer",
-        "Window",
         "Scale",
         "Pixels",
         "Size",
@@ -353,7 +330,6 @@
         "LongText",
         "Logs",
         "Source",
-        "Map",
         "Terrain",
         "Labels",
         "Highlight",
@@ -369,7 +345,6 @@
         "Log",
         "Version",
         "LastFile",
-        "LastMap",
         "Replay"
     ]
 }

@@ -44,10 +44,26 @@ function New-WorldMapCanvas {
         }
     }
     Set-JrpgFlag $pixels $Width $Rows
-    foreach ($station in $Network.Stations.Values) {
+    # Bei kleiner Auflösung können eng benachbarte Halte auf dieselbe Zelle
+    # fallen. Zuerst die Hauptbahnhöfe platzieren, dann freie Nachbarzellen.
+    $occupied = @{}
+    $ordered = @($Network.Stations.Values | Sort-Object Detail -Stable)
+    foreach ($station in $ordered) {
+        $x = [int][Math]::Round($station.X * ($Width - 1) / 119)
+        $y = [int][Math]::Round($station.Y * ($Rows - 1) / 47)
+        $pos = $y * $Width + $x
+        if ($occupied[$pos]) {
+            for ($radius = 1; $occupied[$pos] -and $radius -lt $Width; $radius++) {
+                foreach ($dx in @($radius, -$radius)) {
+                    if ($x + $dx -lt 1 -or $x + $dx -ge $Width - 1) { continue }
+                    if (-not $occupied[$pos + $dx]) { $x += $dx; $pos += $dx; break }
+                }
+            }
+        }
+        $occupied[$pos] = $true
         $points[$station.Id] = [pscustomobject]@{
-            X = [int][Math]::Round($station.X * ($Width - 1) / 119)
-            Y = [int][Math]::Round($station.Y * ($Rows - 1) / 47)
+            X = $x
+            Y = $y
             Open = $station.Region -in $OpenRegions
         }
     }
@@ -87,7 +103,7 @@ function New-WorldMapCanvas {
         $reserved[$point.Y * $Width + $point.X] = $true
     }
     $labels = @{}
-    foreach ($station in $Network.Stations.Values) {
+    foreach ($station in $ordered) {
         $point = $points[$station.Id]
         $size = $station.Name.Length + 3
         $left = [Math]::Clamp($point.X - [int][Math]::Floor($size / 2), 0, ($Width - $size))
@@ -111,7 +127,8 @@ function New-WorldMapCanvas {
             }
             if ($score -lt $best) { $position = $y * $Width + $x; $best = $score }
         }
-        if ($position -lt 0) { throw "Kein Platz für $($station.Name)" }
+        # Bei Platzmangel bleibt der Punkt sichtbar. Die Fusszeile nennt den Fokus.
+        if ($position -lt 0) { continue }
         $labels[$station.Id] = $position
         for ($offset = 0; $offset -lt $size; $offset++) { $reserved[$position + $offset] = $true }
     }
@@ -138,7 +155,7 @@ function Format-WorldMapPixels {
     foreach ($station in $Canvas.Network.Stations.Values) {
         $id = $station.Id
         $point = $Canvas.Points[$id]
-        $node = '●'
+        $node = if ($station.Detail) { '•' } else { '●' }
         $paper = 'ink'
         $pen = 'label'
         $prefix = '  '
@@ -152,8 +169,10 @@ function Format-WorldMapPixels {
             if ($point.Open) { $node = '◉' }
         }
         $label = $prefix + $station.Name + ' '
-        if ($script:Prefs.Labels -eq 'Alle' -or $id -eq $Focus -or
-            ($script:Prefs.Labels -eq 'Route und Fokus' -and ($id -eq $Start -or $id -in $Plan.Path))) {
+        $onRoute = $id -eq $Start -or $id -in $Plan.Path
+        $showName = $id -eq $Focus -or ($onRoute -and $script:Prefs.Labels -ne 'Nur Fokus') -or
+            ($script:Prefs.Labels -eq 'Alle' -and -not $station.Detail)
+        if ($showName -and $Canvas.Labels.ContainsKey($id)) {
             $overlay[$Canvas.Labels[$id]] = @(($bg[$paper] + $fg[$pen] + $label), $label.Length)
         }
         $marker = if ($paper -eq 'ink') { $pen } else { $paper }

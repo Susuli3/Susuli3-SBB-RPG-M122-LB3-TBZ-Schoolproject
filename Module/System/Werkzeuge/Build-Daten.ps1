@@ -18,7 +18,7 @@ $network = Get-WorldMapNetwork -Atlas
 $lines = @(
     '# Einstellungen'
     ''
-    "Das Netz im Kantonsatlas enthält $($network.Stations.Count) Bahnhöfe. Die Optionen gelten für alle Spielstände."
+    "Die Weltkarte mit Kantonszoom enthält $($network.Stations.Count) Bahnhöfe. Die Optionen gelten für alle Spielstände."
     foreach ($group in $catalog.Keys) {
         ''
         "## $group"

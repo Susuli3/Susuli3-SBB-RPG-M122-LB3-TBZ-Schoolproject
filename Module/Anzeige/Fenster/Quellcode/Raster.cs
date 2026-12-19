@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Threading;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
@@ -10,7 +11,7 @@ namespace Alpenfenster;
 // Vollflächen und Pixel werden direkt gezeichnet, unabhängig von Font-Grenzen.
 public sealed class Raster : Control
 {
-    readonly record struct Cell(char Glyph, uint Ink, uint Paper);
+    readonly record struct Cell(char Glyph, uint Ink, uint Paper, bool Train);
     const uint White = 0xEAF0F7, Dark = 0x0D1622;
     static readonly Regex Csi = new(@"\x1b\[([?0-9;]*)([A-Za-z])",RegexOptions.Compiled);
     readonly Dictionary<uint, IBrush> brushes = new();
@@ -20,13 +21,36 @@ public sealed class Raster : Control
     readonly List<Cell[]> lines = new();
     int x, y, columns, rows, top;
     uint fg = White, bg = Dark;
-    bool stats;
+    bool stats, train, hasTrain;
+    int phase;
+    readonly DispatcherTimer motion = new();
+
+    public Raster()
+    {
+        motion.Tick += (_, _) =>
+        {
+            phase = (phase + 1) % 28;
+            if (phase <= 18 && TopLevel.GetTopLevel(this) is Window { WindowState: not WindowState.Minimized })
+                InvalidateVisual();
+        };
+    }
+
+    public void StopMotion() => motion.Stop();
+
+    // Der Reflex läuft nur über die blauen Fenster der markierten Sprites.
+    uint Glass(uint color, int column, bool sprite)
+    {
+        if (!sprite || color != 0x66D5F5 || !motion.IsEnabled) return color;
+        int d = phase - (column % 16);
+        return d == 1 ? 0xEDFFFFu : d is 0 or 2 ? 0xA2EEFFu : color;
+    }
     double fontSize;
 
     void Clear()
     {
         x = y = top = 0;
         fg = White; bg = Dark;
+        train = hasTrain = false;
         lines.Clear();
     }
     Cell[] Line()
@@ -54,7 +78,9 @@ public sealed class Raster : Control
             case 'm':
                 for (int i = 0; i < p.Length; i++)
                 {
-                    if (p[i] == 0) { fg=White; bg=Dark; }
+                    if (p[i] == 901) { train = hasTrain = true; }
+                    else if (p[i] == 902) train = false;
+                    else if (p[i] == 0) { fg=White; bg=Dark; }
                     else if (p[i] == 39) fg=White;
                     else if (p[i] == 49) bg=Dark;
                     else if ((p[i] == 38 || p[i] == 48) && i+4 < p.Length && p[i+1] == 2)
@@ -67,7 +93,7 @@ public sealed class Raster : Control
                 break;
         }
     }
-    public void Write(string data, int width, int height, bool diagnostics)
+    public void Write(string data, int width, int height, bool diagnostics, int speed)
     {
         if (columns != width || rows != height) { columns = width; rows = height; Clear(); }
         stats = diagnostics;
@@ -88,8 +114,15 @@ public sealed class Raster : Control
             if (c=='\n') { x=0; y++; continue; }
             if (char.IsControl(c)) continue;
             if (x>=columns) { x=0; y++; }
-            Line()[x++] = new Cell(c,fg,bg);
+            Line()[x++] = new Cell(c,fg,bg,train);
         }
+        if (speed > 0 && hasTrain)
+        {
+            var interval = TimeSpan.FromMilliseconds(Math.Clamp(13000 / speed, 85, 260));
+            if (motion.Interval != interval) motion.Interval = interval;
+            if (!motion.IsEnabled) motion.Start();
+        }
+        else StopMotion();
         top=Math.Max(0,lines.Count-rows);
         InvalidateVisual();
     }
@@ -132,8 +165,8 @@ public sealed class Raster : Control
                 double left=Snap(ox+i*w), right=Snap(ox+(i+1)*w);
                 if(c is '▀' or '▄' or '█')
                 {
-                    dc.FillRectangle(Brush(c=='▄'?cell.Paper:cell.Ink),new Rect(left,y0,right-left,y1-y0));
-                    dc.FillRectangle(Brush(c=='▀'?cell.Paper:cell.Ink),new Rect(left,y1,right-left,y2-y1));
+                    dc.FillRectangle(Brush(Glass(c=='▄'?cell.Paper:cell.Ink,i,cell.Train)),new Rect(left,y0,right-left,y1-y0));
+                    dc.FillRectangle(Brush(Glass(c=='▀'?cell.Paper:cell.Ink,i,cell.Train)),new Rect(left,y1,right-left,y2-y1));
                     continue;
                 }
                 if(cell.Paper!=Dark) dc.FillRectangle(Brush(cell.Paper),new Rect(left,y0,right-left,y2-y0));

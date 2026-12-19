@@ -88,7 +88,7 @@ function Show-JrpgOptions([switch]$OfflineForced) {
         }
         Show-CenteredLine (Format-CuiPanelLine ('  EINSTELLUNGEN     /     ' + $state.Active + '     ·     Nächster Start   ' + $script:Prefs.Renderer) $width 'Titel')
         if ($OfflineForced) { Show-CenteredLine 'Für diese Sitzung wurde Offline erzwungen.' }
-        if ($state.Windowed) { Show-CenteredLine 'Fenstermodus durch Startparameter vorgegeben.' }
+        if ($state.Active -eq 'Avalonia') { Show-CenteredLine 'F11   Vollbild wechseln' }
         if ($state.Notice) { Show-CenteredLine $state.Notice }
         Write-GameMessage ''
         $menu = [ordered]@{}
