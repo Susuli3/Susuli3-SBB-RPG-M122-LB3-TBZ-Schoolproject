@@ -4,8 +4,8 @@ SBB JRPG - Game launcher (M122, PowerShell 5.1)
 
 Starts the CLI game and loads the shared functions from SBB-JRPG-Core-Modules-Router.ps1.
 Automated tests and the demonstration have been moved to SBB-JRPG-Tests.ps1.
-Die Hauptdateien liegen nebeneinander. Der Unterordner Core/ ist zwingend.
-Core.ps1 ist der Loader; dort liegt kein zweiter spielbarer Modus.
+Die Hauptdateien liegen nebeneinander. Der Unterordner Module/ ist zwingend.
+SBB-JRPG-Core-Modules-Router.ps1 ist der Loader; dort liegt kein zweiter spielbarer Modus.
 
 Examples:
     .\SBB-JRPG-Main.ps1 -Offline -NewGame
@@ -29,6 +29,8 @@ $script:From = $From
 $script:To = $To
 # Dot-sourcing makes the game functions available without starting a second game.
 . (Join-Path $PSScriptRoot 'SBB-JRPG-Core-Modules-Router.ps1')
+# Modul-Zustand gehört zum Streckenmodul, nicht zur Main.ps1.
+Set-RouteEndpoints $From $To
 
 # Zeigt bestehende Spielstände und erlaubt eine neue Slot-Datei.
 # Rückgabe ist immer ein JSON-Pfad; mit Q beendet man das Programm.
@@ -71,6 +73,8 @@ if ([string]::IsNullOrWhiteSpace($SavePath)) {
     $SavePath = $selected
 }
 $script:SaveFile = $SavePath
+# Übergibt den gewählten Speicherpfad an das Speicher-Modul.
+Set-SaveFile $SavePath
 
 try {
     Clear-ScreenSafe
@@ -143,6 +147,7 @@ try {
                 $selected = Select-SaveSlot
                 if ($selected) {
                     $script:SaveFile = $selected
+                    Set-SaveFile $selected
                     $loaded = Load-Game
                     if ($loaded) { $game = $loaded; Say 'Savefile geladen.' }
                     else {

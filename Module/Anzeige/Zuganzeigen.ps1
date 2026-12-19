@@ -1,75 +1,8 @@
 ﻿#requires -Version 5.1
 <#
-KONSOLEN-OBERFLÄCHE / ANZEIGE
-Alles, was im Terminal angezeigt oder vom Benutzer eingegeben wird.
-Hier keine Kampfregeln verändern: Ausgabe und Spielregeln bleiben getrennt.
-Clear-ScreenSafe wird nur von Main/Kampf/Depot aufgerufen, nicht von Tests.
+Zuganzeigen.ps1 - Konsolenanzeige und Logs. Keine Kampfregeln und kein Speichern.
+Diese Datei wird nur von Anzeige.psm1 geladen. Nicht direkt starten.
 #>
-
-# Say: Gibt eine Textzeile aus; gemeinsame Ausgabestelle für alle Spielbereiche.
-function Say([string]$Message) { Write-Host $Message }
-
-# Clear-ScreenSafe: Räumt das Terminal. try/catch verhindert Absturz in nicht-interaktiven Hosts.
-function Clear-ScreenSafe { try { Clear-Host } catch {} }
-
-# Show-Section: Zeigt eine grosse Überschrift als Bereichstrennung.
-function Show-Section([string]$Title) {
-    Say ''
-    Say ('=' * 72)
-    Say ('  ' + $Title)
-    Say ('=' * 72)
-}
-
-# Show-Subsection: Zeigt eine kleine Überschrift für Informationen innerhalb einer Ansicht.
-function Show-Subsection([string]$Title) {
-    Say ''
-    Say ('  ' + $Title)
-    Say ('  ' + ('-' * 58))
-}
-
-# Show-MenuOption: Stellt eine auswählbare Menüoption einheitlich dar.
-function Show-MenuOption([string]$Key, [string]$Description) {
-    Say ('    [{0}] {1}' -f $Key, $Description)
-}
-
-# Pause-Info: Wartet auf Enter, damit eine Meldung vor der nächsten Ansicht lesbar bleibt.
-function Pause-Info([string]$Message = 'Weiter mit ENTER') { Read-Host $Message | Out-Null }
-
-# Add-GameLog: Speichert eine neue Spielmeldung vorne im Verlauf; höchstens zehn bleiben.
-function Add-GameLog($Game, [string]$Message) {
-    if ($null -eq $Game) { return }
-    if ($null -eq $Game.EventLog) { $Game | Add-Member -NotePropertyName EventLog -NotePropertyValue @() -Force }
-    $Game.EventLog = @($Message) + @($Game.EventLog | Select-Object -First 9)
-}
-
-# Add-EnemyLog: Protokolliert nur Gegneraktionen; trennt sie von Spielermeldungen.
-function Add-EnemyLog($Game, [string]$Message) {
-    if ($null -eq $Game) { return }
-    [void](Update-SaveSchema $Game)
-    $Game.EnemyEventLog = @($Message) + @($Game.EnemyEventLog | Select-Object -First 9)
-}
-
-# Show-BattleLogs: Zwei kurze Listen statt einer langen Ausgabe im Kampf.
-# Es wird nichts gelöscht; die Meldungen bleiben bis zum neuen Kampf gespeichert.
-function Show-BattleLogs($Game) {
-    if ($null -eq $Game) { return }
-    [void](Update-SaveSchema $Game)
-    if (@($Game.EventLog).Count -gt 0) {
-        Show-Subsection 'LETZTE MELDUNGEN - DEIN ZUG'
-        foreach ($entry in @($Game.EventLog | Select-Object -First 2)) { Say ('    - ' + $entry) }
-    }
-    if (@($Game.EnemyEventLog).Count -gt 0) {
-        Show-Subsection 'LETZTE MELDUNGEN - GEGNER'
-        foreach ($entry in @($Game.EnemyEventLog | Select-Object -First 2)) { Say ('    - ' + $entry) }
-    }
-}
-
-# Show-RecentLog: Zeigt die vier aktuellsten Spielereignisse (z.B. Kauf oder Angriff).
-function Show-RecentLog($Game) {
-    if ($null -eq $Game -or $null -eq $Game.EventLog -or @($Game.EventLog).Count -eq 0) { return }
-    Show-Subsection 'LETZTE MELDUNGEN'
-    foreach ($entry in @($Game.EventLog | Select-Object -First 4)) { Say ('    - ' + $entry) }
-}
 
 # Wagon-Label: Ersetzt interne englische Wagen-Typen durch lesbare deutsche Bezeichnungen.
 function Wagon-Label($Wagon) {
@@ -77,6 +10,7 @@ function Wagon-Label($Wagon) {
     if ([int]$Wagon.Decks -gt 1) { $name += ' (Doppelstock)' }
     return $name
 }
+
 
 # Wagon-EffectText: Liefert die Beschreibung eines Wagen-Effekts für das Depot.
 function Wagon-EffectText($Wagon) {
@@ -94,6 +28,7 @@ function Wagon-EffectText($Wagon) {
     }
 }
 
+
 # Person-ItemDescription: Erklärt die zwei derzeitigen Verbrauchsgegenstände für Passagiergruppen.
 function Person-ItemDescription([string]$Code) {
     switch ($Code) {
@@ -102,6 +37,7 @@ function Person-ItemDescription([string]$Code) {
         default { return 'Unbekannter Personentyp.' }
     }
 }
+
 
 # Show-BattleSummary: Zeigt Spieler- und Gegnerwerte automatisch im Kampf, ohne eigene Statuswahl.
 function Show-BattleSummary($Game) {
@@ -120,6 +56,7 @@ function Show-BattleSummary($Game) {
     Say ('      Energie {0}/{1} | Essen {2}' -f $gegner.Energy,$gegner.MaxEnergy,$gegner.Food)
 }
 
+
 # Show-DepotTrainSummary: Zeigt den Zug im Depot platzsparend und listet die Wagen kurz auf.
 function Show-DepotTrainSummary($Train) {
     $stats = Get-Stats $Train
@@ -135,6 +72,7 @@ function Show-DepotTrainSummary($Train) {
     if ($labels.Count -gt 0) { Say ('    Wagen: ' + ($labels -join '  |  ')) }
     if ($stats.Overcrowded -gt 0) { Say ('    Überfüllung: +' + $stats.Overcrowded + ' Passagiere -> Angriffs-/Abwehrmalus') }
 }
+
 
 # Show-Train: Detaillierte Zuganzeige: HP, Schaden, Passagiere, Energie und Wagen.
 function Show-Train($Train) {
@@ -161,6 +99,7 @@ function Show-Train($Train) {
     }
 }
 
+
 # Show-Stage: Zeigt Streckenabschnitt, Halt, Baustelle, Verspätung und Datenquelle.
 function Show-Stage($Game) {
     $stage = $Game.Route.Stages[$Game.StageIndex]
@@ -173,8 +112,3 @@ function Show-Stage($Game) {
     Say ('    Zugformation: {0}' -f $Game.Route.FormationSource)
 }
 
-# Read-Choice: Liest eine Eingabe, entfernt Leerzeichen und macht sie gross für das switch.
-function Read-Choice([string]$Prompt) {
-    $answer = Read-Host $Prompt
-    return ([string]$answer).Trim().ToUpperInvariant()
-}

@@ -1,0 +1,66 @@
+﻿#requires -Version 5.1
+<#
+Zugformationen.ps1 - Live-Fahrplan, Offline-Daten und Gegnerformationen. Nur hier gibt es HTTP-Aufrufe.
+Diese Datei wird nur von Strecke.psm1 geladen. Nicht direkt starten.
+#>
+
+# Get-FormationTypes: Experimenteller Adapter für reale Zugformationen mit Token; erkennt nur explizite Klassenangaben.
+function Get-FormationTypes([string]$Key, [string]$TrainNumber, [string]$Evu) {
+    # Die Formation API erwartet eine echte ZUGnummer, keine Liniennummer.
+    # Unbekannte Fahrzeugklassen werden ignoriert, nicht geraten.
+    if ([string]::IsNullOrWhiteSpace($Key) -or $TrainNumber -notmatch '^\d{3,6}$') { return @() }
+    try {
+        $today = Get-Date -Format 'yyyy-MM-dd'
+        $url = 'https://api.opentransportdata.swiss/formation/v2/formations_vehicle_based?evu=' + [uri]::EscapeDataString($Evu) + '&operationDate=' + $today + '&trainNumber=' + $TrainNumber
+        $json = Invoke-RestMethod -Uri $url -Headers @{ Authorization = ('Bearer ' + $Key) } -TimeoutSec 10 -Method Get
+        $types = @()
+        foreach ($formation in @($json.formations)) {
+            foreach ($vehicle in @($formation.formationVehicles)) {
+                if ($null -eq $vehicle) { continue }
+                $properties = $vehicle.vehicleProperties
+                if ($null -eq $properties) { continue }
+                # Nur klar benannte Wagenklassen erkennen; Modellcodes reichen nicht.
+                $raw = ($properties | ConvertTo-Json -Depth 8 -Compress)
+                if ($raw -match '(?i)restaurant|speisewagen|"WR"') { $types += 'Restaurant' }
+                elseif ($raw -match '(?i)first.?class|1\.klasse|"class"\s*:\s*"1"') { $types += 'First' }
+                elseif ($raw -match '(?i)second.?class|2\.klasse|"class"\s*:\s*"2"') { $types += 'Second' }
+            }
+        }
+        return @($types | Select-Object -First 5)
+    }
+    catch {
+        Say ('[Formation API] Keine nutzbare Formation: ' + $_.Exception.Message)
+        return @()
+    }
+}
+
+
+# New-Enemy: Baut Gegnerwagen aus echten erkannten Formationsdaten oder aus Klassenvorlagen zusammen.
+function New-Enemy($Game) {
+    $cat = [string]$Game.Route.Category
+    $kinds = @()
+    if (@($Game.Route.Formation).Count -gt 0) {
+        $kinds = @($Game.Route.Formation)
+    }
+    else {
+        switch -Regex ($cat) {
+            '^S'  { $kinds = @('Second','Second','First'); break }
+            '^IR' { $kinds = @('Second','First','Restaurant'); break }
+            '^IC' { $kinds = @('First','Second','Restaurant','First'); break }
+            default { $kinds = @('Second','First','Restaurant') }
+        }
+    }
+    $wagons = @()
+    foreach ($kind in $kinds) {
+        $w = New-Wagon $kind
+        # Passagieranzahl ist simuliert; die Auslastungsstufe ist nur grob.
+        if ($w.Kind -eq 'Second' -and $w.Capacity -gt 0 -and [int]$Game.Route.Stages[$Game.StageIndex].Occupancy -ge 3) {
+            $w.Passengers = [int][Math]::Ceiling($w.Capacity * 1.1)
+        }
+        $wagons += $w
+    }
+    $enemy = New-Train ('Gegner-' + $cat) $cat $wagons $true
+    $enemy.Money = 60
+    return $enemy
+}
+
