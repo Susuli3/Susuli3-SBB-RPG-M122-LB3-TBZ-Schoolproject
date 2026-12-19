@@ -1,8 +1,12 @@
-﻿# SBB JRPG – Lesbarkeitsfassung (Basis: v1.1)
+﻿# SBB JRPG – Lesbarkeitsänderungen der früheren v1.1R
 
-## Was geändert wurde
+## Was damals geändert wurde
 
-Diese Version hat dieselben PowerShell-Module und Manifeste wie v1.1.
+Dieses Dokument hält den Lesbarkeits-Refactor der v1.1R fest.
+Die heutige v1.4 baut auf der offiziellen v1.3 auf und hat weitere
+UI-Änderungen erhalten.
+
+Die damalige v1.1R hat dieselben PowerShell-Module und Manifeste wie v1.1.
 Die Implementierungen wurden **nicht neu programmiert**. Stattdessen wurden
 lange, zusammengedrängte Ausdrücke auf mehrere Zeilen verteilt,
 lokale Variablen in klar benannte Variablen umbenannt, und die Kommentare

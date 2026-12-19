@@ -134,8 +134,8 @@ function Battle-Loop($Game) {
             '7' {
                 Clear-ScreenSafe
                 Show-Section 'PERSONENGRUPPEN'
-                Say ('    [S] Schülergruppe   - ' + (Person-ItemDescription 'S'))
-                Say ('    [V] VIP-Gruppe      - ' + (Person-ItemDescription 'V'))
+                Show-MenuOption 'S' (Person-ItemDescription 'S')
+                Show-MenuOption 'V' (Person-ItemDescription 'V')
                 Say ''
                 $type = Read-Choice '  Personengruppe'
                 $result = Use-PassengerItem $player $type

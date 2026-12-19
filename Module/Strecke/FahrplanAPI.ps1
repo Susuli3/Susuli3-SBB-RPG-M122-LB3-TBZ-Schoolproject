@@ -21,7 +21,12 @@ function Set-RouteEndpoints([string]$From, [string]$To) {
 # Die Live-Verbindung wird auf drei spielbare Streckenabschnitte vereinfacht.
 # Auslastung und Formation sind nicht als exakte Personenzahlen zu verstehen.
 function Get-Route([bool]$ForceOffline) {
-    if ($ForceOffline) { return (Offline-Route) }
+    if ($ForceOffline) {
+        # Ausdrücklich ohne API starten. Der Grund bleibt im Savefile sichtbar.
+        $offlineRoute = Offline-Route
+        $offlineRoute.Source = 'OFFLINE / SIMULIERT (manuell)'
+        return $offlineRoute
+    }
     try {
         $url = 'https://transport.opendata.ch/v1/connections?from=' +
             [uri]::EscapeDataString($script:From) + '&to=' +
@@ -81,6 +86,10 @@ function Get-Route([bool]$ForceOffline) {
     catch {
         Say ('[API] Fahrplan nicht verfügbar: ' + $_.Exception.Message)
         Say '[API] Offline-Strecke wird verwendet.'
-        return (Offline-Route)
+        # Ein Fallback ist anders als ein gewollter Offline-Start.
+        # Source ist Teil der gespeicherten Route und bleibt nach dem Neustart erhalten.
+        $offlineRoute = Offline-Route
+        $offlineRoute.Source = 'OFFLINE / SIMULIERT (API-Fallback)'
+        return $offlineRoute
     }
 }

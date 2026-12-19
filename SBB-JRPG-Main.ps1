@@ -109,6 +109,9 @@ try {
             }
         }
         $game = New-Game $route
+        # Auch eine neu angelegte Route soll ihre echte Datenquelle im Log zeigen.
+        $routeMessage = 'Route geladen. Quelle: ' + (Get-RouteSourceLabel $game.Route) + '.'
+        Add-GameLog $game $routeMessage
         Save-Game $game
     }
     Say ('Spielstand: ' + $script:SaveFile)
@@ -139,7 +142,12 @@ try {
         Show-MenuOption '2' 'Depot / Shop'
         Show-MenuOption '3' 'Zugstatus und Strecke'
         Show-MenuOption '4' 'Savefile wechseln'
-        Show-MenuOption '5' 'Neue Route (API / Offline)'
+        if ($Offline) {
+            Show-MenuOption '5' 'Neue Route (Offline-Modus)'
+        }
+        else {
+            Show-MenuOption '5' 'Neue Route (API zuerst, Offline-Fallback)'
+        }
         Say ''
         Show-MenuOption '0' 'Spiel beenden'
         Say ''
@@ -196,29 +204,10 @@ try {
                 $game.StageIndex = 0
                 $game.InRun = $false
                 $game.Ending = ''
-
-                # Zeigt die tatsaechlich verwendete Datenquelle an.
-                # Die Offline-Option unterscheidet einen absichtlichen Offline-Start
-                # von einem automatischen Fallback nach einem fehlgeschlagenen API-Aufruf.
-                $routeSource = [string]$game.Route.Source
-
-                if ($Offline) {
-                    $sourceLabel = 'OFFLINE (erzwungen)'
-                }
-                elseif ($routeSource -like 'ECHT:*') {
-                    $sourceLabel = 'LIVE-API'
-                }
-                elseif ($routeSource -like 'OFFLINE*') {
-                    $sourceLabel = 'OFFLINE (API-Fallback)'
-                }
-                elseif ([string]::IsNullOrWhiteSpace($routeSource)) {
-                    $sourceLabel = 'UNBEKANNT'
-                }
-                else {
-                    $sourceLabel = $routeSource
-                }
-
-                $routeMessage = 'Route neu geladen. Quelle: ' + $sourceLabel + '.'
+                # Die Meldung erscheint sowohl direkt als auch nach dem nächsten
+                # Bildschirmwechsel unter LETZTE MELDUNGEN.
+                $routeMessage = 'Route neu geladen. Quelle: ' +
+                    (Get-RouteSourceLabel $game.Route) + '.'
                 Add-GameLog $game $routeMessage
                 Save-Game $game
                 Say $routeMessage

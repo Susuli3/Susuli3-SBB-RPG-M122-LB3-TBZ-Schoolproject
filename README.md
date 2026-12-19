@@ -1,10 +1,10 @@
-﻿# SBB JRPG – PowerShell-Modulversion mit Manifesten (M122)
+﻿# SBB JRPG v1.4 – PowerShell-Module mit Manifesten (M122)
 
 Diese Version verwendet **echte PowerShell-Module (`.psm1`) mit Manifesten (`.psd1`)**. Die `.ps1`-Dateien unterhalb
 von `Module/` sind kurze, kommentierte Kapitel innerhalb ihrer jeweiligen Module.
 **Die CLI bleibt eine `.ps1`-Datei.** Das Spiel ist weiterhin für Windows PowerShell 5.1 gedacht.
 
-**Lesbarkeitsfassung auf Basis von v1.1:** Siehe [LESBARKEIT.md](LESBARKEIT.md).
+**Lesbarkeitsgrundlage:** Siehe [LESBARKEIT.md](LESBARKEIT.md). Die offizielle v1.4 baut auf v1.3 auf.
 
 ## Schnellstart
 
@@ -18,8 +18,8 @@ Entpacken, dann im Ordner `SBB-JRPG` PowerShell öffnen:
 ```
 
 - **`-NewGame` ohne `-Offline`:** versucht die Swiss Transport API und verwendet bei Fehlern die Offline-Strecke.
-- **`-Offline`:** verwendet bewusst die Beispieldaten und macht keinen Fahrplanaufruf.
-- **`-SelfTest`:** führt die bestehenden sowie zusätzliche Modul-/Depot-Tests aus. **Keine Bildschirmbereinigung** im Testlauf.
+- **`-Offline`:** verwendet bewusst die Beispieldaten und macht keinen Fahrplanaufruf. Die Quelle wird als `OFFLINE (manuell)` angezeigt.
+- **`-SelfTest`:** prüft Spielregeln, Manifeste, Datentabellen und Quellkennzeichnungen. **Keine Bildschirmbereinigung** im Testlauf.
 - **`-Demo`:** zeigt die Regeln anhand eines Beispiels, ohne Interaktion.
 - Ohne `-NewGame` öffnet der Launcher einen vorhandenen Spielstand oder legt einen neuen an.
 
@@ -148,9 +148,19 @@ Get-Module Zug | Select-Object Name,Version,Path
 
 **Signaturen:** Diese ZIP enthaelt Quellcode ohne deine persoenlichen Authenticode-Signaturen. Wenn du eine signierte Release-Version erstellen willst, signiere die `.ps1`, `.psm1` und neuen `.psd1` erst nach dem Bearbeiten und Testen. Signiere nicht die Entwicklungsdateien, wenn du sie laufend aenderst.
 
-## v1.3.1: Konventionelle Modulmanifeste und lesbare Datentabellen
+## v1.3: Konventionelle Modulmanifeste und lesbare Datentabellen
 
 Siehe `START-HIER.md` fuer eine kurze Erklaerung zu den sechs Daten-`.psd1`
 (in `Daten/`), den gleichnamigen Modulmanifesten und den unveraenderten
-Spielbefehlen. In v1.3.1 wurden nur die Manifestnamen und Verweise auf sie
-auf die PowerShell-Konvention zurueckgestellt.
+Spielbefehlen. In der offiziellen v1.3 sind Manifestnamen und Verweise im PowerShell-Standard.
+
+## v1.4: Klare Herkunftsmeldungen und Depot-Ausrichtung
+
+- Nach `Neue Route` steht im Ereignisprotokoll **LIVE-API**,
+  **OFFLINE (manuell)** oder **OFFLINE (API-Fallback)** statt einer generischen Meldung.
+- Die Quellkennzeichnung bleibt in neuen Savefiles erhalten.
+  Alte Offline-Spielstände erscheinen weiterhin als `OFFLINE (simuliert)`.
+- Das Depot nutzt für alle Produkte dieselbe Spaltenformatierung;
+  die Menütasten stehen auf derselben Position.
+- Personengruppen-Aktionen verwenden dieselbe Menühilfe wie andere Menüs.
+- Die bisherigen Kampf-/Depot-Regeln, Preise und JSON-Schema-Version bleiben gleich.

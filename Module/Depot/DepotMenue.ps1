@@ -7,6 +7,15 @@ Diese Implementierungsdatei wird von Depot.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
+# Show-DepotOption: Einheitliche Spalten fuer Taste, Artikel, Preis und Wirkung.
+# Die Einrueckung wird nur einmal hier festgelegt. Anders als feste Leerzeichen
+# bleibt die Ausrichtung korrekt, wenn eine Preiszahl laenger wird.
+# Diese Hilfsfunktion bleibt privat im Depot-Modul.
+function Show-DepotOption([string]$Key, [string]$Name, [string]$PriceText, [string]$Description) {
+    Say ('    [{0}] {1,-15} {2,-10} {3}' -f $Key, $Name, $PriceText, $Description)
+}
+
+
 # Depot-Loop: Hauptschleife des Shops.
 # Jeder Kauf prüft das Guthaben über Buy-Item. Im Anschluss an die Auswahl
 # wird gespeichert. Der kostenlose Service wird bewusst manuell ausgefuehrt.
@@ -23,11 +32,14 @@ function Depot-Loop($Game) {
         $stationJokerPrice = [int]$script:DepotUpgrades.BahnhofJoker.Price
         $schoolGroupPrice = [int]((Get-PassengerItemDefinition 'S').Price)
         $vipGroupPrice = [int]((Get-PassengerItemDefinition 'V').Price)
+
         $stationStatus = if ($Game.StationUnlocked) {
             'Freigeschaltet'
-        } else {
+        }
+        else {
             'Gesperrt'
         }
+
         Clear-ScreenSafe
         Show-Section 'DEPOT / SHOP'
         Show-DepotTrainSummary $Game.Player
@@ -35,28 +47,36 @@ function Depot-Loop($Game) {
         Show-RecentLog $Game
 
         Show-Subsection 'WAGEN KAUFEN'
-        Say ('    [1] 2. Klasse     CHF ' + $secondClassPrice + '   Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.')
-        Say ('    [2] 1. Klasse     CHF ' + $firstClassPrice + '   Komfortwagen: weniger Plätze, dafür hoher Schaden pro Passagier.')
-        Say ('    [3] Restaurant    CHF ' + $restaurantPrice + '   Supportwagen: produziert 1 Essen pro Runde im Kampf.')
+        Show-DepotOption '1' '2. Klasse' ('CHF ' + $secondClassPrice) 'Viele Passagiere und HP; wenig Schaden.'
+        Show-DepotOption '2' '1. Klasse' ('CHF ' + $firstClassPrice) 'Weniger Plätze; hoher Schaden pro Passagier.'
+        Show-DepotOption '3' 'Restaurant' ('CHF ' + $restaurantPrice) 'Produziert 1 Essen pro Kampfrunde.'
 
         Show-Subsection 'UPGRADES / EVOS'
-        Say ('    [4] Doppelstock   CHF ' + $doubleDeckPrice + '   1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.')
-        Say ('    [5] Compliance    CHF ' + $compliancePrice + '   Weniger ungültige Tickets; Kontrollen werden sicherer.')
-        Say ('   [6] Bahnhof-Joker ' + $(if ($Game.StationUnlocked) {
-            '--- bereits frei'
-        } else {
-            ('CHF ' + $stationJokerPrice + '   Erlaubt Stationsaktionen in Bahnhof-Stages.')
-        }))
+        Show-DepotOption '4' 'Doppelstock' ('CHF ' + $doubleDeckPrice) '1./2.-Klasse-Wagen: doppelte Kapazität.'
+        if ($Game.Player.InspectorUpgrade -lt 3) {
+            Show-DepotOption '5' 'Compliance' ('CHF ' + $compliancePrice) 'Weniger ungültige Tickets und Strafrisiko.'
+        }
+        else {
+            Show-DepotOption '5' 'Compliance' 'MAXIMUM' 'Bereits vollständig verbessert.'
+        }
+        if ($Game.StationUnlocked) {
+            Show-DepotOption '6' 'Bahnhof-Joker' 'FREI' 'Bereits freigeschaltet.'
+        }
+        else {
+            Show-DepotOption '6' 'Bahnhof-Joker' ('CHF ' + $stationJokerPrice) 'Stationsaktionen an Bahnhof-Etappen.'
+        }
         if ($nextEvolution.Available) {
-            Say ('   [7] Zug-Evolution CHF ' + $nextEvolution.Cost + '   ' + $nextEvolution.Label + '   - ' + $nextEvolution.Description)
-        } else {
-            Say '    [7] Zug-Evolution ---      Maximalstufe bereits erreicht.'
+            Show-DepotOption '7' 'Zug-Evolution' ('CHF ' + $nextEvolution.Cost) $nextEvolution.Label
+            Say ('        ' + $nextEvolution.Description)
+        }
+        else {
+            Show-DepotOption '7' 'Zug-Evolution' 'MAXIMUM' 'Höchste Zugkategorie erreicht.'
         }
 
         Show-Subsection 'VERSORGUNG / PERSONEN'
-        Say '    [8] Service gratis         Stellt HP, Energie, Wagons und Standard-Passagiere wieder her.'
-        Say ('    [9] Schülergruppe CHF ' + $schoolGroupPrice + '   Einsetzbares Personen-Item für 2.-Klasse-Wagen.')
-        Say ('    [A] VIP-Gruppe    CHF ' + $vipGroupPrice + '   Einsetzbares Personen-Item für 1.-Klasse-Wagen.')
+        Show-DepotOption '8' 'Service' 'GRATIS' 'HP, Energie, Wagen und Standard-Passagiere.'
+        Show-DepotOption '9' 'Schülergruppe' ('CHF ' + $schoolGroupPrice) 'Personen-Item für 2.-Klasse-Wagen.'
+        Show-DepotOption 'A' 'VIP-Gruppe' ('CHF ' + $vipGroupPrice) 'Personen-Item für 1.-Klasse-Wagen.'
 
         Say ''
         Show-MenuOption 'D' 'Wagendetails anzeigen'

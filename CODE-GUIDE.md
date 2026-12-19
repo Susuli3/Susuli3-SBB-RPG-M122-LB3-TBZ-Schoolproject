@@ -166,7 +166,7 @@ Abhaengigkeitslisten pflegen zu muessen.
 **Signierung:** Diese neue Version ist absichtlich unsigniert. Nach Updates
 kannst du beim Release alle `.ps1`, `.psm1` und `.psd1` gemeinsam signieren.
 
-## 10. Neue Datentabellen (v1.3 Preview)
+## 10. Datentabellen (seit der offiziellen v1.3)
 
 Die Dateien im Ordner `Daten/` sind **keine** Modulmanifeste, obwohl auch
 sie die Endung `.psd1` tragen. Die Module laden sie ueber

@@ -30,5 +30,6 @@ Export-ModuleMember -Function @(
     'Show-BattleSummary',
     'Show-DepotTrainSummary',
     'Show-Train',
-    'Show-Stage'
+    'Show-Stage',
+    'Get-RouteSourceLabel'
 )

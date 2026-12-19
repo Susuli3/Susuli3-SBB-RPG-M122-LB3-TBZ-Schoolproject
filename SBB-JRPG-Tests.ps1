@@ -216,6 +216,27 @@ function Run-SelfTest {
     $enemyKinds = @($formationEnemy.Wagons | ForEach-Object { $_.Kind }) -join ','
     Assert-True ($enemyKinds -eq 'First,Second,Restaurant,First') 'Gegnerformationen bleiben unveraendert'
 
+    # TEST 19: Die aktuelle Datenquelle ist kein generisches 'Route neu geladen'.
+    # Auch ältere Offline-Saves behalten eine verständliche Bezeichnung.
+    $forcedOfflineRoute = Get-Route $true
+    Assert-True (
+        (Get-RouteSourceLabel $forcedOfflineRoute) -eq 'OFFLINE (manuell)'
+    ) 'Manueller Offline-Modus wird sichtbar gekennzeichnet'
+
+    $apiRoute = [pscustomobject]@{ Source = 'ECHT: Transport API (Stops, Verspätung, Auslastungsstufe)' }
+    Assert-True (
+        (Get-RouteSourceLabel $apiRoute) -eq 'LIVE-API (Fahrplan)'
+    ) 'Live-Datenquelle wird sichtbar gekennzeichnet'
+
+    $fallbackRoute = [pscustomobject]@{ Source = 'OFFLINE / SIMULIERT (API-Fallback)' }
+    Assert-True (
+        (Get-RouteSourceLabel $fallbackRoute) -eq 'OFFLINE (API-Fallback)'
+    ) 'API-Fallback wird sichtbar gekennzeichnet'
+
+    Assert-True (
+        (Get-RouteSourceLabel (Offline-Route)) -eq 'OFFLINE (simuliert)'
+    ) 'Alte Offline-Spielstände erhalten weiterhin eine korrekte Kennzeichnung'
+
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'
     if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }

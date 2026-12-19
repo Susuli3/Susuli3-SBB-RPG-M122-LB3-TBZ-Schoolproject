@@ -28,6 +28,7 @@
         'Show-DepotTrainSummary'
         'Show-Train'
         'Show-Stage'
+        'Get-RouteSourceLabel'
     )
     CmdletsToExport   = @()
     VariablesToExport = @()

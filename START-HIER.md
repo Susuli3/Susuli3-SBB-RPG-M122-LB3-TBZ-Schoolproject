@@ -1,9 +1,10 @@
-﻿# SBB JRPG v1.3.1 — Start hier
+﻿# SBB JRPG v1.4 — Start hier
 
-Diese **Testversion** basiert auf **v1.1R**. Die Spielregeln und der JSON-Spielstand
-sollen unveraendert bleiben. Teste sie zuerst in einem **separaten Ordner**.
+Diese Version setzt die **offizielle v1.3** fort. Sie verbessert Menüs und die
+Anzeige der API-/Offline-Quelle; Spielregeln und JSON-Schema bleiben erhalten.
+Teste sie zuerst in einem **separaten Ordner**.
 
-## Die drei Arten von Dateien
+## Die vier Arten von Dateien
 
 | Datei | Aufgabe | Beispiel |
 |---|---|---|
@@ -60,6 +61,11 @@ Im ausgepackten Verzeichnis `SBB-JRPG`:
 
 Der Selbsttest kontrolliert neben der bisherigen Mechanik die sieben
 Manifeste und die sechs Datentabellen. Keine Netzverbindung notwendig.
+
+**Route prüfen:** Im Hauptmenü steht nach dem Neuladen unter
+`LETZTE MELDUNGEN` jetzt `LIVE-API (Fahrplan)`, `OFFLINE (manuell)`
+oder `OFFLINE (API-Fallback)`. Unter `Zugstatus und Strecke` steht
+die Quelle ebenfalls. Der Offline-Modus führt keinen API-Aufruf aus.
 
 **Hinweis zur Signatur:** Diese neuen/geaenderten Dateien sind **unsigniert**.
 Mit deiner bekannten Entwicklungs-Signierung erst eine fertige Release-Kopie signieren.

@@ -81,24 +81,31 @@ function Show-BattleSummary($Game) {
 function Show-DepotTrainSummary($Train) {
     $stats = Get-Stats $Train
     Show-Subsection 'DEIN ZUG'
-    Say ('    {0} [{1}]   CHF {2}   HP {3}/{4}   ATK {5}   Passagiere {6}/{7}   EN {8}/{9}   Food {10}' -f
-        $Train.Name, $Train.Category, $Train.Money,
+
+    # Die wichtigsten Werte auf kurze Zeilen verteilen, statt ein einziges
+    # langes Statusband auf kleinen PowerShell-Fenstern umbrechen zu lassen.
+    Say ('    {0} [{1}]   |   CHF {2}' -f $Train.Name, $Train.Category, $Train.Money)
+    Say ('    HP {0}/{1}   |   ATK {2}   |   Passagiere {3}/{4}' -f
         $Train.HP, $stats.MaxHP, $stats.Attack,
-        $stats.Passengers, $stats.Capacity,
+        $stats.Passengers, $stats.Capacity)
+    Say ('    Energie {0}/{1}   |   Essen {2}' -f
         $Train.Energy, $Train.MaxEnergy, $Train.Food)
-    $labels = @()
+
+    # Die Wagen werden einzeln gelistet, damit auch lange Wagenbezeichnungen
+    # und mehr als drei Wagen nicht zu einer unlesbaren Zeile werden.
     $wagonNumber = 1
     foreach ($wagon in @($Train.Wagons)) {
-        $status = if ($wagon.Derailed) { 'ENTGLEIST' } else { 'ok' }
-        $labels += ('{0}:{1} {2}/{3} {4}' -f $wagonNumber,(Wagon-Label $wagon),$wagon.Passengers,$wagon.Capacity,$status)
+        $status = if ($wagon.Derailed) { 'ENTGLEIST' } else { 'aktiv' }
+        Say ('    Wagen {0}: {1}   |   Passagiere {2}/{3}   |   {4}' -f
+            $wagonNumber, (Wagon-Label $wagon),
+            $wagon.Passengers, $wagon.Capacity, $status)
         $wagonNumber++
     }
-    if ($labels.Count -gt 0) { Say ('    Wagen: ' + ($labels -join '  |  ')) }
+
     if ($stats.Overcrowded -gt 0) {
-        Say ('    Überfüllung: +' + $stats.Overcrowded + ' Passagiere -> Angriffs-/Abwehrmalus')
+        Say ('    Überfüllung: +{0} Passagiere; Angriffs-/Abwehrmalus' -f $stats.Overcrowded)
     }
 }
-
 
 # Show-Train: Detaillierte Zuganzeige: HP, Schaden, Passagiere, Energie und Wagen.
 function Show-Train($Train) {
@@ -126,6 +133,34 @@ function Show-Train($Train) {
 }
 
 
+# Get-RouteSourceLabel: Kurzbezeichnung fuer die tatsaechlich genutzte Quelle.
+# Alte Savefiles mit 'OFFLINE / SIMULIERT' bleiben lesbar: Ihr genauer
+# Offline-Grund war damals noch nicht gespeichert.
+function Get-RouteSourceLabel($Route) {
+    if ($null -eq $Route) { return 'UNBEKANNT' }
+
+    $source = [string]$Route.Source
+
+    if ($source -like 'ECHT:*') {
+        return 'LIVE-API (Fahrplan)'
+    }
+    if ($source -like '*API-Fallback*') {
+        return 'OFFLINE (API-Fallback)'
+    }
+    if ($source -like '*manuell*') {
+        return 'OFFLINE (manuell)'
+    }
+    if ($source -like 'OFFLINE*') {
+        return 'OFFLINE (simuliert)'
+    }
+    if ([string]::IsNullOrWhiteSpace($source)) {
+        return 'UNBEKANNT'
+    }
+
+    return $source
+}
+
+
 # Show-Stage: Zeigt Streckenabschnitt, Halt, Baustelle, Verspätung und Datenquelle.
 function Show-Stage($Game) {
     $stage = $Game.Route.Stages[$Game.StageIndex]
@@ -134,6 +169,6 @@ function Show-Stage($Game) {
     $constructionLabel = if ($stage.Construction) { 'Ja' } else { 'Nein' }
     Say ('    Bahnhof: {0}   |   Verspätung: {1} Min.' -f $stationLabel,$stage.Delay)
     Say ('    Auslastungsstufe: {0}   |   Baustelle: {1}' -f $stage.Occupancy,$constructionLabel)
-    Say ('    Quelle: {0}' -f $Game.Route.Source)
+    Say ('    Quelle: {0}' -f (Get-RouteSourceLabel $Game.Route))
     Say ('    Zugformation: {0}' -f $Game.Route.FormationSource)
 }
