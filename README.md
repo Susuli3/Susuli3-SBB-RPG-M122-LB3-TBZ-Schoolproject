@@ -1,4 +1,4 @@
-# SBB JRPG v0.13.2 - Handbuchbibliothek
+# SBB JRPG v0.14 - Architektur und Lesbarkeit
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
 Diese Ausgabe enthaelt den gesamten spielbaren CUI-Stand aus v0.11 sowie die
@@ -217,13 +217,21 @@ besitzen eigene Einstiege. [0] oder ENTER geht eine Ebene zurück,
 Spielansicht zurück. [H] führt innerhalb des Handbuchs zum Gesamtindex.
 Es werden keine Kampfzüge verbraucht und keine Spielstände verändert.
 
-Texte stehen in `Module/Anzeige/Sprache/de-CH.json`. Unter `Handbuch.Knoten`
-stehen Titel, Abschnitte und Kinder (stabile IDs). `Handbuch.Kontexte` ordnet
-Menüs vollständigen Knotenpfaden zu. Mehrere Bücher können dieselbe ID
-referenzieren, z. B. Niederlage; der aktuelle Pfad bestimmt die Elternansicht.
-Neue Knoten können ohne Änderung der Menülogik ergänzt werden. Keine Zyklen
-oder fehlenden Verweise anlegen. Platzhalter wie `{0}` beibehalten.
-Das Spiel nach Änderungen neu starten.
+Allgemeine Spieltexte: `Module/Anzeige/Sprache/de-CH.json`.
+Das Handbuch ist davon getrennt:
+
+- `Module/Anzeige/Handbuch/de-CH.json`: Navigationstexte, Titel und Abschnitte.
+- `Module/Anzeige/Handbuch/Struktur.json`: Kinder-IDs und Kontextpfade.
+- Je eine `.schema.json`-Datei validiert die beiden Datenressourcen.
+
+Mehrere Bücher können dieselbe ID referenzieren, z. B. Niederlage. Der
+aktuelle Pfad bestimmt die Elternansicht. Neue Knoten müssen in beiden
+Handbuchdateien dieselbe stabile ID erhalten. Keine Zyklen oder fehlenden
+Verweise anlegen. Platzhalter wie `{0}` beibehalten. Spiel neu starten.
+
+Die öffentlichen Einstiege bleiben Main und Tests. Interne Menüabläufe,
+Testfunktionen, Ansichten und Dateizugriffe sind in eigene Dateien getrennt.
+Siehe `CODE-GUIDE.md` für die aktuelle Zuordnung.
 
 Statische JSON-Definitionen enthalten `@Text:`-Verweise für sichtbare Namen
 und Beschreibungen. Spielwerte, IDs, gespeicherte Namen, alte Protokolle,

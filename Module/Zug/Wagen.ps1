@@ -135,8 +135,8 @@ function Store-Wagon($Train, [int]$Index) {
     if ($Index -lt 0 -or $Index -ge @($Train.Wagons).Count) { return $false }
     $chosen = $Train.Wagons[$Index]
     $remainingWagons = @()
-    for ($i = 0; $i -lt @($Train.Wagons).Count; $i++) {
-        if ($i -ne $Index) { $remainingWagons += $Train.Wagons[$i] }
+    for ($wagonIndex = 0; $wagonIndex -lt @($Train.Wagons).Count; $wagonIndex++) {
+        if ($wagonIndex -ne $Index) { $remainingWagons += $Train.Wagons[$wagonIndex] }
     }
     if (@($remainingWagons | Where-Object { $_.Kind -in @('First', 'Second') }).Count -lt 1) {
         return $false
@@ -162,8 +162,8 @@ function Equip-OwnedWagon($Train, [int]$Index) {
     if ($Index -lt 0 -or $Index -ge @($Train.OwnedWagons).Count) { return $false }
     $wagon = $Train.OwnedWagons[$Index]
     $remaining = @()
-    for ($i = 0; $i -lt @($Train.OwnedWagons).Count; $i++) {
-        if ($i -ne $Index) { $remaining += $Train.OwnedWagons[$i] }
+    for ($wagonIndex = 0; $wagonIndex -lt @($Train.OwnedWagons).Count; $wagonIndex++) {
+        if ($wagonIndex -ne $Index) { $remaining += $Train.OwnedWagons[$wagonIndex] }
     }
     $Train.OwnedWagons = @($remaining)
     Attach-Wagon $Train $wagon

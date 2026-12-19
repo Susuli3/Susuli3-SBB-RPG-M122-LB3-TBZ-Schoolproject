@@ -98,9 +98,9 @@ function Add-WagonDamage($Train, [int]$Amount, [int]$TargetIndex = -1) {
     $applied = 0
     $start = if ($TargetIndex -ge 0) { $TargetIndex } else { 0 }
 
-    for ($i = $start; $i -lt @($Train.Wagons).Count; $i++) {
+    for ($wagonIndex = $start; $wagonIndex -lt @($Train.Wagons).Count; $wagonIndex++) {
         if ($remaining -le 0) { break }
-        $wagon = $Train.Wagons[$i]
+        $wagon = $Train.Wagons[$wagonIndex]
         if ($wagon.Derailed -or [int]$wagon.HP -le 0) { continue }
 
         $taken = [Math]::Min($remaining, [int]$wagon.HP)

@@ -28,8 +28,8 @@ function New-PerformanceRecord($Game, $Enemy, [bool]$IsBoss = $false) {
 
 function Get-InspectionFine([int]$Ejected, [int]$CurrentMoney) {
     $uncapped = [Math]::Max(0, $Ejected) * [int]$script:EconomyRules.FinePerEjectedPassenger
-    $cap = [int][Math]::Floor([Math]::Max(0, $CurrentMoney) * [double]$script:EconomyRules.FineMaximumPercentOfMoney / 100.0)
-    return [Math]::Min($uncapped, $cap)
+    $maximumFine = [int][Math]::Floor([Math]::Max(0, $CurrentMoney) * [double]$script:EconomyRules.FineMaximumPercentOfMoney / 100.0)
+    return [Math]::Min($uncapped, $maximumFine)
 }
 
 function Get-BattleSettlement($Game, [bool]$Victory) {
@@ -70,7 +70,7 @@ function Get-BattleSettlement($Game, [bool]$Victory) {
             )
         )
         $money = [Math]::Max(1, [int][Math]::Round([int]$script:EconomyRules.BaseVictoryCHF * $multiplier / 100.0))
-        $xp = [Math]::Max(1, [int][Math]::Round([int]$script:EconomyRules.BaseVictoryXP * $multiplier / 100.0))
+        $experiencePoints = [Math]::Max(1, [int][Math]::Round([int]$script:EconomyRules.BaseVictoryXP * $multiplier / 100.0))
     }
     else {
         # Hoher Gegnerlevel und knappe Niederlage senken die Strafe.
@@ -80,12 +80,12 @@ function Get-BattleSettlement($Game, [bool]$Victory) {
         ))
         $money = -[Math]::Min([int]$player.Money,
             [Math]::Max(1, [int][Math]::Round([int]$script:EconomyRules.BaseDefeatCHF * $penaltyPercent / 100.0)))
-        $xp = 0
+        $experiencePoints = 0
         $multiplier = $penaltyPercent
     }
     return [pscustomobject]@{
         Money = [int]$money
-        XP = [int]$xp
+        XP = [int]$experiencePoints
         MultiplierPercent = [int]$multiplier
         LevelModifierPercent = [int]$difficulty
         StrengthModifierPercent = [int]$strengthBonus

@@ -1,0 +1,39 @@
+﻿#requires -Version 7.6
+# Prüft die interne Aufteilung und die Modulmanifeste.
+
+function Run-ProjectStructureTests {
+    Show-Subsection 'PROJEKTSTRUKTUR'
+    $projectRoot = Split-Path -Parent $PSScriptRoot
+    $requiredFiles = @(
+        'Module/Anzeige/Handbuch/Struktur.json'
+        'Module/Anzeige/Handbuch/de-CH.json'
+        'Module/Anzeige/Handbuch/HandbuchDaten.ps1'
+        'Module/Anzeige/Handbuch/HandbuchNavigation.ps1'
+        'Module/Anzeige/Handbuch/Handbuch.ps1'
+        'Module/System/Spielstart/SpielstandAuswahl.ps1'
+        'Module/System/Spielstart/FahrtenMenue.ps1'
+        'Module/Depot/Shop/KaufMenue.ps1'
+        'Module/Speicher/SpielstandLesen.ps1'
+        'Module/Speicher/SpielstandSchreiben.ps1'
+        'Tests/Selbsttest.ps1'
+        'Tests/Demo.ps1'
+    )
+    foreach ($relativePath in $requiredFiles) {
+        Assert-True (Test-Path -LiteralPath (Join-Path $projectRoot $relativePath) -PathType Leaf) ('Datei vorhanden: ' + $relativePath)
+    }
+    foreach ($powerShellFile in Get-ChildItem -LiteralPath $projectRoot -Recurse -File | Where-Object { $_.Extension -in @('.ps1', '.psm1', '.psd1') }) {
+        $tokens = $null
+        $parseErrors = $null
+        [void][System.Management.Automation.Language.Parser]::ParseFile($powerShellFile.FullName, [ref]$tokens, [ref]$parseErrors)
+        Assert-True (@($parseErrors).Count -eq 0) ('PowerShell-Syntax: ' + $powerShellFile.Name)
+    }
+    $moduleDirectory = Join-Path $projectRoot 'Module'
+    $moduleImplementations = @(Get-ChildItem -LiteralPath $moduleDirectory -Recurse -File -Filter '*.psm1')
+    foreach ($moduleImplementation in $moduleImplementations) {
+        $manifestPath = [System.IO.Path]::ChangeExtension($moduleImplementation.FullName, '.psd1')
+        $manifestData = Import-PowerShellDataFile -LiteralPath $manifestPath
+        foreach ($relativePath in $manifestData.FileList) {
+            Assert-True (Test-Path -LiteralPath (Join-Path $moduleImplementation.DirectoryName $relativePath) -PathType Leaf) ('Manifestdatei: ' + $relativePath)
+        }
+    }
+}

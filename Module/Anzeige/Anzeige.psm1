@@ -8,10 +8,19 @@ Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -DisableNameChecking
 
 . (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
+. (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
 . (Join-Path $PSScriptRoot 'Konsole.ps1')
+. (Join-Path $PSScriptRoot 'Konsole/TerminalStil.ps1')
+. (Join-Path $PSScriptRoot 'Konsole/Gesundheitsanzeige.ps1')
+. (Join-Path $PSScriptRoot 'Konsole/Animationen.ps1')
 . (Join-Path $PSScriptRoot 'Raster.ps1')
+. (Join-Path $PSScriptRoot 'WagenRaster.ps1')
 . (Join-Path $PSScriptRoot 'Meldungen.ps1')
 . (Join-Path $PSScriptRoot 'Zuganzeigen.ps1')
+. (Join-Path $PSScriptRoot 'Streckenanzeigen.ps1')
+. (Join-Path $PSScriptRoot 'Handbuch/HandbuchDaten.ps1')
+. (Join-Path $PSScriptRoot 'Handbuch/HandbuchNavigation.ps1')
+. (Join-Path $PSScriptRoot 'Handbuch/Handbuch.ps1')
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

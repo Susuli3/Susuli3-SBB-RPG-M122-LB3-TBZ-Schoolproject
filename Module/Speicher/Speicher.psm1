@@ -15,6 +15,9 @@ Import-Module (Join-Path $PSScriptRoot '../Wirtschaft/Wirtschaft.psd1') -ErrorAc
 . (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot 'NeuesSpiel.ps1')
 . (Join-Path $PSScriptRoot 'Speicherdateien.ps1')
+. (Join-Path $PSScriptRoot 'Sicherungen.ps1')
+. (Join-Path $PSScriptRoot 'SpielstandLesen.ps1')
+. (Join-Path $PSScriptRoot 'SpielstandSchreiben.ps1')
 . (Join-Path $PSScriptRoot 'SaveSchema.ps1')
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport

@@ -8,10 +8,10 @@ in ihrer bestehenden Reihenfolge. Kein separates Spielmodul.
 
 # PowerShell 7 nutzt bereits UTF-8 für neue Textdateien. Die Einstellungen
 # betreffen hier zusätzlich die Konsole; ohne Konsolenhost sind sie optional.
-$utf8 = [System.Text.UTF8Encoding]::new($false)
-$OutputEncoding = $utf8
-try { [Console]::InputEncoding = $utf8 } catch { }
-try { [Console]::OutputEncoding = $utf8 } catch { }
+$utf8Encoding = [System.Text.UTF8Encoding]::new($false)
+$OutputEncoding = $utf8Encoding
+try { [Console]::InputEncoding = $utf8Encoding } catch { }
+try { [Console]::OutputEncoding = $utf8Encoding } catch { }
 
 # Importiere die Modulmanifeste relativ zu Module/System.
 $moduleRoot = Split-Path -Parent $PSScriptRoot

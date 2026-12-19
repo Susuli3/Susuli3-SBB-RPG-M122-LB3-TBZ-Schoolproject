@@ -1,0 +1,65 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "Knoten",
+        "Kontexte"
+    ],
+    "properties": {
+        "Knoten": {
+            "type": "object",
+            "required": [
+                "Bibliothek"
+            ],
+            "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+            },
+            "additionalProperties": {
+                "type": "object",
+                "required": [
+                    "Kinder"
+                ],
+                "properties": {
+                    "Kinder": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                        },
+                        "uniqueItems": true
+                    }
+                },
+                "additionalProperties": false
+            }
+        },
+        "Kontexte": {
+            "type": "object",
+            "required": [
+                "Start",
+                "Settings",
+                "Fahrten",
+                "Kampf",
+                "Spezialaktionen",
+                "Bahnhof",
+                "Depot",
+                "Builder",
+                "Shop",
+                "Wagen",
+                "Upgrades",
+                "Markt",
+                "Vertraege",
+                "Regionen"
+            ],
+            "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+            },
+            "additionalProperties": {
+                "type": "string",
+                "pattern": "^Bibliothek(?:/[A-Za-z][A-Za-z0-9]*)*$"
+            }
+        }
+    }
+}

@@ -1,7 +1,7 @@
 ﻿#requires -Version 7.6
 <#
-Zuganzeigen.ps1 - Zug- und Streckenanzeigen
-Formatiert Status, Wagen, Passagiere und Streckeninformationen.
+Zuganzeigen.ps1 - Zuganzeigen
+Formatiert Status, Wagen und Passagiere.
 
 Diese Implementierungsdatei wird von Anzeige.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
@@ -176,110 +176,6 @@ function Show-Train($Train) {
     Show-WagonGrid $Train
 }
 
-
-# Get-RouteSourceLabel: Kurzbezeichnung fuer die tatsaechlich genutzte Quelle.
-# Alte Savefiles mit 'OFFLINE / SIMULIERT' bleiben lesbar: Ihr genauer
-# Offline-Grund war damals noch nicht gespeichert.
-function Get-RouteSourceLabel($Route) {
-    if ($null -eq $Route) { return (Get-GameText 'Zuganzeigen.Unbekannt') }
-
-    $source = [string]$Route.Source
-
-    if ($source -like 'ECHT:*') {
-        return (Get-GameText 'Zuganzeigen.LiveApiFahrplan')
-    }
-    if ($source -like '*API-Fallback*') {
-        return (Get-GameText 'Zuganzeigen.OfflineApiFallback')
-    }
-    if ($source -like '*manuell*') {
-        return (Get-GameText 'Zuganzeigen.OfflineManuell')
-    }
-    if ($source -like 'OFFLINE*') {
-        return (Get-GameText 'Zuganzeigen.OfflineSimuliert')
-    }
-    if ([string]::IsNullOrWhiteSpace($source)) {
-        return (Get-GameText 'Zuganzeigen.Unbekannt')
-    }
-
-    return $source
-}
-
-
-# Show-Stage: Zeigt Streckenabschnitt, Halt, Baustelle, Verspätung und Datenquelle.
-function Show-Stage($Game) {
-    $stage = $Game.Route.Stages[$Game.StageIndex]
-    Show-Subsection ((Get-GameText 'Zuganzeigen.Strecke012') -f ($Game.StageIndex + 1), @($Game.Route.Stages).Count, $stage.Name)
-
-    $stationLabel = if ($stage.Station) { (Get-GameText 'Zuganzeigen.Ja') } else { (Get-GameText 'Zuganzeigen.Nein') }
-    if ($null -ne $Game.Battle -and $null -ne $Game.Battle.Journey) {
-        $stationLabel = if ([int]$Game.Battle.Journey.StationWindowTurn -eq
-            [int]$Game.Battle.Turn) { (Get-GameText 'Zuganzeigen.JaAnkunft') } else { (Get-GameText 'Zuganzeigen.NeinUnterwegs') }
-    }
-    $constructionLabel = if ($stage.Construction) { (Get-GameText 'Zuganzeigen.Ja') } else { (Get-GameText 'Zuganzeigen.Nein') }
-
-    # Die gewohnten Paare bleiben erhalten und werden bei Bedarf umgebrochen.
-    Show-InlineFields -Fields @(
-        ((Get-GameText 'Zuganzeigen.Bahnhof0') -f $stationLabel)
-        ((Get-GameText 'Zuganzeigen.Verspatung0Min') -f $stage.Delay)
-    )
-    Show-InlineFields -Fields @(
-        ((Get-GameText 'Zuganzeigen.Auslastungsstufe0') -f $stage.Occupancy)
-        ((Get-GameText 'Zuganzeigen.Baustelle0') -f $constructionLabel)
-    )
-    Show-InlineFields -Fields @(((Get-GameText 'Zuganzeigen.Quelle0') -f (Get-RouteSourceLabel $Game.Route)))
-    Show-InlineFields -Fields @(((Get-GameText 'Zuganzeigen.Zugformation0') -f $Game.Route.FormationSource))
-
-    # Der Fahrplan ist eine gespeicherte Momentaufnahme; der Zaehler
-    # gehoert ausschliesslich zum aktuellen Kampf und wird mitgesichert.
-    $stops = @($Game.Route.JourneyStops)
-    if ($stops.Count -ge 2) {
-        if ($null -eq $Game.Battle -or $null -eq $Game.Battle.Journey) {
-            Say ((Get-GameText 'Zuganzeigen.Halteplan012HalteGespeichert') -f
-                $stops[0].Name, $stops[$stops.Count - 1].Name, $stops.Count)
-        }
-        else {
-            $journey = $Game.Battle.Journey
-            if ([int]$journey.StationWindowTurn -eq [int]$Game.Battle.Turn) {
-                Say ((Get-GameText 'Zuganzeigen.AmBahnhof0BahnhofJokerDieseRunde') -f
-                    $stops[[int]$journey.CurrentStopIndex].Name)
-            }
-            elseif ($journey.Finished -or [int]$journey.NextStopIndex -ge $stops.Count) {
-                Say ((Get-GameText 'Zuganzeigen.EndbahnhofErreicht0KampfWirdFortgesetzt') -f
-                    $stops[$stops.Count - 1].Name)
-            }
-            else {
-                Say ((Get-GameText 'Zuganzeigen.NachsterHalt0In1Zugen') -f
-                    $stops[[int]$journey.NextStopIndex].Name,
-                    $journey.TurnsToNextStop)
-            }
-        }
-    }
-}
-
-
-# Halteplan-Anzeige: vorhandene Menueoptik, keine neue Tabelle.
-# Die API-Snapshot-Zeiten sind informative Ausgangsdaten, die Spielzugzahl
-# ist die tatsaechliche Regel fuer die naechste Ankunft.
-function Show-JourneyStopList($Route) {
-    $stops = @($Route.JourneyStops)
-    if ($stops.Count -lt 2) {
-        Say (Get-GameText 'Zuganzeigen.KlassischeStreckeStationsangabenStehenInDenEtappen')
-        return
-    }
-
-    Show-Subsection ((Get-GameText 'Zuganzeigen.Halteplan0Halte') -f $stops.Count)
-    for ($index = 0; $index -lt $stops.Count; $index++) {
-        $stop = $stops[$index]
-        if ($index -eq 0) {
-            $timing = (Get-GameText 'Zuganzeigen.FahrplanStart')
-        }
-        else {
-            $timing = ((Get-GameText 'Zuganzeigen.Nach0ZugenAbLetztemHalt') -f $stop.TurnsFromPrevious)
-        }
-        Say ('    {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing)
-    }
-    Say (Get-GameText 'Zuganzeigen.DerFahrplanBleibtFurDiesenSpielstandUnverandert')
-}
 
 
 # Show-QuickTrainSummary: Nur für die nächste Entscheidung nötige Werte.

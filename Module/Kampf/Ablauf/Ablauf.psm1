@@ -15,6 +15,7 @@ Import-Module (Join-Path $PSScriptRoot '../../Wirtschaft/Wirtschaft.psd1') -Erro
 . (Join-Path $PSScriptRoot '../../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot 'Runden.ps1')
 . (Join-Path $PSScriptRoot 'Kampfmenue.ps1')
+. (Join-Path $PSScriptRoot 'Kampfergebnis.ps1')
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

@@ -1,0 +1,54 @@
+﻿#requires -Version 7.6
+# Depot-Informationen und Bestandsansicht.
+
+# Selten benötigte Informationen müssen nicht das Hauptmenü überladen.
+function Depot-InformationMenu($Game) {
+    while ($true) {
+        Clear-ScreenSafe
+        Show-Section (Get-GameText 'DepotHub.DepotWeitereInformationen')
+        Show-MenuOption '1' (Get-GameText 'DepotHub.ZugstatusUndStreckeAlleWerte')
+        Show-MenuOption '2' (Get-GameText 'DepotHub.InventarUndPersonalErklarungen')
+        Show-MenuOption '3' (Get-GameText 'DepotHub.FortschrittUndReputation')
+        Show-MenuOption 'S' (Get-GameText 'DepotHub.AnderenSpielstandAuswahlen')
+        Show-MenuOption '0' (Get-GameText 'DepotHub.ZuruckZumDepot')
+        $choice = Read-Choice (Get-GameText 'DepotHub.Informationen')
+        switch ($choice) {
+            '1' {
+                Clear-ScreenSafe
+                Show-Section (Get-GameText 'DepotHub.ZugstatusUndStrecke')
+                Show-Train $Game.Player
+                Show-Stage $Game
+                Pause-Info
+            }
+            '2' {
+                Clear-ScreenSafe
+                Show-Section (Get-GameText 'DepotHub.InventarUndPersonal')
+                Say (Get-GameText 'DepotHub.WagenInDeinemZugOderImLager')
+                Say (Get-GameText 'DepotHub.UpgradesDauerhafteEffekteKeineVerwendbarenGegenstande')
+                Say (Get-GameText 'DepotHub.FahigkeitenKommenAutomatischVonMontierten12')
+                Say ((Get-GameText 'DepotHub.Billetkontrolleur0EinEinsatzProAbschnitt') -f $Game.Player.Inspector)
+                Say ((Get-GameText 'DepotHub.MarktNachschub0Marktberuhigung1') -f
+                    $Game.Economy.CoolingSingle, $Game.Economy.CoolingAll)
+                Say (Get-GameText 'DepotHub.LieferantenvertrageUnterShopLieferanten')
+                Pause-Info
+            }
+            '3' {
+                Clear-ScreenSafe
+                Show-Section (Get-GameText 'DepotHub.Fortschritt')
+                Show-InlineFields -Fields @(
+                    ((Get-GameText 'DepotHub.Stufe0') -f $Game.Level)
+                    ((Get-GameText 'DepotHub.Xp01') -f $Game.XP, ([int]$Game.Level * 50))
+                    ((Get-GameText 'DepotHub.Siege0') -f $Game.Wins)
+                    ((Get-GameText 'DepotHub.Niederlagen0') -f $Game.Losses)
+                    ((Get-GameText 'DepotHub.Reputation0100') -f $Game.Reputation)
+                    ((Get-GameText 'DepotHub.Region0') -f $Game.Region)
+                )
+                Show-RecentLog $Game
+                Pause-Info
+            }
+            'S' { Save-Game $Game; return 'S' }
+            '0' { return }
+            default { Say (Get-GameText 'DepotHub.BitteEineAngezeigteTasteEingeben'); Pause-Info }
+        }
+    }
+}

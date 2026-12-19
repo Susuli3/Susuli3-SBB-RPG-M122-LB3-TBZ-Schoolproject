@@ -1,3 +1,12 @@
+## v0.14 - Architektur und Lesbarkeit
+
+- Handbuchstruktur und lokalisierte Inhalte getrennt; eigene Navigation, Datenladung und Darstellung.
+- Main und Tests auf Start und Koordination reduziert; vorhandene Modulgrenzen und Exporte beibehalten.
+- Ansichten, Shop, Kampfergebnis, Speicherdateizugriff und Regionen getrennt.
+- Ausgewählte interne Variablen ausgeschrieben; veraltete Manifest-Dateilisten korrigiert.
+- Neue Struktur- und Handbuchtests, aktualisierte Demo.
+- Keine beabsichtigten Änderungen an Balancing, Spielmechanik oder Saveformat.
+
 ## v0.13.2 - Handbuchbibliothek
 
 - Bücher, Kapitel und Unterkapitel; Kontext bestimmt Einstiegsposition.

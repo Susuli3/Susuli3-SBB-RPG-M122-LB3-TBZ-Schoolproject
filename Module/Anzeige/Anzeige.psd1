@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Anzeige.psm1'
-    ModuleVersion     = '0.13.2'
+    ModuleVersion     = '0.14.0'
     GUID              = '13bfec30-79bf-5152-9578-059e35918969'
     Author            = 'SBB-JRPG Team'
     Description       = 'Konsolenausgabe, Zugansichten und getrennte Kampfmeldungen.'
@@ -55,11 +55,23 @@
     FileList = @(
         'Anzeige.psd1'
         'Anzeige.psm1'
+        'Handbuch/Handbuch.ps1'
+        'Handbuch/HandbuchDaten.ps1'
+        'Handbuch/HandbuchNavigation.ps1'
+        'Handbuch/Struktur.json'
+        'Handbuch/Struktur.schema.json'
+        'Handbuch/de-CH.json'
+        'Handbuch/de-CH.schema.json'
         'Konsole.ps1'
-        'Raster.ps1'
+        'Konsole/Animationen.ps1'
+        'Konsole/Gesundheitsanzeige.ps1'
+        'Konsole/TerminalStil.ps1'
         'Meldungen.ps1'
-        'Zuganzeigen.ps1'
+        'Raster.ps1'
         'Sprache/de-CH.json'
         'Sprache/de-CH.schema.json'
+        'Streckenanzeigen.ps1'
+        'WagenRaster.ps1'
+        'Zuganzeigen.ps1'
     )
 }

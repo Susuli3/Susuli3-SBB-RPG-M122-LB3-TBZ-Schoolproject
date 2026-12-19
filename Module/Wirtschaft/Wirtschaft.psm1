@@ -9,4 +9,5 @@ $script:EconomyRules = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot 
 . (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot 'Logik/Markt.ps1')
 . (Join-Path $PSScriptRoot 'Logik/Auftraege.ps1')
+. (Join-Path $PSScriptRoot 'Logik/Regionen.ps1')
 . (Join-Path $PSScriptRoot 'Logik/Kampfabrechnung.ps1')

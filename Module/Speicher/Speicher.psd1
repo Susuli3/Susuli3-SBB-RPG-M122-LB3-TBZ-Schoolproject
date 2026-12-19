@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Speicher.psm1'
-    ModuleVersion     = '0.13.0'
+    ModuleVersion     = '0.14.0'
     GUID              = 'ddd9838f-3f8a-5cad-be42-fcceb2f396e9'
     Author            = 'SBB-JRPG Team'
     Description       = 'Spielstaende, JSON-Speicherung, Backups und Save-Kompatibilitaet.'
@@ -25,10 +25,13 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
-        'Speicher.psd1'
-        'Speicher.psm1'
         'NeuesSpiel.ps1'
         'SaveSchema.ps1'
+        'Sicherungen.ps1'
+        'Speicher.psd1'
+        'Speicher.psm1'
         'Speicherdateien.ps1'
+        'SpielstandLesen.ps1'
+        'SpielstandSchreiben.ps1'
     )
 }

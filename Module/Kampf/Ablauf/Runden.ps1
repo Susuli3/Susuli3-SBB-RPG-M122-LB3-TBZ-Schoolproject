@@ -66,9 +66,9 @@ function Enemy-Turn($Game) {
         'Inspect' { $message = Inspector-Check $enemy $player $Game }
         'Derail' {
             $candidates = @()
-            for ($i=0; $i -lt @($player.Wagons).Count; $i++) {
-                if (-not $player.Wagons[$i].Derailed) {
-                    $candidates += $i
+            for ($wagonIndex=0; $wagonIndex -lt @($player.Wagons).Count; $wagonIndex++) {
+                if (-not $player.Wagons[$wagonIndex].Derailed) {
+                    $candidates += $wagonIndex
                 }
             }
             $target = $candidates | Get-Random

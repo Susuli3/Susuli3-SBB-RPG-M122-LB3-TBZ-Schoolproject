@@ -1,960 +1,543 @@
 {
-  "Hauptmenue": {
-    "SpielstandWahlen": "SPIELSTAND WÄHLEN",
-    "NochKeineSpielstandeVorhanden": "    Noch keine Spielstände vorhanden.",
-    "NeuenSpielstandErstellen": "Neuen Spielstand erstellen",
-    "SpielstandLoschenMitBestatigung": "Spielstand löschen (mit Bestätigung)",
-    "ZuruckZumHauptmenu": "Zurück zum Hauptmenü",
-    "Spielstand": "  Spielstand",
-    "NameDesNeuenSpielstandes": "Name des neuen Spielstandes",
-    "DerNameDarfNichtLeerSein": "Der Name darf nicht leer sein.",
-    "EinSpielstandMitDiesemNamenExistiertBereits": "Ein Spielstand mit diesem Namen existiert bereits.",
-    "NummerDesZuLoschendenSpielstandes": "Nummer des zu löschenden Spielstandes",
-    "Ausgewahlt": "Ausgewählt: ",
-    "EndgultigLoschenJaNein": "Endgültig löschen? (JA / NEIN)",
-    "RouteGeladenQuelle": "Route geladen. Quelle: ",
-    "SpielstandKonnteNichtGeladenWerden": "Spielstand konnte nicht geladen werden: ",
-    "VorhandeneDateienUndBackupsWurdenNichtUberschrieben": ". Vorhandene Dateien und Backups wurden NICHT überschrieben.",
-    "Einstellungen": "EINSTELLUNGEN",
-    "OfflineErzwingen": "Offline erzwingen",
-    "ApiZuerstOfflineFallback": "API zuerst / Offline-Fallback",
-    "Streckenquelle": "    Streckenquelle: ",
-    "DarstellungNativeKonsoleWpfNochNichtEingebaut": "    Darstellung: native Konsole (WPF noch nicht eingebaut)",
-    "StreckenquelleUmschaltenGiltFurNeuGeladeneRouten": "Streckenquelle umschalten (gilt für neu geladene Routen)",
-    "EinFallsKonsoleGeeignet": "ein (falls Konsole geeignet)",
-    "KurzeAnimationen": "Kurze Animationen: ",
-    "Hilfe": "Spielhandbuch",
-    "Einstellungen2": "  Einstellungen",
-    "UngultigeEingabe": "Ungültige Eingabe.",
-    "FahrtenUndKampfe": "FAHRTEN UND KÄMPFE",
-    "AktuelleStreckeNachstenKampfBeginnenFortsetzen": "Aktuelle Strecke: nächsten Kampf beginnen / fortsetzen",
-    "ZufallsfahrtStreckeNeuLadenApiZuerstOffline": "Zufallsfahrt: Strecke neu laden (API zuerst / Offline-Fallback)",
-    "OfflineTeststreckeLaden": "Offline-Teststrecke laden",
-    "FahrplanMitAllenHaltenAnzeigen": "Fahrplan mit allen Halten anzeigen",
-    "RegionalerFortschritt": "Regionaler Fortschritt: ",
-    "BosszugAufAktuellerStreckeHerausfordern": "Bosszug auf aktueller Strecke herausfordern",
-    "SpielhandbuchFahrten": "Spielhandbuch: Fahrten",
-    "ZuruckZumDepot": "Zurück zum Depot",
-    "Fahrt": "  Fahrt",
-    "DerZugIstFahrunfahigZuerstDenDepot": "Der Zug ist fahrunfähig. Zuerst den Depot-Service nutzen.",
-    "RouteNeuGeladenQuelle": "Route neu geladen. Quelle: ",
-    "OfflineTeststreckeGeladen": "Offline-Teststrecke geladen.",
-    "Fahrplan": "FAHRPLAN",
-    "RegionenFreischaltungen": "REGIONEN - FREISCHALTUNGEN",
-    "0AbStufe1Ruf2": "{0} (ab Stufe {1}, Ruf {2})",
-    "NeueRegionenBenotigenStufeReputationUndDen": "Neue Regionen benötigen Stufe, Reputation und den vorherigen Regionalboss.",
-    "DieAuswahlVerandertZunachstNurRegionaleBegegnungen": "Die Auswahl verändert zunächst nur regionale Begegnungen.",
-    "EineGeografischeWeltkarteWirdSpaterEingebaut": "Eine geografische Weltkarte wird später eingebaut.",
-    "RegionWahlen": "  Region wählen",
-    "RegionFreigeschaltet": "Region freigeschaltet: ",
-    "RegionNochGesperrtOderUngultigeEingabe": "Region noch gesperrt oder ungültige Eingabe.",
-    "BosszugErstAbStufe2UndMindestens": "Bosszug erst ab Stufe 2 und mindestens 3 Siegen verfügbar.",
-    "LaufendenKampfZuerstAbschliessen": "Laufenden Kampf zuerst abschliessen.",
-    "SbbJrpgHauptmenu": "SBB JRPG - HAUPTMENÜ",
-    "SpielStarten": "Spiel starten",
-    "Einstellungen3": "Einstellungen",
-    "Spielhandbuch": "Spielhandbuch",
-    "SpielBeenden": "Spiel beenden",
-    "Hauptmenu": "  Hauptmenü",
-    "Fehler": "FEHLER: ",
-    "Ort": "Ort: ",
-    "AnimationAus": "aus"
-  },
-  "Passagiere": {
-    "UnbekannterPersonentyp": "Unbekannter Personentyp.",
-    "KeineSolchePersonengruppeImInventar": "Keine solche Personengruppe im Inventar.",
-    "PersonenItem": "Personen-Item: +",
-    "PassagiereIn": " Passagiere in ",
-    "KeinGeeigneterAktiverWagenMitPlatz": "Kein geeigneter aktiver Wagen mit Platz."
-  },
-  "Wagen": {
-    "HochsteKlasseBereitsErreicht": "Höchste Klasse bereits erreicht.",
-    "Maximal": "Maximal"
-  },
-  "Speicherdateien": {
-    "SavePfadDarfNichtLeerSein": "Save-Pfad darf nicht leer sein.",
-    "UnbekannteOderFehlendeSaveVersion": "Unbekannte oder fehlende Save-Version.",
-    "SpielerOderStreckeFehlenImSpielstand": "Spieler oder Strecke fehlen im Spielstand.",
-    "WagenlisteOderStreckenabschnitteFehlenImSpielstand": "Wagenliste oder Streckenabschnitte fehlen im Spielstand.",
-    "WichtigeZugwerteFehlenImSpielstand": "Wichtige Zugwerte fehlen im Spielstand.",
-    "DerGespeicherteKampfHatKeinenGegner": "Der gespeicherte Kampf hat keinen Gegner.",
-    "SavePfadFehltZuerstSetSavefileAufrufen": "Save-Pfad fehlt. Zuerst Set-SaveFile aufrufen.",
-    "BackupGeladen": "Backup geladen: ",
-    "SpielstandKonnteNichtGelesenWerden": "Spielstand konnte nicht gelesen werden: "
-  },
-  "DepotMenue": {
-    "MarktNachfrageUndLieferungen": "MARKT - NACHFRAGE UND LIEFERUNGEN",
-    "Nachschublieferungen0": "Nachschublieferungen: {0}",
-    "Marktberuhigungen0": "Marktberuhigungen: {0}",
-    "LieferantenFullenWarenbestandeNachJedemZweitenKampf": "    Lieferanten füllen Warenbestände nach jedem zweiten Kampf auf.",
-    "NachschubReduziertDenNachfrageaufschlagNichtDenBasispreis": "    Nachschub reduziert den Nachfrageaufschlag; nicht den Basispreis.",
-    "AktuelleWarennachfrage": "AKTUELLE WARENNACHFRAGE",
-    "012Nachfragepunkte": "    [{0}] {1}: {2} Nachfragepunkte",
-    "MarktberuhigungAlleProdukte1Nachfrage": "Marktberuhigung: alle Produkte -1 Nachfrage",
-    "ZuruckZumShop": "Zurück zum Shop",
-    "Markt": "  Markt",
-    "MarktberuhigungErfolgreichEingesetzt": "Marktberuhigung erfolgreich eingesetzt.",
-    "KeinePassendeLieferungOderNachfrageVorhanden": "Keine passende Lieferung oder Nachfrage vorhanden.",
-    "Lieferantenauftrage": "LIEFERANTENAUFTRÄGE",
-    "Reputation0100": "Reputation: {0}/100",
-    "LaufenderAuftrag0Fortschritt1": "    Laufender Auftrag: {0}, Fortschritt {1}",
-    "AktiverVorteil01KaufeVerbleibend": "    Aktiver Vorteil: {0} | {1} Käufe verbleibend",
-    "Ruf": " (Ruf ",
-    "Auftrag": "  Auftrag",
-    "UngultigeAuswahl": "Ungültige Auswahl.",
-    "AuftragAngenommen": "Auftrag angenommen: ",
-    "NochNichtVerfugbarOderBereitsVertragVorteil": "Noch nicht verfügbar oder bereits Vertrag/Vorteil aktiv.",
-    "ShopWasBrauchstDu": "SHOP - WAS BRAUCHST DU?",
-    "WagenKaufenLandenZunachstImLager": "Wagen kaufen (landen zunächst im Lager)",
-    "ZugVerbessernDauerhafteUpgrades": "Zug verbessern (dauerhafte Upgrades)",
-    "MarktlagerNachfragepreiseSenken": "Marktlager (Nachfragepreise senken)",
-    "LieferantenvertrageFreiwilligeAuftrage": "Lieferantenverträge (freiwillige Aufträge)",
-    "SpielhandbuchShop": "Spielhandbuch: Shop",
-    "ZuruckZumDepot": "Zurück zum Depot",
-    "Shopkategorie": "  Shopkategorie",
-    "BitteEineAngezeigteTasteEingeben": "Bitte eine angezeigte Taste eingeben.",
-    "ShopWagenKaufen": "SHOP - WAGEN KAUFEN",
-    "NachDemKaufDepotZugVerwaltenWagen": "    Nach dem Kauf: Depot -> Zug verwalten -> Wagen montieren.",
-    "ShopZugVerbessern": "SHOP - ZUG VERBESSERN",
-    "VerbesserungenWirkenDauerhaftDuMusstSieNicht": "    Verbesserungen wirken dauerhaft; du musst sie nicht benutzen.",
-    "Chf": "CHF ",
-    "Bestand": "Bestand ",
-    "Maximum": "MAXIMUM",
-    "Erworben": "ERWORBEN",
-    "ZugEvolution": "Zug-Evolution",
-    "Traktionsantrieb": "Traktionsantrieb",
-    "5AngriffJeStufeStufe01": "+5% Angriff je Stufe. Stufe {0}/{1}. Weitere Stufen durch Evolution.",
-    "Energiereserve": "Energiereserve",
-    "1MaximaleEnergieJeStufeStufe0": "+1 maximale Energie je Stufe. Stufe {0}/{1}.",
-    "WagendetailsMontierteWagen": "Wagendetails (montierte Wagen)",
-    "ZuruckZuShopkategorien": "Zurück zu Shopkategorien",
-    "Shop": "  Shop",
-    "BitteEineAufDieserSeiteAngezeigteTaste": "Bitte eine auf dieser Seite angezeigte Taste wählen.",
-    "2KlasseIstAusverkauft": "2. Klasse ist ausverkauft.",
-    "2KlasseWagenGekauftUndImBestand": "2.-Klasse-Wagen gekauft und im Bestand abgelegt.",
-    "1KlasseIstAusverkauft": "1. Klasse ist ausverkauft.",
-    "1KlasseWagenGekauftUndImBestand": "1.-Klasse-Wagen gekauft und im Bestand abgelegt.",
-    "RestaurantwagenSindAusverkauft": "Restaurantwagen sind ausverkauft.",
-    "RestaurantwagenGekauftUndImBestandAbgelegt": "Restaurantwagen gekauft und im Bestand abgelegt.",
-    "Wagennummer12KlasseNochEinstockig": "Wagennummer (1./2. Klasse, noch einstöckig)",
-    "DoppelstockErfolgreichEingebaut": "Doppelstock erfolgreich eingebaut.",
-    "DieserWagenKannNichtWeiterAufgestocktWerden": "Dieser Wagen kann nicht weiter aufgestockt werden.",
-    "UngultigeWagennummer": "Ungültige Wagennummer.",
-    "ComplianceBereitsMaximal": "Compliance bereits maximal.",
-    "ComplianceVerbessertWenigerSchwarzfahrerProRunde": "Compliance verbessert. Weniger Schwarzfahrer pro Runde.",
-    "BahnhofJokerBereitsFreigeschaltet": "Bahnhof-Joker bereits freigeschaltet.",
-    "BahnhofJokerFreigeschaltet": "Bahnhof-Joker freigeschaltet.",
-    "HochsteZugklasseErreicht": "Höchste Zugklasse erreicht.",
-    "TraktionsantriebFurDieseZugklasseMaximal": "Traktionsantrieb für diese Zugklasse maximal.",
-    "TraktionsantriebAufStufe": "Traktionsantrieb auf Stufe ",
-    "EnergiereserveFurDieseZugklasseMaximal": "Energiereserve für diese Zugklasse maximal.",
-    "EnergiereserveAufStufe": "Energiereserve auf Stufe ",
-    "Wagendetails": "WAGENDETAILS",
-    "Wagen01": "Wagen {0}: {1}",
-    "UngultigeEingabe": "Ungültige Eingabe.",
-    "ZuruckZumShopEnter": "Zurück zum Shop: ENTER",
-    "Verbessert": " verbessert."
-  },
-  "DepotHub": {
-    "WagenbestandNichtMontiert": "WAGENBESTAND (NICHT MONTIERT)",
-    "NochKeineAbmontiertenOderNeuGekauftenWagen": "    Noch keine abmontierten oder neu gekauften Wagen.",
-    "Passagiere01": "Passagiere {0}/{1}",
-    "WagenHp01": "Wagen-HP {0}/{1}",
-    "DepotZugBuilder": "DEPOT - ZUG-BUILDER",
-    "AktiveWagenKampfenLagerwagenMusstDuErst": "    Aktive Wagen kämpfen. Lagerwagen musst du erst montieren.",
-    "AktiveWagen01": "Aktive Wagen {0}/{1}",
-    "WagenAusDemBestandMontieren": "Wagen aus dem Bestand montieren",
-    "MontiertenWagenInDenBestandAbstellen": "Montierten Wagen in den Bestand abstellen",
-    "WagenUmpositionierenReihenfolgeBestimmtTrefferziel": "Wagen umpositionieren (Reihenfolge bestimmt Trefferziel)",
-    "AbgestelltenWagenZumRucknahmepreisVerkaufen": "Abgestellten Wagen zum Rücknahmepreis verkaufen",
-    "WasIstDerZugBuilder": "Spielhandbuch: Zugbau",
-    "ZuruckZumDepot": "Zurück zum Depot",
-    "Builder": "  Builder",
-    "DerWagenbestandIstLeerNeueWagenGibt": "Der Wagenbestand ist leer. Neue Wagen gibt es im Shop.",
-    "BestandsnummerZumMontieren": "Bestandsnummer zum Montieren",
-    "WagenMontiert": "Wagen montiert.",
-    "UngultigeBestandsnummer": "Ungültige Bestandsnummer.",
-    "MontierteWagennummerZumAbstellen": "Montierte Wagennummer zum Abstellen",
-    "WagenInDenBestandGestellt": "Wagen in den Bestand gestellt.",
-    "UngultigeNummerOderLetzterPersonenwagenDesZuges": "Ungültige Nummer oder letzter Personenwagen des Zuges.",
-    "BisherigeWagennummer": "Bisherige Wagennummer",
-    "NeuePosition1Vorne": "Neue Position (1 = vorne)",
-    "WagenreihenfolgeAktualisiert": "Wagenreihenfolge aktualisiert.",
-    "UngultigePosition": "Ungültige Position.",
-    "KeineWagenImLager": "Keine Wagen im Lager.",
-    "BestandsnummerZumVerkaufen": "Bestandsnummer zum Verkaufen",
-    "WagenVerkauft": "Wagen verkauft: +",
-    "UngultigeEingabe": "Ungültige Eingabe.",
-    "DepotServiceGratis": "DEPOT - SERVICE (GRATIS)",
-    "NachEinerNiederlageDenKomplettservice1Wahlen": "    Nach einer Niederlage den Komplettservice [1] wählen.",
-    "KomplettserviceWagenPassagiereUndEnergie": "Komplettservice: Wagen, Passagiere und Energie",
-    "WagenReparierenUndWiederAnhangen": "Wagen reparieren und wieder anhängen",
-    "PassagiereAufStandardbelegungAuffullen": "Passagiere auf Standardbelegung auffüllen",
-    "EnergieAuffullen": "Energie auffüllen",
-    "Service": "  Service",
-    "WillkommenBeiSbbJrpg": "WILLKOMMEN BEI SBB JRPG",
-    "DuSteuerstEinenZugGegenAndereZuge": "    Du steuerst einen Zug gegen andere Züge.",
-    "ZielGewinneDeineErsteFahrtDanachKannst": "    Ziel: Gewinne deine erste Fahrt. Danach kannst du deinen Zug ausbauen.",
-    "KurzeEinfuhrung3Schritte": "Kurze Einführung (3 Schritte)",
-    "DirektLosspielen": "Direkt losspielen",
-    "Start": "  Start",
-    "Schritt13Depot": "SCHRITT 1/3 - DEPOT",
-    "DiesIstDeineBasisHierKannstDu": "    Dies ist deine Basis. Hier kannst du den Zug kostenlos reparieren.",
-    "FurDenErstenKampfBrauchstDuNoch": "    Für den ersten Kampf brauchst du noch nichts zu kaufen.",
-    "Schritt23Kampf": "SCHRITT 2/3 - KAMPF",
-    "ImKampfSindAngriff1UndVerteidigung": "    Im Kampf sind Angriff [1] und Verteidigung [6] die Grundlagen.",
-    "Essen4HeiltSofernVerfugbar": "    Essen [4] heilt, sofern verfügbar.",
-    "WeitereAktionenFindestDuUnterA": "    Weitere Aktionen findest du unter [A].",
-    "Schritt33Fortschritt": "SCHRITT 3/3 - FORTSCHRITT",
-    "SiegeBringenGeldUndXpShopwagenLanden": "    Siege bringen Geld und XP. Shopwagen landen erst im Lager.",
-    "ImZugBuilderMontierstDuGekaufteWagen": "    Im Zug-Builder montierst du gekaufte Wagen.",
-    "0FuhrtZuruckHOffnetInVielen": "    [0] führt zurück; [H] öffnet in vielen Menüs das Spielhandbuch.",
-    "DepotDeinAusgangspunkt": "DEPOT - DEIN AUSGANGSPUNKT",
-    "Stufe0Xp12Siege3": "    Stufe {0} | XP {1}/{2} | Siege {3}",
-    "NachsterSchritt4ServiceDeinZugMuss": "    NÄCHSTER SCHRITT: [4] Service - dein Zug muss repariert werden.",
-    "NachsterSchritt1ErsteFahrtStarten": "    NÄCHSTER SCHRITT: [1] Erste Fahrt starten.",
-    "TippFahrtStartenOderWagenImShop": "    TIPP: Fahrt starten oder Wagen im Shop kaufen und montieren.",
-    "FahrtStartenKampfFortsetzen": "Fahrt starten / Kampf fortsetzen",
-    "ZugVerwaltenWagenMontierenAbstellen": "Zug verwalten (Wagen montieren, abstellen)",
-    "ShopWagenUndVerbesserungen": "Shop (Wagen und Verbesserungen)",
-    "ServiceKostenlosReparieren": "Service (kostenlos reparieren)",
-    "WeitereInformationenStatusInventarSpielstand": "Weitere Informationen (Status, Inventar, Spielstand)",
-    "SpielhandbuchDepot": "Spielhandbuch: Depot",
-    "ZumTitelbildschirm": "Zum Titelbildschirm",
-    "Depot": "  Depot",
-    "BitteEineAngezeigteTasteEingeben": "Bitte eine angezeigte Taste eingeben.",
-    "DepotWeitereInformationen": "DEPOT - WEITERE INFORMATIONEN",
-    "ZugstatusUndStreckeAlleWerte": "Zugstatus und Strecke (alle Werte)",
-    "InventarUndPersonalErklarungen": "Inventar und Personal (Erklärungen)",
-    "FortschrittUndReputation": "Fortschritt und Reputation",
-    "AnderenSpielstandAuswahlen": "Anderen Spielstand auswählen",
-    "Informationen": "  Informationen",
-    "ZugstatusUndStrecke": "ZUGSTATUS UND STRECKE",
-    "InventarUndPersonal": "INVENTAR UND PERSONAL",
-    "WagenInDeinemZugOderImLager": "    WAGEN: In deinem Zug oder im Lager (Builder).",
-    "UpgradesDauerhafteEffekteKeineVerwendbarenGegenstande": "    UPGRADES: Dauerhafte Effekte, keine verwendbaren Gegenstände.",
-    "FahigkeitenKommenAutomatischVonMontierten12": "    FÄHIGKEITEN: Kommen automatisch von montierten 1./2.-Klasse-Wagen.",
-    "Billetkontrolleur0EinEinsatzProAbschnitt": "    Billetkontrolleur: {0} (ein Einsatz pro Abschnitt)",
-    "MarktNachschub0Marktberuhigung1": "    Markt-Nachschub: {0} | Marktberuhigung: {1}",
-    "LieferantenvertrageUnterShopLieferanten": "    Lieferantenverträge: unter Shop -> Lieferanten.",
-    "Fortschritt": "FORTSCHRITT",
-    "Stufe0": "Stufe {0}",
-    "Xp01": "XP {0}/{1}",
-    "Siege0": "Siege {0}",
-    "Niederlagen0": "Niederlagen {0}",
-    "Reputation0100": "Reputation {0}/100",
-    "Region0": "Region {0}",
-    "ChfEnde": " CHF."
-  },
-  "DepotService": {
-    "ZuTeuerBenotigtChf": "Zu teuer. Benötigt: CHF ",
-    "ZugInstandgesetztUndPassagiereNeuAufgenommen": "Zug instandgesetzt und Passagiere neu aufgenommen.",
-    "AlleWagenRepariertUndWiederAngehangt": "Alle Wagen repariert und wieder angehängt.",
-    "PassagiereAufStandardbelegungAufgefullt": "Passagiere auf Standardbelegung aufgefüllt.",
-    "EnergieVollstandigAufgefullt": "Energie vollständig aufgefüllt."
-  },
-  "Zugformationen": {
-    "FormationApiKeineNutzbareFormation": "[Formation API] Keine nutzbare Formation: "
-  },
-  "FahrplanAPI": {
-    "StartUndZielSindErforderlich": "Start und Ziel sind erforderlich.",
-    "KeineVerwertbareZugfahrtMitMindestensZweiHalten": "Keine verwertbare Zugfahrt mit mindestens zwei Halten gefunden.",
-    "KeinePassendeZugverbindungInDerApiAntwort": "Keine passende Zugverbindung in der API-Antwort.",
-    "ApiFahrplanNichtVerfugbar": "[API] Fahrplan nicht verfügbar: ",
-    "ApiOfflineStreckeWirdVerwendet": "[API] Offline-Strecke wird verwendet."
-  },
-  "Halteplan": {
-    "EineFahrtBenotigtMindestensStartUndZiel": "Eine Fahrt benötigt mindestens Start und Ziel."
-  },
-  "Meldungen": {
-    "LetzteMeldungenDeinZug": "LETZTE MELDUNGEN - DEIN ZUG",
-    "LetzteMeldungenGegner": "LETZTE MELDUNGEN - GEGNER",
-    "LetzteMeldungen": "LETZTE MELDUNGEN"
-  },
-  "Raster": {
-    "Wagen01": "Wagen {0}: {1}",
-    "Status": "Status: ",
-    "PassagierePraefix": "Passagiere "
-  },
-  "Konsole": {
-    "WeiterMitEnter": "Weiter mit ENTER",
-    "Aktion": "Aktion"
-  },
-  "Zuganzeigen": {
-    "UnbekannterPersonentyp": "Unbekannter Personentyp.",
-    "Hp01": "HP {0}/{1}",
-    "Angriff0": "Angriff {0}",
-    "Passagiere01": "Passagiere {0}/{1}",
-    "Energie01": "Energie {0}/{1}",
-    "Essen0": "Essen {0}",
-    "GuthabenChf0": "Guthaben CHF {0}",
-    "KeineWagenVorhanden": "    Keine Wagen vorhanden.",
-    "WagenHp01": "Wagen-HP {0}/{1}",
-    "Wiederanhangen01Aktionen": "   |   Wiederanhängen {0}/{1} Aktionen",
-    "Kampfstatus": "KAMPFSTATUS",
-    "VipSponsoringAktivNoch0Angriffe": "    VIP-Sponsoring aktiv: noch {0} Angriffe",
-    "KlassenchaosWirktAufDeine1KlasseNoch": "    Klassenchaos wirkt auf deine 1. Klasse: noch {0} Angriffe",
-    "Du01": "    DU: {0} [{1}]",
-    "Gegner01": "    GEGNER: {0} [{1}]",
-    "Angriff01Von2": "Angriff {0} ({1}% von {2})",
-    "DeinZug": "DEIN ZUG",
-    "Uberfullung0PassagiereAngriffsAbwehrmalus": "    Überfüllung: +{0} Passagiere; Angriffs-/Abwehrmalus",
-    "Uberfullt0PassagiereAngriffsAbwehrmalus": "    ! ÜBERFÜLLT: +{0} Passagiere; Angriffs-/Abwehrmalus",
-    "Wagen": "    WAGEN",
-    "LiveApiFahrplan": "LIVE-API (Fahrplan)",
-    "OfflineApiFallback": "OFFLINE (API-Fallback)",
-    "OfflineManuell": "OFFLINE (manuell)",
-    "OfflineSimuliert": "OFFLINE (simuliert)",
-    "Strecke012": "STRECKE {0}/{1}: {2}",
-    "JaAnkunft": "Ja (Ankunft)",
-    "NeinUnterwegs": "Nein (unterwegs)",
-    "Bahnhof0": "Bahnhof: {0}",
-    "Verspatung0Min": "Verspätung: {0} Min.",
-    "Auslastungsstufe0": "Auslastungsstufe: {0}",
-    "Baustelle0": "Baustelle: {0}",
-    "Quelle0": "Quelle: {0}",
-    "Zugformation0": "Zugformation: {0}",
-    "Halteplan012HalteGespeichert": "    Halteplan: {0} -> {1} ({2} Halte, gespeichert)",
-    "AmBahnhof0BahnhofJokerDieseRunde": "    Am Bahnhof: {0} | Bahnhof-Joker diese Runde",
-    "EndbahnhofErreicht0KampfWirdFortgesetzt": "    Endbahnhof erreicht: {0} | Kampf wird fortgesetzt",
-    "NachsterHalt0In1Zugen": "    Nächster Halt: {0} | in {1} Zügen",
-    "KlassischeStreckeStationsangabenStehenInDenEtappen": "    Klassische Strecke: Stationsangaben stehen in den Etappen.",
-    "Halteplan0Halte": "HALTEPLAN: {0} HALTE",
-    "Nach0ZugenAbLetztemHalt": "nach {0} Zügen ab letztem Halt",
-    "DerFahrplanBleibtFurDiesenSpielstandUnverandert": "    Der Fahrplan bleibt für diesen Spielstand unverändert gespeichert.",
-    "0Chf1Energie23": "    {0} | CHF {1} | Energie {2}/{3}",
-    "Angriff0Passagiere12Wagen3": "    Angriff {0} | Passagiere {1}/{2} | Wagen {3}",
-    "Entgleist": "ENTGLEIST",
-    "Aktiv": "aktiv",
-    "Ja": "Ja",
-    "Nein": "Nein",
-    "Unbekannt": "UNBEKANNT",
-    "Spezialwagen": "Spezialwagen.",
-    "FahrplanStart": "Start"
-  },
-  "Auftraege": {
-    "2SiegeOhneEigeneWagenentgleisungDanach3": "2 Siege ohne eigene Wagenentgleisung. Danach 3 Käufe 2. Klasse mit 15% Rabatt.",
-    "EinenGegnerMindestens2StufenUberDir": "Einen Gegner mindestens 2 Stufen über dir besiegen. 1.-Klasse-Nachschub und Preisgarantie für 3 Käufe.",
-    "4SiegeOhneEigeneAuswurfeDurchBilletkontrolle": "4 Siege ohne eigene Auswürfe durch Billetkontrolle. Danach 5 Käufe mit 10% Rabatt.",
-    "LieferantenauftragKeineFortschrittsanderung": "Lieferantenauftrag: keine Fortschrittsänderung.",
-    "LieferantenauftragDefinitionNichtGefunden": "Lieferantenauftrag: Definition nicht gefunden.",
-    "Lieferantenauftrag01Erfullt": "Lieferantenauftrag: {0}/{1} erfüllt.",
-    "AuftragAbgeschlossen": "Auftrag abgeschlossen: ",
-    "LieferantenvorteilFreigeschaltet": ". Lieferantenvorteil freigeschaltet!"
-  },
-  "Markt": {
-    "UnbekannteWarenId": "Unbekannte Waren-ID: ",
-    "UnbekanntesUpgrade": "Unbekanntes Upgrade.",
-    "AusverkaufterArtikelDarfNichtGekauftWerden": "Ausverkaufter Artikel darf nicht gekauft werden."
-  },
-  "Wagenfaehigkeiten": {
-    "VipFahigkeitNochInAbklingzeit": "VIP-Fähigkeit noch in Abklingzeit.",
-    "VipSponsoringBenotigtMindestens4PassagiereDer": "VIP-Sponsoring benötigt mindestens 4 Passagiere der 1. Klasse.",
-    "ZuWenigFreiePlatzeInDer2": "Zu wenig freie Plätze in der 2. Klasse für den VIP-Wechsel.",
-    "VipTransferNichtVollstandigDieAktionWurde": "VIP-Transfer nicht vollständig. Die Aktion wurde abgebrochen.",
-    "VipSponsoring0PersonenUmklassiert30Angriff": "VIP-Sponsoring: {0} Personen umklassiert. +30% Angriff der 2. Klasse für 2 Angriffe.",
-    "KlassenchaosNochInAbklingzeit": "Klassenchaos noch in Abklingzeit.",
-    "GegnerBesitztKeinenAktiven1KlasseWagen": "Gegner besitzt keinen aktiven 1.-Klasse-Wagen.",
-    "KlassenchaosBenotigtMindestens6PassagiereDer2": "Klassenchaos benötigt mindestens 6 Passagiere der 2. Klasse.",
-    "ZuWenigeFahrgasteMitGultigenTickets": "Zu wenige Fahrgäste mit gültigen Tickets.",
-    "Klassenchaos0TicketsUngultigGegnerischer1Klasse": "Klassenchaos: {0} Tickets ungültig. Gegnerischer 1.-Klasse-Angriff 2 Angriffe lang -30%.",
-    "UnbekannteWagenfahigkeit": "Unbekannte Wagenfähigkeit."
-  },
-  "SchadenUndAktionen": {
-    "0GreiftAn1HpSchaden": "{0} greift an: {1} HP Schaden.",
-    "NichtGenugEnergie2Erforderlich": "Nicht genug Energie (2 erforderlich).",
-    "UngultigesZiel": "Ungültiges Ziel.",
-    "Rangiermanover": "Rangiermanöver: ",
-    "EntgleistAlleEffekteAus": " entgleist! Alle Effekte aus. (+",
-    "RangiermanoverGescheitertNur": "Rangiermanöver gescheitert. Nur ",
-    "HpSchaden": " HP Schaden.",
-    "KeinEssenVorhanden": "Kein Essen vorhanden.",
-    "Essen20HpBisMaximum": "Essen: +20 HP (bis Maximum).",
-    "DefensiveHaltungNachsterTrefferHalbiert": "Defensive Haltung: nächster Treffer halbiert.",
-    "RuckzugKampfOhneBelohnungAbgebrochen": "Rückzug: Kampf ohne Belohnung abgebrochen.",
-    "HpSchadenEnde": " HP-Schaden)"
-  },
-  "HaltEreignisse": {
-    "BahnhofErreicht": "Bahnhof erreicht: ",
-    "BahnhofJokerNaechsteRunde": ". Bahnhof-Joker in der nächsten Runde verfügbar."
-  },
-  "Billetkontrolle": {
-    "KeinBilletkontrolleurVorhanden": "Kein Billetkontrolleur vorhanden.",
-    "AmBahnhofKeineKontrolleErstAufDem": "Am Bahnhof keine Kontrolle: erst auf dem nächsten Streckenabschnitt.",
-    "BilletkontrolleurWurdeAufDiesemStreckenabschnittBereitsEingese": "Billetkontrolleur wurde auf diesem Streckenabschnitt bereits eingesetzt.",
-    "BilletkontrolleKeineUngultigenTicketsVorhanden": "Billetkontrolle: Keine ungültigen Tickets vorhanden.",
-    "BilletkontrolleKeineVerstosseEntdeckt": "Billetkontrolle: Keine Verstösse entdeckt.",
-    "Billetkontrolle0SchwarzfahrerAusgeworfenDauerhafterHpAngriffsv": "Billetkontrolle: {0} Schwarzfahrer ausgeworfen. Dauerhafter HP-/Angriffsverlust; CHF {1} Busse."
-  },
-  "KampfstartUndEnde": {
-    "Sieg0Chf1XpLeistungsfaktor2": "SIEG! +{0} CHF / +{1} XP. Leistungsfaktor {2}%.",
-    "StufenaufstiegStufe": "STUFENAUFSTIEG! Stufe ",
-    "NiederlageZuruckZumDepot0Chf": "NIEDERLAGE! Zurück zum Depot, {0} CHF.",
-    "NeuerKampf": "Neuer Kampf gegen ",
-    "Gestartet": " gestartet.",
-    "Leistungsbewertung": "Bewertung: Level {0}%, Stärke {1}%, HP {2}%, Fähigkeiten {3}%, Halte {4}%.",
-    "BossBesiegt": "Bosszug besiegt! Region ",
-    "BossBelohnung": " abgeschlossen. Eine Nachschublieferung erhalten.",
-    "Marktbeute": "Seltene Marktbeute: ",
-    "ZugFahrunfaehig": "Zug fahrunfähig. Im Depot unter Service instand setzen."
-  },
-  "BahnhofJoker": {
-    "BahnhofJokerNochNichtFreigeschaltet": "Bahnhof-Joker noch nicht freigeschaltet.",
-    "NochKeinBahnhofErreichtNachstenHaltAbwarten": "Noch kein Bahnhof erreicht. Nächsten Halt abwarten.",
-    "KeineStationInDiesemStreckenabschnitt": "Keine Station in diesem Streckenabschnitt.",
-    "BahnhofJokerDarfNichtInAufeinanderfolgendenEigenen": "Bahnhof-Joker darf nicht in aufeinanderfolgenden eigenen Zügen genutzt werden.",
-    "Bahnhof": "Bahnhof: +",
-    "PassagiereMaximal125JeWagen": " Passagiere (maximal 125% je Wagen).",
-    "BahnhofEnergieVollstandigAufgefullt": "Bahnhof: Energie vollständig aufgefüllt.",
-    "UngultigerAktiverWagen": "Ungültiger/aktiver Wagen.",
-    "BahnhofWagenWiederAngehangtAlleEffekteSind": "Bahnhof: Wagen wieder angehängt! Alle Effekte sind zurück.",
-    "BahnhofWiederanhangen": "Bahnhof: Wiederanhängen ",
-    "NochKeineWaggoneffekte": ". Noch keine Waggoneffekte.",
-    "UnbekannteBahnhofaktion": "Unbekannte Bahnhofaktion."
-  },
-  "Kampfmenue": {
-    "Kampfergebnis": "KAMPFERGEBNIS",
-    "Fortschritt": "FORTSCHRITT",
-    "Geld0Chf": "Geld: {0} CHF",
-    "GuthabenChf0": "Guthaben: CHF {0}",
-    "Xp0Gesamt1": "XP: +{0} (gesamt {1})",
-    "Stufe0": "Stufe: {0}",
-    "NeueStufeErreicht0": "    Neue Stufe erreicht: {0}",
-    "Leistungsbewertung": "LEISTUNGSBEWERTUNG",
-    "Gegnerstufe0": "Gegnerstufe: {0}%",
-    "Gegnerstarke0": "Gegnerstärke: {0}%",
-    "Restgesundheit0": "Restgesundheit: {0}%",
-    "Fahigkeiten0": "Fähigkeiten: {0}%",
-    "HalteEffizienz0": "Halte-Effizienz: {0}%",
-    "Gesamtfaktor0": "    Gesamtfaktor: {0}%",
-    "ZumDepotEnter": "Zum Depot: ENTER",
-    "KampfRunde": "KAMPF - RUNDE ",
-    "BilletkontrolleurNichtVorhanden": "Billetkontrolleur (nicht vorhanden)",
-    "BilletkontrolleurBereitsEingesetztOderAmBahnhof": "Billetkontrolleur (bereits eingesetzt oder am Bahnhof)",
-    "BilletkontrolleurBereit": "Billetkontrolleur (bereit)",
-    "BahnhofJokerGesperrt": "Bahnhof-Joker (gesperrt)",
-    "BahnhofJokerNochNichtBereit": "Bahnhof-Joker (noch nicht bereit)",
-    "BahnhofJokerBereit": "Bahnhof-Joker (bereit)",
-    "TippMit1AngreifenHOffnetDas": "    TIPP: Mit [1] angreifen. [H] öffnet das Spielhandbuch.",
-    "DeinZugGrundaktionen": "DEIN ZUG - GRUNDAKTIONEN",
-    "AngreifenKeineEnergie": "Angreifen (keine Energie)",
-    "VerteidigenNachsterTrefferHalbiert": "Verteidigen (nächster Treffer halbiert)",
-    "Essen20HpVorhanden0": "Essen (+20 HP; vorhanden: {0})",
-    "WeitereAktionenWagenfahigkeitenKontrolleBahnhof": "Weitere Aktionen (Wagenfähigkeiten, Kontrolle, Bahnhof)",
-    "ZugUndGegnerImDetailAnsehen": "Zug und Gegner im Detail ansehen",
-    "KampfSpeichernUndVerlassen": "Kampf speichern und verlassen",
-    "SpielhandbuchKampfOhneZugverbrauch": "Spielhandbuch: Kampf (ohne Zugverbrauch)",
-    "RuckzugKampfAufgeben": "Rückzug (Kampf aufgeben)",
-    "Aktion": "  Aktion",
-    "Spezialaktionen": "SPEZIALAKTIONEN",
-    "GultigeAktionenVerbrauchenEinenZugDerVersuch": "    Gültige Aktionen verbrauchen einen Zug. Der Versuch kann misslingen.",
-    "GegnerischenWagenEntgleisen2Energie": "Gegnerischen Wagen entgleisen (2 Energie)",
-    "WagenfahigkeitenKlassenchaosVipSponsoring": "Wagenfähigkeiten: Klassenchaos / VIP-Sponsoring",
-    "ZuruckZumKampf": "Zurück zum Kampf",
-    "Spezialaktion": "  Spezialaktion",
-    "UngultigeSpezialaktion": "Ungültige Spezialaktion.",
-    "GegnerWagennummer": "Gegner-Wagennummer",
-    "NichtGenugEnergieOderUngultigerEntgleisterWagen": "Nicht genug Energie oder ungültiger/entgleister Wagen.",
-    "BitteEineGultigeGegnerWagennummerEingeben": "Bitte eine gültige Gegner-Wagennummer eingeben.",
-    "KontrolleurNichtBereit": "Kontrolleur nicht bereit.",
-    "KeinEssenVorhanden": "Kein Essen vorhanden.",
-    "BahnhofJoker": "BAHNHOF-JOKER",
-    "PassagiereAufnehmen12Bis125ProWagen": "Passagiere aufnehmen (+12, bis 125% pro Wagen)",
-    "EnergieVollstandigAuffullen": "Energie vollständig auffüllen",
-    "EntgleistenWagenSchrittweiseWiederAnhangen": "Entgleisten Wagen schrittweise wieder anhängen",
-    "Bahnhofaktion": "  Bahnhofaktion",
-    "EigeneWagennummer": "Eigene Wagennummer",
-    "Wagenfahigkeiten": "WAGENFÄHIGKEITEN",
-    "DieseFahigkeitenKommenVonDenMontiertenWagen": "    Diese Fähigkeiten kommen von den montierten Wagen.",
-    "SieBrauchenKeineGekauftenPersonenItems": "    Sie brauchen keine gekauften Personen-Items.",
-    "Klassenchaos15UngultigeBilletteGegnerische1Klasse": "Klassenchaos: 15% ungültige Billette, gegnerische 1. Klasse -30% für 2 Angriffe",
-    "VipSponsoring20UmklassierungEigene2Klasse": "VIP-Sponsoring: 20% Umklassierung, eigene 2. Klasse +30% für 2 Angriffe",
-    "Fahigkeit": "  Fähigkeit",
-    "Details": "DETAILS",
-    "DeinZug": "DEIN ZUG",
-    "Gegner": "GEGNER",
-    "KampfPausiertUndSpielstandGespeichert": "Kampf pausiert und Spielstand gespeichert.",
-    "SpielstandGespeichertDerselbeKampfWirdBeimLaden": "Spielstand gespeichert. Derselbe Kampf wird beim Laden fortgesetzt.",
-    "ZumHauptmenuEnter": "Zum Hauptmenü: ENTER",
-    "UngultigeEingabeKeinZugVerbraucht": "Ungültige Eingabe; kein Zug verbraucht.",
-    "Gegnerzug": "GEGNERZUG",
-    "Gegnerzug2": "Gegnerzug"
-  },
-  "Runden": {
-    "Restaurant15Hp": "Restaurant: +15 HP.",
-    "EssenProduziert": "Restaurantwagen produziert +1 Essen.",
-    "GegnerPraefix": "[Gegner] "
-  },
-  "DatenWagentypen": {
-    "SecondName": "2. Klasse",
-    "SecondShopDescription": "Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.",
-    "SecondEffectDescription": "Viele Plätze, viel HP, wenig Schaden.",
-    "SecondDoubleDeckDescription": "Viele Plätze, viel HP, wenig Schaden. Doppelstock = extra Kapazität.",
-    "FirstName": "1. Klasse",
-    "FirstShopDescription": "Komfortwagen: weniger Plätze, dafür hoher Schaden pro Passagier.",
-    "FirstEffectDescription": "Weniger Plätze, dafür hoher Schaden.",
-    "FirstDoubleDeckDescription": "Weniger Plätze, dafür hoher Schaden. Doppelstock = mehr Komfort-Plätze.",
-    "RestaurantName": "Restaurant",
-    "RestaurantShopDescription": "Supportwagen: produziert 1 Essen pro Runde im Kampf.",
-    "RestaurantEffectDescription": "Produziert pro eigener Runde 1 Essen. Essen heilt im Kampf."
-  },
-  "DatenZugtypen": {
-    "SLabel": "S -> IR",
-    "SResult": "InterRegio",
-    "SDescription": "Bis 7 Wagen und höhere Stufen bei Traktion/Energie; regionale Karriere.",
-    "SBuyMessage": "Zug evolviert zu InterRegio!",
-    "IRLabel": "IR -> IC",
-    "IRResult": "InterCity",
-    "IRDescription": "Bis 9 Wagen und zusätzliche Ausbau-Stufen.",
-    "IRBuyMessage": "Zug evolviert zu InterCity!"
-  },
-  "DatenPersonengruppen": {
-    "SName": "Schülergruppe",
-    "SDescription": "Schülergruppe: füllt einen aktiven 2.-Klasse-Wagen mit bis zu 6 Passagieren.",
-    "SShopDescription": "Einsetzbares Personen-Item für 2.-Klasse-Wagen.",
-    "VName": "VIP-Gruppe",
-    "VDescription": "VIP-Gruppe: füllt einen aktiven 1.-Klasse-Wagen mit bis zu 4 Passagieren.",
-    "VShopDescription": "Einsetzbares Personen-Item für 1.-Klasse-Wagen."
-  },
-  "DatenUpgrades": {
-    "DoppelstockShopDescription": "1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.",
-    "ComplianceShopDescription": "Weniger ungültige Tickets; Kontrollen werden sicherer.",
-    "BahnhofJokerShopDescription": "Erlaubt Stationsaktionen in Bahnhof-Etappen.",
-    "ServiceShopDescription": "Stellt HP, Energie, Wagen und Standard-Passagiere wieder her."
-  },
-  "Handbuch": {
-    "Titel": "SBB JRPG - SPIELHANDBUCH",
-    "Einleitung": "Alle Spielmechaniken zum Nachschlagen. Wähle ein Buch. Das Lesen verändert deinen Spielstand nicht.",
-    "Kapitelwahl": "  Auswahl",
-    "KapitelNavigation": "  Auswahl (ENTER = eine Ebene zurück)",
-    "Uebersicht": "Zum Inhaltsverzeichnis",
-    "Zurueck": "Eine Ebene zurück",
-    "Schliessen": "Handbuch schliessen und zur Spielansicht zurückkehren",
-    "Pfad": "Pfad: {0}",
-    "Knoten": {
-      "Bibliothek": {
-        "Titel": "Spielhandbuch",
-        "Abschnitte": [],
-        "Kinder": [
-          "Grundlagen",
-          "Kampfbuch",
-          "Depotbuch"
-        ]
-      },
-      "Grundlagen": {
-        "Titel": "Buch I – Grundlagen",
-        "Abschnitte": [],
-        "Kinder": [
-          "Einstieg",
-          "Speichern"
-        ]
-      },
-      "Kampfbuch": {
-        "Titel": "Buch II – Fahrten und Kampf",
-        "Abschnitte": [],
-        "Kinder": [
-          "Fahrten",
-          "Kampf",
-          "Spezialaktionen",
-          "Bahnhof",
-          "Fortschritt",
-          "Niederlage"
-        ]
-      },
-      "Depotbuch": {
-        "Titel": "Buch III – Depot und Wirtschaft",
-        "Abschnitte": [],
-        "Kinder": [
-          "Depot",
-          "Builder",
-          "Shop",
-          "Markt",
-          "Vertraege",
-          "Niederlage"
-        ]
-      },
-      "Spielstart": {
-        "Titel": "Spielstart",
-        "Abschnitte": [
-          "Erstelle einen Spielstand im Hauptmenü. Du beginnst mit einem S-Bahn-Zug, 120 CHF und einem Billetkontrolleur. Im Depot kannst du direkt eine Fahrt starten."
-        ],
-        "Kinder": []
-      },
-      "Steuerung": {
-        "Titel": "Steuerung",
-        "Abschnitte": [
-          "Wähle die angezeigten Zahlen oder Buchstaben und bestätige mit ENTER. [H] öffnet in vielen Menüs das Spielhandbuch. [0] führt meistens zurück; im Kampf bedeutet [0] Rückzug. Im Handbuch geht [0] eine Ebene zurück und [Q] schliesst es vollständig."
-        ],
-        "Kinder": []
-      },
-      "Spielziel": {
-        "Titel": "Spielziel",
-        "Abschnitte": [
-          "Gewinne Kämpfe, verdiene CHF und Erfahrung (XP) und verbessere deinen Zug. Nach einer Niederlage kannst du ihn im Depot kostenlos wieder einsatzbereit machen."
-        ],
-        "Kinder": []
-      },
-      "Einstieg": {
-        "Titel": "Erste Schritte und Steuerung",
-        "Abschnitte": [],
-        "Kinder": [
-          "Spielstart",
-          "Steuerung",
-          "Spielziel"
-        ]
-      },
-      "Spielstaende": {
-        "Titel": "Speichern und Laden",
-        "Abschnitte": [
-          "Der Spielstand wird nach wichtigen Aktionen und Kämpfen automatisch als JSON gespeichert. Beim Laden wird ein laufender Kampf fortgesetzt. Vor Versionswechseln sichere deine Spielstände separat."
-        ],
-        "Kinder": []
-      },
-      "Einstellungen": {
-        "Titel": "Einstellungen und System",
-        "Abschnitte": [
-          "Im Hauptmenü kannst du die Streckenquelle und kurze Animationen einstellen. Die native Konsole funktioniert unabhängig von einer grafischen Oberfläche. Das Spiel benötigt PowerShell 7.6 oder neuer."
-        ],
-        "Kinder": []
-      },
-      "Speichern": {
-        "Titel": "Spielstände und Einstellungen",
-        "Abschnitte": [],
-        "Kinder": [
-          "Spielstaende",
-          "Einstellungen"
-        ]
-      },
-      "Depotmenue": {
-        "Titel": "Depotmenü",
-        "Abschnitte": [
-          "Das Depot ist deine Basis. [1] Fahrten, [2] Zug verwalten, [3] Shop, [4] Service, [5] weitere Informationen."
-        ],
-        "Kinder": []
-      },
-      "Service": {
-        "Titel": "Komplettservice",
-        "Abschnitte": [
-          "Der Komplettservice repariert die Wagen, hängt sie wieder an, stellt die Standardbelegung her und füllt Energie auf. Er ist kostenlos. Nach einer Niederlage zuerst den Service nutzen."
-        ],
-        "Kinder": []
-      },
-      "Detailansicht": {
-        "Titel": "Detailansicht",
-        "Abschnitte": [
-          "Die Detailansicht enthält Zugwerte, Inventar, Fortschritt und Reputation. Du musst nicht alle Werte kennen, um die erste Fahrt zu starten."
-        ],
-        "Kinder": []
-      },
-      "Depot": {
-        "Titel": "Depot und Service",
-        "Abschnitte": [],
-        "Kinder": [
-          "Depotmenue",
-          "Service",
-          "Detailansicht"
-        ]
-      },
-      "Montage": {
-        "Titel": "Montage und Lager",
-        "Abschnitte": [
-          "Gekaufte Wagen landen zunächst im Lager. Im Zug-Builder kannst du sie montieren, abstellen, umsortieren oder aus dem Lager verkaufen. Der letzte Personenwagen darf nicht abgestellt werden."
-        ],
-        "Kinder": []
-      },
-      "Wagenklassen": {
-        "Titel": "Wagenklassen",
-        "Abschnitte": [
-          "2. Klasse: 40 Plätze pro Stockwerk, viel HP, weniger Angriff pro Person. 1. Klasse: 24 Plätze pro Stockwerk, weniger HP, stärkerer Angriff pro Person. Doppelstock erhöht die Kapazität."
-        ],
-        "Kinder": []
-      },
-      "Wageneffekte": {
-        "Titel": "Restaurant, HP und Angriff",
-        "Abschnitte": [
-          "Restaurantwagen produzieren pro eigener Kampfrunde ein Essen, solange sie aktiv sind (maximal 5 Essen im Vorrat). Normale Angriffe treffen Wagen-HP; sie reduzieren den Angriff nicht direkt. Entfernte Passagiere hingegen reduzieren HP und Angriff."
-        ],
-        "Kinder": []
-      },
-      "Wagenzustand": {
-        "Titel": "Entgleisung und Überfüllung",
-        "Abschnitte": [
-          "Entgleiste Wagen verlieren ihre Effekte. Überfüllung bis 125% ist möglich und hat Nachteile bei Angriff und Verteidigung. Die Wagenreihenfolge beeinflusst, welche Wagen zuerst getroffen werden."
-        ],
-        "Kinder": []
-      },
-      "Builder": {
-        "Titel": "Zugbau und Wagen",
-        "Abschnitte": [],
-        "Kinder": [
-          "Montage",
-          "Wagenklassen",
-          "Wageneffekte",
-          "Wagenzustand"
-        ]
-      },
-      "Grundaktionen": {
-        "Titel": "Grundaktionen",
-        "Abschnitte": [
-          "[1] Angriff kostet keine Energie. Schaden hängt unter anderem von Angriffskraft, Baustellen und Verspätungen ab. [6] Verteidigen halbiert den nächsten Treffer. [4] Essen verbraucht eine Portion und heilt bis zu 20 HP."
-        ],
-        "Kinder": []
-      },
-      "Kampfrunde": {
-        "Titel": "Kampfzüge und Spezialaktionen",
-        "Abschnitte": [
-          "[A] öffnet Spezialaktionen. Gültige Kampfaktionen verbrauchen einen Zug; anschliessend reagiert der Gegner. Ungültige Eingaben, Details und das Spielhandbuch verbrauchen keinen Zug."
-        ],
-        "Kinder": []
-      },
-      "KampfNavigation": {
-        "Titel": "Details, Speichern und Rückzug",
-        "Abschnitte": [
-          "[8] zeigt Zugdetails, [9] speichert und verlässt den Kampf. [0] bricht den Kampf ohne Belohnung ab. Ein gespeicherter Kampf wird beim Laden fortgesetzt."
-        ],
-        "Kinder": []
-      },
-      "Kampf": {
-        "Titel": "Aktiver Kampf",
-        "Abschnitte": [],
-        "Kinder": [
-          "Grundaktionen",
-          "Kampfrunde",
-          "KampfNavigation",
-          "Spezialaktionen",
-          "Bahnhof",
-          "Niederlage"
-        ]
-      },
-      "Entgleisen": {
-        "Titel": "Entgleisen",
-        "Abschnitte": [
-          "Unter [A] findest du Entgleisen [2], Billetkontrolle [3], Bahnhof-Joker [5] und Wagenfähigkeiten [7]. Entgleisen kostet 2 Energie und hat eine 60%-Chance auf sofortige Entgleisung; auch normale Treffer können einen Wagen ausser Gefecht setzen."
-        ],
-        "Kinder": []
-      },
-      "Billetkontrolle": {
-        "Titel": "Billetkontrolle",
-        "Abschnitte": [
-          "Billetkontrolle: einmal pro Fahrtabschnitt zwischen Halten, nicht am Bahnhof. Ausgeworfene Passagiere verursachen dauerhaften HP- und Angriffsverlust für den aktuellen Zugbestand. Pro ausgeworfener Person fallen 4 CHF Busse an, maximal 20% des Guthabens."
-        ],
-        "Kinder": []
-      },
-      "VIP": {
-        "Titel": "VIP-Sponsoring",
-        "Abschnitte": [
-          "VIP-Sponsoring [V]: benötigt mindestens 4 Passagiere der 1. Klasse und freie Plätze in der 2. Klasse. 20% der Erstklasspassagiere werden umklassiert (aufgerundet); der Zweitklasse-Angriff steigt für 2 Angriffe um 30%."
-        ],
-        "Kinder": []
-      },
-      "Klassenchaos": {
-        "Titel": "Klassenchaos",
-        "Abschnitte": [
-          "Klassenchaos [S]: benötigt mindestens 6 Zweitklasspassagiere und einen aktiven gegnerischen Erstklasswagen. 15% der eigenen Zweitklassbillette werden ungültig (aufgerundet); gegnerischer Erstklasse-Angriff sinkt für 2 Angriffe um 30%. Beide Fähigkeiten haben eine Abklingzeit von 3 Runden."
-        ],
-        "Kinder": []
-      },
-      "Spezialaktionen": {
-        "Titel": "Spezialaktionen und Wagenfähigkeiten",
-        "Abschnitte": [],
-        "Kinder": [
-          "Entgleisen",
-          "Billetkontrolle",
-          "VIP",
-          "Klassenchaos"
-        ]
-      },
-      "Fahrten": {
-        "Titel": "Fahrten und Fahrplan",
-        "Abschnitte": [],
-        "Kinder": [
-          "Streckenwahl",
-          "Halteplan"
-        ]
-      },
-      "Streckenwahl": {
-        "Titel": "Streckenwahl und Datenquelle",
-        "Abschnitte": [
-          "Im Fahrtenmenü startest du die nächste Etappe, setzt einen Kampf fort oder lädst eine andere Route. Die Datenquelle ist sichtbar: Live-Fahrplan oder Offline-Route. Der Fahrplan bleibt als Momentaufnahme im Spielstand gespeichert."
-        ],
-        "Kinder": []
-      },
-      "Halteplan": {
-        "Titel": "Halte und Countdown",
-        "Abschnitte": [
-          "Bei Fahrten mit Halteplan zeigt der Countdown den nächsten Halt. Bei Ankunft ist der Bahnhof-Joker für diese Runde verfügbar, sofern du ihn erworben hast. Bei klassischen Etappen gelten die Bahnhof-Markierungen."
-        ],
-        "Kinder": []
-      },
-      "Bahnhof": {
-        "Titel": "Bahnhof-Joker",
-        "Abschnitte": [
-          "Bahnhof-Joker: [P] nimmt bis zu 12 Passagiere auf (maximal 125% je Wagen), [E] füllt Energie, [R] hängt entgleiste Wagen schrittweise wieder an. Zwei getrennte Bahnhofaktionen sind normalerweise nötig; der Joker kann nicht in aufeinanderfolgenden eigenen Zügen genutzt werden."
-        ],
-        "Kinder": []
-      },
-      "Einkauf": {
-        "Titel": "Einkauf und Ausrüstung",
-        "Abschnitte": [
-          "Der Shop ist in Wagen, Verbesserungen, Marktlager und Lieferantenverträge unterteilt. Wagen sind Ausrüstung und müssen im Builder montiert werden. Upgrades wirken dauerhaft. Fähigkeiten der Wagen werden nicht als Personen-Items gekauft."
-        ],
-        "Kinder": []
-      },
-      "Upgrades": {
-        "Titel": "Dauerhafte Verbesserungen",
-        "Abschnitte": [
-          "Traktion steigert den Angriff, Energie erhöht den maximalen Energievorrat, Compliance verbessert die Billetgültigkeit. Der Bahnhof-Joker schaltet Bahnhofaktionen frei. Doppelstock erhöht die Wagenkapazität."
-        ],
-        "Kinder": []
-      },
-      "Evolution": {
-        "Titel": "Zug-Evolution",
-        "Abschnitte": [
-          "Die Zug-Evolution von S-Bahn zu InterRegio und InterCity erhöht die möglichen Wagen- und Upgrade-Grenzen. Preise und Verfügbarkeit stehen im Shop."
-        ],
-        "Kinder": []
-      },
-      "Shop": {
-        "Titel": "Shop und Upgrades",
-        "Abschnitte": [],
-        "Kinder": [
-          "Einkauf",
-          "Upgrades",
-          "Evolution"
-        ]
-      },
-      "Nachfrage": {
-        "Titel": "Nachfrage und Warenbestand",
-        "Abschnitte": [
-          "Käufe erhöhen die Nachfrage nach dem jeweiligen Produkt. Nachfrage erhöht den Preis; die Basispreise ändern sich nicht. Warenbestände und Nachfrage erholen sich nach jeweils zwei abgeschlossenen Kämpfen."
-        ],
-        "Kinder": []
-      },
-      "Wiederverkauf": {
-        "Titel": "Wiederverkauf",
-        "Abschnitte": [
-          "Verkaufte Lagerwagen bringen 50% ihres Basiswerts zurück und erhöhen den Bestand. Bei Doppelstock zählt auch dessen Basispreis."
-        ],
-        "Kinder": []
-      },
-      "Marktgegenstaende": {
-        "Titel": "Verbrauchsgegenstände",
-        "Abschnitte": [
-          "Nachschublieferung: senkt die Nachfrage eines Produkts um 3 Punkte. Marktberuhigung: senkt die Nachfrage aller Produkte um 1 Punkt. Diese Verbrauchsgegenstände können nach Kämpfen als Marktbeute erhalten werden."
-        ],
-        "Kinder": []
-      },
-      "Markt": {
-        "Titel": "Markt und Gegenstände",
-        "Abschnitte": [],
-        "Kinder": [
-          "Nachfrage",
-          "Wiederverkauf",
-          "Marktgegenstaende"
-        ]
-      },
-      "Vertragsregeln": {
-        "Titel": "Aufträge und Vorteile",
-        "Abschnitte": [
-          "Verträge sind freiwillige Aufgaben. Es kann jeweils nur ein Auftrag oder ein aktiver Vorteil bestehen. Vorteile gelten für eine begrenzte Zahl von passenden Käufen, nicht für eine Echtzeitdauer."
-        ],
-        "Kinder": []
-      },
-      "Vertragsbeispiele": {
-        "Titel": "Ersatzteillieferung und Liefergarantie",
-        "Abschnitte": [
-          "Ersatzteillieferung: 2 Siege ohne eigene Entgleisung, danach 3 Käufe der 2. Klasse mit 15% Rabatt. Liefergarantie: einen mindestens 2 Stufen stärkeren Gegner besiegen; Nachschub und Preisgarantie für 3 Erstklasse-Käufe."
-        ],
-        "Kinder": []
-      },
-      "Rahmenvertrag": {
-        "Titel": "Rahmenvertrag",
-        "Abschnitte": [
-          "Rahmenvertrag: 4 Siege ohne eigene Auswürfe durch Billetkontrolle, danach 5 Käufe mit 10% Rabatt. Manche Verträge verlangen Reputation."
-        ],
-        "Kinder": []
-      },
-      "Vertraege": {
-        "Titel": "Lieferantenverträge",
-        "Abschnitte": [],
-        "Kinder": [
-          "Vertragsregeln",
-          "Vertragsbeispiele",
-          "Rahmenvertrag"
-        ]
-      },
-      "Belohnungen": {
-        "Titel": "Belohnungen und XP",
-        "Abschnitte": [
-          "Siege bringen CHF und XP. Die Leistungsbewertung berücksichtigt Gegnerstufe, Gegnerstärke, Restgesundheit, Fähigkeiten und Halte-Effizienz. Die nächste Stufe benötigt aktuelle Stufe mal 50 XP."
-        ],
-        "Kinder": []
-      },
-      "Regionen": {
-        "Titel": "Regionen und Boss-Freischaltungen",
-        "Abschnitte": [
-          "Bosszüge werden ab Stufe 2 und 3 Siegen verfügbar. Regionale Freischaltungen erfordern Stufe, Reputation und den Sieg über den vorherigen Regionalboss. Mittelland ist die Startregion; Alpenraum ab Stufe 3 und Ruf 10, Ostschweiz ab Stufe 5 und Ruf 25."
-        ],
-        "Kinder": []
-      },
-      "Weltkarte": {
-        "Titel": "Regionale Herausforderungen",
-        "Abschnitte": [
-          "Bosskämpfe und Regionen sind zusätzliche Herausforderungen. Eine frei begehbare Weltkarte ist in dieser Version nicht enthalten."
-        ],
-        "Kinder": []
-      },
-      "Fortschritt": {
-        "Titel": "Fortschritt, Reputation und Bosszüge",
-        "Abschnitte": [],
-        "Kinder": [
-          "Belohnungen",
-          "Regionen",
-          "Weltkarte"
-        ]
-      },
-      "Niederlage": {
-        "Titel": "Niederlage und Wiederherstellung",
-        "Abschnitte": [
-          "Bei einer Niederlage endet die laufende Fahrt. Dein Zug kehrt fahrunfähig ins Depot zurück. Die Abrechnung erfolgt einmalig; der Spielstand wird automatisch gespeichert.",
-          "Der kostenlose Komplettservice im Depot stellt die Einsatzbereitschaft wieder her. Danach kannst du eine neue Fahrt beginnen."
-        ],
-        "Kinder": []
-      }
+    "Hauptmenue": {
+        "SpielstandWahlen": "SPIELSTAND WÄHLEN",
+        "NochKeineSpielstandeVorhanden": "    Noch keine Spielstände vorhanden.",
+        "NeuenSpielstandErstellen": "Neuen Spielstand erstellen",
+        "SpielstandLoschenMitBestatigung": "Spielstand löschen (mit Bestätigung)",
+        "ZuruckZumHauptmenu": "Zurück zum Hauptmenü",
+        "Spielstand": "  Spielstand",
+        "NameDesNeuenSpielstandes": "Name des neuen Spielstandes",
+        "DerNameDarfNichtLeerSein": "Der Name darf nicht leer sein.",
+        "EinSpielstandMitDiesemNamenExistiertBereits": "Ein Spielstand mit diesem Namen existiert bereits.",
+        "NummerDesZuLoschendenSpielstandes": "Nummer des zu löschenden Spielstandes",
+        "Ausgewahlt": "Ausgewählt: ",
+        "EndgultigLoschenJaNein": "Endgültig löschen? (JA / NEIN)",
+        "RouteGeladenQuelle": "Route geladen. Quelle: ",
+        "SpielstandKonnteNichtGeladenWerden": "Spielstand konnte nicht geladen werden: ",
+        "VorhandeneDateienUndBackupsWurdenNichtUberschrieben": ". Vorhandene Dateien und Backups wurden NICHT überschrieben.",
+        "Einstellungen": "EINSTELLUNGEN",
+        "OfflineErzwingen": "Offline erzwingen",
+        "ApiZuerstOfflineFallback": "API zuerst / Offline-Fallback",
+        "Streckenquelle": "    Streckenquelle: ",
+        "DarstellungNativeKonsoleWpfNochNichtEingebaut": "    Darstellung: native Konsole (WPF noch nicht eingebaut)",
+        "StreckenquelleUmschaltenGiltFurNeuGeladeneRouten": "Streckenquelle umschalten (gilt für neu geladene Routen)",
+        "EinFallsKonsoleGeeignet": "ein (falls Konsole geeignet)",
+        "KurzeAnimationen": "Kurze Animationen: ",
+        "Hilfe": "Spielhandbuch",
+        "Einstellungen2": "  Einstellungen",
+        "UngultigeEingabe": "Ungültige Eingabe.",
+        "FahrtenUndKampfe": "FAHRTEN UND KÄMPFE",
+        "AktuelleStreckeNachstenKampfBeginnenFortsetzen": "Aktuelle Strecke: nächsten Kampf beginnen / fortsetzen",
+        "ZufallsfahrtStreckeNeuLadenApiZuerstOffline": "Zufallsfahrt: Strecke neu laden (API zuerst / Offline-Fallback)",
+        "OfflineTeststreckeLaden": "Offline-Teststrecke laden",
+        "FahrplanMitAllenHaltenAnzeigen": "Fahrplan mit allen Halten anzeigen",
+        "RegionalerFortschritt": "Regionaler Fortschritt: ",
+        "BosszugAufAktuellerStreckeHerausfordern": "Bosszug auf aktueller Strecke herausfordern",
+        "SpielhandbuchFahrten": "Spielhandbuch: Fahrten",
+        "ZuruckZumDepot": "Zurück zum Depot",
+        "Fahrt": "  Fahrt",
+        "DerZugIstFahrunfahigZuerstDenDepot": "Der Zug ist fahrunfähig. Zuerst den Depot-Service nutzen.",
+        "RouteNeuGeladenQuelle": "Route neu geladen. Quelle: ",
+        "OfflineTeststreckeGeladen": "Offline-Teststrecke geladen.",
+        "Fahrplan": "FAHRPLAN",
+        "RegionenFreischaltungen": "REGIONEN - FREISCHALTUNGEN",
+        "0AbStufe1Ruf2": "{0} (ab Stufe {1}, Ruf {2})",
+        "NeueRegionenBenotigenStufeReputationUndDen": "Neue Regionen benötigen Stufe, Reputation und den vorherigen Regionalboss.",
+        "DieAuswahlVerandertZunachstNurRegionaleBegegnungen": "Die Auswahl verändert zunächst nur regionale Begegnungen.",
+        "EineGeografischeWeltkarteWirdSpaterEingebaut": "Eine geografische Weltkarte wird später eingebaut.",
+        "RegionWahlen": "  Region wählen",
+        "RegionFreigeschaltet": "Region freigeschaltet: ",
+        "RegionNochGesperrtOderUngultigeEingabe": "Region noch gesperrt oder ungültige Eingabe.",
+        "BosszugErstAbStufe2UndMindestens": "Bosszug erst ab Stufe 2 und mindestens 3 Siegen verfügbar.",
+        "LaufendenKampfZuerstAbschliessen": "Laufenden Kampf zuerst abschliessen.",
+        "SbbJrpgHauptmenu": "SBB JRPG - HAUPTMENÜ",
+        "SpielStarten": "Spiel starten",
+        "Einstellungen3": "Einstellungen",
+        "Spielhandbuch": "Spielhandbuch",
+        "SpielBeenden": "Spiel beenden",
+        "Hauptmenu": "  Hauptmenü",
+        "Fehler": "FEHLER: ",
+        "Ort": "Ort: ",
+        "AnimationAus": "aus"
     },
-    "Kontexte": {
-      "Start": "Bibliothek",
-      "Settings": "Bibliothek/Grundlagen/Speichern/Einstellungen",
-      "Fahrten": "Bibliothek/Kampfbuch",
-      "Kampf": "Bibliothek/Kampfbuch/Kampf",
-      "Spezialaktionen": "Bibliothek/Kampfbuch/Kampf/Spezialaktionen",
-      "Bahnhof": "Bibliothek/Kampfbuch/Kampf/Bahnhof",
-      "Depot": "Bibliothek/Depotbuch",
-      "Builder": "Bibliothek/Depotbuch/Builder",
-      "Shop": "Bibliothek/Depotbuch/Shop",
-      "Wagen": "Bibliothek/Depotbuch/Shop/Einkauf",
-      "Upgrades": "Bibliothek/Depotbuch/Shop/Upgrades",
-      "Markt": "Bibliothek/Depotbuch/Markt",
-      "Vertraege": "Bibliothek/Depotbuch/Vertraege",
-      "Regionen": "Bibliothek/Kampfbuch/Fortschritt/Regionen"
+    "Passagiere": {
+        "UnbekannterPersonentyp": "Unbekannter Personentyp.",
+        "KeineSolchePersonengruppeImInventar": "Keine solche Personengruppe im Inventar.",
+        "PersonenItem": "Personen-Item: +",
+        "PassagiereIn": " Passagiere in ",
+        "KeinGeeigneterAktiverWagenMitPlatz": "Kein geeigneter aktiver Wagen mit Platz."
+    },
+    "Wagen": {
+        "HochsteKlasseBereitsErreicht": "Höchste Klasse bereits erreicht.",
+        "Maximal": "Maximal"
+    },
+    "Speicherdateien": {
+        "SavePfadDarfNichtLeerSein": "Save-Pfad darf nicht leer sein.",
+        "UnbekannteOderFehlendeSaveVersion": "Unbekannte oder fehlende Save-Version.",
+        "SpielerOderStreckeFehlenImSpielstand": "Spieler oder Strecke fehlen im Spielstand.",
+        "WagenlisteOderStreckenabschnitteFehlenImSpielstand": "Wagenliste oder Streckenabschnitte fehlen im Spielstand.",
+        "WichtigeZugwerteFehlenImSpielstand": "Wichtige Zugwerte fehlen im Spielstand.",
+        "DerGespeicherteKampfHatKeinenGegner": "Der gespeicherte Kampf hat keinen Gegner.",
+        "SavePfadFehltZuerstSetSavefileAufrufen": "Save-Pfad fehlt. Zuerst Set-SaveFile aufrufen.",
+        "BackupGeladen": "Backup geladen: ",
+        "SpielstandKonnteNichtGelesenWerden": "Spielstand konnte nicht gelesen werden: "
+    },
+    "DepotMenue": {
+        "MarktNachfrageUndLieferungen": "MARKT - NACHFRAGE UND LIEFERUNGEN",
+        "Nachschublieferungen0": "Nachschublieferungen: {0}",
+        "Marktberuhigungen0": "Marktberuhigungen: {0}",
+        "LieferantenFullenWarenbestandeNachJedemZweitenKampf": "    Lieferanten füllen Warenbestände nach jedem zweiten Kampf auf.",
+        "NachschubReduziertDenNachfrageaufschlagNichtDenBasispreis": "    Nachschub reduziert den Nachfrageaufschlag; nicht den Basispreis.",
+        "AktuelleWarennachfrage": "AKTUELLE WARENNACHFRAGE",
+        "012Nachfragepunkte": "    [{0}] {1}: {2} Nachfragepunkte",
+        "MarktberuhigungAlleProdukte1Nachfrage": "Marktberuhigung: alle Produkte -1 Nachfrage",
+        "ZuruckZumShop": "Zurück zum Shop",
+        "Markt": "  Markt",
+        "MarktberuhigungErfolgreichEingesetzt": "Marktberuhigung erfolgreich eingesetzt.",
+        "KeinePassendeLieferungOderNachfrageVorhanden": "Keine passende Lieferung oder Nachfrage vorhanden.",
+        "Lieferantenauftrage": "LIEFERANTENAUFTRÄGE",
+        "Reputation0100": "Reputation: {0}/100",
+        "LaufenderAuftrag0Fortschritt1": "    Laufender Auftrag: {0}, Fortschritt {1}",
+        "AktiverVorteil01KaufeVerbleibend": "    Aktiver Vorteil: {0} | {1} Käufe verbleibend",
+        "Ruf": " (Ruf ",
+        "Auftrag": "  Auftrag",
+        "UngultigeAuswahl": "Ungültige Auswahl.",
+        "AuftragAngenommen": "Auftrag angenommen: ",
+        "NochNichtVerfugbarOderBereitsVertragVorteil": "Noch nicht verfügbar oder bereits Vertrag/Vorteil aktiv.",
+        "ShopWasBrauchstDu": "SHOP - WAS BRAUCHST DU?",
+        "WagenKaufenLandenZunachstImLager": "Wagen kaufen (landen zunächst im Lager)",
+        "ZugVerbessernDauerhafteUpgrades": "Zug verbessern (dauerhafte Upgrades)",
+        "MarktlagerNachfragepreiseSenken": "Marktlager (Nachfragepreise senken)",
+        "LieferantenvertrageFreiwilligeAuftrage": "Lieferantenverträge (freiwillige Aufträge)",
+        "SpielhandbuchShop": "Spielhandbuch: Shop",
+        "ZuruckZumDepot": "Zurück zum Depot",
+        "Shopkategorie": "  Shopkategorie",
+        "BitteEineAngezeigteTasteEingeben": "Bitte eine angezeigte Taste eingeben.",
+        "ShopWagenKaufen": "SHOP - WAGEN KAUFEN",
+        "NachDemKaufDepotZugVerwaltenWagen": "    Nach dem Kauf: Depot -> Zug verwalten -> Wagen montieren.",
+        "ShopZugVerbessern": "SHOP - ZUG VERBESSERN",
+        "VerbesserungenWirkenDauerhaftDuMusstSieNicht": "    Verbesserungen wirken dauerhaft; du musst sie nicht benutzen.",
+        "Chf": "CHF ",
+        "Bestand": "Bestand ",
+        "Maximum": "MAXIMUM",
+        "Erworben": "ERWORBEN",
+        "ZugEvolution": "Zug-Evolution",
+        "Traktionsantrieb": "Traktionsantrieb",
+        "5AngriffJeStufeStufe01": "+5% Angriff je Stufe. Stufe {0}/{1}. Weitere Stufen durch Evolution.",
+        "Energiereserve": "Energiereserve",
+        "1MaximaleEnergieJeStufeStufe0": "+1 maximale Energie je Stufe. Stufe {0}/{1}.",
+        "WagendetailsMontierteWagen": "Wagendetails (montierte Wagen)",
+        "ZuruckZuShopkategorien": "Zurück zu Shopkategorien",
+        "Shop": "  Shop",
+        "BitteEineAufDieserSeiteAngezeigteTaste": "Bitte eine auf dieser Seite angezeigte Taste wählen.",
+        "2KlasseIstAusverkauft": "2. Klasse ist ausverkauft.",
+        "2KlasseWagenGekauftUndImBestand": "2.-Klasse-Wagen gekauft und im Bestand abgelegt.",
+        "1KlasseIstAusverkauft": "1. Klasse ist ausverkauft.",
+        "1KlasseWagenGekauftUndImBestand": "1.-Klasse-Wagen gekauft und im Bestand abgelegt.",
+        "RestaurantwagenSindAusverkauft": "Restaurantwagen sind ausverkauft.",
+        "RestaurantwagenGekauftUndImBestandAbgelegt": "Restaurantwagen gekauft und im Bestand abgelegt.",
+        "Wagennummer12KlasseNochEinstockig": "Wagennummer (1./2. Klasse, noch einstöckig)",
+        "DoppelstockErfolgreichEingebaut": "Doppelstock erfolgreich eingebaut.",
+        "DieserWagenKannNichtWeiterAufgestocktWerden": "Dieser Wagen kann nicht weiter aufgestockt werden.",
+        "UngultigeWagennummer": "Ungültige Wagennummer.",
+        "ComplianceBereitsMaximal": "Compliance bereits maximal.",
+        "ComplianceVerbessertWenigerSchwarzfahrerProRunde": "Compliance verbessert. Weniger Schwarzfahrer pro Runde.",
+        "BahnhofJokerBereitsFreigeschaltet": "Bahnhof-Joker bereits freigeschaltet.",
+        "BahnhofJokerFreigeschaltet": "Bahnhof-Joker freigeschaltet.",
+        "HochsteZugklasseErreicht": "Höchste Zugklasse erreicht.",
+        "TraktionsantriebFurDieseZugklasseMaximal": "Traktionsantrieb für diese Zugklasse maximal.",
+        "TraktionsantriebAufStufe": "Traktionsantrieb auf Stufe ",
+        "EnergiereserveFurDieseZugklasseMaximal": "Energiereserve für diese Zugklasse maximal.",
+        "EnergiereserveAufStufe": "Energiereserve auf Stufe ",
+        "Wagendetails": "WAGENDETAILS",
+        "Wagen01": "Wagen {0}: {1}",
+        "UngultigeEingabe": "Ungültige Eingabe.",
+        "ZuruckZumShopEnter": "Zurück zum Shop: ENTER",
+        "Verbessert": " verbessert."
+    },
+    "DepotHub": {
+        "WagenbestandNichtMontiert": "WAGENBESTAND (NICHT MONTIERT)",
+        "NochKeineAbmontiertenOderNeuGekauftenWagen": "    Noch keine abmontierten oder neu gekauften Wagen.",
+        "Passagiere01": "Passagiere {0}/{1}",
+        "WagenHp01": "Wagen-HP {0}/{1}",
+        "DepotZugBuilder": "DEPOT - ZUG-BUILDER",
+        "AktiveWagenKampfenLagerwagenMusstDuErst": "    Aktive Wagen kämpfen. Lagerwagen musst du erst montieren.",
+        "AktiveWagen01": "Aktive Wagen {0}/{1}",
+        "WagenAusDemBestandMontieren": "Wagen aus dem Bestand montieren",
+        "MontiertenWagenInDenBestandAbstellen": "Montierten Wagen in den Bestand abstellen",
+        "WagenUmpositionierenReihenfolgeBestimmtTrefferziel": "Wagen umpositionieren (Reihenfolge bestimmt Trefferziel)",
+        "AbgestelltenWagenZumRucknahmepreisVerkaufen": "Abgestellten Wagen zum Rücknahmepreis verkaufen",
+        "WasIstDerZugBuilder": "Spielhandbuch: Zugbau",
+        "ZuruckZumDepot": "Zurück zum Depot",
+        "Builder": "  Builder",
+        "DerWagenbestandIstLeerNeueWagenGibt": "Der Wagenbestand ist leer. Neue Wagen gibt es im Shop.",
+        "BestandsnummerZumMontieren": "Bestandsnummer zum Montieren",
+        "WagenMontiert": "Wagen montiert.",
+        "UngultigeBestandsnummer": "Ungültige Bestandsnummer.",
+        "MontierteWagennummerZumAbstellen": "Montierte Wagennummer zum Abstellen",
+        "WagenInDenBestandGestellt": "Wagen in den Bestand gestellt.",
+        "UngultigeNummerOderLetzterPersonenwagenDesZuges": "Ungültige Nummer oder letzter Personenwagen des Zuges.",
+        "BisherigeWagennummer": "Bisherige Wagennummer",
+        "NeuePosition1Vorne": "Neue Position (1 = vorne)",
+        "WagenreihenfolgeAktualisiert": "Wagenreihenfolge aktualisiert.",
+        "UngultigePosition": "Ungültige Position.",
+        "KeineWagenImLager": "Keine Wagen im Lager.",
+        "BestandsnummerZumVerkaufen": "Bestandsnummer zum Verkaufen",
+        "WagenVerkauft": "Wagen verkauft: +",
+        "UngultigeEingabe": "Ungültige Eingabe.",
+        "DepotServiceGratis": "DEPOT - SERVICE (GRATIS)",
+        "NachEinerNiederlageDenKomplettservice1Wahlen": "    Nach einer Niederlage den Komplettservice [1] wählen.",
+        "KomplettserviceWagenPassagiereUndEnergie": "Komplettservice: Wagen, Passagiere und Energie",
+        "WagenReparierenUndWiederAnhangen": "Wagen reparieren und wieder anhängen",
+        "PassagiereAufStandardbelegungAuffullen": "Passagiere auf Standardbelegung auffüllen",
+        "EnergieAuffullen": "Energie auffüllen",
+        "Service": "  Service",
+        "WillkommenBeiSbbJrpg": "WILLKOMMEN BEI SBB JRPG",
+        "DuSteuerstEinenZugGegenAndereZuge": "    Du steuerst einen Zug gegen andere Züge.",
+        "ZielGewinneDeineErsteFahrtDanachKannst": "    Ziel: Gewinne deine erste Fahrt. Danach kannst du deinen Zug ausbauen.",
+        "KurzeEinfuhrung3Schritte": "Kurze Einführung (3 Schritte)",
+        "DirektLosspielen": "Direkt losspielen",
+        "Start": "  Start",
+        "Schritt13Depot": "SCHRITT 1/3 - DEPOT",
+        "DiesIstDeineBasisHierKannstDu": "    Dies ist deine Basis. Hier kannst du den Zug kostenlos reparieren.",
+        "FurDenErstenKampfBrauchstDuNoch": "    Für den ersten Kampf brauchst du noch nichts zu kaufen.",
+        "Schritt23Kampf": "SCHRITT 2/3 - KAMPF",
+        "ImKampfSindAngriff1UndVerteidigung": "    Im Kampf sind Angriff [1] und Verteidigung [6] die Grundlagen.",
+        "Essen4HeiltSofernVerfugbar": "    Essen [4] heilt, sofern verfügbar.",
+        "WeitereAktionenFindestDuUnterA": "    Weitere Aktionen findest du unter [A].",
+        "Schritt33Fortschritt": "SCHRITT 3/3 - FORTSCHRITT",
+        "SiegeBringenGeldUndXpShopwagenLanden": "    Siege bringen Geld und XP. Shopwagen landen erst im Lager.",
+        "ImZugBuilderMontierstDuGekaufteWagen": "    Im Zug-Builder montierst du gekaufte Wagen.",
+        "0FuhrtZuruckHOffnetInVielen": "    [0] führt zurück; [H] öffnet in vielen Menüs das Spielhandbuch.",
+        "DepotDeinAusgangspunkt": "DEPOT - DEIN AUSGANGSPUNKT",
+        "Stufe0Xp12Siege3": "    Stufe {0} | XP {1}/{2} | Siege {3}",
+        "NachsterSchritt4ServiceDeinZugMuss": "    NÄCHSTER SCHRITT: [4] Service - dein Zug muss repariert werden.",
+        "NachsterSchritt1ErsteFahrtStarten": "    NÄCHSTER SCHRITT: [1] Erste Fahrt starten.",
+        "TippFahrtStartenOderWagenImShop": "    TIPP: Fahrt starten oder Wagen im Shop kaufen und montieren.",
+        "FahrtStartenKampfFortsetzen": "Fahrt starten / Kampf fortsetzen",
+        "ZugVerwaltenWagenMontierenAbstellen": "Zug verwalten (Wagen montieren, abstellen)",
+        "ShopWagenUndVerbesserungen": "Shop (Wagen und Verbesserungen)",
+        "ServiceKostenlosReparieren": "Service (kostenlos reparieren)",
+        "WeitereInformationenStatusInventarSpielstand": "Weitere Informationen (Status, Inventar, Spielstand)",
+        "SpielhandbuchDepot": "Spielhandbuch: Depot",
+        "ZumTitelbildschirm": "Zum Titelbildschirm",
+        "Depot": "  Depot",
+        "BitteEineAngezeigteTasteEingeben": "Bitte eine angezeigte Taste eingeben.",
+        "DepotWeitereInformationen": "DEPOT - WEITERE INFORMATIONEN",
+        "ZugstatusUndStreckeAlleWerte": "Zugstatus und Strecke (alle Werte)",
+        "InventarUndPersonalErklarungen": "Inventar und Personal (Erklärungen)",
+        "FortschrittUndReputation": "Fortschritt und Reputation",
+        "AnderenSpielstandAuswahlen": "Anderen Spielstand auswählen",
+        "Informationen": "  Informationen",
+        "ZugstatusUndStrecke": "ZUGSTATUS UND STRECKE",
+        "InventarUndPersonal": "INVENTAR UND PERSONAL",
+        "WagenInDeinemZugOderImLager": "    WAGEN: In deinem Zug oder im Lager (Builder).",
+        "UpgradesDauerhafteEffekteKeineVerwendbarenGegenstande": "    UPGRADES: Dauerhafte Effekte, keine verwendbaren Gegenstände.",
+        "FahigkeitenKommenAutomatischVonMontierten12": "    FÄHIGKEITEN: Kommen automatisch von montierten 1./2.-Klasse-Wagen.",
+        "Billetkontrolleur0EinEinsatzProAbschnitt": "    Billetkontrolleur: {0} (ein Einsatz pro Abschnitt)",
+        "MarktNachschub0Marktberuhigung1": "    Markt-Nachschub: {0} | Marktberuhigung: {1}",
+        "LieferantenvertrageUnterShopLieferanten": "    Lieferantenverträge: unter Shop -> Lieferanten.",
+        "Fortschritt": "FORTSCHRITT",
+        "Stufe0": "Stufe {0}",
+        "Xp01": "XP {0}/{1}",
+        "Siege0": "Siege {0}",
+        "Niederlagen0": "Niederlagen {0}",
+        "Reputation0100": "Reputation {0}/100",
+        "Region0": "Region {0}",
+        "ChfEnde": " CHF."
+    },
+    "DepotService": {
+        "ZuTeuerBenotigtChf": "Zu teuer. Benötigt: CHF ",
+        "ZugInstandgesetztUndPassagiereNeuAufgenommen": "Zug instandgesetzt und Passagiere neu aufgenommen.",
+        "AlleWagenRepariertUndWiederAngehangt": "Alle Wagen repariert und wieder angehängt.",
+        "PassagiereAufStandardbelegungAufgefullt": "Passagiere auf Standardbelegung aufgefüllt.",
+        "EnergieVollstandigAufgefullt": "Energie vollständig aufgefüllt."
+    },
+    "Zugformationen": {
+        "FormationApiKeineNutzbareFormation": "[Formation API] Keine nutzbare Formation: "
+    },
+    "FahrplanAPI": {
+        "StartUndZielSindErforderlich": "Start und Ziel sind erforderlich.",
+        "KeineVerwertbareZugfahrtMitMindestensZweiHalten": "Keine verwertbare Zugfahrt mit mindestens zwei Halten gefunden.",
+        "KeinePassendeZugverbindungInDerApiAntwort": "Keine passende Zugverbindung in der API-Antwort.",
+        "ApiFahrplanNichtVerfugbar": "[API] Fahrplan nicht verfügbar: ",
+        "ApiOfflineStreckeWirdVerwendet": "[API] Offline-Strecke wird verwendet."
+    },
+    "Halteplan": {
+        "EineFahrtBenotigtMindestensStartUndZiel": "Eine Fahrt benötigt mindestens Start und Ziel."
+    },
+    "Meldungen": {
+        "LetzteMeldungenDeinZug": "LETZTE MELDUNGEN - DEIN ZUG",
+        "LetzteMeldungenGegner": "LETZTE MELDUNGEN - GEGNER",
+        "LetzteMeldungen": "LETZTE MELDUNGEN"
+    },
+    "Raster": {
+        "Wagen01": "Wagen {0}: {1}",
+        "Status": "Status: ",
+        "PassagierePraefix": "Passagiere "
+    },
+    "Konsole": {
+        "WeiterMitEnter": "Weiter mit ENTER",
+        "Aktion": "Aktion"
+    },
+    "Zuganzeigen": {
+        "UnbekannterPersonentyp": "Unbekannter Personentyp.",
+        "Hp01": "HP {0}/{1}",
+        "Angriff0": "Angriff {0}",
+        "Passagiere01": "Passagiere {0}/{1}",
+        "Energie01": "Energie {0}/{1}",
+        "Essen0": "Essen {0}",
+        "GuthabenChf0": "Guthaben CHF {0}",
+        "KeineWagenVorhanden": "    Keine Wagen vorhanden.",
+        "WagenHp01": "Wagen-HP {0}/{1}",
+        "Wiederanhangen01Aktionen": "   |   Wiederanhängen {0}/{1} Aktionen",
+        "Kampfstatus": "KAMPFSTATUS",
+        "VipSponsoringAktivNoch0Angriffe": "    VIP-Sponsoring aktiv: noch {0} Angriffe",
+        "KlassenchaosWirktAufDeine1KlasseNoch": "    Klassenchaos wirkt auf deine 1. Klasse: noch {0} Angriffe",
+        "Du01": "    DU: {0} [{1}]",
+        "Gegner01": "    GEGNER: {0} [{1}]",
+        "Angriff01Von2": "Angriff {0} ({1}% von {2})",
+        "DeinZug": "DEIN ZUG",
+        "Uberfullung0PassagiereAngriffsAbwehrmalus": "    Überfüllung: +{0} Passagiere; Angriffs-/Abwehrmalus",
+        "Uberfullt0PassagiereAngriffsAbwehrmalus": "    ! ÜBERFÜLLT: +{0} Passagiere; Angriffs-/Abwehrmalus",
+        "Wagen": "    WAGEN",
+        "LiveApiFahrplan": "LIVE-API (Fahrplan)",
+        "OfflineApiFallback": "OFFLINE (API-Fallback)",
+        "OfflineManuell": "OFFLINE (manuell)",
+        "OfflineSimuliert": "OFFLINE (simuliert)",
+        "Strecke012": "STRECKE {0}/{1}: {2}",
+        "JaAnkunft": "Ja (Ankunft)",
+        "NeinUnterwegs": "Nein (unterwegs)",
+        "Bahnhof0": "Bahnhof: {0}",
+        "Verspatung0Min": "Verspätung: {0} Min.",
+        "Auslastungsstufe0": "Auslastungsstufe: {0}",
+        "Baustelle0": "Baustelle: {0}",
+        "Quelle0": "Quelle: {0}",
+        "Zugformation0": "Zugformation: {0}",
+        "Halteplan012HalteGespeichert": "    Halteplan: {0} -> {1} ({2} Halte, gespeichert)",
+        "AmBahnhof0BahnhofJokerDieseRunde": "    Am Bahnhof: {0} | Bahnhof-Joker diese Runde",
+        "EndbahnhofErreicht0KampfWirdFortgesetzt": "    Endbahnhof erreicht: {0} | Kampf wird fortgesetzt",
+        "NachsterHalt0In1Zugen": "    Nächster Halt: {0} | in {1} Zügen",
+        "KlassischeStreckeStationsangabenStehenInDenEtappen": "    Klassische Strecke: Stationsangaben stehen in den Etappen.",
+        "Halteplan0Halte": "HALTEPLAN: {0} HALTE",
+        "Nach0ZugenAbLetztemHalt": "nach {0} Zügen ab letztem Halt",
+        "DerFahrplanBleibtFurDiesenSpielstandUnverandert": "    Der Fahrplan bleibt für diesen Spielstand unverändert gespeichert.",
+        "0Chf1Energie23": "    {0} | CHF {1} | Energie {2}/{3}",
+        "Angriff0Passagiere12Wagen3": "    Angriff {0} | Passagiere {1}/{2} | Wagen {3}",
+        "Entgleist": "ENTGLEIST",
+        "Aktiv": "aktiv",
+        "Ja": "Ja",
+        "Nein": "Nein",
+        "Unbekannt": "UNBEKANNT",
+        "Spezialwagen": "Spezialwagen.",
+        "FahrplanStart": "Start"
+    },
+    "Auftraege": {
+        "2SiegeOhneEigeneWagenentgleisungDanach3": "2 Siege ohne eigene Wagenentgleisung. Danach 3 Käufe 2. Klasse mit 15% Rabatt.",
+        "EinenGegnerMindestens2StufenUberDir": "Einen Gegner mindestens 2 Stufen über dir besiegen. 1.-Klasse-Nachschub und Preisgarantie für 3 Käufe.",
+        "4SiegeOhneEigeneAuswurfeDurchBilletkontrolle": "4 Siege ohne eigene Auswürfe durch Billetkontrolle. Danach 5 Käufe mit 10% Rabatt.",
+        "LieferantenauftragKeineFortschrittsanderung": "Lieferantenauftrag: keine Fortschrittsänderung.",
+        "LieferantenauftragDefinitionNichtGefunden": "Lieferantenauftrag: Definition nicht gefunden.",
+        "Lieferantenauftrag01Erfullt": "Lieferantenauftrag: {0}/{1} erfüllt.",
+        "AuftragAbgeschlossen": "Auftrag abgeschlossen: ",
+        "LieferantenvorteilFreigeschaltet": ". Lieferantenvorteil freigeschaltet!"
+    },
+    "Markt": {
+        "UnbekannteWarenId": "Unbekannte Waren-ID: ",
+        "UnbekanntesUpgrade": "Unbekanntes Upgrade.",
+        "AusverkaufterArtikelDarfNichtGekauftWerden": "Ausverkaufter Artikel darf nicht gekauft werden."
+    },
+    "Wagenfaehigkeiten": {
+        "VipFahigkeitNochInAbklingzeit": "VIP-Fähigkeit noch in Abklingzeit.",
+        "VipSponsoringBenotigtMindestens4PassagiereDer": "VIP-Sponsoring benötigt mindestens 4 Passagiere der 1. Klasse.",
+        "ZuWenigFreiePlatzeInDer2": "Zu wenig freie Plätze in der 2. Klasse für den VIP-Wechsel.",
+        "VipTransferNichtVollstandigDieAktionWurde": "VIP-Transfer nicht vollständig. Die Aktion wurde abgebrochen.",
+        "VipSponsoring0PersonenUmklassiert30Angriff": "VIP-Sponsoring: {0} Personen umklassiert. +30% Angriff der 2. Klasse für 2 Angriffe.",
+        "KlassenchaosNochInAbklingzeit": "Klassenchaos noch in Abklingzeit.",
+        "GegnerBesitztKeinenAktiven1KlasseWagen": "Gegner besitzt keinen aktiven 1.-Klasse-Wagen.",
+        "KlassenchaosBenotigtMindestens6PassagiereDer2": "Klassenchaos benötigt mindestens 6 Passagiere der 2. Klasse.",
+        "ZuWenigeFahrgasteMitGultigenTickets": "Zu wenige Fahrgäste mit gültigen Tickets.",
+        "Klassenchaos0TicketsUngultigGegnerischer1Klasse": "Klassenchaos: {0} Tickets ungültig. Gegnerischer 1.-Klasse-Angriff 2 Angriffe lang -30%.",
+        "UnbekannteWagenfahigkeit": "Unbekannte Wagenfähigkeit."
+    },
+    "SchadenUndAktionen": {
+        "0GreiftAn1HpSchaden": "{0} greift an: {1} HP Schaden.",
+        "NichtGenugEnergie2Erforderlich": "Nicht genug Energie (2 erforderlich).",
+        "UngultigesZiel": "Ungültiges Ziel.",
+        "Rangiermanover": "Rangiermanöver: ",
+        "EntgleistAlleEffekteAus": " entgleist! Alle Effekte aus. (+",
+        "RangiermanoverGescheitertNur": "Rangiermanöver gescheitert. Nur ",
+        "HpSchaden": " HP Schaden.",
+        "KeinEssenVorhanden": "Kein Essen vorhanden.",
+        "Essen20HpBisMaximum": "Essen: +20 HP (bis Maximum).",
+        "DefensiveHaltungNachsterTrefferHalbiert": "Defensive Haltung: nächster Treffer halbiert.",
+        "RuckzugKampfOhneBelohnungAbgebrochen": "Rückzug: Kampf ohne Belohnung abgebrochen.",
+        "HpSchadenEnde": " HP-Schaden)"
+    },
+    "HaltEreignisse": {
+        "BahnhofErreicht": "Bahnhof erreicht: ",
+        "BahnhofJokerNaechsteRunde": ". Bahnhof-Joker in der nächsten Runde verfügbar."
+    },
+    "Billetkontrolle": {
+        "KeinBilletkontrolleurVorhanden": "Kein Billetkontrolleur vorhanden.",
+        "AmBahnhofKeineKontrolleErstAufDem": "Am Bahnhof keine Kontrolle: erst auf dem nächsten Streckenabschnitt.",
+        "BilletkontrolleurWurdeAufDiesemStreckenabschnittBereitsEingese": "Billetkontrolleur wurde auf diesem Streckenabschnitt bereits eingesetzt.",
+        "BilletkontrolleKeineUngultigenTicketsVorhanden": "Billetkontrolle: Keine ungültigen Tickets vorhanden.",
+        "BilletkontrolleKeineVerstosseEntdeckt": "Billetkontrolle: Keine Verstösse entdeckt.",
+        "Billetkontrolle0SchwarzfahrerAusgeworfenDauerhafterHpAngriffsv": "Billetkontrolle: {0} Schwarzfahrer ausgeworfen. Dauerhafter HP-/Angriffsverlust; CHF {1} Busse."
+    },
+    "KampfstartUndEnde": {
+        "Sieg0Chf1XpLeistungsfaktor2": "SIEG! +{0} CHF / +{1} XP. Leistungsfaktor {2}%.",
+        "StufenaufstiegStufe": "STUFENAUFSTIEG! Stufe ",
+        "NiederlageZuruckZumDepot0Chf": "NIEDERLAGE! Zurück zum Depot, {0} CHF.",
+        "NeuerKampf": "Neuer Kampf gegen ",
+        "Gestartet": " gestartet.",
+        "Leistungsbewertung": "Bewertung: Level {0}%, Stärke {1}%, HP {2}%, Fähigkeiten {3}%, Halte {4}%.",
+        "BossBesiegt": "Bosszug besiegt! Region ",
+        "BossBelohnung": " abgeschlossen. Eine Nachschublieferung erhalten.",
+        "Marktbeute": "Seltene Marktbeute: ",
+        "ZugFahrunfaehig": "Zug fahrunfähig. Im Depot unter Service instand setzen."
+    },
+    "BahnhofJoker": {
+        "BahnhofJokerNochNichtFreigeschaltet": "Bahnhof-Joker noch nicht freigeschaltet.",
+        "NochKeinBahnhofErreichtNachstenHaltAbwarten": "Noch kein Bahnhof erreicht. Nächsten Halt abwarten.",
+        "KeineStationInDiesemStreckenabschnitt": "Keine Station in diesem Streckenabschnitt.",
+        "BahnhofJokerDarfNichtInAufeinanderfolgendenEigenen": "Bahnhof-Joker darf nicht in aufeinanderfolgenden eigenen Zügen genutzt werden.",
+        "Bahnhof": "Bahnhof: +",
+        "PassagiereMaximal125JeWagen": " Passagiere (maximal 125% je Wagen).",
+        "BahnhofEnergieVollstandigAufgefullt": "Bahnhof: Energie vollständig aufgefüllt.",
+        "UngultigerAktiverWagen": "Ungültiger/aktiver Wagen.",
+        "BahnhofWagenWiederAngehangtAlleEffekteSind": "Bahnhof: Wagen wieder angehängt! Alle Effekte sind zurück.",
+        "BahnhofWiederanhangen": "Bahnhof: Wiederanhängen ",
+        "NochKeineWaggoneffekte": ". Noch keine Waggoneffekte.",
+        "UnbekannteBahnhofaktion": "Unbekannte Bahnhofaktion."
+    },
+    "Kampfmenue": {
+        "Kampfergebnis": "KAMPFERGEBNIS",
+        "Fortschritt": "FORTSCHRITT",
+        "Geld0Chf": "Geld: {0} CHF",
+        "GuthabenChf0": "Guthaben: CHF {0}",
+        "Xp0Gesamt1": "XP: +{0} (gesamt {1})",
+        "Stufe0": "Stufe: {0}",
+        "NeueStufeErreicht0": "    Neue Stufe erreicht: {0}",
+        "Leistungsbewertung": "LEISTUNGSBEWERTUNG",
+        "Gegnerstufe0": "Gegnerstufe: {0}%",
+        "Gegnerstarke0": "Gegnerstärke: {0}%",
+        "Restgesundheit0": "Restgesundheit: {0}%",
+        "Fahigkeiten0": "Fähigkeiten: {0}%",
+        "HalteEffizienz0": "Halte-Effizienz: {0}%",
+        "Gesamtfaktor0": "    Gesamtfaktor: {0}%",
+        "ZumDepotEnter": "Zum Depot: ENTER",
+        "KampfRunde": "KAMPF - RUNDE ",
+        "BilletkontrolleurNichtVorhanden": "Billetkontrolleur (nicht vorhanden)",
+        "BilletkontrolleurBereitsEingesetztOderAmBahnhof": "Billetkontrolleur (bereits eingesetzt oder am Bahnhof)",
+        "BilletkontrolleurBereit": "Billetkontrolleur (bereit)",
+        "BahnhofJokerGesperrt": "Bahnhof-Joker (gesperrt)",
+        "BahnhofJokerNochNichtBereit": "Bahnhof-Joker (noch nicht bereit)",
+        "BahnhofJokerBereit": "Bahnhof-Joker (bereit)",
+        "TippMit1AngreifenHOffnetDas": "    TIPP: Mit [1] angreifen. [H] öffnet das Spielhandbuch.",
+        "DeinZugGrundaktionen": "DEIN ZUG - GRUNDAKTIONEN",
+        "AngreifenKeineEnergie": "Angreifen (keine Energie)",
+        "VerteidigenNachsterTrefferHalbiert": "Verteidigen (nächster Treffer halbiert)",
+        "Essen20HpVorhanden0": "Essen (+20 HP; vorhanden: {0})",
+        "WeitereAktionenWagenfahigkeitenKontrolleBahnhof": "Weitere Aktionen (Wagenfähigkeiten, Kontrolle, Bahnhof)",
+        "ZugUndGegnerImDetailAnsehen": "Zug und Gegner im Detail ansehen",
+        "KampfSpeichernUndVerlassen": "Kampf speichern und verlassen",
+        "SpielhandbuchKampfOhneZugverbrauch": "Spielhandbuch: Kampf (ohne Zugverbrauch)",
+        "RuckzugKampfAufgeben": "Rückzug (Kampf aufgeben)",
+        "Aktion": "  Aktion",
+        "Spezialaktionen": "SPEZIALAKTIONEN",
+        "GultigeAktionenVerbrauchenEinenZugDerVersuch": "    Gültige Aktionen verbrauchen einen Zug. Der Versuch kann misslingen.",
+        "GegnerischenWagenEntgleisen2Energie": "Gegnerischen Wagen entgleisen (2 Energie)",
+        "WagenfahigkeitenKlassenchaosVipSponsoring": "Wagenfähigkeiten: Klassenchaos / VIP-Sponsoring",
+        "ZuruckZumKampf": "Zurück zum Kampf",
+        "Spezialaktion": "  Spezialaktion",
+        "UngultigeSpezialaktion": "Ungültige Spezialaktion.",
+        "GegnerWagennummer": "Gegner-Wagennummer",
+        "NichtGenugEnergieOderUngultigerEntgleisterWagen": "Nicht genug Energie oder ungültiger/entgleister Wagen.",
+        "BitteEineGultigeGegnerWagennummerEingeben": "Bitte eine gültige Gegner-Wagennummer eingeben.",
+        "KontrolleurNichtBereit": "Kontrolleur nicht bereit.",
+        "KeinEssenVorhanden": "Kein Essen vorhanden.",
+        "BahnhofJoker": "BAHNHOF-JOKER",
+        "PassagiereAufnehmen12Bis125ProWagen": "Passagiere aufnehmen (+12, bis 125% pro Wagen)",
+        "EnergieVollstandigAuffullen": "Energie vollständig auffüllen",
+        "EntgleistenWagenSchrittweiseWiederAnhangen": "Entgleisten Wagen schrittweise wieder anhängen",
+        "Bahnhofaktion": "  Bahnhofaktion",
+        "EigeneWagennummer": "Eigene Wagennummer",
+        "Wagenfahigkeiten": "WAGENFÄHIGKEITEN",
+        "DieseFahigkeitenKommenVonDenMontiertenWagen": "    Diese Fähigkeiten kommen von den montierten Wagen.",
+        "SieBrauchenKeineGekauftenPersonenItems": "    Sie brauchen keine gekauften Personen-Items.",
+        "Klassenchaos15UngultigeBilletteGegnerische1Klasse": "Klassenchaos: 15% ungültige Billette, gegnerische 1. Klasse -30% für 2 Angriffe",
+        "VipSponsoring20UmklassierungEigene2Klasse": "VIP-Sponsoring: 20% Umklassierung, eigene 2. Klasse +30% für 2 Angriffe",
+        "Fahigkeit": "  Fähigkeit",
+        "Details": "DETAILS",
+        "DeinZug": "DEIN ZUG",
+        "Gegner": "GEGNER",
+        "KampfPausiertUndSpielstandGespeichert": "Kampf pausiert und Spielstand gespeichert.",
+        "SpielstandGespeichertDerselbeKampfWirdBeimLaden": "Spielstand gespeichert. Derselbe Kampf wird beim Laden fortgesetzt.",
+        "ZumHauptmenuEnter": "Zum Hauptmenü: ENTER",
+        "UngultigeEingabeKeinZugVerbraucht": "Ungültige Eingabe; kein Zug verbraucht.",
+        "Gegnerzug": "GEGNERZUG",
+        "Gegnerzug2": "Gegnerzug"
+    },
+    "Runden": {
+        "Restaurant15Hp": "Restaurant: +15 HP.",
+        "EssenProduziert": "Restaurantwagen produziert +1 Essen.",
+        "GegnerPraefix": "[Gegner] "
+    },
+    "DatenWagentypen": {
+        "SecondName": "2. Klasse",
+        "SecondShopDescription": "Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.",
+        "SecondEffectDescription": "Viele Plätze, viel HP, wenig Schaden.",
+        "SecondDoubleDeckDescription": "Viele Plätze, viel HP, wenig Schaden. Doppelstock = extra Kapazität.",
+        "FirstName": "1. Klasse",
+        "FirstShopDescription": "Komfortwagen: weniger Plätze, dafür hoher Schaden pro Passagier.",
+        "FirstEffectDescription": "Weniger Plätze, dafür hoher Schaden.",
+        "FirstDoubleDeckDescription": "Weniger Plätze, dafür hoher Schaden. Doppelstock = mehr Komfort-Plätze.",
+        "RestaurantName": "Restaurant",
+        "RestaurantShopDescription": "Supportwagen: produziert 1 Essen pro Runde im Kampf.",
+        "RestaurantEffectDescription": "Produziert pro eigener Runde 1 Essen. Essen heilt im Kampf."
+    },
+    "DatenZugtypen": {
+        "SLabel": "S -> IR",
+        "SResult": "InterRegio",
+        "SDescription": "Bis 7 Wagen und höhere Stufen bei Traktion/Energie; regionale Karriere.",
+        "SBuyMessage": "Zug evolviert zu InterRegio!",
+        "IRLabel": "IR -> IC",
+        "IRResult": "InterCity",
+        "IRDescription": "Bis 9 Wagen und zusätzliche Ausbau-Stufen.",
+        "IRBuyMessage": "Zug evolviert zu InterCity!"
+    },
+    "DatenPersonengruppen": {
+        "SName": "Schülergruppe",
+        "SDescription": "Schülergruppe: füllt einen aktiven 2.-Klasse-Wagen mit bis zu 6 Passagieren.",
+        "SShopDescription": "Einsetzbares Personen-Item für 2.-Klasse-Wagen.",
+        "VName": "VIP-Gruppe",
+        "VDescription": "VIP-Gruppe: füllt einen aktiven 1.-Klasse-Wagen mit bis zu 4 Passagieren.",
+        "VShopDescription": "Einsetzbares Personen-Item für 1.-Klasse-Wagen."
+    },
+    "DatenUpgrades": {
+        "DoppelstockShopDescription": "1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.",
+        "ComplianceShopDescription": "Weniger ungültige Tickets; Kontrollen werden sicherer.",
+        "BahnhofJokerShopDescription": "Erlaubt Stationsaktionen in Bahnhof-Etappen.",
+        "ServiceShopDescription": "Stellt HP, Energie, Wagen und Standard-Passagiere wieder her."
+    },
+    "Produkte": {
+        "Second": "2. Klasse",
+        "First": "1. Klasse",
+        "Restaurant": "Restaurant",
+        "Doppelstock": "Doppelstock",
+        "Compliance": "Billetgültigkeit (Compliance)",
+        "BahnhofJoker": "Bahnhof-Joker",
+        "Traktion": "Traktion",
+        "Energie": "Energie"
+    },
+    "Definitionen": {
+        "DoppelstockZusatz": " (Doppelstock)"
+    },
+    "Vertraege": {
+        "Ersatzteillieferung": "Ersatzteillieferung",
+        "Liefergarantie": "Liefergarantie",
+        "Rahmenvertrag": "Rahmenvertrag"
     }
-  },
-  "Produkte": {
-    "Second": "2. Klasse",
-    "First": "1. Klasse",
-    "Restaurant": "Restaurant",
-    "Doppelstock": "Doppelstock",
-    "Compliance": "Billetgültigkeit (Compliance)",
-    "BahnhofJoker": "Bahnhof-Joker",
-    "Traktion": "Traktion",
-    "Energie": "Energie"
-  },
-  "Definitionen": {
-    "DoppelstockZusatz": " (Doppelstock)"
-  },
-  "Vertraege": {
-    "Ersatzteillieferung": "Ersatzteillieferung",
-    "Liefergarantie": "Liefergarantie",
-    "Rahmenvertrag": "Rahmenvertrag"
-  }
 }

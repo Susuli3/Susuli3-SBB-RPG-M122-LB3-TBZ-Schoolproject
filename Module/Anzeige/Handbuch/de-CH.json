@@ -1,0 +1,285 @@
+{
+    "Navigation": {
+        "Titel": "SBB JRPG - SPIELHANDBUCH",
+        "Einleitung": "Alle Spielmechaniken zum Nachschlagen. Wähle ein Buch. Das Lesen verändert deinen Spielstand nicht.",
+        "Kapitelwahl": "  Auswahl",
+        "KapitelNavigation": "  Auswahl (ENTER = eine Ebene zurück)",
+        "Uebersicht": "Zum Inhaltsverzeichnis",
+        "Zurueck": "Eine Ebene zurück",
+        "Schliessen": "Handbuch schliessen und zur Spielansicht zurückkehren",
+        "Pfad": "Pfad: {0}"
+    },
+    "Knoten": {
+        "Bibliothek": {
+            "Titel": "Spielhandbuch",
+            "Abschnitte": []
+        },
+        "Grundlagen": {
+            "Titel": "Buch I – Grundlagen",
+            "Abschnitte": []
+        },
+        "Kampfbuch": {
+            "Titel": "Buch II – Fahrten und Kampf",
+            "Abschnitte": []
+        },
+        "Depotbuch": {
+            "Titel": "Buch III – Depot und Wirtschaft",
+            "Abschnitte": []
+        },
+        "Spielstart": {
+            "Titel": "Spielstart",
+            "Abschnitte": [
+                "Erstelle einen Spielstand im Hauptmenü. Du beginnst mit einem S-Bahn-Zug, 120 CHF und einem Billetkontrolleur. Im Depot kannst du direkt eine Fahrt starten."
+            ]
+        },
+        "Steuerung": {
+            "Titel": "Steuerung",
+            "Abschnitte": [
+                "Wähle die angezeigten Zahlen oder Buchstaben und bestätige mit ENTER. [H] öffnet in vielen Menüs das Spielhandbuch. [0] führt meistens zurück; im Kampf bedeutet [0] Rückzug. Im Handbuch geht [0] eine Ebene zurück und [Q] schliesst es vollständig."
+            ]
+        },
+        "Spielziel": {
+            "Titel": "Spielziel",
+            "Abschnitte": [
+                "Gewinne Kämpfe, verdiene CHF und Erfahrung (XP) und verbessere deinen Zug. Nach einer Niederlage kannst du ihn im Depot kostenlos wieder einsatzbereit machen."
+            ]
+        },
+        "Einstieg": {
+            "Titel": "Erste Schritte und Steuerung",
+            "Abschnitte": []
+        },
+        "Spielstaende": {
+            "Titel": "Speichern und Laden",
+            "Abschnitte": [
+                "Der Spielstand wird nach wichtigen Aktionen und Kämpfen automatisch als JSON gespeichert. Beim Laden wird ein laufender Kampf fortgesetzt. Vor Versionswechseln sichere deine Spielstände separat."
+            ]
+        },
+        "Einstellungen": {
+            "Titel": "Einstellungen und System",
+            "Abschnitte": [
+                "Im Hauptmenü kannst du die Streckenquelle und kurze Animationen einstellen. Die native Konsole funktioniert unabhängig von einer grafischen Oberfläche. Das Spiel benötigt PowerShell 7.6 oder neuer."
+            ]
+        },
+        "Speichern": {
+            "Titel": "Spielstände und Einstellungen",
+            "Abschnitte": []
+        },
+        "Depotmenue": {
+            "Titel": "Depotmenü",
+            "Abschnitte": [
+                "Das Depot ist deine Basis. [1] Fahrten, [2] Zug verwalten, [3] Shop, [4] Service, [5] weitere Informationen."
+            ]
+        },
+        "Service": {
+            "Titel": "Komplettservice",
+            "Abschnitte": [
+                "Der Komplettservice repariert die Wagen, hängt sie wieder an, stellt die Standardbelegung her und füllt Energie auf. Er ist kostenlos. Nach einer Niederlage zuerst den Service nutzen."
+            ]
+        },
+        "Detailansicht": {
+            "Titel": "Detailansicht",
+            "Abschnitte": [
+                "Die Detailansicht enthält Zugwerte, Inventar, Fortschritt und Reputation. Du musst nicht alle Werte kennen, um die erste Fahrt zu starten."
+            ]
+        },
+        "Depot": {
+            "Titel": "Depot und Service",
+            "Abschnitte": []
+        },
+        "Montage": {
+            "Titel": "Montage und Lager",
+            "Abschnitte": [
+                "Gekaufte Wagen landen zunächst im Lager. Im Zug-Builder kannst du sie montieren, abstellen, umsortieren oder aus dem Lager verkaufen. Der letzte Personenwagen darf nicht abgestellt werden."
+            ]
+        },
+        "Wagenklassen": {
+            "Titel": "Wagenklassen",
+            "Abschnitte": [
+                "2. Klasse: 40 Plätze pro Stockwerk, viel HP, weniger Angriff pro Person. 1. Klasse: 24 Plätze pro Stockwerk, weniger HP, stärkerer Angriff pro Person. Doppelstock erhöht die Kapazität."
+            ]
+        },
+        "Wageneffekte": {
+            "Titel": "Restaurant, HP und Angriff",
+            "Abschnitte": [
+                "Restaurantwagen produzieren pro eigener Kampfrunde ein Essen, solange sie aktiv sind (maximal 5 Essen im Vorrat). Normale Angriffe treffen Wagen-HP; sie reduzieren den Angriff nicht direkt. Entfernte Passagiere hingegen reduzieren HP und Angriff."
+            ]
+        },
+        "Wagenzustand": {
+            "Titel": "Entgleisung und Überfüllung",
+            "Abschnitte": [
+                "Entgleiste Wagen verlieren ihre Effekte. Überfüllung bis 125% ist möglich und hat Nachteile bei Angriff und Verteidigung. Die Wagenreihenfolge beeinflusst, welche Wagen zuerst getroffen werden."
+            ]
+        },
+        "Builder": {
+            "Titel": "Zugbau und Wagen",
+            "Abschnitte": []
+        },
+        "Grundaktionen": {
+            "Titel": "Grundaktionen",
+            "Abschnitte": [
+                "[1] Angriff kostet keine Energie. Schaden hängt unter anderem von Angriffskraft, Baustellen und Verspätungen ab. [6] Verteidigen halbiert den nächsten Treffer. [4] Essen verbraucht eine Portion und heilt bis zu 20 HP."
+            ]
+        },
+        "Kampfrunde": {
+            "Titel": "Kampfzüge und Spezialaktionen",
+            "Abschnitte": [
+                "[A] öffnet Spezialaktionen. Gültige Kampfaktionen verbrauchen einen Zug; anschliessend reagiert der Gegner. Ungültige Eingaben, Details und das Spielhandbuch verbrauchen keinen Zug."
+            ]
+        },
+        "KampfNavigation": {
+            "Titel": "Details, Speichern und Rückzug",
+            "Abschnitte": [
+                "[8] zeigt Zugdetails, [9] speichert und verlässt den Kampf. [0] bricht den Kampf ohne Belohnung ab. Ein gespeicherter Kampf wird beim Laden fortgesetzt."
+            ]
+        },
+        "Kampf": {
+            "Titel": "Aktiver Kampf",
+            "Abschnitte": []
+        },
+        "Entgleisen": {
+            "Titel": "Entgleisen",
+            "Abschnitte": [
+                "Unter [A] findest du Entgleisen [2], Billetkontrolle [3], Bahnhof-Joker [5] und Wagenfähigkeiten [7]. Entgleisen kostet 2 Energie und hat eine 60%-Chance auf sofortige Entgleisung; auch normale Treffer können einen Wagen ausser Gefecht setzen."
+            ]
+        },
+        "Billetkontrolle": {
+            "Titel": "Billetkontrolle",
+            "Abschnitte": [
+                "Billetkontrolle: einmal pro Fahrtabschnitt zwischen Halten, nicht am Bahnhof. Ausgeworfene Passagiere verursachen dauerhaften HP- und Angriffsverlust für den aktuellen Zugbestand. Pro ausgeworfener Person fallen 4 CHF Busse an, maximal 20% des Guthabens."
+            ]
+        },
+        "VIP": {
+            "Titel": "VIP-Sponsoring",
+            "Abschnitte": [
+                "VIP-Sponsoring [V]: benötigt mindestens 4 Passagiere der 1. Klasse und freie Plätze in der 2. Klasse. 20% der Erstklasspassagiere werden umklassiert (aufgerundet); der Zweitklasse-Angriff steigt für 2 Angriffe um 30%."
+            ]
+        },
+        "Klassenchaos": {
+            "Titel": "Klassenchaos",
+            "Abschnitte": [
+                "Klassenchaos [S]: benötigt mindestens 6 Zweitklasspassagiere und einen aktiven gegnerischen Erstklasswagen. 15% der eigenen Zweitklassbillette werden ungültig (aufgerundet); gegnerischer Erstklasse-Angriff sinkt für 2 Angriffe um 30%. Beide Fähigkeiten haben eine Abklingzeit von 3 Runden."
+            ]
+        },
+        "Spezialaktionen": {
+            "Titel": "Spezialaktionen und Wagenfähigkeiten",
+            "Abschnitte": []
+        },
+        "Fahrten": {
+            "Titel": "Fahrten und Fahrplan",
+            "Abschnitte": []
+        },
+        "Streckenwahl": {
+            "Titel": "Streckenwahl und Datenquelle",
+            "Abschnitte": [
+                "Im Fahrtenmenü startest du die nächste Etappe, setzt einen Kampf fort oder lädst eine andere Route. Die Datenquelle ist sichtbar: Live-Fahrplan oder Offline-Route. Der Fahrplan bleibt als Momentaufnahme im Spielstand gespeichert."
+            ]
+        },
+        "Halteplan": {
+            "Titel": "Halte und Countdown",
+            "Abschnitte": [
+                "Bei Fahrten mit Halteplan zeigt der Countdown den nächsten Halt. Bei Ankunft ist der Bahnhof-Joker für diese Runde verfügbar, sofern du ihn erworben hast. Bei klassischen Etappen gelten die Bahnhof-Markierungen."
+            ]
+        },
+        "Bahnhof": {
+            "Titel": "Bahnhof-Joker",
+            "Abschnitte": [
+                "Bahnhof-Joker: [P] nimmt bis zu 12 Passagiere auf (maximal 125% je Wagen), [E] füllt Energie, [R] hängt entgleiste Wagen schrittweise wieder an. Zwei getrennte Bahnhofaktionen sind normalerweise nötig; der Joker kann nicht in aufeinanderfolgenden eigenen Zügen genutzt werden."
+            ]
+        },
+        "Einkauf": {
+            "Titel": "Einkauf und Ausrüstung",
+            "Abschnitte": [
+                "Der Shop ist in Wagen, Verbesserungen, Marktlager und Lieferantenverträge unterteilt. Wagen sind Ausrüstung und müssen im Builder montiert werden. Upgrades wirken dauerhaft. Fähigkeiten der Wagen werden nicht als Personen-Items gekauft."
+            ]
+        },
+        "Upgrades": {
+            "Titel": "Dauerhafte Verbesserungen",
+            "Abschnitte": [
+                "Traktion steigert den Angriff, Energie erhöht den maximalen Energievorrat, Compliance verbessert die Billetgültigkeit. Der Bahnhof-Joker schaltet Bahnhofaktionen frei. Doppelstock erhöht die Wagenkapazität."
+            ]
+        },
+        "Evolution": {
+            "Titel": "Zug-Evolution",
+            "Abschnitte": [
+                "Die Zug-Evolution von S-Bahn zu InterRegio und InterCity erhöht die möglichen Wagen- und Upgrade-Grenzen. Preise und Verfügbarkeit stehen im Shop."
+            ]
+        },
+        "Shop": {
+            "Titel": "Shop und Upgrades",
+            "Abschnitte": []
+        },
+        "Nachfrage": {
+            "Titel": "Nachfrage und Warenbestand",
+            "Abschnitte": [
+                "Käufe erhöhen die Nachfrage nach dem jeweiligen Produkt. Nachfrage erhöht den Preis; die Basispreise ändern sich nicht. Warenbestände und Nachfrage erholen sich nach jeweils zwei abgeschlossenen Kämpfen."
+            ]
+        },
+        "Wiederverkauf": {
+            "Titel": "Wiederverkauf",
+            "Abschnitte": [
+                "Verkaufte Lagerwagen bringen 50% ihres Basiswerts zurück und erhöhen den Bestand. Bei Doppelstock zählt auch dessen Basispreis."
+            ]
+        },
+        "Marktgegenstaende": {
+            "Titel": "Verbrauchsgegenstände",
+            "Abschnitte": [
+                "Nachschublieferung: senkt die Nachfrage eines Produkts um 3 Punkte. Marktberuhigung: senkt die Nachfrage aller Produkte um 1 Punkt. Diese Verbrauchsgegenstände können nach Kämpfen als Marktbeute erhalten werden."
+            ]
+        },
+        "Markt": {
+            "Titel": "Markt und Gegenstände",
+            "Abschnitte": []
+        },
+        "Vertragsregeln": {
+            "Titel": "Aufträge und Vorteile",
+            "Abschnitte": [
+                "Verträge sind freiwillige Aufgaben. Es kann jeweils nur ein Auftrag oder ein aktiver Vorteil bestehen. Vorteile gelten für eine begrenzte Zahl von passenden Käufen, nicht für eine Echtzeitdauer."
+            ]
+        },
+        "Vertragsbeispiele": {
+            "Titel": "Ersatzteillieferung und Liefergarantie",
+            "Abschnitte": [
+                "Ersatzteillieferung: 2 Siege ohne eigene Entgleisung, danach 3 Käufe der 2. Klasse mit 15% Rabatt. Liefergarantie: einen mindestens 2 Stufen stärkeren Gegner besiegen; Nachschub und Preisgarantie für 3 Erstklasse-Käufe."
+            ]
+        },
+        "Rahmenvertrag": {
+            "Titel": "Rahmenvertrag",
+            "Abschnitte": [
+                "Rahmenvertrag: 4 Siege ohne eigene Auswürfe durch Billetkontrolle, danach 5 Käufe mit 10% Rabatt. Manche Verträge verlangen Reputation."
+            ]
+        },
+        "Vertraege": {
+            "Titel": "Lieferantenverträge",
+            "Abschnitte": []
+        },
+        "Belohnungen": {
+            "Titel": "Belohnungen und XP",
+            "Abschnitte": [
+                "Siege bringen CHF und XP. Die Leistungsbewertung berücksichtigt Gegnerstufe, Gegnerstärke, Restgesundheit, Fähigkeiten und Halte-Effizienz. Die nächste Stufe benötigt aktuelle Stufe mal 50 XP."
+            ]
+        },
+        "Regionen": {
+            "Titel": "Regionen und Boss-Freischaltungen",
+            "Abschnitte": [
+                "Bosszüge werden ab Stufe 2 und 3 Siegen verfügbar. Regionale Freischaltungen erfordern Stufe, Reputation und den Sieg über den vorherigen Regionalboss. Mittelland ist die Startregion; Alpenraum ab Stufe 3 und Ruf 10, Ostschweiz ab Stufe 5 und Ruf 25."
+            ]
+        },
+        "Weltkarte": {
+            "Titel": "Regionale Herausforderungen",
+            "Abschnitte": [
+                "Bosskämpfe und Regionen sind zusätzliche Herausforderungen. Eine frei begehbare Weltkarte ist in dieser Version nicht enthalten."
+            ]
+        },
+        "Fortschritt": {
+            "Titel": "Fortschritt, Reputation und Bosszüge",
+            "Abschnitte": []
+        },
+        "Niederlage": {
+            "Titel": "Niederlage und Wiederherstellung",
+            "Abschnitte": [
+                "Bei einer Niederlage endet die laufende Fahrt. Dein Zug kehrt fahrunfähig ins Depot zurück. Die Abrechnung erfolgt einmalig; der Spielstand wird automatisch gespeichert.",
+                "Der kostenlose Komplettservice im Depot stellt die Einsatzbereitschaft wieder her. Danach kannst du eine neue Fahrt beginnen."
+            ]
+        }
+    }
+}

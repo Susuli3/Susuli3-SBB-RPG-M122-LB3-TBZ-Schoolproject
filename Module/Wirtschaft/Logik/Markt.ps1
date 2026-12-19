@@ -17,11 +17,11 @@ function Initialize-EconomyState($Game) {
     $economy = $Game.Economy
     Add-EconomyField $economy 'Demand' ([pscustomobject]@{})
     Add-EconomyField $economy 'Stock' ([pscustomobject]@{})
-    foreach ($id in @('Second','First','Restaurant','Doppelstock','Compliance','BahnhofJoker','Traktion','Energie')) {
-        Add-EconomyField $economy.Demand $id 0
+    foreach ($productIdentifier in @('Second','First','Restaurant','Doppelstock','Compliance','BahnhofJoker','Traktion','Energie')) {
+        Add-EconomyField $economy.Demand $productIdentifier 0
     }
-    foreach ($id in @('Second','First','Restaurant')) {
-        Add-EconomyField $economy.Stock $id ([int]$script:EconomyRules.Stock[$id])
+    foreach ($productIdentifier in @('Second','First','Restaurant')) {
+        Add-EconomyField $economy.Stock $productIdentifier ([int]$script:EconomyRules.Stock[$productIdentifier])
     }
     Add-EconomyField $economy 'CompletedBattles' 0
     Add-EconomyField $economy 'LootMisses' 0
@@ -102,12 +102,12 @@ function Complete-WagonResale($Game, [int]$Index, [int]$BasePrice, [int]$DoubleD
     if ([int]$wagon.Decks -gt 1) { $value += $DoubleDeckBasePrice }
     $resale = [int][Math]::Floor($value * [double]$script:EconomyRules.ResalePercent / 100.0)
     $remaining = @()
-    for ($i = 0; $i -lt $stored.Count; $i++) { if ($i -ne $Index) { $remaining += $stored[$i] } }
+    for ($storedWagonIndex = 0; $storedWagonIndex -lt $stored.Count; $storedWagonIndex++) { if ($storedWagonIndex -ne $Index) { $remaining += $stored[$storedWagonIndex] } }
     $Game.Player.OwnedWagons = @($remaining)
     $Game.Player.Money = [int]$Game.Player.Money + $resale
-    $id = [string]$wagon.Kind
-    $Game.Economy.Stock.$id = [int]$Game.Economy.Stock.$id + 1
-    $Game.Economy.Demand.$id = [Math]::Max(0, [int]$Game.Economy.Demand.$id - 1)
+    $productIdentifier = [string]$wagon.Kind
+    $Game.Economy.Stock.$productIdentifier = [int]$Game.Economy.Stock.$productIdentifier + 1
+    $Game.Economy.Demand.$productIdentifier = [Math]::Max(0, [int]$Game.Economy.Demand.$productIdentifier - 1)
     return $resale
 }
 
@@ -116,8 +116,8 @@ function Complete-BattleMarketCycle($Game) {
     $market = $Game.Economy
     $market.CompletedBattles = [int]$market.CompletedBattles + 1
     if (($market.CompletedBattles % [int]$script:EconomyRules.StockRestockEveryBattles) -eq 0) {
-        foreach ($id in @('Second','First','Restaurant')) {
-            $market.Stock.$id = [Math]::Max([int]$market.Stock.$id, [int]$script:EconomyRules.Stock[$id])
+        foreach ($productIdentifier in @('Second','First','Restaurant')) {
+            $market.Stock.$productIdentifier = [Math]::Max([int]$market.Stock.$productIdentifier, [int]$script:EconomyRules.Stock[$productIdentifier])
         }
     }
     if (($market.CompletedBattles % [int]$script:EconomyRules.DemandRecoveryEveryBattles) -eq 0) {

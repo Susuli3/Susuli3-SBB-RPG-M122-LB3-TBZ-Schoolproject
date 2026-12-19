@@ -1,0 +1,238 @@
+{
+    "Knoten": {
+        "Bibliothek": {
+            "Kinder": [
+                "Grundlagen",
+                "Kampfbuch",
+                "Depotbuch"
+            ]
+        },
+        "Grundlagen": {
+            "Kinder": [
+                "Einstieg",
+                "Speichern"
+            ]
+        },
+        "Kampfbuch": {
+            "Kinder": [
+                "Fahrten",
+                "Kampf",
+                "Spezialaktionen",
+                "Bahnhof",
+                "Fortschritt",
+                "Niederlage"
+            ]
+        },
+        "Depotbuch": {
+            "Kinder": [
+                "Depot",
+                "Builder",
+                "Shop",
+                "Markt",
+                "Vertraege",
+                "Niederlage"
+            ]
+        },
+        "Spielstart": {
+            "Kinder": []
+        },
+        "Steuerung": {
+            "Kinder": []
+        },
+        "Spielziel": {
+            "Kinder": []
+        },
+        "Einstieg": {
+            "Kinder": [
+                "Spielstart",
+                "Steuerung",
+                "Spielziel"
+            ]
+        },
+        "Spielstaende": {
+            "Kinder": []
+        },
+        "Einstellungen": {
+            "Kinder": []
+        },
+        "Speichern": {
+            "Kinder": [
+                "Spielstaende",
+                "Einstellungen"
+            ]
+        },
+        "Depotmenue": {
+            "Kinder": []
+        },
+        "Service": {
+            "Kinder": []
+        },
+        "Detailansicht": {
+            "Kinder": []
+        },
+        "Depot": {
+            "Kinder": [
+                "Depotmenue",
+                "Service",
+                "Detailansicht"
+            ]
+        },
+        "Montage": {
+            "Kinder": []
+        },
+        "Wagenklassen": {
+            "Kinder": []
+        },
+        "Wageneffekte": {
+            "Kinder": []
+        },
+        "Wagenzustand": {
+            "Kinder": []
+        },
+        "Builder": {
+            "Kinder": [
+                "Montage",
+                "Wagenklassen",
+                "Wageneffekte",
+                "Wagenzustand"
+            ]
+        },
+        "Grundaktionen": {
+            "Kinder": []
+        },
+        "Kampfrunde": {
+            "Kinder": []
+        },
+        "KampfNavigation": {
+            "Kinder": []
+        },
+        "Kampf": {
+            "Kinder": [
+                "Grundaktionen",
+                "Kampfrunde",
+                "KampfNavigation",
+                "Spezialaktionen",
+                "Bahnhof",
+                "Niederlage"
+            ]
+        },
+        "Entgleisen": {
+            "Kinder": []
+        },
+        "Billetkontrolle": {
+            "Kinder": []
+        },
+        "VIP": {
+            "Kinder": []
+        },
+        "Klassenchaos": {
+            "Kinder": []
+        },
+        "Spezialaktionen": {
+            "Kinder": [
+                "Entgleisen",
+                "Billetkontrolle",
+                "VIP",
+                "Klassenchaos"
+            ]
+        },
+        "Fahrten": {
+            "Kinder": [
+                "Streckenwahl",
+                "Halteplan"
+            ]
+        },
+        "Streckenwahl": {
+            "Kinder": []
+        },
+        "Halteplan": {
+            "Kinder": []
+        },
+        "Bahnhof": {
+            "Kinder": []
+        },
+        "Einkauf": {
+            "Kinder": []
+        },
+        "Upgrades": {
+            "Kinder": []
+        },
+        "Evolution": {
+            "Kinder": []
+        },
+        "Shop": {
+            "Kinder": [
+                "Einkauf",
+                "Upgrades",
+                "Evolution"
+            ]
+        },
+        "Nachfrage": {
+            "Kinder": []
+        },
+        "Wiederverkauf": {
+            "Kinder": []
+        },
+        "Marktgegenstaende": {
+            "Kinder": []
+        },
+        "Markt": {
+            "Kinder": [
+                "Nachfrage",
+                "Wiederverkauf",
+                "Marktgegenstaende"
+            ]
+        },
+        "Vertragsregeln": {
+            "Kinder": []
+        },
+        "Vertragsbeispiele": {
+            "Kinder": []
+        },
+        "Rahmenvertrag": {
+            "Kinder": []
+        },
+        "Vertraege": {
+            "Kinder": [
+                "Vertragsregeln",
+                "Vertragsbeispiele",
+                "Rahmenvertrag"
+            ]
+        },
+        "Belohnungen": {
+            "Kinder": []
+        },
+        "Regionen": {
+            "Kinder": []
+        },
+        "Weltkarte": {
+            "Kinder": []
+        },
+        "Fortschritt": {
+            "Kinder": [
+                "Belohnungen",
+                "Regionen",
+                "Weltkarte"
+            ]
+        },
+        "Niederlage": {
+            "Kinder": []
+        }
+    },
+    "Kontexte": {
+        "Start": "Bibliothek",
+        "Settings": "Bibliothek/Grundlagen/Speichern/Einstellungen",
+        "Fahrten": "Bibliothek/Kampfbuch",
+        "Kampf": "Bibliothek/Kampfbuch/Kampf",
+        "Spezialaktionen": "Bibliothek/Kampfbuch/Kampf/Spezialaktionen",
+        "Bahnhof": "Bibliothek/Kampfbuch/Kampf/Bahnhof",
+        "Depot": "Bibliothek/Depotbuch",
+        "Builder": "Bibliothek/Depotbuch/Builder",
+        "Shop": "Bibliothek/Depotbuch/Shop",
+        "Wagen": "Bibliothek/Depotbuch/Shop/Einkauf",
+        "Upgrades": "Bibliothek/Depotbuch/Shop/Upgrades",
+        "Markt": "Bibliothek/Depotbuch/Markt",
+        "Vertraege": "Bibliothek/Depotbuch/Vertraege",
+        "Regionen": "Bibliothek/Kampfbuch/Fortschritt/Regionen"
+    }
+}

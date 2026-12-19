@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Ablauf.psm1'
-    ModuleVersion     = '0.13.0'
+    ModuleVersion     = '0.14.0'
     GUID              = '41658bd1-492a-50ac-afc4-3e947fb59cf8'
     Author            = 'SBB-JRPG Team'
     Description       = 'Rundensteuerung und interaktiver Kampfablauf.'
@@ -24,6 +24,7 @@
     FileList = @(
         'Ablauf.psd1'
         'Ablauf.psm1'
+        'Kampfergebnis.ps1'
         'Kampfmenue.ps1'
         'Runden.ps1'
     )

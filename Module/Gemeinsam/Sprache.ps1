@@ -4,15 +4,31 @@ $languagePath = Join-Path $PSScriptRoot '../Anzeige/Sprache/de-CH.json'
 $script:JrpgLanguage = Get-Content -LiteralPath $languagePath -Raw -Encoding utf8 -ErrorAction Stop |
     ConvertFrom-Json -AsHashtable -DateKind String -ErrorAction Stop
 
+$script:JrpgHandbookLegacyTexts = $null
+
 function Get-GameText([string]$Key) {
-    $parts = $Key.Split('.', 2)
-    if ($parts.Count -ne 2 -or -not $script:JrpgLanguage.Contains($parts[0]) -or
-        -not $script:JrpgLanguage[$parts[0]].Contains($parts[1])) {
+    # Alte Handbuch-Textschlüssel bleiben als kompatibler Lesezugriff verfügbar.
+    # Die Ressource liegt getrennt und wird nur bei einem solchen Aufruf geladen.
+    if ($Key.StartsWith('Handbuch.')) {
+        $handbookKey = $Key.Substring('Handbuch.'.Length)
+        if ($null -eq $script:JrpgHandbookLegacyTexts) {
+            $handbookLanguagePath = Join-Path $PSScriptRoot '../Anzeige/Handbuch/de-CH.json'
+            $script:JrpgHandbookLegacyTexts = (Get-Content -LiteralPath $handbookLanguagePath -Raw -Encoding utf8 |
+                ConvertFrom-Json -AsHashtable -DateKind String).Navigation
+        }
+        if ($script:JrpgHandbookLegacyTexts.Contains($handbookKey)) {
+            return [string]$script:JrpgHandbookLegacyTexts[$handbookKey]
+        }
         throw ('Fehlender Sprachschlüssel: ' + $Key)
     }
-    $value = $script:JrpgLanguage[$parts[0]][$parts[1]]
-    if ($value -isnot [string] -or [string]::IsNullOrWhiteSpace($value)) {
+    $keySegments = $Key.Split('.', 2)
+    if ($keySegments.Count -ne 2 -or -not $script:JrpgLanguage.Contains($keySegments[0]) -or
+        -not $script:JrpgLanguage[$keySegments[0]].Contains($keySegments[1])) {
+        throw ('Fehlender Sprachschlüssel: ' + $Key)
+    }
+    $displayText = $script:JrpgLanguage[$keySegments[0]][$keySegments[1]]
+    if ($displayText -isnot [string] -or [string]::IsNullOrWhiteSpace($displayText)) {
         throw ('Ungültiger Sprachtext: ' + $Key)
     }
-    return $value
+    return $displayText
 }

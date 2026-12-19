@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Zug.psm1'
-    ModuleVersion     = '0.13.0'
+    ModuleVersion     = '0.14.0'
     GUID              = '381f6475-bb96-56cb-8a44-5d208c3be130'
     Author            = 'SBB-JRPG Team'
     Description       = 'Zuege, Wagen, Passagiere, Werte und Entgleisung.'
@@ -52,15 +52,18 @@
 
     # Interne .ps1-Dateien werden weiterhin von der .psm1 geladen.
     FileList = @(
+        'Daten/Personengruppen.json'
+        'Daten/Personengruppen.schema.json'
+        'Daten/Wagentypen.json'
+        'Daten/Wagentypen.schema.json'
+        'Daten/Zugtypen.json'
+        'Daten/Zugtypen.schema.json'
         'Definitionen.ps1'
-        'Daten\Wagentypen.psd1'
-        'Daten\Zugtypen.psd1'
-        'Daten\Personengruppen.psd1'
-        'Zug.psd1'
-        'Zug.psm1'
-        'Passagiere.ps1'
         'Gesundheit.ps1'
+        'Passagiere.ps1'
         'Wagen.ps1'
         'Werte.ps1'
+        'Zug.psd1'
+        'Zug.psm1'
     )
 }

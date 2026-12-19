@@ -8,7 +8,20 @@ function Run-HandbookTests {
     Assert-True ($chapters.Count -ge 11) 'Spielhandbuch enthält alle aktuellen Themen'
     Assert-True (@($chapters.Id | Select-Object -Unique).Count -eq $chapters.Count) 'Text-IDs sind eindeutig'
     $catalog = ConvertFrom-Json (Get-Content -LiteralPath $path -Raw) -AsHashtable
-    $nodes = $catalog.Handbuch.Knoten
+    $handbookDirectory = Join-Path $PSScriptRoot '../Module/Anzeige/Handbuch'
+    foreach ($fileName in @('Struktur.json', 'de-CH.json')) {
+        $filePath = Join-Path $handbookDirectory $fileName
+        $schemaPath = [System.IO.Path]::ChangeExtension($filePath, '.schema.json')
+        Assert-True (Test-Json -Path $filePath -SchemaFile $schemaPath -ErrorAction Stop) ('Handbuchschema: ' + $fileName)
+    }
+    $structure = ConvertFrom-Json (Get-Content -LiteralPath (Join-Path $handbookDirectory 'Struktur.json') -Raw) -AsHashtable
+    $translations = ConvertFrom-Json (Get-Content -LiteralPath (Join-Path $handbookDirectory 'de-CH.json') -Raw) -AsHashtable
+    Assert-True (-not $catalog.Contains('Handbuch')) 'Sprachdatei enthält keine Handbuchstruktur mehr'
+    Assert-True ($structure.Knoten.Count -eq $translations.Knoten.Count) 'Struktur und Texte besitzen gleich viele Knoten'
+    foreach ($nodeIdentifier in $structure.Knoten.Keys) {
+        Assert-True ($translations.Knoten.Contains($nodeIdentifier)) ('Handbuchtext vorhanden: ' + $nodeIdentifier)
+    }
+    $nodes = $structure.Knoten
     # Prüft auch geteilte Kapitel aus jedem Elternpfad. Keine Zyklen zulassen.
     $pending = [System.Collections.Generic.Queue[string]]::new()
     $pending.Enqueue('Bibliothek')
@@ -36,7 +49,7 @@ function Run-HandbookTests {
         $fightLoss = 'Bibliothek/Kampfbuch/Niederlage'
         $depotLoss = 'Bibliothek/Depotbuch/Niederlage'
         $contextsValid = $true
-        foreach ($context in $script:JrpgLanguage.Handbuch.Kontexte.Keys) {
+        foreach ($context in $script:GameGuideData.Kontexte.Keys) {
             $entry = Get-GameGuideNode (Get-GameGuideStartPath $context)
             if (-not $entry.Titel) { $contextsValid = $false }
         }
@@ -73,6 +86,18 @@ function Run-HandbookTests {
     Assert-True ($navigation.SharedContent) 'Niederlage verwendet dieselbe Textressource'
     Assert-True ($navigation.FightLossBack -eq $navigation.Book -and $navigation.DepotLossBack -eq $navigation.Depot) 'Geteiltes Kapitel kehrt zum richtigen Elternbuch zurück'
     Assert-True ($navigation.ContextsValid) 'Alle Kontextpfade sind gültig'
+    $chapterTexts = @{}
+    foreach ($chapter in $chapters) { $chapterTexts[$chapter.Id] = $chapter }
+    foreach ($nodeIdentifier in $translations.Knoten.Keys) {
+        $nodeTranslation = $translations.Knoten[$nodeIdentifier]
+        if (@($nodeTranslation.Abschnitte).Count -eq 0) { continue }
+        Assert-True ($chapterTexts.ContainsKey($nodeIdentifier)) ('Laufzeittext vorhanden: ' + $nodeIdentifier)
+        Assert-True (($chapterTexts[$nodeIdentifier].Titel -ceq $nodeTranslation.Titel) -and
+            (($chapterTexts[$nodeIdentifier].Abschnitte -join "`n") -ceq ($nodeTranslation.Abschnitte -join "`n"))) `
+            ('Laufzeittext entspricht Handbuchdatei: ' + $nodeIdentifier)
+    }
+    Assert-True ((Get-GameText 'Handbuch.Titel') -ceq $translations.Navigation.Titel) 'Alter Textschlüssel bleibt kompatibel'
+
     foreach ($group in $catalog.Keys) {
         foreach ($key in $catalog[$group].Keys) {
             if ($catalog[$group][$key] -isnot [string]) { continue }

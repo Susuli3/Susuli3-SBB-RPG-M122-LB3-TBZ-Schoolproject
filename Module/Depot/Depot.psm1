@@ -18,7 +18,15 @@ $script:DepotUpgrades = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/Up
 
 . (Join-Path $PSScriptRoot 'DepotService.ps1')
 . (Join-Path $PSScriptRoot 'DepotMenue.ps1')
+. (Join-Path $PSScriptRoot 'Shop/MarktMenue.ps1')
+. (Join-Path $PSScriptRoot 'Shop/VertragsMenue.ps1')
+. (Join-Path $PSScriptRoot 'Shop/KategorienMenue.ps1')
+. (Join-Path $PSScriptRoot 'Shop/KaufMenue.ps1')
 . (Join-Path $PSScriptRoot 'DepotHub.ps1')
+. (Join-Path $PSScriptRoot 'Ansichten/ZugBuilder.ps1')
+. (Join-Path $PSScriptRoot 'Ansichten/ServiceMenue.ps1')
+. (Join-Path $PSScriptRoot 'Ansichten/EinstiegsTutorial.ps1')
+. (Join-Path $PSScriptRoot 'Ansichten/InformationsMenue.ps1')
 
 # Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
 # in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

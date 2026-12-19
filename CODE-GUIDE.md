@@ -1,8 +1,40 @@
 # SBB JRPG – Code-Guide
 
 Dieser Guide beschreibt die Architektur mit historischen Abschnitten ab v0.10.
-Für die Startstruktur gilt der aktuelle Abschnitt v0.12.2. Lernweg: erst Zugobjekte, dann Spielzustand, danach
+Für die aktuelle Struktur gilt v0.14; ältere Abschnitte sind historische Referenz. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
+
+## v0.14: Struktur und Konventionen
+
+**Öffentliche Einstiege:** `SBB-JRPG-Main.ps1` und `SBB-JRPG-Tests.ps1`.
+Beide wechseln bei Bedarf von Windows PowerShell 5.1 zu PS 7.6 und laden
+anschliessend die unveränderten acht öffentlichen Modulgrenzen.
+
+| Bereich | Dateien und Verantwortung |
+|---|---|
+| Spielstart | `Module/System/Spielstart/`: SpielstandAuswahl, SpielstandStart, Einstellungen, FahrtenMenue, SpielSchleife. Gemeinsamer Script-Scope des Main-Einstiegs. |
+| Anzeige | `Konsole.ps1` für Eingabe/Ausgabe; `Konsole/` für TerminalStil, Gesundheitsanzeige und Animationen; `Raster.ps1` / `WagenRaster.ps1` für Layout; `Zuganzeigen.ps1` / `Streckenanzeigen.ps1` für Ansichten. |
+| Handbuch | `Module/Anzeige/Handbuch/`: Struktur.json für Knoten und Kontexte, de-CH.json für Inhalte, je ein Schema; HandbuchDaten.ps1 für Laden/Validieren, HandbuchNavigation.ps1 für Pfade, Handbuch.ps1 für CUI. |
+| Depot | DepotHub.ps1 als Hub; `Ansichten/` für Builder, Service, Einführung und Informationen; `Shop/` für Kategorien, Käufe, Markt und Verträge. DepotService.ps1 enthält Service-Regeln. |
+| Kampf | Kampfmenue.ps1 bleibt der aktive Ablauf; Kampfergebnis.ps1 enthält die Abschlussansicht. Regeln bleiben im Regeln-Modul. |
+| Speicher | Speicherdateien.ps1 verwaltet den Pfad; Sicherungen.ps1 die Rotation; SpielstandLesen.ps1 und SpielstandSchreiben.ps1 den Dateizugriff. SaveSchema.ps1 bleibt die Migration. |
+| Wirtschaft | Auftraege.ps1 für Verträge, Regionen.ps1 für Freischaltungen; Markt und Kampfabrechnung bleiben getrennt. |
+| Tests | Tests/TestHilfen.ps1 für Assertions, Selbsttest.ps1 für Suite, Demo.ps1 für Demonstration, Projektstruktur.ps1 für Parser-/Manifestprüfungen. |
+
+### Lesbarkeit vor Kürze
+
+- Eine Datei pro zusammenhängender Verantwortung, nicht pro einzelner Funktion.
+- Bestehende öffentliche Funktions- und Parameternamen sowie persistente IDs
+  bleiben kompatibel. Neue lokale Variablen beschreiben ihren Zweck, z. B.
+  `childIdentifier`, `candidateSavePath`, `storedWagonIndex`.
+- Keine unnötigen Ein-Buchstaben-Variablen, keine unnötige Pipeline-Verdichtung.
+  Domänenbegriffe wie HP und XP bleiben im öffentlichen Datenmodell bestehen.
+- Interne `.ps1`-Dateien teilen den Scope ihres Moduls. Neue `.psm1`-Module
+  sind nur bei eigenständiger Verantwortung und klarer Schnittstelle sinnvoll.
+- Manifest `FunctionsToExport` bleibt die öffentliche Schnittstelle; `FileList`
+  dokumentiert die vorhandenen Dateien. Daten und UI-Texte werden nicht als Code ausgeführt.
+- JSON-Saveformat bleibt Version 1. Keine Umbenennung gespeicherter Eigenschaften.
+- CUI und Demo dürfen nicht mit neuen Spielfunktionen vermischt werden.
 
 ## v0.12.2: Startstruktur
 
