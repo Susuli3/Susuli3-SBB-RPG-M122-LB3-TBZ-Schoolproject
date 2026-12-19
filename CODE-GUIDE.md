@@ -1,6 +1,6 @@
-﻿# SBB JRPG – Code-Guide
+# SBB JRPG – Code-Guide
 
-Dieser Guide erklärt die **vorhandene Architektur von v1.6**, ohne die
+Dieser Guide erklärt die **vorhandene Architektur von v1.6.1**, ohne die
 Spiellogik zu ändern. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
 
@@ -174,6 +174,9 @@ bisherigen Textmeldungen zurueck. Dadurch bleiben alte Aufrufer kompatibel.
    Ein bereits beschaedigtes Hauptfile ueberschreibt kein gesundes Backup.
 5. Die temporaere Datei ersetzt den Spielstand mittels
    `[System.IO.File]::Replace`; bei einer Erstspeicherung wird sie verschoben.
+6. In Windows PowerShell 5.1 erhaelt `File.Replace` einen echten temporaeren
+   Backup-Pfad statt `$null`. Die kurzlebige Datei wird nach dem Austausch
+   entfernt. Die drei normalen Backups bleiben davon unabhaengig bestehen.
 
 `Load-Game` liest erst den Hauptspielstand und versucht bei einem Problem
 backup1 bis backup3. Das wiederhergestellte Spiel wird erst beim naechsten
@@ -188,7 +191,9 @@ und Layout-Tests aus. Zusaetzlich laedt es `Tests/Regression.ps1` und prueft:
 - PowerShell-Syntax aller Skripte/Manifeste/Datentabellen.
 - Erfolg und Zugverbrauch von Bahnhof- und Personengruppen-Aktionen.
 - Bisherige Text-Schnittstellen und Modul-Sichtbarkeit.
-- Save/Load, Backup-Rotation, kaputte JSON-Dateien und Backup-Recovery.
+- Save/Load, wiederholtes Speichern desselben Slots und Etappenfortschritt.
+- Alle drei Backup-Generationen, kaputte JSON-Dateien und Backup-Recovery.
+- Entfernen temporaerer Dateien nach erfolgreicher Ersetzung.
 - Ablehnung unvollstaendiger Spielobjekte ohne Beschaedigung der Save-Datei.
 
 Die neuen Speichertests laufen in einem einmaligen temporaeren Ordner. Ein

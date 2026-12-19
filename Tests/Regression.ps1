@@ -110,6 +110,65 @@ function Run-RegressionTests {
     New-Item -ItemType Directory -Path $testFolder -Force | Out-Null
 
     try {
+        # Regression fuer den Fehler aus v1.6: Die erste Speicherung benutzt
+        # File.Move, alle folgenden muessen auch ueber File.Replace funktionieren.
+        # Gleichzeitig pruefen wir, dass Etappenfortschritt nicht auf dem
+        # Zustand der ersten Speicherung stehen bleibt.
+        $repeatedSavePath = Join-Path $testFolder 'repeated.json'
+        Set-SaveFile $repeatedSavePath
+
+        $repeatedGame = New-Game (Offline-Route)
+        $repeatedGame.InRun = $true
+        $allRepeatedSavesValid = $true
+        $numberOfStages = @($repeatedGame.Route.Stages).Count
+
+        for ($iteration = 0; $iteration -lt 5; $iteration++) {
+            $repeatedGame.Player.Money = 200 + $iteration
+            $repeatedGame.StageIndex = $iteration % $numberOfStages
+            Save-Game $repeatedGame
+
+            $reloaded = Load-Game
+            if ($null -eq $reloaded -or
+                $reloaded.Player.Money -ne $repeatedGame.Player.Money -or
+                $reloaded.StageIndex -ne $repeatedGame.StageIndex -or
+                -not $reloaded.InRun) {
+                $allRepeatedSavesValid = $false
+                break
+            }
+        }
+
+        Assert-True $allRepeatedSavesValid (
+            'Speichern: Fuenf aufeinanderfolgende Autosaves behalten Geld und Etappenfortschritt'
+        )
+
+        # Nach fuenf Speicherungen: 204 ist aktuell, 203/202/201 sind Backups.
+        $backupValues = @(203, 202, 201)
+        $backupRotationWorks = $true
+        for ($number = 1; $number -le 3; $number++) {
+            $backupPath = Join-Path $testFolder (
+                'backups\repeated.backup' + $number + '.json'
+            )
+            if (-not (Test-Path -LiteralPath $backupPath -PathType Leaf)) {
+                $backupRotationWorks = $false
+                break
+            }
+
+            $backupContent = Get-Content -LiteralPath $backupPath -Raw -Encoding UTF8 |
+                ConvertFrom-Json -ErrorAction Stop
+            if ($backupContent.Player.Money -ne $backupValues[$number - 1]) {
+                $backupRotationWorks = $false
+                break
+            }
+        }
+        Assert-True $backupRotationWorks 'Speichern: Drei Backup-Versionen rotieren korrekt'
+
+        $temporaryFiles = @(Get-ChildItem -LiteralPath $testFolder -File |
+            Where-Object { $_.Name -like 'repeated.json.*' })
+        Assert-True ($temporaryFiles.Count -eq 0) (
+            'Speichern: Temporäre Austauschdateien werden entfernt'
+        )
+
+        # Die übrigen Tests benutzen weiterhin einen eigenen Dateinamen.
         $testSavePath = Join-Path $testFolder 'regression.json'
         Set-SaveFile $testSavePath
 

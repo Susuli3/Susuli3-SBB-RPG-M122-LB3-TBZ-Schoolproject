@@ -100,6 +100,14 @@ function Save-Game($Game) {
     # Der gleiche Ordner ist fuer die atomare Dateiersetzung erforderlich.
     $tempFile = $script:SaveFile + '.' + [guid]::NewGuid().ToString('N') + '.tmp'
 
+    # File.Replace benötigt in Windows PowerShell 5.1 einen echten Backup-Pfad.
+    # Bei $null kann die PowerShell-Bindung stattdessen eine leere Zeichenkette
+    # an .NET übergeben. Das führt bei wiederholtem Speichern zu einem Fehler.
+    # Diese zusätzliche Sicherung wird nur für die atomare Ersetzung benutzt.
+    # Die drei langfristigen Backups bleiben unter "backups" erhalten.
+    $replaceBackupFile = $script:SaveFile + '.' +
+        [guid]::NewGuid().ToString('N') + '.previous'
+
     try {
         [System.IO.File]::WriteAllText(
             $tempFile,
@@ -127,8 +135,13 @@ function Save-Game($Game) {
             }
 
             # NTFS/Windows: Die Ziel-Datei wird atomar ersetzt, statt direkt
-            # ueberschrieben. Bei einem Fehler bleibt das vorherige Save erhalten.
-            [System.IO.File]::Replace($tempFile, $script:SaveFile, $null)
+            # ueberschrieben. Ein vollstaendiger Backup-Pfad vermeidet den
+            # PowerShell-5.1-Fehler bei der Uebergabe von $null an File.Replace.
+            [System.IO.File]::Replace(
+                $tempFile,
+                $script:SaveFile,
+                $replaceBackupFile
+            )
         }
         else {
             [System.IO.File]::Move($tempFile, $script:SaveFile)
@@ -136,7 +149,13 @@ function Save-Game($Game) {
     }
     finally {
         if (Test-Path -LiteralPath $tempFile -PathType Leaf) {
-            Remove-Item -LiteralPath $tempFile -Force
+            Remove-Item -LiteralPath $tempFile -Force -ErrorAction SilentlyContinue
+        }
+
+        # Dieses Austausch-Backup ist nur kurzfristig erforderlich.
+        # Die eigentlichen drei Spielstand-Backups verwaltet Write-SaveBackup.
+        if (Test-Path -LiteralPath $replaceBackupFile -PathType Leaf) {
+            Remove-Item -LiteralPath $replaceBackupFile -Force -ErrorAction SilentlyContinue
         }
     }
 }

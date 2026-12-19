@@ -1,4 +1,4 @@
-﻿# SBB JRPG v1.6 – PowerShell-Spiel (ICT M122)
+# SBB JRPG v1.6.1 – PowerShell-Spiel (ICT M122)
 
 Ein rundenbasiertes Zug-JRPG für **Windows PowerShell 5.1**. Du steuerst einen
 Zug, kämpfst gegen andere Züge, kaufst Wagen und Verbesserungen im Depot und
@@ -123,7 +123,17 @@ Jedes der sieben Module besitzt eine gleichnamige `.psm1` und `.psd1` im
 Modulordner. Die **Daten-`.psd1`** liegen dagegen in `Daten/`. Das ist die
 konventionelle Unterscheidung zwischen Modulmanifest und Spieldatentabelle.
 
-## Was v1.6 anders macht
+## Fehlerbehebung in v1.6.1
+
+- Behebt den Absturz von `Save-Game` beim zweiten und allen weiteren
+  Speichervorgaengen unter Windows PowerShell 5.1.
+- Neues Spiel, Depot, Autosaves und Streckenfortschritt koennen wieder
+  denselben Save-Slot aktualisieren.
+- Der Selbsttest prueft jetzt fuenf aufeinanderfolgende Speicherungen,
+  Etappenfortschritt, alle drei Backups und temporaere Dateien.
+- Bestehende JSON-Saves bleiben kompatibel. Details: `CHANGELOG.md`.
+
+## Was v1.6 eingefuehrt hat
 
 - Der Kampfablauf verwendet ausdrueckliche Aktionsergebnisse mit `Success`,
   `ConsumesTurn` und `Message`. Bisherige Textfunktionen bleiben verfuegbar.

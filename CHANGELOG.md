@@ -1,11 +1,27 @@
-﻿# SBB JRPG – Änderungsverlauf
+# SBB JRPG – Änderungsverlauf
 
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v1.6. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v1.6.1. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 
-## v1.6 – Stabilitaet, strukturierte Aktionen und sichere Saves (aktuell)
+## v1.6.1 – Fehlerbehebung bei wiederholtem Speichern (aktuell)
+
+**Grundlage:** v1.6; reines Speicher- und Regressionstest-Update.
+
+- Behebt den Windows-PowerShell-5.1-Fehler bei `File.Replace`:
+  Der dritte Parameter erhaelt einen gueltigen temporaeren Backup-Pfad
+  statt `$null`, das als leere Zeichenkette ankommen konnte.
+- Wiederholte Autosaves, Depot-Kaeufe, neue Routen und bestehende Save-Slots
+  werden nicht mehr durch diesen Fehler beim Ersetzen blockiert.
+- Die drei bisherigen Backups und JSON-Schema 1 bleiben bestehen.
+- Neue Regressionstests pruefen fuenf aufeinanderfolgende Speicherungen,
+  gespeicherten Etappenfortschritt, Backup-Rotation und Dateibereinigung.
+- Keine beabsichtigten Aenderungen an Kampf, API, GUI, Daten oder Layout.
+
+Einzelheiten: `Versions/AENDERUNGEN-v1.6.1.md`.
+
+## v1.6 – Stabilitaet, strukturierte Aktionen und sichere Saves
 
 **Grundlage:** v1.5.2 mit Dokumentationsarchiv.
 
