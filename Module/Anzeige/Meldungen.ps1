@@ -34,11 +34,15 @@ function Show-BattleLogs($Game) {
     }
     if (@($Game.EventLog).Count -gt 0) {
         Show-Subsection 'LETZTE MELDUNGEN - DEIN ZUG'
-        foreach ($entry in @($Game.EventLog | Select-Object -First 2)) { Say ('    - ' + $entry) }
+        foreach ($entry in @($Game.EventLog | Select-Object -First 2)) {
+            Show-WrappedMessage -Message ([string]$entry)
+        }
     }
     if (@($Game.EnemyEventLog).Count -gt 0) {
         Show-Subsection 'LETZTE MELDUNGEN - GEGNER'
-        foreach ($entry in @($Game.EnemyEventLog | Select-Object -First 2)) { Say ('    - ' + $entry) }
+        foreach ($entry in @($Game.EnemyEventLog | Select-Object -First 2)) {
+            Show-WrappedMessage -Message ([string]$entry)
+        }
     }
 }
 
@@ -49,5 +53,7 @@ function Show-RecentLog($Game) {
         return
     }
     Show-Subsection 'LETZTE MELDUNGEN'
-    foreach ($entry in @($Game.EventLog | Select-Object -First 4)) { Say ('    - ' + $entry) }
+    foreach ($entry in @($Game.EventLog | Select-Object -First 4)) {
+        Show-WrappedMessage -Message ([string]$entry)
+    }
 }

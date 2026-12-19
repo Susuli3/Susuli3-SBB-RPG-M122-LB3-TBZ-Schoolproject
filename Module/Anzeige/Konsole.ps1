@@ -16,14 +16,15 @@ function Clear-ScreenSafe { try { Clear-Host } catch {} }
 
 
 # Get-DisplayWidth: Eine Stelle fuer die Fensterbreite aller Spielansichten.
-# Ein nicht-interaktiver Host verwendet den gut lesbaren Standard von 80 Zeichen.
+# Ein Zeichen Reserve verhindert unerwuenschte Terminal-Autoumbrueche.
+# Ein nicht-interaktiver Host verwendet deshalb 79 statt 80 Zeichen.
 function Get-DisplayWidth {
     try {
         $width = [int]$Host.UI.RawUI.WindowSize.Width
-        if ($width -ge 25) { return $width }
+        if ($width -ge 25) { return ($width - 1) }
     }
     catch { }
-    return 80
+    return 79
 }
 
 
@@ -33,7 +34,6 @@ function Show-Section([string]$Title) {
     $separatorWidth = [Math]::Min(72, (Get-DisplayWidth) - 1)
     Say ('=' * $separatorWidth)
     Say ('  ' + $Title)
-    $separatorWidth = [Math]::Min(72, (Get-DisplayWidth) - 1)
     Say ('=' * $separatorWidth)
 }
 
@@ -49,15 +49,8 @@ function Show-Subsection([string]$Title) {
 
 # Show-MenuOption: Stellt eine auswählbare Menüoption einheitlich dar.
 function Show-MenuOption([string]$Key, [string]$Description) {
-    $heading = '    [' + $Key + '] '
-    $available = [Math]::Max(1, (Get-DisplayWidth) - $heading.Length)
-    $wrapped = @(Split-DisplayText -Text $Description -Width $available)
-
-    Say ($heading + $wrapped[0])
-
-    # Lange Optionstexte bleiben vollstaendig lesbar.
-    for ($index = 1; $index -lt $wrapped.Count; $index++) {
-        Say ((' ' * $heading.Length) + $wrapped[$index])
+    foreach ($line in @(Format-SimpleMenuOption -Key $Key -Description $Description)) {
+        Say $line
     }
 }
 

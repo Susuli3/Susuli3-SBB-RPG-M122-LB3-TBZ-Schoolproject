@@ -1,35 +1,28 @@
-﻿> **v1.5.1:** Dynamische Spaltenabstaende mit dem urspruenglichen, beschrifteten
-> Menue-Stil. Keine neuen Tabellenkoepfe. Details: `AENDERUNGEN-v1.5.1.md`.
+﻿# SBB JRPG v1.5.2 – Dynamische Ausrichtung ohne Tabellen (M122)
 
-# SBB JRPG v1.5 – Einheitliche Konsolenraster (M122)
+Das Spiel besteht aus sieben PowerShell-Modulen (`.psm1`), sieben
+Modulmanifesten (`.psd1`) und gut lesbaren Implementierungsdateien (`.ps1`).
+Die Spiellogik ist weiterhin für Windows PowerShell 5.1 geschrieben.
 
-Diese Version verwendet **echte PowerShell-Module (`.psm1`) mit Manifesten (`.psd1`)**. Die `.ps1`-Dateien unterhalb
-von `Module/` sind kurze, kommentierte Kapitel innerhalb ihrer jeweiligen Module.
-**Die CLI bleibt eine `.ps1`-Datei.** Das Spiel ist weiterhin für Windows PowerShell 5.1 gedacht.
+## Layout in v1.5.2
 
-**Lesbarkeitsgrundlage:** Siehe [LESBARKEIT.md](LESBARKEIT.md). Die offizielle v1.5 baut auf v1.4 auf. Die Spielregeln und Speicherdateien sind unveraendert.
+`Module/Anzeige/Raster.ps1` berechnet alle relevanten Abstaende.
+Das Ergebnis soll **wie die urspruenglichen Menues** aussehen, nicht wie eine
+neue Tabelle mit Spaltenkoepfen.
 
-## Einheitliche Anzeigen (v1.5)
+- `Format-MenuOptions` berechnet Taste, Artikel, Preis und Beschreibungsanfang.
+  Die Depot-Kategorien erhalten dieselben Breiten durch `WidthOptions`.
+- `Format-WagonRows` richtet alle Wagen **gemeinsam** aus. In engen Fenstern
+  zeigt es die Wagen immer in derselben mehrzeiligen Form.
+- `Format-InlineFields` haelt beschriftete Zug- und Kampfwerte zusammen, soweit
+  sie ins aktuelle Fenster passen.
+- `Show-MenuOption` bricht auch lange einzelne Optionen um.
+- Meldungen koennen umbrochen werden, ohne den gespeicherten Text zu aendern.
+- Kein `Format-Grid` oder `Show-Grid`, keine neuen Tabellenkoepfe, keine Emojis.
 
-- `Module/Anzeige/Raster.ps1` enthaelt die gemeinsame Tabellenformatierung.
-- `Format-Grid` berechnet aus Spaltennamen und Werten die passenden Breiten
-  und gibt pruefbare Textzeilen zurueck. `Show-Grid` zeigt diese Zeilen an.
-- Lange Beschreibungen werden vollstaendig umgebrochen. In engen Fenstern
-  wird eine Tabelle untereinander statt nebeneinander dargestellt.
-- Depot-Angebote, Zug-/Wagenwerte, Kampfstatus, Inventar, Streckeninformationen,
-  Save-Slots und Fortschrittsanzeige verwenden dasselbe Raster.
-- Meldungen und einfache Menueeintraege bleiben bewusst normaler Text.
-- Keine zusaetzlichen Abhaengigkeiten und keine Emoji-Zeichen im Spiel.
-
-Beispiel fuer eigene Tabellen in einem importierenden Modul:
-
-```powershell
-$rows = @(
-    [pscustomobject]@{ Wagen = 1; Typ = '2. Klasse'; Passagiere = '20/40' }
-    [pscustomobject]@{ Wagen = 2; Typ = 'Restaurant'; Passagiere = '0/0' }
-)
-Show-Grid -Columns @('Wagen', 'Typ', 'Passagiere') -Rows $rows
-```
+**Wichtig:** Spielregeln, Depotpreise, API-Verhalten und JSON-Saves sind
+gegenueber v1.5.1 unveraendert. Die veraenderten Dateien stehen in
+`AENDERUNGEN-v1.5.2.md`.
 
 ## Schnellstart
 
@@ -74,7 +67,7 @@ SBB-JRPG/
 │   │   ├── Anzeige.psd1                  Modulmanifest
 │   │   ├── Anzeige.psm1
 │   │   ├── Konsole.ps1
-│   │   ├── Raster.ps1                Tabellenraster und Textumbruch
+│   │   ├── Raster.ps1                Dynamische Textausrichtung und Umbruch
 │   │   ├── Meldungen.ps1
 │   │   └── Zuganzeigen.ps1
 │   ├── Speicher/

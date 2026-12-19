@@ -1,21 +1,30 @@
-﻿> **v1.5.1:** Dynamische Spaltenabstaende mit dem urspruenglichen, beschrifteten
-> Menue-Stil. Keine neuen Tabellenkoepfe. Details: `AENDERUNGEN-v1.5.1.md`.
+﻿# SBB JRPG v1.5.2 – Hier anfangen
 
-# SBB JRPG v1.5 – Gleichmaessige Tabellen
+**Es gibt keine neuen Tabellenkoepfe.** Die Ausgaben sehen aus wie die
+bekannten Menues, mit berechneten Leerzeichen und Zeilenumbruechen.
 
-**Was ist neu?** Alle strukturierten Anzeigen benutzen jetzt dieselbe
-Tabellenfunktion. Im Depot sind Tasten, Preise und Wirkungen ausgerichtet;
-Wagen, Zugwerte und Kampfstatus werden ebenfalls gleich formatiert.
-Lange Texte werden umgebrochen statt abgeschnitten.
+- Die Layout-Helfer stehen in `Module/Anzeige/Raster.ps1`.
+- `Show-DepotTrainSummary` und `Show-WagonGrid` stehen in `Zuganzeigen.ps1`.
+- Die drei Depot-Kategorien verwenden dieselben Spaltenbreiten.
+- Lange Texte werden nicht gekuerzt; im schmalen Fenster erscheinen sie
+  auf mehreren Zeilen.
 
-**Wo steht das?** `Module/Anzeige/Raster.ps1` (Funktionen `Format-Grid`
-und `Show-Grid`). Die Spielregeln wurden nicht absichtlich geaendert.
+**Zuerst testen:**
 
-**Schnelltest:** `.\SBB-JRPG-Tests.ps1 -SelfTest`.
+```powershell
+.\SBB-JRPG-Tests.ps1 -SelfTest
+.\SBB-JRPG-Tests.ps1 -Demo
+```
+
+Danach den Depot im Spiel ansehen. Bei Fehlern die Meldung und die
+Fensterbreite mitgeben. Dieses Paket wurde strukturell geprueft, aber nicht
+unter Windows PowerShell 5.1 ausgefuehrt.
 
 ---
 
-# SBB JRPG v1.4 — Start hier
+## Hintergrund – v1.4 und die Datentabellen
+
+### Grundlagen aus v1.4
 
 Diese Version setzt die **offizielle v1.3** fort. Sie verbessert Menüs und die
 Anzeige der API-/Offline-Quelle; Spielregeln und JSON-Schema bleiben erhalten.

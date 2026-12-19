@@ -1,266 +1,358 @@
 ﻿#requires -Version 5.1
 <#
-Raster.ps1 - Gemeinsame Textausrichtung fuer die Konsole.
+Raster.ps1 - Gemeinsame Textausrichtung ohne Tabellenoptik.
 
-Keine Tabellenkoepfe und kein neues Menue-Design: Ausrichtungsabstaende
-werden aus den sichtbaren Werten berechnet. Lange Texte bleiben erhalten.
-Format-... gibt Textzeilen zurueck; Show-... zeigt diese an.
+Alle Funktionen berechnen die Abstaende aus den tatsaechlichen Inhalten.
+Die Funktionen Format-* geben NUR Textzeilen zurueck und sind deshalb gut
+zu testen. Show-* schreibt diese Zeilen danach in die Konsole.
 
-MaxWidth kann in Tests vorgegeben werden. Ohne Angabe wird die
-aktuelle Breite des Konsolenfensters verwendet.
+Die bekannten Menues ([1] Artikel, Preis, Erklaerung) und Wagenzeilen
+bleiben erhalten. Lange Beschreibungen werden vollstaendig umgebrochen.
 #>
 
-# Zerlegt einen Text in Zeilen mit hoechstens Width Zeichen.
-# Wenn moeglich, wird zwischen ganzen Woertern getrennt.
+# Split-DisplayText: Zerlegt einen Text an Wortgrenzen in kurze Zeilen.
+# Ein Wort, das allein schon zu lang ist, wird notfalls geteilt.
 function Split-DisplayText {
     param(
-        [AllowEmptyString()][string]$Text = '',
-        [ValidateRange(1,10000)][int]$Width
+        [AllowEmptyString()][string]$Text,
+        [ValidateRange(1, 10000)][int]$Width
     )
 
     $remaining = $Text.Trim()
+    $lines = @()
 
     if ($remaining.Length -eq 0) {
-        Write-Output ''
-        return
+        return @('')
     }
 
     while ($remaining.Length -gt $Width) {
-        # Der letzte Abstand innerhalb der verfuegbaren Breite.
-        $cut = $remaining.LastIndexOf(' ', $Width)
+        $breakPosition = $remaining.LastIndexOf(' ', $Width)
 
-        if ($cut -lt 1) {
-            # Auch eine einzelne lange Zeichenfolge muss angezeigt werden.
-            $cut = $Width
+        if ($breakPosition -le 0) {
+            # Kein Leerzeichen vorhanden: langes Wort teilen.
+            $breakPosition = $Width
         }
 
-        Write-Output $remaining.Substring(0, $cut).TrimEnd()
-        $remaining = $remaining.Substring($cut).TrimStart()
+        $lines += $remaining.Substring(0, $breakPosition).TrimEnd()
+        $remaining = $remaining.Substring($breakPosition).TrimStart()
     }
 
     if ($remaining.Length -gt 0) {
-        Write-Output $remaining
+        $lines += $remaining
     }
+
+    return $lines
 }
 
 
-# Stellt beschriftete Felder mit Trennern dar, ohne feste Feldpositionen.
-# Felder bleiben ganz, wenn sie auf die naechste Zeile verschoben werden.
+# Format-InlineFields: Beschriftete Felder nebeneinander anzeigen.
+# Passt ein weiteres Feld nicht mehr auf die Zeile, beginnt eine neue.
+# Diese Funktion veraendert keine Spielwerte und fuegt keine Tabellenkoepfe hinzu.
 function Format-InlineFields {
     param(
-        [Parameter(Mandatory=$true)][string[]]$Fields,
+        [Parameter(Mandatory = $true)][string[]]$Fields,
         [int]$MaxWidth = 0,
         [int]$Indent = 4
     )
 
-    if ($MaxWidth -le 0) { $MaxWidth = Get-DisplayWidth }
+    if ($MaxWidth -le 0) {
+        $MaxWidth = Get-DisplayWidth
+    }
 
+    $Indent = [Math]::Max(0, [Math]::Min($Indent, $MaxWidth - 2))
     $prefix = ' ' * $Indent
-    $available = [Math]::Max(1, $MaxWidth - $Indent)
+    $availableWidth = [Math]::Max(1, $MaxWidth - $Indent)
     $separator = '   |   '
-    $currentLine = ''
+
+    $lines = @()
+    $current = ''
 
     foreach ($field in $Fields) {
         $value = ([string]$field).Replace("`r", ' ').Replace("`n", ' ')
-
-        if ([string]::IsNullOrWhiteSpace($value)) { continue }
-
-        if ($currentLine.Length -gt 0) {
-            if (($currentLine.Length + $separator.Length + $value.Length) -le $available) {
-                $currentLine += $separator + $value
-                continue
-            }
-
-            # Das neue Feld passt nicht mehr auf die aktuelle Zeile.
-            Write-Output ($prefix + $currentLine)
-            $currentLine = ''
-        }
-
-        if ($value.Length -le $available) {
-            $currentLine = $value
+        if ([string]::IsNullOrWhiteSpace($value)) {
             continue
         }
 
-        # Extrem lange Einzelfelder: vollstaendig, auf mehreren Zeilen.
-        foreach ($piece in @(Split-DisplayText -Text $value -Width $available)) {
-            Write-Output ($prefix + $piece)
+        # Felder bleiben ganze Einheiten, solange sie auf eine Zeile passen.
+        if ($current.Length -gt 0) {
+            $combined = $current + $separator + $value
+            if ($combined.Length -le $availableWidth) {
+                $current = $combined
+                continue
+            }
+
+            $lines += $prefix + $current.TrimEnd()
+            $current = ''
         }
+
+        if ($value.Length -le $availableWidth) {
+            $current = $value
+            continue
+        }
+
+        # Nur einzelne ueberlange Felder muessen innerhalb des Felds umbrechen.
+        $wrapped = @(Split-DisplayText -Text $value -Width $availableWidth)
+        for ($partIndex = 0; $partIndex -lt ($wrapped.Count - 1); $partIndex++) {
+            $lines += $prefix + $wrapped[$partIndex]
+        }
+        $current = [string]$wrapped[$wrapped.Count - 1]
     }
 
-    if ($currentLine.Length -gt 0) {
-        Write-Output ($prefix + $currentLine)
+    if ($current.Length -gt 0) {
+        $lines += $prefix + $current.TrimEnd()
     }
+
+    return $lines
 }
 
 
 function Show-InlineFields {
     param(
-        [Parameter(Mandatory=$true)][string[]]$Fields,
+        [Parameter(Mandatory = $true)][string[]]$Fields,
         [int]$MaxWidth = 0,
         [int]$Indent = 4
     )
 
-    foreach ($line in @(Format-InlineFields -Fields $Fields -MaxWidth $MaxWidth -Indent $Indent)) {
+    $lines = @(Format-InlineFields -Fields $Fields -MaxWidth $MaxWidth -Indent $Indent)
+    foreach ($line in $lines) {
         Say $line
     }
 }
 
 
-# Formatiert mehrere zusammengehoerige Zeilen mit denselben Spaltenbreiten.
-# Zum Beispiel: Wagenbezeichnung | Passagiere | Status.
-# Die Felder werden NICHT als Tabelle mit Ueberschriften dargestellt.
-function Format-AlignedRows {
-    param(
-        [Parameter(Mandatory=$true)][object[]]$Rows,
-        [int]$MaxWidth = 0,
-        [int]$Indent = 4
-    )
-
-    if ($MaxWidth -le 0) { $MaxWidth = Get-DisplayWidth }
-
-    $prefix = ' ' * $Indent
-    $available = [Math]::Max(1, $MaxWidth - $Indent)
-    $separator = '   |   '
-
-    # Aus ALLEN Zeilen die maximale Breite jeder Spalte bestimmen.
-    $columnWidths = @()
-    foreach ($row in $Rows) {
-        $cells = @($row.Fields)
-        for ($index = 0; $index -lt $cells.Count; $index++) {
-            if ($index -ge $columnWidths.Count) {
-                $columnWidths += 0
-            }
-            $columnWidths[$index] = [Math]::Max(
-                [int]$columnWidths[$index], ([string]$cells[$index]).Length
-            )
-        }
-    }
-
-    if ($columnWidths.Count -eq 0) { return }
-
-    $totalWidth = ($columnWidths | Measure-Object -Sum).Sum +
-        ($separator.Length * ($columnWidths.Count - 1))
-
-    if ($totalWidth -le $available) {
-        # Breites Fenster: alle Wagen haben exakt die gleichen Feldpositionen.
-        foreach ($row in $Rows) {
-            $cells = @($row.Fields)
-            $parts = @()
-
-            for ($index = 0; $index -lt $columnWidths.Count; $index++) {
-                $value = ''
-                if ($index -lt $cells.Count) {
-                    $value = [string]$cells[$index]
-                }
-
-                if ($index -lt $columnWidths.Count - 1) {
-                    $value = $value.PadRight([int]$columnWidths[$index])
-                }
-                $parts += $value
-            }
-
-            Write-Output ($prefix + ($parts -join $separator).TrimEnd())
-        }
-        return
-    }
-
-    # Schmales Fenster: JEDER Wagen wird auf die gleiche Weise zweizeilig
-    # oder mehrzeilig angezeigt. Keine Zeile wird abgeschnitten.
-    foreach ($row in $Rows) {
-        $cells = @($row.Fields)
-        if ($cells.Count -eq 0) { continue }
-
-        foreach ($piece in @(Split-DisplayText -Text ([string]$cells[0]) -Width $available)) {
-            Write-Output ($prefix + $piece)
-        }
-
-        if ($cells.Count -gt 1) {
-            $remainingCells = @($cells[1..($cells.Count - 1)])
-            foreach ($line in @(Format-InlineFields -Fields $remainingCells -MaxWidth $MaxWidth -Indent ($Indent + 4))) {
-                Write-Output $line
-            }
-        }
-    }
-}
-
-
-# Ausgabe von Depot-Auswahlen mit global identischen Positionen fuer
-# Taste, Artikel, Preis und Erklaerung. Beschreibungen bleiben vollstaendig.
+# Format-MenuOptions: Ein einziges Layout fuer alle Depot-Kategorien.
+# WidthOptions enthaelt ALLE Kategorien, damit alle Preis- und Textspalten
+# exakt an derselben Position beginnen.
 function Format-MenuOptions {
     param(
-        [Parameter(Mandatory=$true)][object[]]$Options,
+        [Parameter(Mandatory = $true)][object[]]$Options,
         [object[]]$WidthOptions = @(),
         [int]$MaxWidth = 0,
         [int]$Indent = 4
     )
 
-    if ($MaxWidth -le 0) { $MaxWidth = Get-DisplayWidth }
-    if ($WidthOptions.Count -eq 0) { $WidthOptions = $Options }
+    if ($MaxWidth -le 0) {
+        $MaxWidth = Get-DisplayWidth
+    }
+    if (@($WidthOptions).Count -eq 0) {
+        $WidthOptions = $Options
+    }
 
-    $nameWidth = 0
+    $Indent = [Math]::Max(0, [Math]::Min($Indent, $MaxWidth - 2))
+    $padding = ' ' * $Indent
+    $availableWidth = [Math]::Max(1, $MaxWidth - $Indent)
+
+    $keyWidth = 0
+    $articleWidth = 0
     $priceWidth = 0
 
-    # Auch Artikel aus anderen Kategorien werden ausgemessen.
     foreach ($option in $WidthOptions) {
-        $nameWidth = [Math]::Max($nameWidth, ([string]$option.Artikel).Length)
+        $keyWidth = [Math]::Max($keyWidth, ([string]$option.Taste).Length)
+        $articleWidth = [Math]::Max($articleWidth, ([string]$option.Artikel).Length)
         $priceWidth = [Math]::Max($priceWidth, ([string]$option.Preis).Length)
     }
 
-    $prefix = ' ' * $Indent
-    $available = [Math]::Max(1, $MaxWidth - $Indent)
+    $lines = @()
 
     foreach ($option in $Options) {
-        $heading = ([string]$option.Taste) + ' ' +
-            ([string]$option.Artikel).PadRight($nameWidth) + '  ' +
-            ([string]$option.Preis).PadRight($priceWidth)
-
+        $key = ([string]$option.Taste).PadRight($keyWidth)
+        $article = ([string]$option.Artikel).PadRight($articleWidth)
+        $price = ([string]$option.Preis).PadRight($priceWidth)
         $description = [string]$option.Wirkung
-        if ([string]::IsNullOrWhiteSpace($description)) {
-            foreach ($piece in @(Split-DisplayText -Text $heading.TrimEnd() -Width $available)) {
-                Write-Output ($prefix + $piece)
-            }
+
+        $heading = $key + ' ' + $article + '  ' + $price
+        $descriptionIndent = $Indent + $heading.Length + 2
+        $descriptionWidth = $MaxWidth - $descriptionIndent
+
+        if ($description.Length -eq 0) {
+            $lines += $padding + $heading.TrimEnd()
             continue
         }
 
-        $descriptionStart = $heading.Length + 2
-        $descriptionWidth = $available - $descriptionStart
-
-        if ($descriptionWidth -ge 18) {
-            # Gewohnte [Taste] Artikel Preis Beschreibung-Ansicht.
+        if ($descriptionWidth -ge 24) {
+            # Breites Fenster: Erklaerung rechts neben dem Preis.
             $wrapped = @(Split-DisplayText -Text $description -Width $descriptionWidth)
-            Write-Output ($prefix + $heading + '  ' + $wrapped[0])
+            $lines += $padding + $heading + '  ' + $wrapped[0]
 
-            for ($index = 1; $index -lt $wrapped.Count; $index++) {
-                Write-Output ($prefix + (' ' * $descriptionStart) + $wrapped[$index])
+            $continuationPadding = ' ' * $descriptionIndent
+            for ($partIndex = 1; $partIndex -lt $wrapped.Count; $partIndex++) {
+                $lines += $continuationPadding + $wrapped[$partIndex]
             }
         }
         else {
-            # Sehr schmal: den kompletten Namen/Preis beibehalten,
-            # Beschreibung erst in der Folgezeile zeigen.
-            foreach ($piece in @(Split-DisplayText -Text $heading.TrimEnd() -Width $available)) {
-                Write-Output ($prefix + $piece)
+            # Schmales Fenster: Erklaerung unter dem Angebot statt Abschneiden.
+            $wrappedHeading = @(Split-DisplayText -Text $heading.TrimEnd() -Width $availableWidth)
+            foreach ($part in $wrappedHeading) {
+                $lines += $padding + $part
             }
 
-            $descriptionIndent = $Indent + 4
-            $descriptionAvailable = [Math]::Max(1, $MaxWidth - $descriptionIndent)
+            $explanationIndent = [Math]::Min($Indent + 4, $MaxWidth - 2)
+            $explanationWidth = [Math]::Max(1, $MaxWidth - $explanationIndent)
+            $explanationPadding = ' ' * $explanationIndent
+            $wrappedDescription = @(Split-DisplayText -Text $description -Width $explanationWidth)
 
-            foreach ($piece in @(Split-DisplayText -Text $description -Width $descriptionAvailable)) {
-                Write-Output ((' ' * $descriptionIndent) + $piece)
+            foreach ($part in $wrappedDescription) {
+                $lines += $explanationPadding + $part
             }
         }
     }
+
+    return $lines
 }
 
 
 function Show-MenuOptions {
     param(
-        [Parameter(Mandatory=$true)][object[]]$Options,
+        [Parameter(Mandatory = $true)][object[]]$Options,
         [object[]]$WidthOptions = @(),
         [int]$MaxWidth = 0,
         [int]$Indent = 4
     )
 
-    foreach ($line in @(Format-MenuOptions -Options $Options -WidthOptions $WidthOptions -MaxWidth $MaxWidth -Indent $Indent)) {
+    $lines = @(Format-MenuOptions -Options $Options -WidthOptions $WidthOptions -MaxWidth $MaxWidth -Indent $Indent)
+    foreach ($line in $lines) {
         Say $line
     }
+}
+
+
+# Format-WagonRows: Gleiche Spalten fuer ALLE Wagen eines Zuges.
+# Im schmalen Fenster erhalten alle Wagen dieselbe mehrzeilige Darstellung.
+function Format-WagonRows {
+    param(
+        [Parameter(Mandatory = $true)][object[]]$Rows,
+        [int]$MaxWidth = 0,
+        [int]$Indent = 4
+    )
+
+    if ($MaxWidth -le 0) {
+        $MaxWidth = Get-DisplayWidth
+    }
+
+    $Indent = [Math]::Max(0, [Math]::Min($Indent, $MaxWidth - 2))
+    $padding = ' ' * $Indent
+    $availableWidth = [Math]::Max(1, $MaxWidth - $Indent)
+    $separator = '   |   '
+
+    $numberWidth = 1
+    $nameWidth = 0
+    $passengerWidth = 0
+    $statusWidth = 0
+
+    foreach ($row in $Rows) {
+        $numberWidth = [Math]::Max($numberWidth, ([string]$row.Number).Length)
+        $nameWidth = [Math]::Max($nameWidth, ([string]$row.Name).Length)
+        $passengerWidth = [Math]::Max($passengerWidth, ([string]$row.Passengers).Length)
+        $statusWidth = [Math]::Max($statusWidth, ([string]$row.Status).Length)
+    }
+
+    $firstWidth = ('Wagen ' + ('0' * $numberWidth) + ': ').Length + $nameWidth
+    $secondWidth = 'Passagiere '.Length + $passengerWidth
+    $fullRowWidth = $firstWidth + $separator.Length + $secondWidth + $separator.Length + $statusWidth
+    $wideLayout = ($fullRowWidth -le $availableWidth)
+    $lines = @()
+
+    foreach ($row in $Rows) {
+        $number = ([string]$row.Number).PadLeft($numberWidth)
+        $name = [string]$row.Name
+        $passengers = [string]$row.Passengers
+        $status = [string]$row.Status
+        $repair = [string]$row.Repair
+
+        if ($wideLayout) {
+            $wagonCell = ('Wagen {0}: {1}' -f $number, $name.PadRight($nameWidth))
+            $passengerCell = ('Passagiere ' + $passengers.PadRight($passengerWidth))
+            $lines += $padding + $wagonCell + $separator + $passengerCell + $separator + $status
+        }
+        else {
+            # Alle Wagen benutzen dieselbe schmale Form (kein Spaltenspringen).
+            $wagonLine = 'Wagen ' + $number + ': ' + $name
+            $passengerLine = 'Passagiere ' + $passengers
+            $statusLine = 'Status: ' + $status
+
+            $lines += @(Format-InlineFields -Fields @($wagonLine) -MaxWidth $MaxWidth -Indent $Indent)
+            $lines += @(Format-InlineFields -Fields @($passengerLine) -MaxWidth $MaxWidth -Indent ($Indent + 4))
+            $lines += @(Format-InlineFields -Fields @($statusLine) -MaxWidth $MaxWidth -Indent ($Indent + 4))
+        }
+
+        if (-not [string]::IsNullOrWhiteSpace($repair)) {
+            # Reparaturfortschritt bleibt beim betroffenen Wagen sichtbar.
+            $lines += @(Format-InlineFields -Fields @($repair) -MaxWidth $MaxWidth -Indent ($Indent + 4))
+        }
+    }
+
+    return $lines
+}
+
+
+# Show-WrappedMessage: Ereignisse duerfen lang sein; nichts wird abgeschnitten.
+function Show-WrappedMessage {
+    param(
+        [AllowEmptyString()][string]$Message,
+        [int]$MaxWidth = 0,
+        [int]$Indent = 4,
+        [string]$Prefix = '- '
+    )
+
+    if ($MaxWidth -le 0) {
+        $MaxWidth = Get-DisplayWidth
+    }
+
+    $firstPrefix = (' ' * $Indent) + $Prefix
+    $followPrefix = ' ' * $firstPrefix.Length
+    $available = [Math]::Max(1, $MaxWidth - $firstPrefix.Length)
+    $parts = @(Split-DisplayText -Text $Message -Width $available)
+
+    for ($partIndex = 0; $partIndex -lt $parts.Count; $partIndex++) {
+        if ($partIndex -eq 0) {
+            Say ($firstPrefix + $parts[$partIndex])
+        }
+        else {
+            Say ($followPrefix + $parts[$partIndex])
+        }
+    }
+}
+
+
+# Format-SimpleMenuOption: Auch einzelne [Taste]-Menues (Hauptmenue,
+# Kampf, Savefile-Wahl) werden umgebrochen statt am Bildschirmrand abgeschnitten.
+function Format-SimpleMenuOption {
+    param(
+        [string]$Key,
+        [string]$Description,
+        [int]$MaxWidth = 0,
+        [int]$Indent = 4
+    )
+
+    if ($MaxWidth -le 0) {
+        $MaxWidth = Get-DisplayWidth
+    }
+
+    $Indent = [Math]::Max(0, [Math]::Min($Indent, $MaxWidth - 2))
+    $prefix = (' ' * $Indent) + '[' + $Key + '] '
+    $availableWidth = $MaxWidth - $prefix.Length
+    $lines = @()
+
+    if ($availableWidth -lt 12) {
+        # Bei besonders schmalem Fenster steht der Text unter der Taste.
+        $lines += $prefix.TrimEnd()
+        $descriptionIndent = [Math]::Min($Indent + 4, $MaxWidth - 2)
+        $availableWidth = [Math]::Max(1, $MaxWidth - $descriptionIndent)
+        $continuation = ' ' * $descriptionIndent
+
+        foreach ($part in @(Split-DisplayText -Text $Description -Width $availableWidth)) {
+            $lines += $continuation + $part
+        }
+    }
+    else {
+        $wrapped = @(Split-DisplayText -Text $Description -Width $availableWidth)
+        $lines += $prefix + $wrapped[0]
+        $continuation = ' ' * $prefix.Length
+
+        for ($partIndex = 1; $partIndex -lt $wrapped.Count; $partIndex++) {
+            $lines += $continuation + $wrapped[$partIndex]
+        }
+    }
+
+    return $lines
 }

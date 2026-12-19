@@ -23,5 +23,5 @@ foreach ($relativePath in $moduleFiles) {
     if (-not (Test-Path -LiteralPath $modulePath -PathType Leaf)) {
         throw ('Fehlendes PowerShell-Modulmanifest: ' + $modulePath)
     }
-    Import-Module $modulePath -ErrorAction Stop -DisableNameChecking
+    Import-Module $modulePath -ErrorAction Stop -DisableNameChecking -Force
 }

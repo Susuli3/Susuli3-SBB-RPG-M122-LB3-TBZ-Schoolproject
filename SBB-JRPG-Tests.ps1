@@ -237,98 +237,109 @@ function Run-SelfTest {
         (Get-RouteSourceLabel (Offline-Route)) -eq 'OFFLINE (simuliert)'
     ) 'Alte Offline-Spielstände erhalten weiterhin eine korrekte Kennzeichnung'
 
-    # TEST 20: Das gemeinsame Layout richtet Texte aus, ohne Tabellen zu erzeugen.
+    # TEST 20: Layout ohne Tabellenkoepfe und ohne verlorene Beschreibungen.
+    # Die Format-Funktionen liefern Text zurueck, ohne die Konsole zu leeren.
     $menuOptions = @(
         [pscustomobject]@{
-            Taste = '[1]'; Artikel = '2. Klasse'; Preis = 'CHF 45'
+            Taste = '[1]'
+            Artikel = '2. Klasse'
+            Preis = 'CHF 45'
             Wirkung = 'Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.'
         }
         [pscustomobject]@{
-            Taste = '[7]'; Artikel = 'Zug-Evolution'; Preis = 'CHF 140'
+            Taste = '[7]'
+            Artikel = 'Zug-Evolution'
+            Preis = 'CHF 140'
             Wirkung = 'Doppelte Kapazitaet fuer geeignete Wagen ohne Werteverlust.'
         }
     )
 
     $wideMenu = @(Format-MenuOptions -Options $menuOptions -MaxWidth 120)
+    $wideText = $wideMenu -join ' '
+
     Assert-True (
         ($wideMenu.Count -eq 2) -and
         ($wideMenu[0].StartsWith('    [1]')) -and
         ($wideMenu[1].StartsWith('    [7]')) -and
-        (($wideMenu -join ' ') -like '*Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.*') -and
-        (-not (($wideMenu -join ' ') -like '*Taste*Artikel*Preis*Wirkung*'))
-    ) 'Layout: [Taste]-Menue statt unnoetiger Tabellenkoepfe'
+        ($wideText.Contains($menuOptions[0].Wirkung)) -and
+        ($wideText.Contains($menuOptions[1].Wirkung)) -and
+        (-not $wideText.Contains('Taste | Artikel'))
+    ) 'Layout: vertraute [Taste]-Zeilen mit vollstaendiger Beschreibung'
 
-    # Auch ueber unterschiedliche Kategorien hinweg bleiben Preis und Textanfang ausgerichtet.
+    # Durch die gemeinsame WidthOptions-Liste bleiben die Spalten ueber
+    # verschiedene Kategorien hinweg exakt gleich ausgerichtet.
     $singleFirst = @(Format-MenuOptions -Options @($menuOptions[0]) -WidthOptions $menuOptions -MaxWidth 120)
     $singleSecond = @(Format-MenuOptions -Options @($menuOptions[1]) -WidthOptions $menuOptions -MaxWidth 120)
     $firstDescriptionColumn = $singleFirst[0].IndexOf('Robuster Standardwagen')
     $secondDescriptionColumn = $singleSecond[0].IndexOf('Doppelte Kapazitaet')
+
     Assert-True (
         ($firstDescriptionColumn -gt 0) -and
         ($firstDescriptionColumn -eq $secondDescriptionColumn)
-    ) 'Layout: Beschreibungen bleiben ueber alle Depot-Kategorien ausgerichtet'
+    ) 'Layout: Depot-Beschreibungen beginnen in derselben Spalte'
 
-    # Schmale Fenster erhalten den kompletten Text auf Folgezeilen.
-    $narrowMenu = @(Format-MenuOptions -Options $menuOptions -MaxWidth 45)
-    $narrowText = ($narrowMenu -join ' ')
-    Assert-True (
-        ($narrowMenu.Count -gt 2) -and
-        (@($narrowMenu | Where-Object { $_.Length -gt 45 }).Count -eq 0) -and
-        ($narrowText -like '*ohne Werteverlust.*') -and
-        ($narrowText -like '*wenig Schaden.*')
-    ) 'Layout: lange Depot-Beschreibungen bleiben bei schmalem Fenster vollstaendig'
+    # Exakte Fensterbreiten ohne Zeilenverlust testen: kompakt und breit.
+    foreach ($testWidth in @(35, 45, 80, 120)) {
+        $formattedMenu = @(Format-MenuOptions -Options $menuOptions -MaxWidth $testWidth)
+        $formattedText = (($formattedMenu -join ' ') -replace '\s+', ' ')
 
-    # Statusfelder bleiben beschriftete Zeilen und umbrechen ohne Abschneiden.
+        $descriptionsComplete = (
+            ($formattedText -like '*Robuster Standardwagen:*') -and
+            ($formattedText -like '*wenig Schaden.*') -and
+            ($formattedText -like '*ohne Werteverlust.*')
+        )
+        $allLinesFit = (@($formattedMenu | Where-Object { $_.Length -gt $testWidth }).Count -eq 0)
+
+        Assert-True ($descriptionsComplete -and $allLinesFit) (
+            'Layout: Depot-Beschreibungen bei ' + $testWidth + ' Zeichen'
+        )
+    }
+
+    # Statuszeilen behalten Beschriftungen und passen sich dem Fenster an.
     $statusLines = @(Format-InlineFields -Fields @(
         'HP 94/94', 'Angriff 32', 'Passagiere 54/64', 'Energie 6/6'
     ) -MaxWidth 35)
+
     Assert-True (
         ($statusLines.Count -gt 1) -and
         (@($statusLines | Where-Object { $_.Length -gt 35 }).Count -eq 0) -and
-        (($statusLines -join ' ') -like '*Passagiere 54/64*') -and
-        (($statusLines -join ' ') -like '*Energie 6/6*')
-    ) 'Layout: dynamische Statuszeilen im bisherigen Stil'
+        (($statusLines -join ' ').Contains('Passagiere 54/64')) -and
+        (($statusLines -join ' ').Contains('Energie 6/6'))
+    ) 'Layout: Statusfelder werden ohne Abschneiden umgebrochen'
 
-    # TEST 21: Wagenzeilen werden aus allen Zeilen gemeinsam ausgerichtet.
-    # In einem breiten Terminal stehen die Passagier- und Statuswerte
-    # in denselben Spalten, unabhaengig von Wagennamen und Zahlenlaengen.
-    $wagonRows = @(
-        [pscustomobject]@{ Fields = @('Wagen 1: 2. Klasse', 'Passagiere 34/40', 'aktiv') }
-        [pscustomobject]@{ Fields = @('Wagen 2: Restaurant', 'Passagiere 0/0', 'ENTGLEIST') }
+    # Wagen sollen in jeder Zeile dieselben Spaltenanfange haben.
+    $wagonTestRows = @(
+        [pscustomobject]@{ Number = 1; Name = '2. Klasse'; Passengers = '34/40'; Status = 'aktiv'; Repair = '' }
+        [pscustomobject]@{ Number = 2; Name = 'Restaurant'; Passengers = '0/0'; Status = 'aktiv'; Repair = '' }
+        [pscustomobject]@{ Number = 3; Name = '1. Klasse'; Passengers = '20/24'; Status = 'ENTGLEIST'; Repair = 'Wiederanhängen 1/2 Aktionen' }
     )
-    $wideWagons = @(Format-AlignedRows -Rows $wagonRows -MaxWidth 100)
-    Assert-True (
-        ($wideWagons.Count -eq 2) -and
-        ($wideWagons[0].IndexOf('Passagiere') -eq $wideWagons[1].IndexOf('Passagiere')) -and
-        ($wideWagons[0].IndexOf('aktiv') -eq $wideWagons[1].IndexOf('ENTGLEIST'))
-    ) 'Layout: Wagen- und Statusspalten sind zeilenuebergreifend ausgerichtet'
 
-    # Bei 45 Zeichen muessen BEIDE Wagen auf dieselbe vertikale
-    # Darstellung umschalten; keine sichtbare Information geht verloren.
-    $narrowWagons = @(Format-AlignedRows -Rows $wagonRows -MaxWidth 45)
-    $narrowWagonsText = $narrowWagons -join ' '
-    Assert-True (
-        ($narrowWagons.Count -ge 4) -and
-        (@($narrowWagons | Where-Object { $_.Length -gt 45 }).Count -eq 0) -and
-        ($narrowWagonsText.Contains('Wagen 1: 2. Klasse')) -and
-        ($narrowWagonsText.Contains('Wagen 2: Restaurant')) -and
-        ($narrowWagonsText.Contains('Passagiere 34/40')) -and
-        ($narrowWagonsText.Contains('Passagiere 0/0'))
-    ) 'Layout: schmale Wagenansicht bleibt einheitlich und vollstaendig'
-
-    # TEST 22: Beschreibungen bleiben an der gleichen Spalte, auch
-    # wenn zwei Depot-Kategorien getrennt ausgegeben werden.
-    $wideAligned = @(
-        Format-MenuOptions -Options @($menuOptions[0]) -WidthOptions $menuOptions -MaxWidth 120
-    )
-    $wideAlignedOther = @(
-        Format-MenuOptions -Options @($menuOptions[1]) -WidthOptions $menuOptions -MaxWidth 120
+    $wideWagons = @(Format-WagonRows -Rows $wagonTestRows -MaxWidth 110)
+    $widePassengerColumns = @(
+        $wideWagons | Where-Object { $_ -like '    Wagen *' } | ForEach-Object { $_.IndexOf('Passagiere') }
     )
     Assert-True (
-        ($wideAligned[0].IndexOf('Robuster Standardwagen') -eq
-            $wideAlignedOther[0].IndexOf('Doppelte Kapazitaet')) -and
-        (@($wideAligned + $wideAlignedOther | Where-Object { $_.Length -gt 120 }).Count -eq 0)
-    ) 'Layout: Depot-Optionen bleiben ueber Kategorien hinweg identisch ausgerichtet'
+        ($widePassengerColumns.Count -eq 3) -and
+        ($widePassengerColumns[0] -eq $widePassengerColumns[1]) -and
+        ($widePassengerColumns[1] -eq $widePassengerColumns[2])
+    ) 'Layout: Alle Wagen haben identische Spaltenpositionen'
+
+    $narrowWagons = @(Format-WagonRows -Rows $wagonTestRows -MaxWidth 35)
+    Assert-True (
+        (@($narrowWagons | Where-Object { $_.Length -gt 35 }).Count -eq 0) -and
+        ((($narrowWagons -join ' ') -replace '\s+', ' ') -like '*Wiederanhängen 1/2 Aktionen*')
+    ) 'Layout: Wagen und Reparaturfortschritt bleiben schmal lesbar'
+
+    $singleOption = @(Format-SimpleMenuOption -Key '7' -Description (
+        'Eine ausführliche Beschreibung, die auch in einem kleinen Fenster lesbar bleibt.'
+    ) -MaxWidth 35)
+
+    Assert-True (
+        ($singleOption.Count -gt 1) -and
+        ($singleOption[0].StartsWith('    [7]')) -and
+        (@($singleOption | Where-Object { $_.Length -gt 35 }).Count -eq 0) -and
+        (($singleOption -join ' ') -like '*lesbar bleibt.*')
+    ) 'Layout: Einzeloptionen werden ohne Abschneiden umgebrochen'
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'
