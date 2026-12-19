@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 <#
 Regeln.psm1 - Berechnungen und Zustandsänderungen. Keine interaktive Menüschleife.
 Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.

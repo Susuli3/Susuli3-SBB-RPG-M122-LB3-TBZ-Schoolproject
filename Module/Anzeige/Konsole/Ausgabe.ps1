@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Das Bild wird bis zur Eingabe gesammelt. Animationen senden jedes Bild
 # sofort. Beide Ausgaben verwenden dieselbe Geometrie und dieselben Farben.
 function Send-JrpgFrame([string]$Kind, [string]$Prompt = '') {

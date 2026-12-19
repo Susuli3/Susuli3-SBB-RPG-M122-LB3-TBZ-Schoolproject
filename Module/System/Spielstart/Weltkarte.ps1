@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Die Sitzungssteuerung verbindet Wirtschaft, Streckenmodell und Anzeige.
 # Die Karte selbst benötigt weder einen API-Schlüssel noch Schreibrechte.
 function Get-WorldMapAccess($Game) {

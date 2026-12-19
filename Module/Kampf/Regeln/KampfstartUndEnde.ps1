@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 <#
 KampfstartUndEnde.ps1 - Kampfbeginn und Kampfende
 Vergibt Belohnungen/Strafen und setzt den nachfolgenden Spielzustand.

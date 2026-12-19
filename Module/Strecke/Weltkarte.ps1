@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Ein lokaler Spielplan mit zwei Richtungen pro Gleis. Es wird weder eine
 # API abgefragt noch eine XML-Anweisung als PowerShell ausgeführt.
 function Get-WorldMapNetwork {

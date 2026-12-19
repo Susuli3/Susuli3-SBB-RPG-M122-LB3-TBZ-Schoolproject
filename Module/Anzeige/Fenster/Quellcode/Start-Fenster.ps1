@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Der separate Prozess nutzt die .NET-Laufzeit von pwsh. So blockiert
 # die grafische Ereignisschleife weder den Spielablauf noch die Konsole.
 $ErrorActionPreference = 'Stop'

@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # railML 2.x, genau ein Zugteil mit planmässigen Zeiten. Die Beispielwoche
 # dient nur der Differenzbildung. Tageswechsel stehen in arrivalDay/departureDay.
 function Convert-RailClock($Times, [string]$Field) {

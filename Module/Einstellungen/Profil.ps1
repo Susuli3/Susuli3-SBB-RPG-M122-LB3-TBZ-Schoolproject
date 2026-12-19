@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 $script:Root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $script:Config = Join-Path $PSScriptRoot 'Konfiguration'
 $script:Defaults = Get-Content (Join-Path $script:Config 'Standard.json') -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable

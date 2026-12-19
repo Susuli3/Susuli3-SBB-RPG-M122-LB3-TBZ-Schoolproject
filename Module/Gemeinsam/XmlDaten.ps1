@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Lokale XML-Dateien liefern Werte. Es werden keine Ausdrücke ausgeführt.
 function Read-JrpgXml {
     param([string]$Path, [string]$Schema)

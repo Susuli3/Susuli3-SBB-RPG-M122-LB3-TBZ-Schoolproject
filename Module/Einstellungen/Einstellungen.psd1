@@ -1,4 +1,4 @@
-@{
+﻿@{
     RootModule = 'Einstellungen.psm1'
     ModuleVersion = '0.24.0'
     GUID = 'ff318c1c-63f7-4e8b-b26a-6adfff4edf80'

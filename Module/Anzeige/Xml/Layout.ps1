@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Nur bekannte Komponenten und Felder sind zugelassen. XML enthält keinen Skriptcode.
 $script:UiRoot = (Get-Item (Join-Path $PSScriptRoot '../../..')).FullName
 $script:Screens = @{}

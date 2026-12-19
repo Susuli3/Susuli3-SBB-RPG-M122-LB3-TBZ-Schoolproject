@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Die Referenz wird immer aus demselben Netz wie der Atlas erzeugt.
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot '../../../Module/Gemeinsam/XmlDaten.ps1')

@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 <#
 Anzeige.psm1 - Konsolenanzeige und Logs. Keine Kampfregeln und kein Speichern.
 Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.

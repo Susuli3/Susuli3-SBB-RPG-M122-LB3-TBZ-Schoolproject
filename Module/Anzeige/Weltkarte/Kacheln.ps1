@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Tiled-Profil: eine eingebettete Farbtabelle, ungedrehte Kacheln,
 # CSV-Ebenen von unten nach oben. GID 0 lässt die untere Ebene stehen.
 function Import-JrpgTerrain([string]$Path) {

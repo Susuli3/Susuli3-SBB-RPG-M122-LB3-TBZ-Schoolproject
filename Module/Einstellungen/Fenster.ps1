@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Die Pipe ist nur für die Anzeige zuständig. Erst nach dem Bereitschaftssignal
 # wechselt das Spiel auf das Fenster. Bei Startfehlern bleibt es im Terminal.
 function Start-JrpgDisplay {

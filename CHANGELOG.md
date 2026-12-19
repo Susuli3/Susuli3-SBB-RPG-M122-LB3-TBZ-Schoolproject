@@ -4,6 +4,8 @@ Aktuelle Entwicklungsversion: **v0.24**. Die Einträge beschreiben historische �
 
 ## v0.24 – Alpenfenster und Einstellungen
 
+- UTF-8-BOM in 29 PowerShell-Dateien ergänzt. Der Selbsttest prüft die langen Fahrplanintervalle, die aktuelle Chronik und die Syntax externer Installationslinks.
+
 - Die sieben Projektordner aus v0.22 bleiben im Hauptverzeichnis. Fenster, Konfiguration, Importe und Werkzeuge liegen bei ihren Modulen. Die XML-Ansichten und Schemas liegen unter Assets/Oberflaeche.
 
 - README und technisches Handbuch erklären die manuelle macOS-Installation, die Wahl zwischen Arm64 und x64 sowie den Start mit und ohne Grafikfenster.

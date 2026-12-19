@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Beim Laden werden nur die erlaubten Zustände und Übergänge übernommen.
 $bookRoot = Join-Path $PSScriptRoot '../Daten'
 $letterDocument = Read-JrpgXml (Join-Path $bookRoot 'Fahrtenbuch.xml') (Join-Path $bookRoot 'Fahrtenbuch.xsd')

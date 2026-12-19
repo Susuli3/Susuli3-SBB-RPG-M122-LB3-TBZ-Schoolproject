@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 <#
 HalteplanUndFormation.ps1 - Regressionstests fuer v0.8.
 
@@ -74,17 +74,17 @@ function Run-JourneyAndFormationTests {
         ($route.OperationDate -eq '2026-11-19')
     ) 'Fahrplan: Alle Halte und Umstiege bleiben in einer Snapshot-Route erhalten'
 
+    # 8, 8 und 12 Fahrminuten ergeben 2, 2 und 3 Runden.
+    # Dazu kommt eine Halterunde in Aarau und eine in Olten.
     Assert-True (
-        ($route.JourneyStops[1].TurnsFromPrevious -eq 1) -and
-        ($route.JourneyStops[2].TurnsFromPrevious -eq 1) -and
-        ($route.JourneyStops[3].TurnsFromPrevious -eq 1) -and ($route.BattleTravelTurns -eq $null)
-    ) 'Fahrplan: Spielzug-Abstaende folgen skalierten Fahrplanminuten'
+        ($route.JourneyStops[1].TurnsFromPrevious -eq 2) -and
+        ($route.JourneyStops[2].TurnsFromPrevious -eq 2) -and
+        ($route.JourneyStops[3].TurnsFromPrevious -eq 3) -and
+        ((Get-RouteDuration $route) -eq 9) -and
+        ($null -eq $route.BattleTravelTurns)
+    ) 'Fahrplan: 7 Fahr- und 2 Halterunden ohne separates Kampfbudget'
 
-    # Historische Fahrt ohne Budget prüft den alten Countdown unverändert.
-    $route.PSObject.Properties.Remove('BattleTravelTurns')
-    $route.JourneyStops[1].TurnsFromPrevious = 2
-    $route.JourneyStops[2].TurnsFromPrevious = 2
-    $route.JourneyStops[3].TurnsFromPrevious = 3
+    # Für den Countdown den berechneten Fahrplan unverändert übernehmen.
     $game = New-Game $route
     $game.StationUnlocked = $true
     Start-Battle $game

@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Streckenquelle, Etappen und Halteplan.
 
 # Get-RouteSourceLabel: Kurzbezeichnung fuer die tatsaechlich genutzte Quelle.

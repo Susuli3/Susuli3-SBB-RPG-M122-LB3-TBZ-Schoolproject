@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Kamera auf einen Ausschnitt setzen. Die Streckenplanung arbeitet weiter
 # im vollständigen Netz, auch wenn ein Zwischenhalt ausserhalb des Bildes liegt.
 function Format-AtlasRelief {

@@ -33,6 +33,10 @@ function Run-DocumentationTests {
             if ($target.StartsWith('#')) {
                 if ($target.Substring(1) -notin $records.Id) { $target }
             }
+            elseif ($target -match '^https://') {
+                # Externe Installationslinks offline nur auf gültige URI-Syntax prüfen.
+                if (-not [Uri]::IsWellFormedUriString($target, [UriKind]::Absolute)) { $target }
+            }
             elseif (-not (Test-Path -LiteralPath (Join-Path $docsPath $target) -PathType Leaf)) { $target }
         })
         $shortcut = [ConsoleKeyInfo]::new([char]0,[ConsoleKey]::F3,$true,$true,$false)
@@ -62,12 +66,12 @@ function Run-DocumentationTests {
         [pscustomobject]@{
             Chapters=$records.Count
             UniqueIds=@($records.Id | Sort-Object -Unique).Count
-            BadLinks=$badLinks.Count
+            BadLinks=$badLinks
             RawScriptCorrect=$rawScriptCorrect
             SeparationCorrect=$separationCorrect
             ProjectSections=$project.Count
             HistorySections=$history.Count
-            HasLatest=(@($history | Where-Object Title -like 'v0.22 *').Count -eq 1)
+            HasLatest=(@($history | Where-Object Title -like 'v0.24 *').Count -eq 1)
             Shortcut=(Test-ArchiveShortcut $shortcut)
             RejectsOtherKeys=((-not (Test-ArchiveShortcut $unsafe)) -and (-not (Test-ArchiveShortcut $plain)) -and (-not (Test-ArchiveShortcut $wrongModifier)))
             DetailCount=$detailCount
@@ -81,7 +85,9 @@ function Run-DocumentationTests {
         }
     } $projectRoot
     Assert-True ($result.Chapters -ge 18 -and $result.Chapters -eq $result.UniqueIds) 'Technische Kapitel mit eindeutigen IDs'
-    Assert-True ($result.BadLinks -eq 0) 'Alle lokalen HTML-Verweise vorhanden'
+    $linkStatus = if ($result.BadLinks.Count) { 'Ungültige Verweise: ' + ($result.BadLinks -join ', ') }
+        else { 'Lokale HTML-Verweise und Syntax externer Links geprüft' }
+    Assert-True ($result.BadLinks.Count -eq 0) $linkStatus
     Assert-True $result.SeparationCorrect 'HTML, CSS und JavaScript getrennt und lokal verknüpft'
     Assert-True $result.RawScriptCorrect 'JavaScript ohne versehentliche XML-Entities'
     Assert-True ($result.ProjectSections -ge 8 -and $result.HistorySections -ge 38 -and $result.HasLatest) 'Projektakte und vollständige Entwicklungschronik'

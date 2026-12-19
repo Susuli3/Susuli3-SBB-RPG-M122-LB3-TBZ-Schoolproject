@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Verwendet den normalen Weg von den XML-Daten bis zum gespeicherten Kampf.
 function Run-WorldMapTests {
     Show-Subsection 'WELTKARTE / NETZ / FAHRTVERLAUF'

@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Fahrten, regionale Freischaltungen und Kampfbeginn.
 
 function Start-JourneyLoop($Game) {

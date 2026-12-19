@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 # Eine Szene wird aus wiederholbaren Streifen und den echten Zugmasken
 # zusammengesetzt. Punkte sind transparent. Ein Bild benötigt 20 Pixelzeilen.
 function Show-DepartureScene($Train) {

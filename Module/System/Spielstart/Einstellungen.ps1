@@ -1,4 +1,4 @@
-#requires -Version 7.6
+﻿#requires -Version 7.6
 function Show-Settings {
     Show-JrpgOptions -OfflineForced:$script:ForceOffline
     # Der Startparameter hat Vorrang vor der gespeicherten Streckenquelle.
