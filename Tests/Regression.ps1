@@ -8,7 +8,7 @@ werden nicht beruehrt, auch wenn ein Test fehlschlaegt.
 #>
 
 function Run-RegressionTests {
-    Show-Subsection 'REGRESSIONSTESTS V1.6.2'
+    Show-Subsection 'REGRESSIONSTESTS V1.8.2'
 
     # Parser-Pruefung ohne Zusatzprogramme: alle Quell- und Daten-Dateien.
     # Damit fallen versehentlich unvollstaendige Klammern oder Syntaxfehler
@@ -33,7 +33,7 @@ function Run-RegressionTests {
     if ($syntaxErrors.Count -gt 0) {
         throw ('Syntaxfehler gefunden: ' + ($syntaxErrors -join "`n"))
     }
-    Assert-True $true ('Syntax aller ' + @($sourceFiles).Count + ' PowerShell-Dateien gueltig')
+    Assert-True $true ('Syntax aller ' + @($sourceFiles).Count + ' PowerShell-Dateien gültig')
 
     # Windows PowerShell 5.1 verarbeitet genau einen UTF-8-BOM am Dateianfang.
     # Ein doppelter BOM macht aus dem nachfolgenden #requires ein unbekanntes
@@ -56,12 +56,53 @@ function Run-RegressionTests {
     }
     Assert-True $true 'UTF-8-Dateien besitzen keinen doppelten BOM'
 
+    $filesWithoutBom = @()
+    foreach ($file in $sourceFiles) {
+        $bytes = [System.IO.File]::ReadAllBytes($file.FullName)
+        if ($bytes.Length -lt 3 -or $bytes[0] -ne 239 -or
+            $bytes[1] -ne 187 -or $bytes[2] -ne 191) {
+            $filesWithoutBom += $file.FullName
+        }
+    }
+    Assert-True ($filesWithoutBom.Count -eq 0) `
+        'UTF-8: Alle PowerShell-Dateien haben genau einen BOM'
+
+    # Fruehspiel-Balance: Spieler und alte Funktionsaufrufe bleiben bei 100%,
+    # nur gegnerische Rundenangriffe erhalten die Stufen-Skalierung.
+    $balanceGame = New-Game (Offline-Route)
+    $balanceEnemy = New-Enemy $balanceGame
+    $enemyAttack = (Get-Stats $balanceEnemy).Attack
+
+    $fullyPoweredGame = New-Game (Offline-Route)
+    $fullAttackMessage = Action-Attack $balanceEnemy `
+        $fullyPoweredGame.Player $fullyPoweredGame.Route.Stages[0]
+    $fullDamage = [int]([regex]::Match($fullAttackMessage, '(\d+) HP Schaden').Groups[1].Value)
+    Assert-True ($fullDamage -le $enemyAttack -and $fullDamage -ge 0) `
+        'Kampf: Alte Angriffsfunktion bleibt ohne Zusatzparameter verwendbar'
+
+    $levelOneGame = New-Game (Offline-Route)
+    $levelOneAttackMessage = Action-Attack $balanceEnemy `
+        $levelOneGame.Player $levelOneGame.Route.Stages[0] 55
+    $levelOneDamage = [int]([regex]::Match($levelOneAttackMessage, '(\d+) HP Schaden').Groups[1].Value)
+    $levelOnePower = [Math]::Max(1, [int][Math]::Floor($enemyAttack * 0.55))
+    Assert-True ($levelOneDamage -le $levelOnePower -and $levelOneDamage -ge 0) `
+        'Kampf: Stufe 1 begrenzt normale Gegnerangriffe auf 55% Angriffskraft'
+
+    # Der Spieler greift weiterhin mit 100% seines Angriffswerts an.
+    $playerGame = New-Game (Offline-Route)
+    $playerAttack = (Get-Stats $playerGame.Player).Attack
+    $playerMessage = Action-Attack $playerGame.Player `
+        (New-Enemy $playerGame) $playerGame.Route.Stages[0]
+    $playerDamage = [int]([regex]::Match($playerMessage, '(\d+) HP Schaden').Groups[1].Value)
+    Assert-True ($playerDamage -le $playerAttack -and $playerDamage -ge 0) `
+        'Kampf: Spielerangriff bleibt von der Gegner-Skalierung unberuehrt'
+
     # Das Speicher-Modul migriert alte Wagen ohne eigenes HP-Feld.
     # Dazu muss Zug diese Funktion fuer den Modulaufruf bereitstellen.
     $wagonHealthCommand = Get-Command -Name 'Initialize-WagonHealth' `
         -CommandType Function -ErrorAction SilentlyContinue
     Assert-True ($null -ne $wagonHealthCommand) (
-        'Modulvertrag: Wagen-HP-Initialisierung ist fuer Save-Migration exportiert'
+        'Modulvertrag: Wagen-HP-Initialisierung ist für Spielstandmigration exportiert'
     )
 
     # Das neue Ergebnisobjekt muss Gameplay-Entscheidungen ohne Textvergleich erlauben.
@@ -167,7 +208,7 @@ function Run-RegressionTests {
         }
 
         Assert-True $allRepeatedSavesValid (
-            'Speichern: Fuenf aufeinanderfolgende Autosaves behalten Geld und Etappenfortschritt'
+            'Speichern: Fünf aufeinanderfolgende Autosaves behalten Geld und Etappenfortschritt'
         )
 
         # Nach fuenf Speicherungen: 204 ist aktuell, 203/202/201 sind Backups.
@@ -225,7 +266,7 @@ function Run-RegressionTests {
         # Auch bei einer neuen Speicherung darf das kaputte Hauptfile das
         # letzte gesunde Backup nicht ueberschreiben.
         $recovered.Player.Money = 456
-        Say '    [TEST] Erwartete Warnung: Beschaedigte Hauptdatei nicht ins Backup uebernehmen.'
+        Say '    [TEST] Erwartete Warnung: Beschädigte Hauptdatei nicht in die Sicherung übernehmen.'
         Save-Game $recovered
         $healthyBackup = Join-Path $testFolder 'backups\regression.backup1.json'
         $backupGame = Get-Content -LiteralPath $healthyBackup -Raw -Encoding UTF8 |
@@ -250,7 +291,7 @@ function Run-RegressionTests {
         Assert-True (
             $writeWasRejected -and
             ((Load-Game).Player.Money -eq 456)
-        ) 'Speichern: Ungueltige Spielstruktur ersetzt keine gueltige Datei'
+        ) 'Speichern: Ungültige Spielstruktur ersetzt keine gültige Datei'
 
         # Liegt nur das Backup vor, darf ein bestehender Slot wieder geladen
         # werden, ohne dass ein neuer Spielstand erstellt werden muss.

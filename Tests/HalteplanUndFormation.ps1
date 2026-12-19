@@ -87,7 +87,7 @@ function Run-JourneyAndFormationTests {
         ($null -ne $game.Battle.Journey) -and
         ($game.Battle.Journey.TurnsToNextStop -eq 2) -and
         ((Can-Use-Station $game) -like 'Noch kein Bahnhof*')
-    ) 'Bahnhof: Station-Joker ist vor der Ankunft gesperrt'
+    ) 'Bahnhof: Bahnhof-Joker ist vor der Ankunft gesperrt'
 
     # Runde 1: ein Spieler- und Gegnerzug vergehen.
     [void](Advance-JourneyTurn $game)
@@ -103,11 +103,11 @@ function Run-JourneyAndFormationTests {
         ($arrival -like '*Aarau*') -and
         ($game.Battle.Journey.StationWindowTurn -eq 3) -and
         ((Can-Use-Station $game) -like 'Noch kein Bahnhof*')
-    ) 'Ankunft: Der Bahnhof wird erst in der naechsten Spielerrunde freigegeben'
+    ) 'Ankunft: Der Bahnhof wird erst in der nächsten Spielerrunde freigegeben'
 
     $game.Battle.Turn++
     $station = Invoke-StationAction $game 'E'
-    Assert-True ($station.Success -and $station.ConsumesTurn) 'Station-Joker: Ankunft ist eine gueltige Aktionsrunde'
+    Assert-True ($station.Success -and $station.ConsumesTurn) 'Bahnhof-Joker: Ankunft ist eine gültige Aktionsrunde'
 
     [void](Advance-JourneyTurn $game)
     $game.Battle.Turn++

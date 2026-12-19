@@ -11,7 +11,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 function Inspector-Check($Source, $Target) {
     if (-not $Source.Inspector) { return 'Kein Kontrolleur im Personal-Slot.' }
     if ($Source.InspectorCooldown -gt 0) {
-        return 'Kontrolleur ist noch im Cooldown.'
+        return 'Kontrolleur ist noch nicht wieder bereit (Abklingzeit).'
     }
     $Source.InspectorCooldown = 3
     # Ungültige Tickets sind pro Wagen simuliert (keine echten API-Personendaten).

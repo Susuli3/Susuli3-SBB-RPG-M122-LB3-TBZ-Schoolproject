@@ -61,7 +61,7 @@ function New-JourneyRoute(
     [bool]$Construction = $false
 ) {
     if ($null -eq $Stops -or $Stops.Count -lt 2) {
-        throw 'Eine Fahrt benoetigt mindestens Start und Ziel.'
+        throw 'Eine Fahrt benötigt mindestens Start und Ziel.'
     }
 
     $departure = [string]$Stops[0].Name

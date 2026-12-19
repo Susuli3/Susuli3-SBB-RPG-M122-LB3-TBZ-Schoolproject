@@ -1,4 +1,4 @@
-﻿# SBB JRPG v1.8.1 – Halteplan und Bahnhofs-Countdown
+# SBB JRPG v1.8.1 – Halteplan und Bahnhofs-Countdown
 
 Rundenbasiertes Zug-JRPG für **Windows PowerShell 5.1**. Die CLI bleibt die
 vollständige Benutzeroberfläche; WPF und Weltkarte sind **noch nicht eingebaut**.
@@ -155,3 +155,13 @@ Es wird **keine unzuverlaessige Zugnummer geraten**. Ein API-Schluessel wird
 niemals im Spielstand abgelegt. Die echte Formation ist deshalb weiterhin
 optional, aber der Parser ist nun an der offiziellen v2-Struktur orientiert.
 
+
+
+
+## Aktualisierung v1.8.2
+
+Bei Stufe 1 greifen Gegner mit 55 % ihrer gewohnten Angriffskraft an.
+Mit jeder Spielerstufe steigt der Anteil um zehn Prozentpunkte, ab Stufe 6
+auf 100 %. Das gilt nur fuer normale Gegnerangriffe; Spielerangriffe bleiben
+unveraendert. Der Launcher und die Tests verwenden dieselbe UTF-8-Konfiguration
+(`SBB-JRPG-KonsolenEncoding.ps1`, `chcp.com 65001`).

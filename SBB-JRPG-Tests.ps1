@@ -1,14 +1,14 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automated tests + demo (PowerShell 5.1)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 5.1)
 
 Run:
-    .\SBB-JRPG-Tests.ps1 -SelfTest  # Checks game rules automatically (original syntax)
-    .\SBB-JRPG-Tests.ps1            # Same checks, -SelfTest optional
-    .\SBB-JRPG-Tests.ps1 -Demo    # Shows the mechanics without input
+    .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
+    .\SBB-JRPG-Tests.ps1            # Gleiche Tests ohne Parameter
+    .\SBB-JRPG-Tests.ps1 -Demo      # Zeigt die Mechaniken ohne Eingaben
 
-All tests call the REAL functions from SBB-JRPG-Core-Modules-Router.ps1.
-Default test/demo saves are separate from the normal game save.
+Alle Tests nutzen die echten Funktionen aus SBB-JRPG-Core-Modules-Router.ps1.
+Test- und Demo-Spielstaende sind von normalen Spielstaenden getrennt.
 Module/ muss ebenfalls im Projektordner liegen.
 #>
 [CmdletBinding()]
@@ -18,12 +18,8 @@ param(
     [string]$SavePath = ''
 )
 
-# Windows PowerShell 5.1: Konsolencodepage fuer Umlaute auf UTF-8 setzen.
-# Die Quelltexte bleiben weiterhin als UTF-8 mit genau einem BOM gespeichert.
-if ([Environment]::OSVersion.Platform -eq 'Win32NT' -and
-    $Host.Name -eq 'ConsoleHost') {
-    & chcp.com 65001 | Out-Null
-}
+# Gemeinsame UTF-8-Konfiguration fuer Spiel und Tests (Codepage 65001).
+. (Join-Path $PSScriptRoot 'SBB-JRPG-KonsolenEncoding.ps1')
 
 $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($SavePath)) {
@@ -44,7 +40,7 @@ Set-SaveFile $SavePath
 # Die Tests pruefen Spielregeln und Persistenz mit der Offline-Strecke.
 # Sie pruefen bewusst keine reale HTTP-Erreichbarkeit.
 function Assert-True([bool]$Condition, [string]$Message) {
-    if (-not $Condition) { throw ('SELFTEST FAILED: ' + $Message) }
+    if (-not $Condition) { throw ('SELBSTTEST FEHLGESCHLAGEN: ' + $Message) }
     Say ('    [OK] ' + $Message)
 }
 function Run-SelfTest {
@@ -56,7 +52,7 @@ function Run-SelfTest {
     # TEST 1: HP-Verlust darf den Angriff NICHT verändern.
     $attackBeforeDamage = (Get-Stats $game.Player).Attack
     [void](Deal-Damage $game.Player 10)
-    Assert-True ((Get-Stats $game.Player).Attack -eq $attackBeforeDamage) 'Normal HP damage does NOT reduce ATK'
+    Assert-True ((Get-Stats $game.Player).Attack -eq $attackBeforeDamage) 'Normaler HP-Schaden reduziert den Angriff nicht'
     # TEST 2: Entfernte Fahrgäste ändern Personenzahl UND Angriff.
     $passengerCountBefore = (Get-Stats $game.Player).Passengers
     $attackBeforeEjection = (Get-Stats $game.Player).Attack
@@ -64,11 +60,11 @@ function Run-SelfTest {
     Assert-True (
         ((Get-Stats $game.Player).Passengers -lt $passengerCountBefore) -and
         ((Get-Stats $game.Player).Attack -lt $attackBeforeEjection)
-    ) 'Ejection reduces passengers and ATK'
+    ) 'Fahrgastentfernung reduziert Passagiere und Angriff'
     $game.Player.HP = (Get-Stats $game.Player).MaxHP
     # TEST 3: Entgleisung deaktiviert Werte eines Wagens.
-    Assert-True (Derail-Wagon $game.Player 0) 'Wagon can derail'
-    Assert-True ((Get-Stats $game.Player).Attack -lt $attackBeforeEjection) 'Derailed wagon loses its effects'
+    Assert-True (Derail-Wagon $game.Player 0) 'Wagen kann entgleisen'
+    Assert-True ((Get-Stats $game.Player).Attack -lt $attackBeforeEjection) 'Entgleister Wagen verliert seine Effekte'
     # TEST 4-6: Station nicht zweimal in Folge; Reparatur kostet zwei Nutzungen.
     $game.StationUnlocked = $true
     $game.Battle = [pscustomobject]@{
@@ -77,22 +73,22 @@ function Run-SelfTest {
         BattleLog = @()
     }
     $stationResult = Use-Station $game 'R' 0
-    Assert-True (($stationResult -like 'Bahnhof:*') -and $game.Player.Wagons[0].Derailed) 'First reattachment use is partial'
+    Assert-True (($stationResult -like 'Bahnhof:*') -and $game.Player.Wagons[0].Derailed) 'Erstes Wiederanhängen ist nur ein Teilschritt'
     $game.Battle.Turn = 2
     $stationResult = Use-Station $game 'R' 0
-    Assert-True ($stationResult -notlike 'Bahnhof:*') 'Consecutive station actions blocked'
+    Assert-True ($stationResult -notlike 'Bahnhof:*') 'Bahnhofaktionen in aufeinanderfolgenden Runden gesperrt'
     $game.Battle.Turn = 3
     $stationResult = Use-Station $game 'R' 0
-    Assert-True (($stationResult -like 'Bahnhof:*') -and -not $game.Player.Wagons[0].Derailed) 'Non-consecutive second reattachment works'
+    Assert-True (($stationResult -like 'Bahnhof:*') -and -not $game.Player.Wagons[0].Derailed) 'Zweiter Wiederanhängeschritt in späterer Runde funktioniert'
     # TEST 7: Der Bahnhof-Joker ist vom aktuellen Streckenabschnitt abhängig.
     $game.StageIndex = 1
     $game.Battle.Turn = 5
-    Assert-True ((Can-Use-Station $game) -like 'Keine Station*') 'Station disabled on track without a stop'
+    Assert-True ((Can-Use-Station $game) -like 'Keine Station*') 'Bahnhof-Joker ohne Haltestelle nicht verfügbar'
     $game.StageIndex = 0
     # TEST 8: Spielstand als JSON speichern und wieder laden.
     Save-Game $game
     $loadedGame = Load-Game
-    Assert-True (($null -ne $loadedGame) -and $loadedGame.StationUnlocked) 'JSON save/load roundtrip'
+    Assert-True (($null -ne $loadedGame) -and $loadedGame.StationUnlocked) 'JSON-Spielstand kann gespeichert und wieder geladen werden'
 
     # TEST 9: Niederlage -> HP 0, Rückkehr ins Depot (keine Gratisheilung).
     $verlust = New-Game (Offline-Route)
@@ -185,7 +181,7 @@ function Run-SelfTest {
         ($ersteKlasse.CapacityPerDeck -eq 24) -and
         ((New-Wagon 'Second').Capacity -eq 40) -and
         ((New-Wagon 'First').Capacity -eq 24)
-    ) 'Wagenvorlagen liefern die bisherigen Kapazitaeten'
+    ) 'Wagenvorlagen liefern die bisherigen Kapazitäten'
 
     # Bekannte Passagierwerte sichern auch die unveraenderten HP-/ATK-Formeln.
     $statsTrain = New-Train 'Wertetest' 'S' @(
@@ -193,7 +189,7 @@ function Run-SelfTest {
         (New-Wagon 'First' 1 20)
     )
     $stats = Get-Stats $statsTrain
-    Assert-True (($stats.MaxHP -eq 66) -and ($stats.Attack -eq 28)) 'HP und Angriff bleiben unveraendert'
+    Assert-True (($stats.MaxHP -eq 66) -and ($stats.Attack -eq 28)) 'HP und Angriff bleiben unverändert'
 
     $trainForEvolution = New-Train 'Testzug' 'S' @((New-Wagon 'Second'))
     $evolution = Get-NextTrainEvolution $trainForEvolution
@@ -225,7 +221,7 @@ function Run-SelfTest {
     $formationGame.Route.Category = 'IC'
     $formationEnemy = New-Enemy $formationGame
     $enemyKinds = @($formationEnemy.Wagons | ForEach-Object { $_.Kind }) -join ','
-    Assert-True ($enemyKinds -eq 'First,Second,Restaurant,First') 'Gegnerformationen bleiben unveraendert'
+    Assert-True ($enemyKinds -eq 'First,Second,Restaurant,First') 'Gegnerformationen bleiben unverändert'
 
     # TEST 19: Die aktuelle Datenquelle ist kein generisches 'Route neu geladen'.
     # Auch ältere Offline-Saves behalten eine verständliche Bezeichnung.
@@ -261,7 +257,7 @@ function Run-SelfTest {
             Taste = '[7]'
             Artikel = 'Zug-Evolution'
             Preis = 'CHF 140'
-            Wirkung = 'Doppelte Kapazitaet fuer geeignete Wagen ohne Werteverlust.'
+            Wirkung = 'Doppelte Kapazität für geeignete Wagen ohne Werteverlust.'
         }
     )
 
@@ -275,14 +271,14 @@ function Run-SelfTest {
         ($wideText.Contains($menuOptions[0].Wirkung)) -and
         ($wideText.Contains($menuOptions[1].Wirkung)) -and
         (-not $wideText.Contains('Taste | Artikel'))
-    ) 'Layout: vertraute [Taste]-Zeilen mit vollstaendiger Beschreibung'
+    ) 'Layout: vertraute [Taste]-Zeilen mit vollständiger Beschreibung'
 
     # Durch die gemeinsame WidthOptions-Liste bleiben die Spalten ueber
     # verschiedene Kategorien hinweg exakt gleich ausgerichtet.
     $singleFirst = @(Format-MenuOptions -Options @($menuOptions[0]) -WidthOptions $menuOptions -MaxWidth 120)
     $singleSecond = @(Format-MenuOptions -Options @($menuOptions[1]) -WidthOptions $menuOptions -MaxWidth 120)
     $firstDescriptionColumn = $singleFirst[0].IndexOf('Robuster Standardwagen')
-    $secondDescriptionColumn = $singleSecond[0].IndexOf('Doppelte Kapazitaet')
+    $secondDescriptionColumn = $singleSecond[0].IndexOf('Doppelte Kapazität')
 
     Assert-True (
         ($firstDescriptionColumn -gt 0) -and
@@ -374,14 +370,14 @@ function Run-Demo {
     Show-Section 'SBB JRPG - DEMO'
     $game = New-Game (Offline-Route)
     Show-Train $game.Player
-    Show-Subsection 'Normale HP-Schäden lassen ATK unverändert'
+    Show-Subsection 'Normale HP-Schäden lassen den Angriff unverändert'
     $before = (Get-Stats $game.Player).Attack
     Say ('15 Schaden: ' + (Deal-Damage $game.Player 15))
-    Say ('ATK vorher/nachher: ' + $before + '/' + (Get-Stats $game.Player).Attack)
+    Say ('Angriff vorher/nachher: ' + $before + '/' + (Get-Stats $game.Player).Attack)
     Show-Subsection 'Ticket-Kontrolle / Personenentfernung'
     $enemy = New-Enemy $game
     Say (Inspector-Check $game.Player $enemy)
-    Say ('Eject 5: ' + (Eject-Passengers $enemy 5) + ' | Feind-ATK: ' + (Get-Stats $enemy).Attack)
+    Say ('5 Fahrgäste entfernt: ' + (Eject-Passengers $enemy 5) + ' | Gegnerangriff: ' + (Get-Stats $enemy).Attack)
     Show-Subsection 'Personen-Items: Schüler und VIP'
     $game.Player.SchoolGroups = 1
     Say (Use-PassengerItem $game.Player 'S')
@@ -407,13 +403,13 @@ function Run-Demo {
     Show-Subsection 'Bahnhof: Passagiere aufstocken / Überfüllung'
     $game.Battle.Turn = 5
     Say (Use-Station $game 'P')
-    Show-Subsection 'Stage 2: kein Bahnhof'
+    Show-Subsection 'Etappe 2: kein Bahnhof'
     $game.StageIndex = 1
     $game.Battle.Turn = 7
     Say (Can-Use-Station $game)
     $game.StageIndex = 0
     Save-Game $game
-    Say ('Demo-Save: ' + $script:SaveFile)
+    Say ('Demo-Spielstand: ' + $script:SaveFile)
     Say 'Demo-Ende (kein interaktiver Kampf); für Vollspiel ohne -Demo starten.'
 }
 

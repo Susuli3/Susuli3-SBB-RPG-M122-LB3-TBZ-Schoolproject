@@ -97,7 +97,7 @@ function Service-Loop($Game) {
         Show-DepotTrainSummary $Game.Player
         Say ''
         Show-MenuOption '1' 'Komplettservice: Wagen, Passagiere und Energie'
-        Show-MenuOption '2' 'Wagen reparieren und wieder anhaengen'
+        Show-MenuOption '2' 'Wagen reparieren und wieder anhängen'
         Show-MenuOption '3' 'Passagiere auf Standardbelegung auffüllen'
         Show-MenuOption '4' 'Energie auffüllen'
         Show-MenuOption '0' 'Zurück zum Depot'
@@ -135,7 +135,7 @@ function Depot-Loop($Game) {
         Show-RecentLog $Game
         Say ''
         Show-MenuOption '1' 'Zug-Builder (Wagenbestand und Reihenfolge)'
-        Show-MenuOption '2' 'Shop (Wagen, Upgrades und Personen-Items)'
+        Show-MenuOption '2' 'Shop (Wagen, Verbesserungen und Personengruppen)'
         Show-MenuOption '3' 'Service (Wagen, HP, Passagiere und Energie)'
         Show-MenuOption '4' 'Zugstatus und aktuelle Strecke'
         Show-MenuOption '5' 'Inventar und Personal'

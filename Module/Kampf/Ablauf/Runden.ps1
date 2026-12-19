@@ -19,6 +19,15 @@ function Turn-Start($Game) {
 }
 
 
+# Get-EnemyAttackPercentage: Stufenskalierung nur fuer normale Gegnerangriffe.
+# Das Ergebnis wird sowohl im Kampf als auch bei der Anzeige benutzt.
+# Die Wagenformation und ihre Grundwerte bleiben unveraendert.
+function Get-EnemyAttackPercentage([int]$PlayerLevel) {
+    $level = [Math]::Max(1, $PlayerLevel)
+    return [int][Math]::Min(100, 55 + (10 * ($level - 1)))
+}
+
+
 # Enemy-Turn: Einfache Gegner-KI wählt zwischen Kontrolle, Entgleisung, Essen und Angriff.
 function Enemy-Turn($Game) {
     $enemy = $Game.Battle.Enemy
@@ -48,7 +57,16 @@ function Enemy-Turn($Game) {
             $message = 'Restaurant: +15 HP.'
         }
         default {
-            $message = Action-Attack $enemy $player $Game.Route.Stages[$Game.StageIndex]
+            # Spielerstufe 1: 55% gegnerische Angriffskraft.
+            # Pro weiterer Stufe kommen 10 Prozentpunkte hinzu, maximal 100%.
+            # So bleiben echte und simulierte Wagenformationen erhalten,
+            # aber Einsteiger werden nicht sofort von hohen Werten getroffen.
+            # Die Stufe ist waehrend eines Kampfes konstant; sie erhoeht sich
+            # nur beim erfolgreichen Abschluss eines Kampfes.
+            $attackPercentage = Get-EnemyAttackPercentage ([int]$Game.Level)
+
+            $message = Action-Attack $enemy $player `
+                $Game.Route.Stages[$Game.StageIndex] $attackPercentage
         }
     }
     # Separater Verlauf für Gegnerzüge; wird im Save mitgespeichert.

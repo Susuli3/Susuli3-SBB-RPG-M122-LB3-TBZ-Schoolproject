@@ -1,4 +1,4 @@
-﻿# SBB JRPG – Code-Guide
+# SBB JRPG – Code-Guide
 
 Dieser Guide erklärt die **vorhandene Architektur von v1.8**, ohne die
 Spiellogik zu ändern. Lernweg: erst Zugobjekte, dann Spielzustand, danach
@@ -377,3 +377,17 @@ Stage-/Stationsregeln behandelt. Die gespeicherte JSON-Version bleibt 1.
 - Beide ausfuehrbaren Einstiegsskripte (Main und Tests) setzen die
   Windows-Konsolencodepage per `chcp.com 65001` auf UTF-8. Interne
   dot-sourced Dateien veraendern die Codepage nicht separat.
+
+
+
+## v1.8.2: Gegner-Balance und UTF-8
+
+`Runden.ps1` berechnet fuer normale Gegnerangriffe eine Prozentzahl auf Basis
+der Spielerstufe (55, 65, 75, 85, 95, ab Stufe 6 dann 100). Die Prozentzahl
+wird an `Action-Attack` weitergegeben. Dessen optionaler vierter Parameter
+`AttackPercentage` hat den Standardwert 100, sodass andere Aufrufe ihre
+bisherige Wirkung behalten.
+
+`SBB-JRPG-KonsolenEncoding.ps1` ist ein gemeinsames Startskript fuer Launcher
+und Tests. Beide Quellen dot-sourcen es. Keine der internen Module stellt
+bei jedem Import die Codepage erneut um.

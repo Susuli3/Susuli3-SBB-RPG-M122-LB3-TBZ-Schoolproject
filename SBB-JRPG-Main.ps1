@@ -28,12 +28,8 @@ param(
     [string]$FormationEVU = 'SBBP'
 )
 
-# Windows PowerShell 5.1: Konsolencodepage fuer Umlaute auf UTF-8 setzen.
-# Die Quelltexte bleiben weiterhin als UTF-8 mit genau einem BOM gespeichert.
-if ([Environment]::OSVersion.Platform -eq 'Win32NT' -and
-    $Host.Name -eq 'ConsoleHost') {
-    & chcp.com 65001 | Out-Null
-}
+# Gemeinsame UTF-8-Konfiguration fuer Spiel und Tests (Codepage 65001).
+. (Join-Path $PSScriptRoot 'SBB-JRPG-KonsolenEncoding.ps1')
 
 $ErrorActionPreference = 'Stop'
 $script:OfflineMode = [bool]$Offline
@@ -55,7 +51,7 @@ function Select-SaveSlot {
         Clear-ScreenSafe
         Show-Section 'SPIELSTAND WÄHLEN'
         if ($files.Count -eq 0) {
-            Say '    Noch keine Savefiles vorhanden.'
+            Say '    Noch keine Spielstände vorhanden.'
         }
         else {
             for ($index = 0; $index -lt $files.Count; $index++) {

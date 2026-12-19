@@ -10,7 +10,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 # Can-Use-Station: Prüft Joker-Freischaltung, Bahnhof in Stage und nicht-aufeinanderfolgende Aktionen.
 function Can-Use-Station($Game) {
     if (-not $Game.StationUnlocked) {
-        return 'Station-Joker noch nicht freigeschaltet.'
+        return 'Bahnhof-Joker noch nicht freigeschaltet.'
     }
     # Neue Fahrten haben ein zeitlich begrenztes Haltefenster.
     # Alte Saves ohne Journey benutzen weiterhin die alten Stage-Flags.
@@ -23,7 +23,7 @@ function Can-Use-Station($Game) {
         return 'Keine Station in diesem Streckenabschnitt.'
     }
     if ([int]$Game.Battle.Turn -le ([int]$Game.Player.LastStationTurn + 1)) {
-        return 'Station-Joker darf nicht in aufeinanderfolgenden eigenen Zügen genutzt werden.'
+        return 'Bahnhof-Joker darf nicht in aufeinanderfolgenden eigenen Zügen genutzt werden.'
     }
     return ''
 }

@@ -93,7 +93,7 @@ function Show-WagonGrid($Train) {
 
 
 # Show-BattleSummary: Kampfstatus mit denselben Statusfeldern wie zuvor.
-function Show-BattleSummary($Game) {
+function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
     $player = $Game.Player
     $enemy = $Game.Battle.Enemy
     $playerStats = Get-Stats $player
@@ -114,9 +114,21 @@ function Show-BattleSummary($Game) {
 
     Say ''
     Say ('    GEGNER: {0} [{1}]' -f $enemy.Name, $enemy.Category)
+
+    # Der Grundwert kommt aus der Wagenformation. Bei niedriger Spielerstufe
+    # greift der Gegner schwaecher an, ohne die Formation selbst zu veraendern.
+    $enemyAttackLabel = ('Angriff {0}' -f $enemyStats.Attack)
+    if ($EnemyAttackPercentage -lt 100) {
+        $effectiveAttack = [Math]::Max(
+            1, [int][Math]::Floor($enemyStats.Attack * $EnemyAttackPercentage / 100.0)
+        )
+        $enemyAttackLabel = ('Angriff {0} ({1}% von {2})' -f
+            $effectiveAttack, $EnemyAttackPercentage, $enemyStats.Attack)
+    }
+
     Show-InlineFields -Fields @(
         ('HP {0}/{1}' -f $enemy.HP, $enemyStats.MaxHP)
-        ('Angriff {0}' -f $enemyStats.Attack)
+        $enemyAttackLabel
         ('Passagiere {0}/{1}' -f $enemyStats.Passengers, $enemyStats.Capacity)
     )
     Show-InlineFields -Fields @(
@@ -216,7 +228,7 @@ function Show-Stage($Game) {
     $stops = @($Game.Route.JourneyStops)
     if ($stops.Count -ge 2) {
         if ($null -eq $Game.Battle -or $null -eq $Game.Battle.Journey) {
-            Say ('    Halteplan: {0} -> {1} ({2} Halte, Snapshot)' -f
+            Say ('    Halteplan: {0} -> {1} ({2} Halte, gespeichert)' -f
                 $stops[0].Name, $stops[$stops.Count - 1].Name, $stops.Count)
         }
         else {
@@ -260,5 +272,5 @@ function Show-JourneyStopList($Route) {
         }
         Say ('    {0}. {1}   |   {2}' -f ($index + 1), $stop.Name, $timing)
     }
-    Say '    Der Fahrplan bleibt während dieses Spielstands ein Snapshot.'
+    Say '    Der Fahrplan bleibt für diesen Spielstand unverändert gespeichert.'
 }

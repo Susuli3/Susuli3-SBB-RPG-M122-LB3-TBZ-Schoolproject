@@ -1,4 +1,14 @@
-﻿# SBB JRPG – Änderungsverlauf
+
+
+## v1.8.2 - Fruehspiel-Balance und Zeichensatz
+
+- Normale Gegnerangriffe werden nach der Spielerstufe skaliert (55 % auf Stufe 1, schrittweise bis 100 % ab Stufe 6). Spielerangriffe sind unveraendert.
+- Einheitliche UTF-8-Konsolenkonfiguration fuer Launcher und Tests; weiterhin `chcp.com 65001`.
+- Deutsche Meldungen und Testtexte vereinheitlicht, ohne API-Logik oder Speicherschema zu aendern.
+- Zusaetzliche Regressionstests zur Angriffs-Skalierung und zu einzelnen BOMs.
+- Einzelheiten: `Versions/AENDERUNGEN-v1.8.2.md`.
+
+# SBB JRPG – Änderungsverlauf
 
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die

@@ -40,7 +40,7 @@ function End-Battle($Game) {
         $Game.Wins = [int]$Game.Wins + 1
         if ($Game.XP -ge $Game.Level * 50) {
             $Game.Level++
-            Say ('LEVEL UP! Level ' + $Game.Level)
+            Say ('STUFENAUFSTIEG! Stufe ' + $Game.Level)
         }
         Restore-Wagons $p
         $Game.StageIndex++
@@ -68,7 +68,7 @@ function End-Battle($Game) {
         # Der Launcher öffnet nach dem Kampf automatisch das Depot.
         # Das Flag wird gespeichert, damit es einen Neustart übersteht.
         $Game.ReturnToDepot = $true
-        Add-GameLog $Game 'Niederlage: Zug fahrunfähig. Im Depot mit [8] instandsetzen.'
+        Add-GameLog $Game 'Niederlage: Zug fahrunfähig. Im Depot unter Service instand setzen.'
     }
     $Game.Battle = $null
     Save-Game $Game

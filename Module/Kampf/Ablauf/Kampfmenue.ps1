@@ -19,7 +19,9 @@ function Battle-Loop($Game) {
         Clear-ScreenSafe
         Show-Section ('KAMPF - RUNDE ' + $Game.Battle.Turn)
         Show-Stage $Game
-        Show-BattleSummary $Game
+        # Effektive Angriffskraft anzeigen, nicht den unskalierten Rohwert.
+        $enemyAttackPercentage = Get-EnemyAttackPercentage ([int]$Game.Level)
+        Show-BattleSummary $Game $enemyAttackPercentage
         Show-BattleLogs $Game  # Getrennte und kompakte Spieler-/Gegner-Meldungen
         # Beim Wiederladen nicht doppelt Essen produzieren oder Cooldowns senken.
         # Turn-Start und Enemy-Turn stehen hier, weil sie Rundenphasen steuern.

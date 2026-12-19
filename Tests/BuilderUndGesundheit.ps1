@@ -23,7 +23,7 @@ function Run-BuilderAndHealthTests {
         ($rear.HP -eq $rearHP) -and
         ($train.HP -eq ($initialHP - 5)) -and
         ((Get-Stats $train).Attack -eq $originalAttack)
-    ) 'Wagen-HP: Treffer landen vorne; Angriff bleibt bei Teil-HP unveraendert'
+    ) 'Wagen-HP: Treffer landen vorne; Angriff bleibt bei Teil-HP unverändert'
 
     # Bei 0 HP entgleist der Frontwagen; der naechste ist neues Ziel.
     [void](Add-WagonDamage $train 35)
@@ -37,7 +37,7 @@ function Run-BuilderAndHealthTests {
     Assert-True (
         ($rear.HP -eq ($rearHP - 4)) -and
         ($train.HP -eq ($rearHP - 4))
-    ) 'Wagen-HP: Naechster Treffer erreicht den naechsten aktiven Wagen'
+    ) 'Wagen-HP: Nächster Treffer erreicht den nächsten aktiven Wagen'
 
     # Der Supportwagen erhaelt einen eigenen HP-Abschnitt.
     $restaurant = New-Wagon 'Restaurant'
@@ -81,7 +81,7 @@ function Run-BuilderAndHealthTests {
     Assert-True (-not (Store-Wagon $single 0)) 'Builder: Letzter Personenwagen bleibt montiert'
 
     # Ein leerer Wagenbestand kann keine aktiven Wagen ueberholen.
-    Assert-True (-not (Move-Wagon $game.Player -1 0)) 'Builder: Ungueltige Position wird abgelehnt'
+    Assert-True (-not (Move-Wagon $game.Player -1 0)) 'Builder: Ungültige Position wird abgelehnt'
 
     # Service ist weiterhin kostenlos und jetzt in vier Aktionen aufgeteilt.
     [void](Add-WagonDamage $game.Player 10)
@@ -97,7 +97,7 @@ function Run-BuilderAndHealthTests {
     Assert-True (
         ($game.Player.Energy -eq $game.Player.MaxEnergy) -and
         ($game.Player.Money -eq $money)
-    ) 'Service: Energie kann separat aufgefuellt werden'
+    ) 'Service: Energie kann separat aufgefüllt werden'
 
     # Alten Save ohne Wagen-HP und Bestand migrieren.
     $oldGame = New-Game (Offline-Route)

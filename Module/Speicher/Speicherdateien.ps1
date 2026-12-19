@@ -50,15 +50,15 @@ function Test-SaveGameStructure($Game) {
         throw 'Unbekannte oder fehlende Save-Version.'
     }
     if ($null -eq $Game.Player -or $null -eq $Game.Route) {
-        throw 'Spieler oder Strecke fehlen im Savefile.'
+        throw 'Spieler oder Strecke fehlen im Spielstand.'
     }
     if ($null -eq $Game.Player.PSObject.Properties['Wagons'] -or
         $null -eq $Game.Route.PSObject.Properties['Stages']) {
-        throw 'Wagenliste oder Streckenabschnitte fehlen im Savefile.'
+        throw 'Wagenliste oder Streckenabschnitte fehlen im Spielstand.'
     }
     if ($null -eq $Game.Player.PSObject.Properties['HP'] -or
         $null -eq $Game.Player.PSObject.Properties['Money']) {
-        throw 'Wichtige Zugwerte fehlen im Savefile.'
+        throw 'Wichtige Zugwerte fehlen im Spielstand.'
     }
     if ($null -ne $Game.Battle -and $null -eq $Game.Battle.Enemy) {
         throw 'Der gespeicherte Kampf hat keinen Gegner.'
@@ -127,7 +127,7 @@ function Save-Game($Game) {
             }
             catch {
                 $previousSaveIsValid = $false
-                Write-Warning 'Beschaedigter vorheriger Spielstand wird nicht als Backup uebernommen.'
+                Write-Warning 'Beschädigter vorheriger Spielstand wird nicht als Sicherung übernommen.'
             }
 
             if ($previousSaveIsValid) {
@@ -196,7 +196,7 @@ function Load-Game {
             return $loadedGame
         }
         catch {
-            Say ('Savefile konnte nicht gelesen werden: ' +
+            Say ('Spielstand konnte nicht gelesen werden: ' +
                 [System.IO.Path]::GetFileName($candidate) + ': ' + $_.Exception.Message)
         }
     }

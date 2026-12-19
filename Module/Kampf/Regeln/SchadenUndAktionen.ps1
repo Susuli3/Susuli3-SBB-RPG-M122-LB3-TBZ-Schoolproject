@@ -22,8 +22,14 @@ function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0, [int]$WagonI
 
 
 # Action-Attack: Berechnet einen normalen Angriff, einschliesslich Baustellen-/Verspätungs-Debuffs.
-function Action-Attack($Attacker, $Victim, $Stage) {
+function Action-Attack($Attacker, $Victim, $Stage, [int]$AttackPercentage = 100) {
     $power = (Get-Stats $Attacker).Attack
+
+    # Spielerangriffe behalten immer 100% ihres berechneten Angriffswerts.
+    # Gegnerangriffe koennen im Kampfablauf an die Spielerstufe angepasst
+    # werden. Standardwert 100 bewahrt bisherige direkte Funktionsaufrufe.
+    $percentage = Limit $AttackPercentage 1 100
+    $power = [Math]::Max(1, [int][Math]::Floor($power * $percentage / 100.0))
     if ($Stage.Construction) {
         $power = [Math]::Max(1, [int][Math]::Floor($power * 0.85))
     }
