@@ -414,12 +414,33 @@ function Run-Demo {
 }
 
 # ---------- Test runner ----------
+# Beim Start ohne Parameter (z. B. ueber 'Mit PowerShell ausfuehren') bleibt
+# das Fenster nach den Tests offen, damit Ergebnisse und Fehler lesbar sind.
+# Explizite -SelfTest- und -Demo-Aufrufe bleiben fuer automatische Tests
+# ohne Warteschleife nutzbar.
+$pauseAfterTests = (-not $SelfTest.IsPresent) -and (-not $Demo.IsPresent)
+$testsFailed = $false
+
 try {
-    if ($Demo) { Run-Demo }
-    else { Run-SelfTest }
+    if ($Demo) {
+        Run-Demo
+    }
+    else {
+        Run-SelfTest
+    }
 }
 catch {
     Write-Host ('TEST-FEHLER: ' + $_.Exception.Message) -ForegroundColor Red
     Write-Host ('Ort: ' + $_.ScriptStackTrace) -ForegroundColor DarkGray
+    $testsFailed = $true
+}
+finally {
+    if ($pauseAfterTests) {
+        Write-Host ''
+        [void](Read-Host 'Tests beendet. Mit Enter Fenster schliessen')
+    }
+}
+
+if ($testsFailed) {
     exit 1
 }
