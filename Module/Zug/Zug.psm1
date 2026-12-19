@@ -5,6 +5,7 @@ Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.
 Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 #>
 
+. (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
 
 # Statische Vorlagen werden nur einmal pro Modulimport eingelesen.

@@ -9,7 +9,7 @@ brauchen. Verschiedene Zugabschnitte einer Verbindung werden zusammengefuehrt.
 
 function Set-RouteEndpoints([string]$From, [string]$To) {
     if ([string]::IsNullOrWhiteSpace($From) -or [string]::IsNullOrWhiteSpace($To)) {
-        throw 'Start und Ziel sind erforderlich.'
+        throw (Get-GameText 'FahrplanAPI.StartUndZielSindErforderlich')
     }
     $script:From = $From
     $script:To = $To
@@ -121,7 +121,7 @@ function Convert-ConnectionToJourneyRoute($Connection) {
     }
 
     if ($checkpoints.Count -lt 2) {
-        throw 'Keine verwertbare Zugfahrt mit mindestens zwei Halten gefunden.'
+        throw (Get-GameText 'FahrplanAPI.KeineVerwertbareZugfahrtMitMindestensZweiHalten')
     }
 
     $stops = @()
@@ -175,11 +175,11 @@ function Get-Route([bool]$ForceOffline) {
                 continue
             }
         }
-        throw 'Keine passende Zugverbindung in der API-Antwort.'
+        throw (Get-GameText 'FahrplanAPI.KeinePassendeZugverbindungInDerApiAntwort')
     }
     catch {
-        Say ('[API] Fahrplan nicht verfügbar: ' + $_.Exception.Message)
-        Say '[API] Offline-Strecke wird verwendet.'
+        Say ((Get-GameText 'FahrplanAPI.ApiFahrplanNichtVerfugbar') + $_.Exception.Message)
+        Say (Get-GameText 'FahrplanAPI.ApiOfflineStreckeWirdVerwendet')
         $route = New-OfflineJourneyRoute
         $route.Source = 'OFFLINE / SIMULIERT (API-Fallback)'
         return $route

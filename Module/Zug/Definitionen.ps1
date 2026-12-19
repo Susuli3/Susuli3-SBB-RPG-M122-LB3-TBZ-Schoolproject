@@ -39,7 +39,7 @@ function Get-WagonLabel($Wagon) {
         $name = [string]$Wagon.Kind
     }
     if ([int]$Wagon.Decks -gt 1) {
-        $name += ' (Doppelstock)'
+        $name += (Get-GameText 'Definitionen.DoppelstockZusatz')
     }
     return $name
 }

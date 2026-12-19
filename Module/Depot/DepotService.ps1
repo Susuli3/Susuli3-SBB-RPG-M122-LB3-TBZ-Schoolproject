@@ -10,7 +10,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 # Buy-Item: Kontrolliert das Guthaben und zieht einen Preis nur bei ausreichendem Geld ab.
 function Buy-Item($Game, [int]$Cost) {
     if ($Game.Player.Money -lt $Cost) {
-        Say ('Zu teuer. Benötigt: CHF ' + $Cost)
+        Say ((Get-GameText 'DepotService.ZuTeuerBenotigtChf') + $Cost)
         return $false
     }
     $Game.Player.Money -= $Cost
@@ -32,7 +32,7 @@ function Repair-TrainAtDepot($Game) {
     }
     [void](Sync-TrainHealth $train)
     $train.Energy = $train.MaxEnergy
-    return 'Zug instandgesetzt und Passagiere neu aufgenommen.'
+    return (Get-GameText 'DepotService.ZugInstandgesetztUndPassagiereNeuAufgenommen')
 }
 
 function Repair-WagonsAtDepot($Game) {
@@ -42,7 +42,7 @@ function Repair-WagonsAtDepot($Game) {
         $wagon.HP = Get-WagonMaximumHP $wagon
     }
     [void](Sync-TrainHealth $Game.Player)
-    return 'Alle Wagen repariert und wieder angehängt.'
+    return (Get-GameText 'DepotService.AlleWagenRepariertUndWiederAngehangt')
 }
 
 function Refill-PassengersAtDepot($Game) {
@@ -56,10 +56,10 @@ function Refill-PassengersAtDepot($Game) {
         }
     }
     [void](Sync-TrainHealth $Game.Player)
-    return 'Passagiere auf Standardbelegung aufgefüllt.'
+    return (Get-GameText 'DepotService.PassagiereAufStandardbelegungAufgefullt')
 }
 
 function Refill-EnergyAtDepot($Game) {
     $Game.Player.Energy = $Game.Player.MaxEnergy
-    return 'Energie vollständig aufgefüllt.'
+    return (Get-GameText 'DepotService.EnergieVollstandigAufgefullt')
 }

@@ -39,7 +39,7 @@ function Begin-Battle($Game) {
     }
     # Gegner-Meldungen gelten nur für den aktuellen Kampf.
     $Game.EnemyEventLog = @()
-    Add-GameLog $Game ('Neuer Kampf gegen ' + $enemy.Name + ' gestartet.')
+    Add-GameLog $Game ((Get-GameText 'KampfstartUndEnde.NeuerKampf') + $enemy.Name + (Get-GameText 'KampfstartUndEnde.Gestartet'))
     Save-Game $Game
 }
 
@@ -61,17 +61,17 @@ function End-Battle($Game) {
     if ($victory) {
         $Game.ReturnToDepot = $false
         $Game.Wins = [int]$Game.Wins + 1
-        $message = ('SIEG! +{0} CHF / +{1} XP. Leistungsfaktor {2}%.' -f
+        $message = ((Get-GameText 'KampfstartUndEnde.Sieg0Chf1XpLeistungsfaktor2') -f
             $settlement.Money, $settlement.XP, $settlement.MultiplierPercent)
         Say $message
         Add-GameLog $Game $message
-        Add-GameLog $Game ('Bewertung: Level {0}%, Stärke {1}%, HP {2}%, Fähigkeiten {3}%, Halte {4}%.' -f
+        Add-GameLog $Game ((Get-GameText 'KampfstartUndEnde.Leistungsbewertung') -f
             $settlement.LevelModifierPercent, $settlement.StrengthModifierPercent,
             $settlement.HealthModifierPercent, $settlement.AbilityModifierPercent,
             $settlement.StationModifierPercent)
         while ([int]$Game.XP -ge ([int]$Game.Level * 50)) {
             $Game.Level = [int]$Game.Level + 1
-            $levelMessage = 'STUFENAUFSTIEG! Stufe ' + $Game.Level
+            $levelMessage = (Get-GameText 'KampfstartUndEnde.StufenaufstiegStufe') + $Game.Level
             Say $levelMessage
             Add-GameLog $Game $levelMessage
         }
@@ -81,12 +81,12 @@ function End-Battle($Game) {
                 $Game.Economy.DefeatedBossRegions = @($Game.Economy.DefeatedBossRegions) + @($region)
                 $Game.Reputation = [Math]::Min(100, [int]$Game.Reputation + 8)
                 $Game.Economy.CoolingSingle = [int]$Game.Economy.CoolingSingle + 1
-                Add-GameLog $Game ('Bosszug besiegt! Region ' + $region +
-                    ' abgeschlossen. Eine Nachschublieferung erhalten.')
+                Add-GameLog $Game ((Get-GameText 'KampfstartUndEnde.BossBesiegt') + $region +
+                    (Get-GameText 'KampfstartUndEnde.BossBelohnung'))
             }
         }
         $loot = Roll-MarketLoot $Game
-        if ($loot) { Add-GameLog $Game ('Seltene Marktbeute: ' + $loot) }
+        if ($loot) { Add-GameLog $Game ((Get-GameText 'KampfstartUndEnde.Marktbeute') + $loot) }
         Restore-Wagons $player
         $Game.StageIndex = [int]$Game.StageIndex + 1
         if ($Game.StageIndex -ge @($Game.Route.Stages).Count) {
@@ -105,10 +105,10 @@ function End-Battle($Game) {
         Restore-Wagons $player
         Set-TrainHealth $player 0
         $Game.ReturnToDepot = $true
-        $message = ('NIEDERLAGE! Zurück zum Depot, {0} CHF.' -f $settlement.Money)
+        $message = ((Get-GameText 'KampfstartUndEnde.NiederlageZuruckZumDepot0Chf') -f $settlement.Money)
         Say $message
         Add-GameLog $Game $message
-        Add-GameLog $Game 'Zug fahrunfähig. Im Depot unter Service instand setzen.'
+        Add-GameLog $Game (Get-GameText 'KampfstartUndEnde.ZugFahrunfaehig')
     }
 
     $contractMessage = Update-SupplierContract $Game $victory $performance

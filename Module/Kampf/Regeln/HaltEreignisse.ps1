@@ -55,6 +55,6 @@ function Advance-JourneyTurn($Game) {
         $Game.Battle.Performance.StationOpportunities = [int]$Game.Battle.Performance.StationOpportunities + 1
     }
 
-    return ('Bahnhof erreicht: ' + [string]$stops[$arrivedIndex].Name +
-        '. Bahnhof-Joker in der nächsten Runde verfügbar.')
+    return ((Get-GameText 'HaltEreignisse.BahnhofErreicht') + [string]$stops[$arrivedIndex].Name +
+        (Get-GameText 'HaltEreignisse.BahnhofJokerNaechsteRunde'))
 }

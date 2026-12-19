@@ -33,13 +33,13 @@ function Show-BattleLogs($Game) {
         $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
     }
     if (@($Game.EventLog).Count -gt 0) {
-        Show-Subsection 'LETZTE MELDUNGEN - DEIN ZUG'
+        Show-Subsection (Get-GameText 'Meldungen.LetzteMeldungenDeinZug')
         foreach ($entry in @($Game.EventLog | Select-Object -First 2)) {
             Show-WrappedMessage -Message ([string]$entry)
         }
     }
     if (@($Game.EnemyEventLog).Count -gt 0) {
-        Show-Subsection 'LETZTE MELDUNGEN - GEGNER'
+        Show-Subsection (Get-GameText 'Meldungen.LetzteMeldungenGegner')
         foreach ($entry in @($Game.EnemyEventLog | Select-Object -First 2)) {
             Show-WrappedMessage -Message ([string]$entry)
         }
@@ -52,7 +52,7 @@ function Show-RecentLog($Game) {
     if ($null -eq $Game -or $null -eq $Game.EventLog -or @($Game.EventLog).Count -eq 0) {
         return
     }
-    Show-Subsection 'LETZTE MELDUNGEN'
+    Show-Subsection (Get-GameText 'Meldungen.LetzteMeldungen')
     foreach ($entry in @($Game.EventLog | Select-Object -First 4)) {
         Show-WrappedMessage -Message ([string]$entry)
     }

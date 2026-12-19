@@ -6,9 +6,9 @@ Kein Echtzeit-Timer: ein Einkaufs-Vorteil verfällt nach einer Anzahl Käufe.
 #>
 function Get-ContractCatalog {
     return @(
-        [pscustomobject]@{ Id = 'Ersatzteile'; Name = 'Ersatzteillieferung'; Goal = 2; Description = '2 Siege ohne eigene Wagenentgleisung. Danach 3 Käufe 2. Klasse mit 15% Rabatt.'; MinimumReputation = 0 }
-        [pscustomobject]@{ Id = 'Liefergarantie'; Name = 'Liefergarantie'; Goal = 1; Description = 'Einen Gegner mindestens 2 Stufen über dir besiegen. 1.-Klasse-Nachschub und Preisgarantie für 3 Käufe.'; MinimumReputation = 10 }
-        [pscustomobject]@{ Id = 'Rahmenvertrag'; Name = 'Rahmenvertrag'; Goal = 4; Description = '4 Siege ohne eigene Auswürfe durch Billetkontrolle. Danach 5 Käufe mit 10% Rabatt.'; MinimumReputation = 20 }
+        [pscustomobject]@{ Id = 'Ersatzteile'; Name = (Get-GameText 'Vertraege.Ersatzteillieferung'); Goal = 2; Description = (Get-GameText 'Auftraege.2SiegeOhneEigeneWagenentgleisungDanach3'); MinimumReputation = 0 }
+        [pscustomobject]@{ Id = 'Liefergarantie'; Name = (Get-GameText 'Vertraege.Liefergarantie'); Goal = 1; Description = (Get-GameText 'Auftraege.EinenGegnerMindestens2StufenUberDir'); MinimumReputation = 10 }
+        [pscustomobject]@{ Id = 'Rahmenvertrag'; Name = (Get-GameText 'Vertraege.Rahmenvertrag'); Goal = 4; Description = (Get-GameText 'Auftraege.4SiegeOhneEigeneAuswurfeDurchBilletkontrolle'); MinimumReputation = 20 }
     )
 }
 
@@ -31,13 +31,13 @@ function Update-SupplierContract($Game, [bool]$Victory, $Performance) {
         'Liefergarantie' { $qualified = ($Victory -and ([int]$Performance.EnemyLevel - [int]$Performance.PlayerLevel -ge 2)) }
         'Rahmenvertrag' { $qualified = ($Victory -and [int]$Performance.PlayerEjections -eq 0) }
     }
-    if (-not $qualified) { return 'Lieferantenauftrag: keine Fortschrittsänderung.' }
+    if (-not $qualified) { return (Get-GameText 'Auftraege.LieferantenauftragKeineFortschrittsanderung') }
     $contract.Progress = [int]$contract.Progress + 1
     $definitions = @(Get-ContractCatalog | Where-Object { $_.Id -eq $contract.Id })
-    if ($definitions.Count -eq 0) { return 'Lieferantenauftrag: Definition nicht gefunden.' }
+    if ($definitions.Count -eq 0) { return (Get-GameText 'Auftraege.LieferantenauftragDefinitionNichtGefunden') }
     $definition = $definitions[0]
     if ([int]$contract.Progress -lt [int]$definition.Goal) {
-        return ('Lieferantenauftrag: {0}/{1} erfüllt.' -f $contract.Progress, $definition.Goal)
+        return ((Get-GameText 'Auftraege.Lieferantenauftrag01Erfullt') -f $contract.Progress, $definition.Goal)
     }
     $benefit = [pscustomobject]@{
         Id = $contract.Id
@@ -60,7 +60,7 @@ function Update-SupplierContract($Game, [bool]$Victory, $Performance) {
     $Game.Economy.ActiveBenefit = $benefit
     $Game.Economy.ActiveContract = $null
     $Game.Reputation = [Math]::Min(100, [int]$Game.Reputation + 5)
-    return ('Auftrag abgeschlossen: ' + $name + '. Lieferantenvorteil freigeschaltet!')
+    return ((Get-GameText 'Auftraege.AuftragAbgeschlossen') + $name + (Get-GameText 'Auftraege.LieferantenvorteilFreigeschaltet'))
 }
 
 function Get-RegionCatalog {

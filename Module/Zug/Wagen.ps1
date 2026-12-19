@@ -45,9 +45,9 @@ function Get-NextTrainEvolution($Train) {
         return [pscustomobject]@{
             Available = $false
             Cost = 0
-            Label = 'Maximal'
+            Label = (Get-GameText 'Wagen.Maximal')
             Result = 'Max'
-            Description = 'Höchste Klasse bereits erreicht.'
+            Description = (Get-GameText 'Wagen.HochsteKlasseBereitsErreicht')
         }
     }
 

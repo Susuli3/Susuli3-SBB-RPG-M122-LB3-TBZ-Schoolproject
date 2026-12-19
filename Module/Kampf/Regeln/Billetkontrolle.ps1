@@ -14,14 +14,14 @@ function Get-InspectorSegment($Game) {
 }
 
 function Can-Inspect($Game, $Source) {
-    if (-not $Source.Inspector) { return 'Kein Billetkontrolleur vorhanden.' }
+    if (-not $Source.Inspector) { return (Get-GameText 'Billetkontrolle.KeinBilletkontrolleurVorhanden') }
     if ($null -ne $Game -and $null -ne $Game.Battle -and
         $null -ne $Game.Battle.Journey -and
         [int]$Game.Battle.Journey.StationWindowTurn -eq [int]$Game.Battle.Turn) {
-        return 'Am Bahnhof keine Kontrolle: erst auf dem nächsten Streckenabschnitt.'
+        return (Get-GameText 'Billetkontrolle.AmBahnhofKeineKontrolleErstAufDem')
     }
     if ([int]$Source.InspectorUsedSegment -eq (Get-InspectorSegment $Game)) {
-        return 'Billetkontrolleur wurde auf diesem Streckenabschnitt bereits eingesetzt.'
+        return (Get-GameText 'Billetkontrolle.BilletkontrolleurWurdeAufDiesemStreckenabschnittBereitsEingese')
     }
     return ''
 }
@@ -34,12 +34,12 @@ function Inspector-Check($Source, $Target, $Game = $null) {
     foreach ($wagon in @($Target.Wagons)) {
         if (-not $wagon.Derailed) { $invalid += [int]$wagon.InvalidTickets }
     }
-    if ($invalid -le 0) { return 'Billetkontrolle: Keine ungültigen Tickets vorhanden.' }
+    if ($invalid -le 0) { return (Get-GameText 'Billetkontrolle.BilletkontrolleKeineUngultigenTicketsVorhanden') }
     $passengerCount = [Math]::Max(1, (Get-Stats $Target).Passengers)
     $chance = Limit (40 + [int][Math]::Floor(100.0 * $invalid / $passengerCount) -
         ([int]$Target.InspectorUpgrade * 12)) 10 85
     if ((Random-Number 1 100) -gt $chance) {
-        return 'Billetkontrolle: Keine Verstösse entdeckt.'
+        return (Get-GameText 'Billetkontrolle.BilletkontrolleKeineVerstosseEntdeckt')
     }
     $maximumFound = [Math]::Min($invalid, 7)
     $numberCaught = Random-Number 1 $maximumFound
@@ -56,5 +56,5 @@ function Inspector-Check($Source, $Target, $Game = $null) {
             $Game.Battle.Performance.EffectiveAbilityUses = [int]$Game.Battle.Performance.EffectiveAbilityUses + 1
         }
     }
-    return ('Billetkontrolle: {0} Schwarzfahrer ausgeworfen. Dauerhafter HP-/Angriffsverlust; CHF {1} Busse.' -f $ejected, $fine)
+    return ((Get-GameText 'Billetkontrolle.Billetkontrolle0SchwarzfahrerAusgeworfenDauerhafterHpAngriffsv') -f $ejected, $fine)
 }

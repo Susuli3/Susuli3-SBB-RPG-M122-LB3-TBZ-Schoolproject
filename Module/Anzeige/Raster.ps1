@@ -246,8 +246,8 @@ function Format-WagonRows {
         $statusWidth = [Math]::Max($statusWidth, ([string]$row.Status).Length)
     }
 
-    $firstWidth = ('Wagen ' + ('0' * $numberWidth) + ': ').Length + $nameWidth
-    $secondWidth = 'Passagiere '.Length + $passengerWidth
+    $firstWidth = ((Get-GameText 'Raster.Wagen01') -f ('0' * $numberWidth), '').Length + $nameWidth
+    $secondWidth = (Get-GameText 'Raster.PassagierePraefix').Length + $passengerWidth
     $fullRowWidth = $firstWidth + $separator.Length + $secondWidth + $separator.Length + $statusWidth
     $wideLayout = ($fullRowWidth -le $availableWidth)
     $lines = @()
@@ -260,15 +260,15 @@ function Format-WagonRows {
         $repair = [string]$row.Repair
 
         if ($wideLayout) {
-            $wagonCell = ('Wagen {0}: {1}' -f $number, $name.PadRight($nameWidth))
-            $passengerCell = ('Passagiere ' + $passengers.PadRight($passengerWidth))
+            $wagonCell = ((Get-GameText 'Raster.Wagen01') -f $number, $name.PadRight($nameWidth))
+            $passengerCell = ((Get-GameText 'Raster.PassagierePraefix') + $passengers.PadRight($passengerWidth))
             $lines += $padding + $wagonCell + $separator + $passengerCell + $separator + $status
         }
         else {
             # Alle Wagen benutzen dieselbe schmale Form (kein Spaltenspringen).
-            $wagonLine = 'Wagen ' + $number + ': ' + $name
-            $passengerLine = 'Passagiere ' + $passengers
-            $statusLine = 'Status: ' + $status
+            $wagonLine = (Get-GameText 'Raster.Wagen01') -f $number, $name
+            $passengerLine = (Get-GameText 'Raster.PassagierePraefix') + $passengers
+            $statusLine = (Get-GameText 'Raster.Status') + $status
 
             $lines += @(Format-InlineFields -Fields @($wagonLine) -MaxWidth $MaxWidth -Indent $Indent)
             $lines += @(Format-InlineFields -Fields @($passengerLine) -MaxWidth $MaxWidth -Indent ($Indent + 4))

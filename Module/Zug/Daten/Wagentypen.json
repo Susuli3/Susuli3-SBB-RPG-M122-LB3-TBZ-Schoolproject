@@ -1,32 +1,32 @@
 {
   "Second": {
-    "Name": "2. Klasse",
+    "Name": "@Text:DatenWagentypen.SecondName",
     "CapacityPerDeck": 40,
     "HitPointsPerPassenger": 2.0,
     "AttackPerPassenger": 0.35,
     "Price": 45,
-    "ShopDescription": "Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.",
-    "EffectDescription": "Viele Plätze, viel HP, wenig Schaden.",
-    "DoubleDeckDescription": "Viele Plätze, viel HP, wenig Schaden. Doppelstock = extra Kapazität."
+    "ShopDescription": "@Text:DatenWagentypen.SecondShopDescription",
+    "EffectDescription": "@Text:DatenWagentypen.SecondEffectDescription",
+    "DoubleDeckDescription": "@Text:DatenWagentypen.SecondDoubleDeckDescription"
   },
   "First": {
-    "Name": "1. Klasse",
+    "Name": "@Text:DatenWagentypen.FirstName",
     "CapacityPerDeck": 24,
     "HitPointsPerPassenger": 1.3,
     "AttackPerPassenger": 1.05,
     "Price": 55,
-    "ShopDescription": "Komfortwagen: weniger Plätze, dafür hoher Schaden pro Passagier.",
-    "EffectDescription": "Weniger Plätze, dafür hoher Schaden.",
-    "DoubleDeckDescription": "Weniger Plätze, dafür hoher Schaden. Doppelstock = mehr Komfort-Plätze."
+    "ShopDescription": "@Text:DatenWagentypen.FirstShopDescription",
+    "EffectDescription": "@Text:DatenWagentypen.FirstEffectDescription",
+    "DoubleDeckDescription": "@Text:DatenWagentypen.FirstDoubleDeckDescription"
   },
   "Restaurant": {
     "StructuralHitPoints": 20,
-    "Name": "Restaurant",
+    "Name": "@Text:DatenWagentypen.RestaurantName",
     "CapacityPerDeck": 0,
     "HitPointsPerPassenger": 0.0,
     "AttackPerPassenger": 0.0,
     "Price": 75,
-    "ShopDescription": "Supportwagen: produziert 1 Essen pro Runde im Kampf.",
-    "EffectDescription": "Produziert pro eigener Runde 1 Essen. Essen heilt im Kampf."
+    "ShopDescription": "@Text:DatenWagentypen.RestaurantShopDescription",
+    "EffectDescription": "@Text:DatenWagentypen.RestaurantEffectDescription"
   }
 }

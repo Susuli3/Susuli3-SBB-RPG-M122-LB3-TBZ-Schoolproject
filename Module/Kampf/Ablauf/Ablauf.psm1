@@ -12,6 +12,7 @@ Import-Module (Join-Path $PSScriptRoot '../../Strecke/Strecke.psd1') -ErrorActio
 Import-Module (Join-Path $PSScriptRoot '../Regeln/Regeln.psd1') -ErrorAction Stop -DisableNameChecking
 Import-Module (Join-Path $PSScriptRoot '../../Wirtschaft/Wirtschaft.psd1') -ErrorAction Stop -DisableNameChecking
 
+. (Join-Path $PSScriptRoot '../../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot 'Runden.ps1')
 . (Join-Path $PSScriptRoot 'Kampfmenue.ps1')
 

@@ -10,7 +10,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 # Modul-Konfiguration: Der Launcher übergibt den ausgewählten JSON-Pfad.
 function Set-SaveFile([string]$Path) {
     if ([string]::IsNullOrWhiteSpace($Path)) {
-        throw 'Save-Pfad darf nicht leer sein.'
+        throw (Get-GameText 'Speicherdateien.SavePfadDarfNichtLeerSein')
     }
     $script:SaveFile = [System.IO.Path]::GetFullPath($Path)
 }
@@ -47,21 +47,21 @@ function Write-SaveBackup([string]$Path) {
 # Auch alte Saves aus Version 1 bleiben gueltig, obwohl neue Felder fehlen koennen.
 function Test-SaveGameStructure($Game) {
     if ($null -eq $Game -or $Game.Version -ne 1) {
-        throw 'Unbekannte oder fehlende Save-Version.'
+        throw (Get-GameText 'Speicherdateien.UnbekannteOderFehlendeSaveVersion')
     }
     if ($null -eq $Game.Player -or $null -eq $Game.Route) {
-        throw 'Spieler oder Strecke fehlen im Spielstand.'
+        throw (Get-GameText 'Speicherdateien.SpielerOderStreckeFehlenImSpielstand')
     }
     if ($null -eq $Game.Player.PSObject.Properties['Wagons'] -or
         $null -eq $Game.Route.PSObject.Properties['Stages']) {
-        throw 'Wagenliste oder Streckenabschnitte fehlen im Spielstand.'
+        throw (Get-GameText 'Speicherdateien.WagenlisteOderStreckenabschnitteFehlenImSpielstand')
     }
     if ($null -eq $Game.Player.PSObject.Properties['HP'] -or
         $null -eq $Game.Player.PSObject.Properties['Money']) {
-        throw 'Wichtige Zugwerte fehlen im Spielstand.'
+        throw (Get-GameText 'Speicherdateien.WichtigeZugwerteFehlenImSpielstand')
     }
     if ($null -ne $Game.Battle -and $null -eq $Game.Battle.Enemy) {
-        throw 'Der gespeicherte Kampf hat keinen Gegner.'
+        throw (Get-GameText 'Speicherdateien.DerGespeicherteKampfHatKeinenGegner')
     }
     return $true
 }
@@ -83,7 +83,7 @@ function Read-SaveGameFile([string]$Path) {
 # die Hauptdatei. Ein Abbruch waehrend des Schreibens laesst den alten Save stehen.
 function Save-Game($Game) {
     if ([string]::IsNullOrWhiteSpace($script:SaveFile)) {
-        throw 'Save-Pfad fehlt. Zuerst Set-SaveFile aufrufen.'
+        throw (Get-GameText 'Speicherdateien.SavePfadFehltZuerstSetSavefileAufrufen')
     }
 
     $folder = Split-Path -Parent $script:SaveFile
@@ -173,7 +173,7 @@ function Save-Game($Game) {
 # Save-Game-Aufruf schreibt wieder in die Hauptdatei.
 function Load-Game {
     if ([string]::IsNullOrWhiteSpace($script:SaveFile)) {
-        throw 'Save-Pfad fehlt. Zuerst Set-SaveFile aufrufen.'
+        throw (Get-GameText 'Speicherdateien.SavePfadFehltZuerstSetSavefileAufrufen')
     }
 
     $backupDir = Join-Path (Split-Path -Parent $script:SaveFile) 'backups'
@@ -197,13 +197,13 @@ function Load-Game {
             $loadedGame = Read-SaveGameFile $candidate
 
             if ($candidate -ne $script:SaveFile) {
-                Say ('Backup geladen: ' + [System.IO.Path]::GetFileName($candidate))
+                Say ((Get-GameText 'Speicherdateien.BackupGeladen') + [System.IO.Path]::GetFileName($candidate))
             }
 
             return $loadedGame
         }
         catch {
-            Say ('Spielstand konnte nicht gelesen werden: ' +
+            Say ((Get-GameText 'Speicherdateien.SpielstandKonnteNichtGelesenWerden') +
                 [System.IO.Path]::GetFileName($candidate) + ': ' + $_.Exception.Message)
         }
     }

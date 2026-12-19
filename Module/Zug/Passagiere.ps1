@@ -72,7 +72,7 @@ function Invoke-PassengerItemAction($Train, [string]$Type) {
 
     $itemDefinition = Get-PassengerItemDefinition $Type
     if ($null -eq $itemDefinition) {
-        $outcome.Message = 'Unbekannter Personentyp.'
+        $outcome.Message = (Get-GameText 'Passagiere.UnbekannterPersonentyp')
         return $outcome
     }
 
@@ -81,7 +81,7 @@ function Invoke-PassengerItemAction($Train, [string]$Type) {
     $inventoryProperty = [string]$itemDefinition.InventoryProperty
 
     if ([int]$Train.$inventoryProperty -le 0) {
-        $outcome.Message = 'Keine solche Personengruppe im Inventar.'
+        $outcome.Message = (Get-GameText 'Passagiere.KeineSolchePersonengruppeImInventar')
         return $outcome
     }
 
@@ -105,11 +105,11 @@ function Invoke-PassengerItemAction($Train, [string]$Type) {
 
         $outcome.Success = $true
         $outcome.ConsumesTurn = $true
-        $outcome.Message = ('Personen-Item: +' + $addedPassengers + ' Passagiere in ' + (Get-WagonLabel $wagon))
+        $outcome.Message = ((Get-GameText 'Passagiere.PersonenItem') + $addedPassengers + (Get-GameText 'Passagiere.PassagiereIn') + (Get-WagonLabel $wagon))
         return $outcome
     }
 
-    $outcome.Message = 'Kein geeigneter aktiver Wagen mit Platz.'
+    $outcome.Message = (Get-GameText 'Passagiere.KeinGeeigneterAktiverWagenMitPlatz')
     return $outcome
 }
 

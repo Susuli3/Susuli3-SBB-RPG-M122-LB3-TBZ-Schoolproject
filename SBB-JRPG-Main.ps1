@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v0.12.2 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
+SBB JRPG v0.13 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -56,9 +56,9 @@ function Select-SaveSlot {
         $files = @(Get-ChildItem -LiteralPath $saveDirectory -Filter '*.json' -File |
             Sort-Object Name)
         Clear-ScreenSafe
-        Show-Section 'SPIELSTAND WÄHLEN'
+        Show-Section (Get-GameText 'Hauptmenue.SpielstandWahlen')
         if ($files.Count -eq 0) {
-            Say '    Noch keine Spielstände vorhanden.'
+            Say (Get-GameText 'Hauptmenue.NochKeineSpielstandeVorhanden')
         }
         else {
             for ($index = 0; $index -lt $files.Count; $index++) {
@@ -66,24 +66,24 @@ function Select-SaveSlot {
             }
         }
         Say ''
-        Show-MenuOption 'N' 'Neuen Spielstand erstellen'
-        Show-MenuOption 'D' 'Spielstand löschen (mit Bestätigung)'
-        Show-MenuOption '0' 'Zurück zum Hauptmenü'
+        Show-MenuOption 'N' (Get-GameText 'Hauptmenue.NeuenSpielstandErstellen')
+        Show-MenuOption 'D' (Get-GameText 'Hauptmenue.SpielstandLoschenMitBestatigung')
+        Show-MenuOption '0' (Get-GameText 'Hauptmenue.ZuruckZumHauptmenu')
         Say ''
-        $choice = Read-Choice '  Spielstand'
+        $choice = Read-Choice (Get-GameText 'Hauptmenue.Spielstand')
 
         if ($choice -eq '0' -or $choice -eq 'Q') { return $null }
         if ($choice -eq 'N') {
-            $name = Read-Host 'Name des neuen Spielstandes'
+            $name = Read-Host (Get-GameText 'Hauptmenue.NameDesNeuenSpielstandes')
             $cleanName = ([string]$name -replace '[^a-zA-Z0-9äöüÄÖÜ _\-]', '').Trim()
             if ([string]::IsNullOrWhiteSpace($cleanName)) {
-                Say 'Der Name darf nicht leer sein.'
+                Say (Get-GameText 'Hauptmenue.DerNameDarfNichtLeerSein')
                 Pause-Info
                 continue
             }
             $newPath = Join-Path $saveDirectory ($cleanName + '.json')
             if (Test-Path -LiteralPath $newPath) {
-                Say 'Ein Spielstand mit diesem Namen existiert bereits.'
+                Say (Get-GameText 'Hauptmenue.EinSpielstandMitDiesemNamenExistiertBereits')
                 Pause-Info
                 continue
             }
@@ -91,13 +91,13 @@ function Select-SaveSlot {
         }
         if ($choice -eq 'D') {
             if ($files.Count -eq 0) { continue }
-            $number = Read-Choice 'Nummer des zu löschenden Spielstandes'
+            $number = Read-Choice (Get-GameText 'Hauptmenue.NummerDesZuLoschendenSpielstandes')
             if ($number -notmatch '^\d+$') { continue }
             $index = [int]$number - 1
             if ($index -lt 0 -or $index -ge $files.Count) { continue }
             $target = $files[$index]
-            Say ('Ausgewählt: ' + $target.Name)
-            $confirmation = Read-Choice 'Endgültig löschen? (JA / NEIN)'
+            Say ((Get-GameText 'Hauptmenue.Ausgewahlt') + $target.Name)
+            $confirmation = Read-Choice (Get-GameText 'Hauptmenue.EndgultigLoschenJaNein')
             if ($confirmation -ne 'JA') { continue }
 
             Remove-Item -LiteralPath $target.FullName -Force
@@ -145,7 +145,7 @@ function Add-ConfiguredFormation($Route) {
 function New-ConfiguredGame {
     $route = Add-ConfiguredFormation (Get-Route ([bool]$script:OfflineMode))
     $newGame = New-Game $route
-    Add-GameLog $newGame ('Route geladen. Quelle: ' + (Get-RouteSourceLabel $route) + '.')
+    Add-GameLog $newGame ((Get-GameText 'Hauptmenue.RouteGeladenQuelle') + (Get-RouteSourceLabel $route) + '.')
     Save-Game $newGame
     return $newGame
 }
@@ -173,8 +173,8 @@ function Open-SaveSlot([string]$Path, [bool]$ForceNew = $false) {
             }
         }
         if ((Test-Path -LiteralPath $Path -PathType Leaf) -or $hasExistingBackup) {
-            throw ('Spielstand konnte nicht geladen werden: ' + $Path +
-                '. Vorhandene Dateien und Backups wurden NICHT überschrieben.')
+            throw ((Get-GameText 'Hauptmenue.SpielstandKonnteNichtGeladenWerden') + $Path +
+                (Get-GameText 'Hauptmenue.VorhandeneDateienUndBackupsWurdenNichtUberschrieben'))
         }
     }
     return (New-ConfiguredGame)
@@ -183,17 +183,17 @@ function Open-SaveSlot([string]$Path, [bool]$ForceNew = $false) {
 function Show-Settings {
     while ($true) {
         Clear-ScreenSafe
-        Show-Section 'EINSTELLUNGEN'
-        $routeMode = if ($script:OfflineMode) { 'Offline erzwingen' } else { 'API zuerst / Offline-Fallback' }
-        Say ('    Streckenquelle: ' + $routeMode)
-        Say '    Darstellung: native Konsole (WPF noch nicht eingebaut)'
+        Show-Section (Get-GameText 'Hauptmenue.Einstellungen')
+        $routeMode = if ($script:OfflineMode) { (Get-GameText 'Hauptmenue.OfflineErzwingen') } else { (Get-GameText 'Hauptmenue.ApiZuerstOfflineFallback') }
+        Say ((Get-GameText 'Hauptmenue.Streckenquelle') + $routeMode)
+        Say (Get-GameText 'Hauptmenue.DarstellungNativeKonsoleWpfNochNichtEingebaut')
         Say ''
-        Show-MenuOption '1' 'Streckenquelle umschalten (gilt für neu geladene Routen)'
-        $animationStatus = if ($env:SBB_JRPG_ANIMATIONS -eq '0') { 'aus' } else { 'ein (falls Konsole geeignet)' }
-        Show-MenuOption '2' ('Kurze Animationen: ' + $animationStatus)
-        Show-MenuOption 'H' 'Hilfe'
-        Show-MenuOption '0' 'Zurück zum Hauptmenü'
-        $choice = Read-Choice '  Einstellungen'
+        Show-MenuOption '1' (Get-GameText 'Hauptmenue.StreckenquelleUmschaltenGiltFurNeuGeladeneRouten')
+        $animationStatus = if ($env:SBB_JRPG_ANIMATIONS -eq '0') { (Get-GameText 'Hauptmenue.AnimationAus') } else { (Get-GameText 'Hauptmenue.EinFallsKonsoleGeeignet') }
+        Show-MenuOption '2' ((Get-GameText 'Hauptmenue.KurzeAnimationen') + $animationStatus)
+        Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Hilfe')
+        Show-MenuOption '0' (Get-GameText 'Hauptmenue.ZuruckZumHauptmenu')
+        $choice = Read-Choice (Get-GameText 'Hauptmenue.Einstellungen2')
         switch ($choice) {
             '1' { $script:OfflineMode = -not $script:OfflineMode }
             '2' {
@@ -202,7 +202,7 @@ function Show-Settings {
             }
             'H' { Show-GameHelp 'Start' }
             '0' { return }
-            default { Say 'Ungültige Eingabe.'; Pause-Info }
+            default { Say (Get-GameText 'Hauptmenue.UngultigeEingabe'); Pause-Info }
         }
     }
 }
@@ -210,26 +210,26 @@ function Show-Settings {
 function Journey-Loop($Game) {
     while ($true) {
         Clear-ScreenSafe
-        Show-Section 'FAHRTEN UND KÄMPFE'
+        Show-Section (Get-GameText 'Hauptmenue.FahrtenUndKampfe')
         Show-DepotTrainSummary $Game.Player
         Show-Stage $Game
         Say ''
-        Show-MenuOption '1' 'Aktuelle Strecke: nächsten Kampf beginnen / fortsetzen'
-        Show-MenuOption '2' 'Zufallsfahrt: Strecke neu laden (API zuerst / Offline-Fallback)'
-        Show-MenuOption '3' 'Offline-Teststrecke laden'
-        Show-MenuOption '4' 'Fahrplan mit allen Halten anzeigen'
-        Show-MenuOption '5' ('Regionaler Fortschritt: ' + $Game.Region)
-        Show-MenuOption '6' 'Bosszug auf aktueller Strecke herausfordern'
-        Show-MenuOption 'H' 'Fahrten erklären'
-        Show-MenuOption '0' 'Zurück zum Depot'
+        Show-MenuOption '1' (Get-GameText 'Hauptmenue.AktuelleStreckeNachstenKampfBeginnenFortsetzen')
+        Show-MenuOption '2' (Get-GameText 'Hauptmenue.ZufallsfahrtStreckeNeuLadenApiZuerstOffline')
+        Show-MenuOption '3' (Get-GameText 'Hauptmenue.OfflineTeststreckeLaden')
+        Show-MenuOption '4' (Get-GameText 'Hauptmenue.FahrplanMitAllenHaltenAnzeigen')
+        Show-MenuOption '5' ((Get-GameText 'Hauptmenue.RegionalerFortschritt') + $Game.Region)
+        Show-MenuOption '6' (Get-GameText 'Hauptmenue.BosszugAufAktuellerStreckeHerausfordern')
+        Show-MenuOption 'H' (Get-GameText 'Hauptmenue.SpielhandbuchFahrten')
+        Show-MenuOption '0' (Get-GameText 'Hauptmenue.ZuruckZumDepot')
         Say ''
-        $choice = Read-Choice '  Fahrt'
+        $choice = Read-Choice (Get-GameText 'Hauptmenue.Fahrt')
         switch ($choice) {
             '1' {
                 if ($Game.Player.HP -le 0 -or
                     @($Game.Player.Wagons | Where-Object { -not $_.Derailed -and
                         $_.Kind -in @('First', 'Second') }).Count -eq 0) {
-                    Say 'Der Zug ist fahrunfähig. Zuerst den Depot-Service nutzen.'
+                    Say (Get-GameText 'Hauptmenue.DerZugIstFahrunfahigZuerstDenDepot')
                     Pause-Info
                     return
                 }
@@ -251,7 +251,7 @@ function Journey-Loop($Game) {
                 $Game.StageIndex = 0
                 $Game.InRun = $false
                 $Game.Ending = ''
-                $message = 'Route neu geladen. Quelle: ' + (Get-RouteSourceLabel $Game.Route) + '.'
+                $message = (Get-GameText 'Hauptmenue.RouteNeuGeladenQuelle') + (Get-RouteSourceLabel $Game.Route) + '.'
                 Add-GameLog $Game $message
                 Save-Game $Game
                 Say $message
@@ -262,50 +262,50 @@ function Journey-Loop($Game) {
                 $Game.StageIndex = 0
                 $Game.InRun = $false
                 $Game.Ending = ''
-                Add-GameLog $Game 'Offline-Teststrecke geladen.'
+                Add-GameLog $Game (Get-GameText 'Hauptmenue.OfflineTeststreckeGeladen')
                 Save-Game $Game
-                Say 'Offline-Teststrecke geladen.'
+                Say (Get-GameText 'Hauptmenue.OfflineTeststreckeGeladen')
                 Pause-Info
             }
             '4' {
                 Clear-ScreenSafe
-                Show-Section 'FAHRPLAN'
+                Show-Section (Get-GameText 'Hauptmenue.Fahrplan')
                 Show-JourneyStopList $Game.Route
                 Pause-Info
             }
             '5' {
                 Clear-ScreenSafe
-                Show-Section 'REGIONEN - FREISCHALTUNGEN'
+                Show-Section (Get-GameText 'Hauptmenue.RegionenFreischaltungen')
                 $regions = @(Get-RegionCatalog)
                 for ($i=0; $i -lt $regions.Count; $i++) {
                     $region = $regions[$i]
                     Show-MenuOption ([string]($i+1)) (
-                        '{0} (ab Stufe {1}, Ruf {2})' -f $region.Name,
+                        (Get-GameText 'Hauptmenue.0AbStufe1Ruf2') -f $region.Name,
                         $region.MinimumLevel, $region.MinimumReputation
                     )
                 }
-                Say 'Neue Regionen benötigen Stufe, Reputation und den vorherigen Regionalboss.'
-                Say 'Die Auswahl verändert zunächst nur regionale Begegnungen.'
-                Say 'Eine geografische Weltkarte wird später eingebaut.'
-                $answer = Read-Choice '  Region wählen'
+                Say (Get-GameText 'Hauptmenue.NeueRegionenBenotigenStufeReputationUndDen')
+                Say (Get-GameText 'Hauptmenue.DieAuswahlVerandertZunachstNurRegionaleBegegnungen')
+                Say (Get-GameText 'Hauptmenue.EineGeografischeWeltkarteWirdSpaterEingebaut')
+                $answer = Read-Choice (Get-GameText 'Hauptmenue.RegionWahlen')
                 $index = -1
                 if ($answer -match '^\d+$') { $index = [int]$answer - 1 }
                 if ($index -ge 0 -and $index -lt $regions.Count -and
                     (Select-GameRegion $Game $regions[$index].Id)) {
-                    Say ('Region freigeschaltet: ' + $Game.Region)
+                    Say ((Get-GameText 'Hauptmenue.RegionFreigeschaltet') + $Game.Region)
                     Save-Game $Game
                 }
-                else { Say 'Region noch gesperrt oder ungültige Eingabe.' }
+                else { Say (Get-GameText 'Hauptmenue.RegionNochGesperrtOderUngultigeEingabe') }
                 Pause-Info
             }
             '6' {
                 if (-not (Get-BossUnlocked $Game)) {
-                    Say 'Bosszug erst ab Stufe 2 und mindestens 3 Siegen verfügbar.'
+                    Say (Get-GameText 'Hauptmenue.BosszugErstAbStufe2UndMindestens')
                     Pause-Info
                     continue
                 }
                 if ($null -ne $Game.Battle) {
-                    Say 'Laufenden Kampf zuerst abschliessen.'
+                    Say (Get-GameText 'Hauptmenue.LaufendenKampfZuerstAbschliessen')
                     Pause-Info
                     continue
                 }
@@ -321,7 +321,7 @@ function Journey-Loop($Game) {
             }
             'H' { Show-GameHelp 'Fahrten' }
             '0' { return }
-            default { Say 'Ungültige Eingabe.'; Pause-Info }
+            default { Say (Get-GameText 'Hauptmenue.UngultigeEingabe'); Pause-Info }
         }
     }
 }
@@ -367,14 +367,14 @@ try {
 
     while ($true) {
         Clear-ScreenSafe
-        Show-Section 'SBB JRPG - HAUPTMENÜ'
+        Show-Section (Get-GameText 'Hauptmenue.SbbJrpgHauptmenu')
         Say ''
-        Show-MenuOption '1' 'Spiel starten'
-        Show-MenuOption '2' 'Einstellungen'
-        Show-MenuOption 'H' 'Spiel erklären (für Einsteiger)'
-        Show-MenuOption '0' 'Spiel beenden'
+        Show-MenuOption '1' (Get-GameText 'Hauptmenue.SpielStarten')
+        Show-MenuOption '2' (Get-GameText 'Hauptmenue.Einstellungen3')
+        Show-MenuOption 'H' (Get-GameText 'Hauptmenue.Spielhandbuch')
+        Show-MenuOption '0' (Get-GameText 'Hauptmenue.SpielBeenden')
         Say ''
-        $choice = Read-Choice '  Hauptmenü'
+        $choice = Read-Choice (Get-GameText 'Hauptmenue.Hauptmenu')
         switch ($choice) {
             '1' {
                 $selectedPath = Select-SaveSlot
@@ -387,12 +387,12 @@ try {
             '2' { Show-Settings }
             'H' { Show-GameHelp 'Start' }
             '0' { return }
-            default { Say 'Ungültige Eingabe.'; Pause-Info }
+            default { Say (Get-GameText 'Hauptmenue.UngultigeEingabe'); Pause-Info }
         }
     }
 }
 catch {
-    Write-Host ('FEHLER: ' + $_.Exception.Message) -ForegroundColor Red
-    Write-Host ('Ort: ' + $_.ScriptStackTrace) -ForegroundColor DarkGray
+    Write-Host ((Get-GameText 'Hauptmenue.Fehler') + $_.Exception.Message) -ForegroundColor Red
+    Write-Host ((Get-GameText 'Hauptmenue.Ort') + $_.ScriptStackTrace) -ForegroundColor DarkGray
     exit 1
 }

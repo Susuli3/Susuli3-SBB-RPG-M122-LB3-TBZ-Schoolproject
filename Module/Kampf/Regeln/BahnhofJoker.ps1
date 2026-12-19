@@ -10,20 +10,20 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 # Can-Use-Station: Prüft Joker-Freischaltung, Bahnhof in Stage und nicht-aufeinanderfolgende Aktionen.
 function Can-Use-Station($Game) {
     if (-not $Game.StationUnlocked) {
-        return 'Bahnhof-Joker noch nicht freigeschaltet.'
+        return (Get-GameText 'BahnhofJoker.BahnhofJokerNochNichtFreigeschaltet')
     }
     # Neue Fahrten haben ein zeitlich begrenztes Haltefenster.
     # Alte Saves ohne Journey benutzen weiterhin die alten Stage-Flags.
     if ($null -ne $Game.Battle -and $null -ne $Game.Battle.Journey) {
         if ([int]$Game.Battle.Journey.StationWindowTurn -ne [int]$Game.Battle.Turn) {
-            return 'Noch kein Bahnhof erreicht. Nächsten Halt abwarten.'
+            return (Get-GameText 'BahnhofJoker.NochKeinBahnhofErreichtNachstenHaltAbwarten')
         }
     }
     elseif (-not $Game.Route.Stages[$Game.StageIndex].Station) {
-        return 'Keine Station in diesem Streckenabschnitt.'
+        return (Get-GameText 'BahnhofJoker.KeineStationInDiesemStreckenabschnitt')
     }
     if ([int]$Game.Battle.Turn -le ([int]$Game.Player.LastStationTurn + 1)) {
-        return 'Bahnhof-Joker darf nicht in aufeinanderfolgenden eigenen Zügen genutzt werden.'
+        return (Get-GameText 'BahnhofJoker.BahnhofJokerDarfNichtInAufeinanderfolgendenEigenen')
     }
     return ''
 }
@@ -50,17 +50,17 @@ function Invoke-StationAction($Game, [string]$Action, [int]$WagonIndex = -1) {
     switch ($Action) {
         'P' {
             $amount = Add-Passengers $player 12 $true
-            $message = ('Bahnhof: +' + $amount + ' Passagiere (maximal 125% je Wagen).')
+            $message = ((Get-GameText 'BahnhofJoker.Bahnhof') + $amount + (Get-GameText 'BahnhofJoker.PassagiereMaximal125JeWagen'))
         }
         'E' {
             $player.Energy = [int]$player.MaxEnergy
-            $message = 'Bahnhof: Energie vollständig aufgefüllt.'
+            $message = (Get-GameText 'BahnhofJoker.BahnhofEnergieVollstandigAufgefullt')
         }
         'R' {
             if ($WagonIndex -lt 0 -or
                 $WagonIndex -ge @($player.Wagons).Count -or
                 -not $player.Wagons[$WagonIndex].Derailed) {
-                $outcome.Message = 'Ungültiger/aktiver Wagen.'
+                $outcome.Message = (Get-GameText 'BahnhofJoker.UngultigerAktiverWagen')
                 return $outcome
             }
 
@@ -76,14 +76,14 @@ function Invoke-StationAction($Game, [string]$Action, [int]$WagonIndex = -1) {
                 $maximum = Get-WagonMaximumHP $wagon
                 $wagon.HP = [Math]::Max(1, [int][Math]::Ceiling($maximum / 2.0))
                 [void](Sync-TrainHealth $player)
-                $message = 'Bahnhof: Wagen wieder angehängt! Alle Effekte sind zurück.'
+                $message = (Get-GameText 'BahnhofJoker.BahnhofWagenWiederAngehangtAlleEffekteSind')
             }
             else {
-                $message = ('Bahnhof: Wiederanhängen ' + $wagon.RepairProgress + '/' + $wagon.RepairNeeded + '. Noch keine Waggoneffekte.')
+                $message = ((Get-GameText 'BahnhofJoker.BahnhofWiederanhangen') + $wagon.RepairProgress + '/' + $wagon.RepairNeeded + (Get-GameText 'BahnhofJoker.NochKeineWaggoneffekte'))
             }
         }
         default {
-            $outcome.Message = 'Unbekannte Bahnhofaktion.'
+            $outcome.Message = (Get-GameText 'BahnhofJoker.UnbekannteBahnhofaktion')
             return $outcome
         }
     }

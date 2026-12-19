@@ -51,15 +51,15 @@ function Action-Attack($Attacker, $Victim, $Stage, [int]$AttackPercentage = 100)
     }
     $damage = [Math]::Max(2, [int][Math]::Floor($power * (Random-Number 65 95) / 100.0))
     $dealt = Deal-Damage $Victim $damage 0
-    return ('{0} greift an: {1} HP Schaden.' -f $Attacker.Name,$dealt)
+    return ((Get-GameText 'SchadenUndAktionen.0GreiftAn1HpSchaden') -f $Attacker.Name,$dealt)
 }
 
 
 # Action-Derail: Spezialaktion: kostet Energie und hat eine feste Erfolgschance auf Entgleisung.
 function Action-Derail($Attacker, $Victim, [int]$Index) {
-    if ($Attacker.Energy -lt 2) { return 'Nicht genug Energie (2 erforderlich).' }
+    if ($Attacker.Energy -lt 2) { return (Get-GameText 'SchadenUndAktionen.NichtGenugEnergie2Erforderlich') }
     if ($Index -lt 0 -or $Index -ge @($Victim.Wagons).Count -or $Victim.Wagons[$Index].Derailed) {
-        return 'Ungültiges Ziel.'
+        return (Get-GameText 'SchadenUndAktionen.UngultigesZiel')
     }
     $Attacker.Energy = [int]$Attacker.Energy - 2
     $small = Deal-Damage $Victim 4 0 $Index
@@ -67,9 +67,9 @@ function Action-Derail($Attacker, $Victim, [int]$Index) {
     # Normale Treffer koennen nun ebenfalls einen Wagen auf 0 HP bringen.
     if ((Random-Number 1 100) -le 60) {
         [void](Derail-Wagon $Victim $Index)
-        return ('Rangiermanöver: ' + (Wagon-Label $Victim.Wagons[$Index]) + ' entgleist! Alle Effekte aus. (+' + $small + ' HP-Schaden)')
+        return ((Get-GameText 'SchadenUndAktionen.Rangiermanover') + (Wagon-Label $Victim.Wagons[$Index]) + (Get-GameText 'SchadenUndAktionen.EntgleistAlleEffekteAus') + $small + (Get-GameText 'SchadenUndAktionen.HpSchadenEnde'))
     }
-    return ('Rangiermanöver gescheitert. Nur ' + $small + ' HP Schaden.')
+    return ((Get-GameText 'SchadenUndAktionen.RangiermanoverGescheitertNur') + $small + (Get-GameText 'SchadenUndAktionen.HpSchaden'))
 }
 
 
@@ -77,10 +77,10 @@ function Action-Derail($Attacker, $Victim, [int]$Index) {
 # Die Prüfung auf vorhandenes Essen erfolgt auch im CLI, damit ein ungültiger
 # Versuch keinen Kampfzug kostet. Die Regel selbst prüft das ebenfalls.
 function Action-Eat($Train) {
-    if ([int]$Train.Food -le 0) { return 'Kein Essen vorhanden.' }
+    if ([int]$Train.Food -le 0) { return (Get-GameText 'SchadenUndAktionen.KeinEssenVorhanden') }
     $Train.Food--
     [void](Add-WagonHealing $Train 20)
-    return 'Essen: +20 HP (bis Maximum).'
+    return (Get-GameText 'SchadenUndAktionen.Essen20HpBisMaximum')
 }
 
 
@@ -88,7 +88,7 @@ function Action-Eat($Train) {
 # Deal-Damage halbiert diesen Treffer und entfernt danach den Schutz.
 function Action-Defend($Train) {
     $Train.Guard = $true
-    return 'Defensive Haltung: nächster Treffer halbiert.'
+    return (Get-GameText 'SchadenUndAktionen.DefensiveHaltungNachsterTrefferHalbiert')
 }
 
 
@@ -100,5 +100,5 @@ function Action-Retreat($Game) {
     $Game.Battle = $null
     $Game.InRun = $false
     $Game.StageIndex = 0
-    return 'Rückzug: Kampf ohne Belohnung abgebrochen.'
+    return (Get-GameText 'SchadenUndAktionen.RuckzugKampfOhneBelohnungAbgebrochen')
 }

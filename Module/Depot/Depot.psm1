@@ -10,6 +10,7 @@ Import-Module (Join-Path $PSScriptRoot '../Anzeige/Anzeige.psd1') -ErrorAction S
 Import-Module (Join-Path $PSScriptRoot '../Speicher/Speicher.psd1') -ErrorAction Stop -DisableNameChecking
 Import-Module (Join-Path $PSScriptRoot '../Wirtschaft/Wirtschaft.psd1') -ErrorAction Stop -DisableNameChecking
 
+. (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
 . (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
 
 # Depot-Preise werden zentral verwaltet, nicht mehr im Menue dupliziert.

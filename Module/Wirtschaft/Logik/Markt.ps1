@@ -47,7 +47,7 @@ function Get-ShopStock($Game, [string]$Id) {
 function Get-ShopPrice($Game, [string]$Id, [int]$BasePrice, [int]$UpgradeLevel = 0) {
     [void](Initialize-EconomyState $Game)
     if ($null -eq $Game.Economy.Demand.PSObject.Properties[$Id]) {
-        throw ('Unbekannte Waren-ID: ' + $Id)
+        throw ((Get-GameText 'Markt.UnbekannteWarenId') + $Id)
     }
     $growth = 1.0 + ([double]$script:EconomyRules.DemandGrowthPercent / 100.0)
     $demand = [Math]::Max(0, [int]$Game.Economy.Demand.$Id)
@@ -66,13 +66,13 @@ function Get-ShopPrice($Game, [string]$Id, [int]$BasePrice, [int]$UpgradeLevel =
 }
 
 function Get-UpgradePrice($Game, [string]$Id, [int]$CurrentLevel) {
-    if (-not $script:EconomyRules.Upgrades.ContainsKey($Id)) { throw 'Unbekanntes Upgrade.' }
+    if (-not $script:EconomyRules.Upgrades.ContainsKey($Id)) { throw (Get-GameText 'Markt.UnbekanntesUpgrade') }
     $base = [int]$script:EconomyRules.Upgrades[$Id].BasePrice
     return (Get-ShopPrice $Game $Id $base $CurrentLevel)
 }
 
 function Get-UpgradeMaximum($Game, [string]$Id) {
-    if (-not $script:EconomyRules.Upgrades.ContainsKey($Id)) { throw 'Unbekanntes Upgrade.' }
+    if (-not $script:EconomyRules.Upgrades.ContainsKey($Id)) { throw (Get-GameText 'Markt.UnbekanntesUpgrade') }
     $category = [string]$Game.Player.Category
     return [int]$script:EconomyRules.Upgrades[$Id].MaxByCategory[$category]
 }
@@ -80,7 +80,7 @@ function Get-UpgradeMaximum($Game, [string]$Id) {
 function Complete-MarketPurchase($Game, [string]$Id) {
     [void](Initialize-EconomyState $Game)
     if ($null -ne $Game.Economy.Stock.PSObject.Properties[$Id]) {
-        if ([int]$Game.Economy.Stock.$Id -le 0) { throw 'Ausverkaufter Artikel darf nicht gekauft werden.' }
+        if ([int]$Game.Economy.Stock.$Id -le 0) { throw (Get-GameText 'Markt.AusverkaufterArtikelDarfNichtGekauftWerden') }
         $Game.Economy.Stock.$Id = [int]$Game.Economy.Stock.$Id - 1
     }
     $Game.Economy.Demand.$Id = [int]$Game.Economy.Demand.$Id + 1

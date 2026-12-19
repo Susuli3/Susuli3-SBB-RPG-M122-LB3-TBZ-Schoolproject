@@ -1,3 +1,13 @@
+## v0.13 - Spielhandbuch und zentrale Sprache
+
+- Hauptmenü: Spielhandbuch statt «Spiel erklären (für Einsteiger)».
+- Elf nach Themen gegliederte Kapitel; Kontextzugriff und Inhaltsverzeichnis.
+- Zentrale bearbeitbare Sprachdatei de-CH.json mit JSON-Schema.
+- Menüs, Anzeigen, zahlreiche Spielmeldungen und statische Beschreibungen nutzen die Sprachdatei.
+- Keine Änderung an Kampf- oder Wirtschaftsregeln; Save-Schema bleibt Version 1.
+- Demo und native Selbsttests um Sprachdatei und Handbuch erweitert.
+- Native PowerShell-Abnahme steht noch aus.
+
 ## v0.12.2 - Aufgeräumte Projektstruktur
 
 - Nur Main und Tests als öffentliche PowerShell-Einstiege im Projektordner.

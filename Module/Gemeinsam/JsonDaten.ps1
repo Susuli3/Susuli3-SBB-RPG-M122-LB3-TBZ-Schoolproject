@@ -25,5 +25,16 @@ function Import-JrpgStaticData([string]$Path) {
     if ($null -eq $data -or $data.Count -eq 0) {
         throw ('Statische Tabelle ist leer: ' + $Path)
     }
+    # Textschlüssel werden erst nach der Schema-Prüfung aufgelöst.
+    # Die Tabellen liefern weiterhin dieselben Feldnamen und Datentypen.
+    foreach ($record in @($data.Values)) {
+        if ($record -isnot [System.Collections.IDictionary]) { continue }
+        foreach ($field in @($record.Keys)) {
+            $value = $record[$field]
+            if ($value -is [string] -and $value.StartsWith('@Text:')) {
+                $record[$field] = Get-GameText $value.Substring(6)
+            }
+        }
+    }
     return $data
 }

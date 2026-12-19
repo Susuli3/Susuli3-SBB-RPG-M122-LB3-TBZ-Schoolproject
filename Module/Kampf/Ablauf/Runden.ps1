@@ -14,7 +14,7 @@ function Turn-Start($Game) {
         $foodBefore = [int]$player.Food
         $player.Food = [Math]::Min(5, $foodBefore + 1)
         if ([int]$player.Food -gt $foodBefore) {
-            Add-GameLog $Game 'Restaurantwagen produziert +1 Essen.'
+            Add-GameLog $Game (Get-GameText 'Runden.EssenProduziert')
         }
     }
     # Eine neue Runde aktualisiert nur den zufaelligen Schwarzfahreranteil;
@@ -91,7 +91,7 @@ function Enemy-Turn($Game) {
         'Heal' {
             $enemy.Food--
             [void](Add-WagonHealing $enemy 15)
-            $message = 'Restaurant: +15 HP.'
+            $message = (Get-GameText 'Runden.Restaurant15Hp')
         }
         default {
             # Spielerstufe 1: 55% gegnerische Angriffskraft.
@@ -110,7 +110,7 @@ function Enemy-Turn($Game) {
         $Game.Battle.Performance.PlayerDerailOccurred = $true
     }
     # Separater Verlauf für Gegnerzüge; wird im Save mitgespeichert.
-    $logEintrag = '[Gegner] ' + $message
+    $logEintrag = (Get-GameText 'Runden.GegnerPraefix') + $message
     Say $logEintrag
     Add-EnemyLog $Game $logEintrag
 }

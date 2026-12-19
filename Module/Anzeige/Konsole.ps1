@@ -85,7 +85,7 @@ function Show-MenuOption([string]$Key, [string]$Description) {
 
 
 # Pause-Info: Wartet auf Enter, damit eine Meldung vor der nächsten Ansicht lesbar bleibt.
-function Pause-Info([string]$Message = 'Weiter mit ENTER') { Read-Host $Message | Out-Null }
+function Pause-Info([string]$Message = (Get-GameText 'Konsole.WeiterMitEnter')) { Read-Host $Message | Out-Null }
 
 
 # Read-Choice: Liest eine Eingabe, entfernt Leerzeichen und macht sie gross für das switch.
@@ -123,7 +123,7 @@ function Test-ConsoleAnimation {
 
 # Show-ConsolePulse: Kurze, optionale Rückmeldung ohne externe Bibliotheken.
 # Cursorposition wird nur verwendet, wenn eine echte Konsole vorliegt.
-function Show-ConsolePulse([string]$Label = 'Aktion') {
+function Show-ConsolePulse([string]$Label = (Get-GameText 'Konsole.Aktion')) {
     if (-not (Test-ConsoleAnimation)) { return }
     try {
         $left = [Console]::CursorLeft
@@ -144,53 +144,47 @@ function Show-ConsolePulse([string]$Label = 'Aktion') {
     catch { } # Ein ungeeigneter Host darf die Spiellogik nie unterbrechen.
 }
 
-# Kompakte Hilfeseiten statt eines langen Pflicht-Tutorials.
-function Show-GameHelp([string]$Topic = 'Start') {
-    Clear-ScreenSafe
-    Show-Section ('HILFE - ' + $Topic.ToUpperInvariant())
-    switch ($Topic.ToUpperInvariant()) {
-        'DEPOT' {
-            Say '    ZIEL: Zuerst eine Fahrt starten. Geld und XP erhältst du im Kampf.'
-            Say '    Zugbau: Gekaufte Wagen müssen im Zug-Builder montiert werden.'
-            Say '    Shop: Wagen sind Ausrüstung, Upgrades wirken dauerhaft.'
-            Say '    Service: Repariert den Zug kostenlos vor der nächsten Fahrt.'
-            Say '    Ein Menüpunkt kann jederzeit mit [0] verlassen werden.'
-        }
-        'SHOP' {
-            Say '    WAGEN: Kaufst du für das Lager. Danach im Builder montieren.'
-            Say '    UPGRADES: Dauerhafte Verbesserungen, keine Verbrauchsitems.'
-            Say '    MARKT: Beute zum Senken der steigenden Nachfragepreise.'
-            Say '    VERTRÄGE: Freiwillige Ziele mit befristetem Einkaufsbonus.'
-            Say '    Fähigkeiten der Wagen werden NICHT als Items gekauft.'
-        }
-        'KAMPF' {
-            Say '    [1] Angriff: Gegner-HP senken, kostet keine Energie.'
-            Say '    [6] Verteidigen: Nächsten Treffer abschwächen.'
-            Say '    [4] Essen: Heilen, wenn du Essen besitzt.'
-            Say '    [A] Spezialaktionen: Entgleisen, Kontrolle, Bahnhof, Fähigkeiten.'
-            Say '    Ein Angriff senkt nicht sofort die Anzahl der Passagiere.'
-            Say '    [8] Wagendetails, [9] speichern, [0] Kampf aufgeben.'
-            Say '    Hilfe, Details und ungültige Eingaben kosten keinen Zug.'
-        }
-        'BUILDER' {
-            Say '    Montierte Wagen sind Teil deines Zuges und kämpfen mit.'
-            Say '    Lagerwagen sind gekauft, aber NICHT Teil der Formation.'
-            Say '    [1] Montieren, [2] Abstellen, [3] umsortieren, [4] verkaufen.'
-            Say '    Der vorderste Wagen ist zuerst Angriffen ausgesetzt.'
-        }
-        'FAHRTEN' {
-            Say '    [1] Beginnt die nächste Etappe oder setzt den Kampf fort.'
-            Say '    Andere Routen, Regionen und Bosszüge sind optional.'
-            Say '    Wenn dein Zug keine HP hat: Im Depot kostenlos reparieren.'
-        }
-        default {
-            Say '    1. Spielstand erstellen und im Depot den Zug ansehen.'
-            Say '    2. Unter "Fahrten" die erste Etappe starten.'
-            Say '    3. Angreifen, verteidigen oder Essen einsetzen.'
-            Say '    4. Nach dem Kampf im Depot reparieren und Wagen kaufen.'
-            Say '    Mit [H] gibt es in wichtigen Menüs jederzeit Hilfe.'
-        }
+# Das Spielhandbuch zeigt ein Kapitel oder das Inhaltsverzeichnis.
+function Get-GameGuideChapters {
+    foreach ($chapter in $script:JrpgLanguage.Handbuch.Kapitel) {
+        # Kopie verhindert, dass Aufrufer den geladenen Text verändern.
+        [pscustomobject]@{ Id = [string]$chapter.Id; Titel = [string]$chapter.Titel; Abschnitte = @($chapter.Abschnitte) }
     }
-    Say ''
-    Pause-Info 'Zurück mit ENTER'
+}
+
+function Show-GameHelp([string]$Topic = 'Start') {
+    $chapters = @(Get-GameGuideChapters)
+    $selected = @($chapters | Where-Object { $_.Id -eq $Topic } | Select-Object -First 1)
+    if ($Topic -eq 'Start') { $selected = @() }
+    while ($true) {
+        Clear-ScreenSafe
+        Show-Section (Get-GameText 'Handbuch.Titel')
+        if ($selected.Count -eq 0) {
+            Say (Get-GameText 'Handbuch.Einleitung')
+            Say ''
+            for ($index = 0; $index -lt $chapters.Count; $index++) {
+                Show-MenuOption ([string]($index + 1)) $chapters[$index].Titel
+            }
+            Show-MenuOption '0' (Get-GameText 'Handbuch.Zurueck')
+            $choice = Read-Choice (Get-GameText 'Handbuch.Kapitelwahl')
+            if ($choice -eq '0' -or $choice -eq '') { return }
+            $number = 0
+            if ([int]::TryParse($choice, [ref]$number) -and $number -ge 1 -and $number -le $chapters.Count) {
+                $selected = @($chapters[$number - 1])
+            }
+            continue
+        }
+        Show-Subsection $selected[0].Titel
+        foreach ($paragraph in $selected[0].Abschnitte) {
+            foreach ($line in @(Split-DisplayText -Text ([string]$paragraph) -Width ([Math]::Max(10, (Get-DisplayWidth) - 4)))) {
+                Say ('    ' + $line)
+            }
+            Say ''
+        }
+        Show-MenuOption 'H' (Get-GameText 'Handbuch.Uebersicht')
+        Show-MenuOption '0' (Get-GameText 'Handbuch.Zurueck')
+        $choice = Read-Choice (Get-GameText 'Handbuch.KapitelNavigation')
+        if ($choice -eq 'H') { $selected = @(); continue }
+        if ($choice -eq '0' -or $choice -eq '') { return }
+    }
 }

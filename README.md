@@ -1,4 +1,4 @@
-# SBB JRPG v0.12.2 - Aufgeräumte Projektstruktur
+# SBB JRPG v0.13 - Spielhandbuch und zentrale Sprache
 
 **Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
 Diese Ausgabe enthaelt den gesamten spielbaren CUI-Stand aus v0.11 sowie die
@@ -206,3 +206,24 @@ ist günstiger als klar gegen Schwächere zu verlieren.
 **Noch nicht implementiert:** grafische WPF-Oberfläche, Weltkarte, automatische
 Live-Disruptionen, automatisch zugeordnete reale Formationsnummern. Reale
 Formation bleibt eine experimentelle, optionale Quelle.
+
+## Spielhandbuch und Sprache
+
+Im Hauptmenü öffnet [H] das Spielhandbuch mit Inhaltsverzeichnis. [H] in
+Depot, Shop, Zugbau, Kampf und Fahrten öffnet das passende Kapitel. Dort
+führt [H] zum Inhaltsverzeichnis und [0] oder ENTER zurück zur vorherigen Ansicht.
+Es werden keine Kampfzüge verbraucht und kein Spielstand verändert.
+
+Texte stehen in `Module/Anzeige/Sprache/de-CH.json`, gruppiert nach Bereich.
+`Hauptmenue.Spielhandbuch` ist die Beschriftung des Hauptmenüeintrags.
+`Handbuch.Kapitel` enthält alle Kapitel: `Id` ist ein stabiler Schlüssel,
+`Titel` die Beschriftung und `Abschnitte` die einzelnen Textabsätze. Neue
+Kapitel können ohne Änderung der Menülogik ergänzt werden. Platzhalter wie
+`{0}` oder `{1}` und erforderliche Leerzeichen beibehalten. JSON wird beim
+Modulimport eingelesen; Spiel nach Änderungen neu starten.
+
+Statische JSON-Definitionen enthalten `@Text:`-Verweise für sichtbare Namen
+und Beschreibungen. Spielwerte, IDs, gespeicherte Namen, alte Protokolle,
+Datenquellenkennungen und frühe Start-/Diagnosetexte bleiben unverändert.
+Testausgaben sind bewusst keine Spielsprache. Die Sprachdatei ist keine
+vollständige Mehrsprachigkeits-Engine.

@@ -103,7 +103,7 @@ function Get-FormationTypes(
         return @(Convert-FormationResponseToTypes $response)
     }
     catch {
-        Say ('[Formation API] Keine nutzbare Formation: ' + $_.Exception.Message)
+        Say ((Get-GameText 'Zugformationen.FormationApiKeineNutzbareFormation') + $_.Exception.Message)
         return @()
     }
 }
