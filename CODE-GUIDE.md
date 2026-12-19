@@ -1,6 +1,6 @@
 ﻿# SBB JRPG – Code-Guide
 
-Dieser Guide erklärt die **vorhandene Architektur von v1.5.2**, ohne die
+Dieser Guide erklärt die **vorhandene Architektur von v1.6**, ohne die
 Spiellogik zu ändern. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
 
@@ -16,10 +16,10 @@ Kampf und Konsolenanzeige.
 
 **Dot-Sourcing** (`. <Pfad>`) lädt die Funktionen aus einer internen `.ps1`
 innerhalb des jeweiligen Modul-Scope. `Import-Module` importiert ein anderes
-Modul; der Router importiert dessen **Manifest**. `Export-ModuleMember` im
-`.psm1` und `FunctionsToExport` im Manifest begrenzen gemeinsam die nach
-aussen sichtbaren Funktionen. Beim Hinzufügen einer neuen öffentlichen
-Funktion müssen in der derzeitigen Architektur **beide Exportlisten** passen.
+Modul; der Router importiert dessen **Manifest**. `FunctionsToExport` im jeweiligen Manifest ist ab v1.6 die **einzige
+Liste der oeffentlichen Funktionen**. Interne Hilfsfunktionen koennen von
+Dateien desselben Moduls weiterhin aufgerufen werden. Die `.psm1`-Datei
+muss ihre Exporte nicht noch einmal wiederholen.
 
 Beispiel aus dem Zugmodul (gekürzt):
 
@@ -32,11 +32,11 @@ $script:WagonTypes = Import-PowerShellDataFile -Path (
 . (Join-Path $PSScriptRoot 'Wagen.ps1')
 . (Join-Path $PSScriptRoot 'Werte.ps1')
 
-Export-ModuleMember -Function 'New-Wagon', 'Get-Stats'
+# Die oeffentlichen Funktionen stehen in Zug.psd1 unter FunctionsToExport.
 ```
 
-Das Beispiel zeigt nur einen Teil des Moduls. Die tatsächliche Datei lädt
-weitere Unterdateien und exportiert weitere Funktionen. Ein Manifest enthält
+Das Beispiel zeigt nur einen Teil des Moduls. Die tatsaechliche Datei laedt
+weitere Unterdateien. Die Exporte bestimmt das Manifest. Ein Manifest enthält
 `RootModule = 'Zug.psm1'`; die eigentliche Logik steht weiter in den `.ps1`.
 Die Manifest-Eigenschaft `FileList` beschreibt Dateien, **lädt sie aber nicht**.
 
@@ -97,6 +97,14 @@ sind **Vorlagen**, keine Spielstände: aktive Passagierzahlen, HP, Energie und
 Upgrades werden weiterhin als Laufzeitobjekte verwaltet und als JSON gespeichert.
 Für komplexe Fähigkeiten bleibt die Logik in `.ps1`, nicht in Tabellen.
 
+### Ergänzungen aus v1.6
+
+- Wagen-Namen, Shop-Beschreibungen und Wagen-Effekttexte lesen gemeinsam
+  die jeweiligen `.psd1`-Definitionen; der Depot-Text wird nicht dupliziert.
+- Der maximale Compliance-Level steht in `Depot/Daten/Upgrades.psd1`.
+- Bahnhof-Reparatur berechnet die HP mit `Get-WagonDefinition`, nicht aus
+  einer zweiten Liste hartcodierter Multiplikatoren.
+
 ## 4. Modulspezifischer Zustand statt globaler Variablen
 
 Vor der Modulaufteilung griffen verschiedene Skripte direkt auf dieselbe
@@ -133,6 +141,58 @@ können damit in einem separaten Testpfad arbeiten, ohne Spielerdateien zu
 Regeln, Ablauf und Anzeige bleiben getrennt: Berechnungen ändern Spielobjekte;
 der Ablauf bestimmt den Zeitpunkt; die Anzeige schreibt Texte. Diese Trennung
 ist wichtiger als möglichst wenige Zeilen Code.
+
+### Strukturierte Aktionen (v1.6)
+
+Vorher erkannte das Kampfmenue den Erfolg einer Bahnhof- oder
+Personengruppen-Aktion durch Pruefung ihrer deutschen Meldung. Das war
+fehleranfaellig: Schon das Umformulieren eines Satzes konnte veraendern,
+ob der Gegner einen Zug bekam.
+
+Jetzt gibt es zwei neue Funktionen:
+
+```powershell
+$ergebnis = Invoke-StationAction $game 'E'
+# $ergebnis.Success
+# $ergebnis.ConsumesTurn
+# $ergebnis.Message
+
+$ergebnis = Invoke-PassengerItemAction $game.Player 'S'
+```
+
+`Battle-Loop` prueft `ConsumesTurn` statt einen Textanfang wie `Bahnhof:`.
+Die aelteren `Use-Station` und `Use-PassengerItem` geben weiterhin die
+bisherigen Textmeldungen zurueck. Dadurch bleiben alte Aufrufer kompatibel.
+
+### Sichere Speicherung (v1.6)
+
+1. `Save-Game` erzeugt den JSON-Text mit der bisherigen Tiefe 24.
+2. Es prueft die notwendigen Spielstrukturen (Version 1, Spieler, Wagen,
+   Route, Etappen und wichtige Werte).
+3. Es schreibt eine temporaere Datei im Zielordner und liest sie zur Probe.
+4. Ist das vorherige Hauptfile gueltig, wird es in die drei Backups rotiert.
+   Ein bereits beschaedigtes Hauptfile ueberschreibt kein gesundes Backup.
+5. Die temporaere Datei ersetzt den Spielstand mittels
+   `[System.IO.File]::Replace`; bei einer Erstspeicherung wird sie verschoben.
+
+`Load-Game` liest erst den Hauptspielstand und versucht bei einem Problem
+backup1 bis backup3. Das wiederhergestellte Spiel wird erst beim naechsten
+normalen Speichern zur Hauptdatei. Der Save-Pfad und das JSON-Schema bleiben
+unveraendert.
+
+### Automatische Tests
+
+`SBB-JRPG-Tests.ps1 -SelfTest` fuehrt weiterhin die bisherigen Mechanik-
+und Layout-Tests aus. Zusaetzlich laedt es `Tests/Regression.ps1` und prueft:
+
+- PowerShell-Syntax aller Skripte/Manifeste/Datentabellen.
+- Erfolg und Zugverbrauch von Bahnhof- und Personengruppen-Aktionen.
+- Bisherige Text-Schnittstellen und Modul-Sichtbarkeit.
+- Save/Load, Backup-Rotation, kaputte JSON-Dateien und Backup-Recovery.
+- Ablehnung unvollstaendiger Spielobjekte ohne Beschaedigung der Save-Datei.
+
+Die neuen Speichertests laufen in einem einmaligen temporaeren Ordner. Ein
+Webzugriff, Pester oder ein echter Spieler-Slot sind nicht erforderlich.
 
 ## 6. Strecken und externe Daten
 
@@ -210,8 +270,8 @@ Save-Game $spiel
 Load-Game
 ```
 
-Bei `CommandNotFoundException` die Importpfade und beide Exportlisten
-(`Export-ModuleMember` im Modul, `FunctionsToExport` im Manifest) prüfen.
+Bei `CommandNotFoundException` die Importpfade und die Exportliste
+`FunctionsToExport` im jeweiligen Manifest pruefen.
 Bei falschem Save-Pfad `Set-SaveFile` überprüfen, bei falschen Streckenenden
 `Set-RouteEndpoints`.
 

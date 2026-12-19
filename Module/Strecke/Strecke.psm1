@@ -21,12 +21,5 @@ $script:EnemyFormations = Import-PowerShellDataFile -Path (Join-Path $PSScriptRo
 . (Join-Path $PSScriptRoot 'FahrplanAPI.ps1')
 . (Join-Path $PSScriptRoot 'Zugformationen.ps1')
 
-# Nur diese Funktionen dürfen andere Module, Tests und CLI aufrufen.
-Export-ModuleMember -Function @(
-    'New-Stage',
-    'Offline-Route',
-    'Set-RouteEndpoints',
-    'Get-Route',
-    'Get-FormationTypes',
-    'New-Enemy'
-)
+# Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
+# in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

@@ -14,9 +14,5 @@ Import-Module (Join-Path $PSScriptRoot '..\Regeln\Regeln.psd1') -ErrorAction Sto
 . (Join-Path $PSScriptRoot 'Runden.ps1')
 . (Join-Path $PSScriptRoot 'Kampfmenue.ps1')
 
-# Nur diese Funktionen dürfen andere Module, Tests und CLI aufrufen.
-Export-ModuleMember -Function @(
-    'Turn-Start',
-    'Enemy-Turn',
-    'Battle-Loop'
-)
+# Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
+# in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

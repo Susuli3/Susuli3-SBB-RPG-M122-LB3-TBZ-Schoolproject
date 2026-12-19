@@ -43,36 +43,149 @@ function Write-SaveBackup([string]$Path) {
 }
 
 
-# Save-Game: Schreibt den gesamten Zustand in die gewählte JSON-Datei und sichert die Vorgängerversion.
+# Test-SaveGameStructure: Prueft nur das notwendige Schema, nicht die Balance.
+# Auch alte Saves aus Version 1 bleiben gueltig, obwohl neue Felder fehlen koennen.
+function Test-SaveGameStructure($Game) {
+    if ($null -eq $Game -or $Game.Version -ne 1) {
+        throw 'Unbekannte oder fehlende Save-Version.'
+    }
+    if ($null -eq $Game.Player -or $null -eq $Game.Route) {
+        throw 'Spieler oder Strecke fehlen im Savefile.'
+    }
+    if ($null -eq $Game.Player.PSObject.Properties['Wagons'] -or
+        $null -eq $Game.Route.PSObject.Properties['Stages']) {
+        throw 'Wagenliste oder Streckenabschnitte fehlen im Savefile.'
+    }
+    if ($null -eq $Game.Player.PSObject.Properties['HP'] -or
+        $null -eq $Game.Player.PSObject.Properties['Money']) {
+        throw 'Wichtige Zugwerte fehlen im Savefile.'
+    }
+    if ($null -ne $Game.Battle -and $null -eq $Game.Battle.Enemy) {
+        throw 'Der gespeicherte Kampf hat keinen Gegner.'
+    }
+    return $true
+}
+
+
+# Read-SaveGameFile: Liest eine JSON-Datei und prueft die Struktur.
+# Gibt das Originalobjekt zurueck; fehlende neuere Eigenschaften werden ergaenzt.
+function Read-SaveGameFile([string]$Path) {
+    $content = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 -ErrorAction Stop
+    $game = ConvertFrom-Json -InputObject $content -ErrorAction Stop
+    [void](Test-SaveGameStructure $game)
+    [void](Update-SaveSchema $game)
+    return $game
+}
+
+
+# Save-Game: Schreibt zuerst eine vollstaendige JSON-Datei im selben Ordner.
+# Erst nachdem sie erfolgreich geschrieben UND gelesen wurde, ersetzt sie
+# die Hauptdatei. Ein Abbruch waehrend des Schreibens laesst den alten Save stehen.
 function Save-Game($Game) {
     if ([string]::IsNullOrWhiteSpace($script:SaveFile)) {
         throw 'Save-Pfad fehlt. Zuerst Set-SaveFile aufrufen.'
     }
+
     $folder = Split-Path -Parent $script:SaveFile
-    if ($folder -and -not (Test-Path $folder)) { New-Item -ItemType Directory -Path $folder -Force | Out-Null }
-    if (Test-Path $script:SaveFile) { Write-SaveBackup $script:SaveFile }
-    # Tiefe 24 stellt sicher, dass geschachtelte Wagen und Kampfobjekte im Save landen.
-    $content = ConvertTo-Json -InputObject $Game -Depth 24
-    [System.IO.File]::WriteAllText($script:SaveFile, $content, (New-Object System.Text.UTF8Encoding($false)))
+    if ($folder -and -not (Test-Path -LiteralPath $folder)) {
+        New-Item -ItemType Directory -Path $folder -Force | Out-Null
+    }
+
+    # Die bisherige JSON-Tiefe und das Dateiformat bleiben unveraendert.
+    $content = ConvertTo-Json -InputObject $Game -Depth 24 -ErrorAction Stop
+    $converted = ConvertFrom-Json -InputObject $content -ErrorAction Stop
+    [void](Test-SaveGameStructure $converted)
+
+    # Eine GUID verhindert Kollisionen bei kurz aufeinanderfolgenden Autosaves.
+    # Der gleiche Ordner ist fuer die atomare Dateiersetzung erforderlich.
+    $tempFile = $script:SaveFile + '.' + [guid]::NewGuid().ToString('N') + '.tmp'
+
+    try {
+        [System.IO.File]::WriteAllText(
+            $tempFile,
+            $content,
+            (New-Object System.Text.UTF8Encoding($false))
+        )
+
+        # Gegen unvollstaendige/ungueltige Dateien pruefen, bevor der Save
+        # und seine vorhandenen Backups angeruehrt werden.
+        [void](Read-SaveGameFile $tempFile)
+
+        if (Test-Path -LiteralPath $script:SaveFile -PathType Leaf) {
+            $previousSaveIsValid = $true
+
+            try {
+                [void](Read-SaveGameFile $script:SaveFile)
+            }
+            catch {
+                $previousSaveIsValid = $false
+                Write-Warning 'Beschaedigter vorheriger Spielstand wird nicht als Backup uebernommen.'
+            }
+
+            if ($previousSaveIsValid) {
+                Write-SaveBackup $script:SaveFile
+            }
+
+            # NTFS/Windows: Die Ziel-Datei wird atomar ersetzt, statt direkt
+            # ueberschrieben. Bei einem Fehler bleibt das vorherige Save erhalten.
+            [System.IO.File]::Replace($tempFile, $script:SaveFile, $null)
+        }
+        else {
+            [System.IO.File]::Move($tempFile, $script:SaveFile)
+        }
+    }
+    finally {
+        if (Test-Path -LiteralPath $tempFile -PathType Leaf) {
+            Remove-Item -LiteralPath $tempFile -Force
+        }
+    }
 }
 
 
-# Load-Game: Lädt JSON und prüft, ob eine bekannte Save-Version mit Zug und Route vorliegt.
+# Load-Game: Versucht zuerst den aktuellen Spielstand, dann backup1 bis backup3.
+# Ein Backup wird nur in den Speicher geladen. Erst der naechste reguläre
+# Save-Game-Aufruf schreibt wieder in die Hauptdatei.
 function Load-Game {
     if ([string]::IsNullOrWhiteSpace($script:SaveFile)) {
         throw 'Save-Pfad fehlt. Zuerst Set-SaveFile aufrufen.'
     }
-    if (-not (Test-Path $script:SaveFile)) { return $null }
-    try {
-        $loaded = Get-Content -Path $script:SaveFile -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($loaded.Version -ne 1 -or $null -eq $loaded.Player -or $null -eq $loaded.Route) {
-            throw 'Falsches Saveformat'
-        }
-        [void](Update-SaveSchema $loaded)
-        return $loaded
+
+    $backupDir = Join-Path (Split-Path -Parent $script:SaveFile) 'backups'
+    $baseName = [System.IO.Path]::GetFileNameWithoutExtension($script:SaveFile)
+    $extension = [System.IO.Path]::GetExtension($script:SaveFile)
+
+    $candidates = @($script:SaveFile)
+    for ($number = 1; $number -le 3; $number++) {
+        $backupFile = Join-Path $backupDir ($baseName + '.backup' + $number + $extension)
+        $candidates += $backupFile
     }
-    catch {
-        Say ('Savefile konnte nicht gelesen werden: ' + $_.Exception.Message)
+
+    $foundFile = $false
+    foreach ($candidate in $candidates) {
+        if (-not (Test-Path -LiteralPath $candidate -PathType Leaf)) {
+            continue
+        }
+
+        $foundFile = $true
+        try {
+            $loadedGame = Read-SaveGameFile $candidate
+
+            if ($candidate -ne $script:SaveFile) {
+                Say ('Backup geladen: ' + [System.IO.Path]::GetFileName($candidate))
+            }
+
+            return $loadedGame
+        }
+        catch {
+            Say ('Savefile konnte nicht gelesen werden: ' +
+                [System.IO.Path]::GetFileName($candidate) + ': ' + $_.Exception.Message)
+        }
+    }
+
+    if (-not $foundFile) {
         return $null
     }
+
+    # Weder Hauptdatei noch Backups liessen sich sicher lesen.
+    return $null
 }

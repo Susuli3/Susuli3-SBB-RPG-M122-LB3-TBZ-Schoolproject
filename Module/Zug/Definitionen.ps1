@@ -24,3 +24,21 @@ function Get-PassengerHPValue([string]$Kind) {
     }
     return [double]$script:WagonTypes.First.HitPointsPerPassenger
 }
+
+
+# Get-WagonLabel: Erstellt die sichtbare Bezeichnung aus der Wagentyp-Tabelle.
+# Das Zug-Modul kann damit seine eigenen Meldungen schreiben, ohne das
+# Anzeige-Modul zurueck importieren zu muessen (keine zirkulaere Abhaengigkeit).
+function Get-WagonLabel($Wagon) {
+    $definition = Get-WagonDefinition ([string]$Wagon.Kind)
+    if ($null -ne $definition) {
+        $name = [string]$definition.Name
+    }
+    else {
+        $name = [string]$Wagon.Kind
+    }
+    if ([int]$Wagon.Decks -gt 1) {
+        $name += ' (Doppelstock)'
+    }
+    return $name
+}

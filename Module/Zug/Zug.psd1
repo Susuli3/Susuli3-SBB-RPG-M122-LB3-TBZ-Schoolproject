@@ -1,16 +1,17 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Zug.psm1'
-    ModuleVersion     = '1.0.0'
+    ModuleVersion     = '1.1.0'
     GUID              = '381f6475-bb96-56cb-8a44-5d208c3be130'
     Author            = 'SBB-JRPG Team'
     Description       = 'Zuege, Wagen, Passagiere, Werte und Entgleisung.'
     PowerShellVersion = '5.1'
 
     # Oeffentliche Funktionen sind explizit aufgelistet.
-    # Bei neuen Exporten auch die Liste in der .psm1 aktualisieren.
+    # Einzige öffentliche Exportliste: die .psm1 wiederholt sie nicht.
     FunctionsToExport = @(
         'Get-WagonDefinition'
+        'Get-WagonLabel'
         'Get-PassengerItemDefinition'
         'New-Wagon'
         'Get-NextTrainEvolution'
@@ -25,6 +26,7 @@
         'Clamp-HP'
         'Eject-Passengers'
         'Add-Passengers'
+        'Invoke-PassengerItemAction'
         'Use-PassengerItem'
     )
     CmdletsToExport   = @()

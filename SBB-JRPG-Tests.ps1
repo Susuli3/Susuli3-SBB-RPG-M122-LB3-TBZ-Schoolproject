@@ -29,6 +29,8 @@ $script:SaveFile = $SavePath
 # Der Save-Pfad liegt im Speicher-Modul, nicht im Tests-Script.
 Set-SaveFile $SavePath
 
+. (Join-Path $PSScriptRoot 'Tests\Regression.ps1')
+
 # ---------- Automatisierte Tests ----------
 # Die Tests pruefen Spielregeln und Persistenz mit der Offline-Strecke.
 # Sie pruefen bewusst keine reale HTTP-Erreichbarkeit.
@@ -340,6 +342,9 @@ function Run-SelfTest {
         (@($singleOption | Where-Object { $_.Length -gt 35 }).Count -eq 0) -and
         (($singleOption -join ' ') -like '*lesbar bleibt.*')
     ) 'Layout: Einzeloptionen werden ohne Abschneiden umgebrochen'
+
+    # Zusatzregressionen in eigener Datei; die bisherigen Tests bleiben erhalten.
+    Run-RegressionTests
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'

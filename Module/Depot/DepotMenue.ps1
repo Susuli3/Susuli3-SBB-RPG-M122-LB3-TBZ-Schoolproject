@@ -34,14 +34,20 @@ function Depot-Loop($Game) {
         $nextEvolution = Get-NextTrainEvolution $Game.Player
 
         # Einmal pro Menueaufbau aus den Datentabellen lesen.
-        $secondClassPrice = [int]((Get-WagonDefinition 'Second').Price)
-        $firstClassPrice = [int]((Get-WagonDefinition 'First').Price)
-        $restaurantPrice = [int]((Get-WagonDefinition 'Restaurant').Price)
+        $secondClass = Get-WagonDefinition 'Second'
+        $secondClassPrice = [int]$secondClass.Price
+        $firstClass = Get-WagonDefinition 'First'
+        $firstClassPrice = [int]$firstClass.Price
+        $restaurant = Get-WagonDefinition 'Restaurant'
+        $restaurantPrice = [int]$restaurant.Price
         $doubleDeckPrice = [int]$script:DepotUpgrades.Doppelstock.Price
         $compliancePrice = [int]$script:DepotUpgrades.Compliance.Price
         $stationJokerPrice = [int]$script:DepotUpgrades.BahnhofJoker.Price
-        $schoolGroupPrice = [int]((Get-PassengerItemDefinition 'S').Price)
-        $vipGroupPrice = [int]((Get-PassengerItemDefinition 'V').Price)
+        $maxComplianceLevel = [int]$script:DepotUpgrades.Compliance.MaxLevel
+        $schoolGroup = Get-PassengerItemDefinition 'S'
+        $schoolGroupPrice = [int]$schoolGroup.Price
+        $vipGroup = Get-PassengerItemDefinition 'V'
+        $vipGroupPrice = [int]$vipGroup.Price
 
         $stationStatus = if ($Game.StationUnlocked) {
             'Freigeschaltet'
@@ -63,16 +69,16 @@ function Depot-Loop($Game) {
         # Die Preise stammen unveraendert aus ihren Definitionstabellen.
         # Lange Erklaerungen werden nicht abgekuerzt, sondern umgebrochen.
         $wagonOptions = @(
-            New-DepotOption '1' '2. Klasse' ('CHF ' + $secondClassPrice) 'Robuster Standardwagen: viele Passagiere, viel HP, wenig Schaden.'
-            New-DepotOption '2' '1. Klasse' ('CHF ' + $firstClassPrice) 'Komfortwagen: weniger Plätze, dafür hoher Schaden pro Passagier.'
-            New-DepotOption '3' 'Restaurant' ('CHF ' + $restaurantPrice) 'Supportwagen: produziert 1 Essen pro Runde im Kampf.'
+            New-DepotOption '1' '2. Klasse' ('CHF ' + $secondClassPrice) ([string]$secondClass.ShopDescription)
+            New-DepotOption '2' '1. Klasse' ('CHF ' + $firstClassPrice) ([string]$firstClass.ShopDescription)
+            New-DepotOption '3' 'Restaurant' ('CHF ' + $restaurantPrice) ([string]$restaurant.ShopDescription)
         )
 
         $upgradeOptions = @()
-        $upgradeOptions += New-DepotOption '4' 'Doppelstock' ('CHF ' + $doubleDeckPrice) '1./2.-Klasse-Wagen auf 2 Stockwerke aufwerten; mehr Kapazität.'
+        $upgradeOptions += New-DepotOption '4' 'Doppelstock' ('CHF ' + $doubleDeckPrice) ([string]$script:DepotUpgrades.Doppelstock.ShopDescription)
 
-        if ($Game.Player.InspectorUpgrade -lt 3) {
-            $upgradeOptions += New-DepotOption '5' 'Compliance' ('CHF ' + $compliancePrice) 'Weniger ungültige Tickets; Kontrollen werden sicherer.'
+        if ($Game.Player.InspectorUpgrade -lt $maxComplianceLevel) {
+            $upgradeOptions += New-DepotOption '5' 'Compliance' ('CHF ' + $compliancePrice) ([string]$script:DepotUpgrades.Compliance.ShopDescription)
         }
         else {
             $upgradeOptions += New-DepotOption '5' 'Compliance' 'MAXIMUM' 'Bereits vollständig verbessert.'
@@ -82,7 +88,7 @@ function Depot-Loop($Game) {
             $upgradeOptions += New-DepotOption '6' 'Bahnhof-Joker' 'FREI' 'Bereits freigeschaltet.'
         }
         else {
-            $upgradeOptions += New-DepotOption '6' 'Bahnhof-Joker' ('CHF ' + $stationJokerPrice) 'Erlaubt Stationsaktionen in Bahnhof-Etappen.'
+            $upgradeOptions += New-DepotOption '6' 'Bahnhof-Joker' ('CHF ' + $stationJokerPrice) ([string]$script:DepotUpgrades.BahnhofJoker.ShopDescription)
         }
 
         if ($nextEvolution.Available) {
@@ -94,9 +100,9 @@ function Depot-Loop($Game) {
         }
 
         $supplyOptions = @(
-            New-DepotOption '8' 'Service' 'GRATIS' 'Stellt HP, Energie, Wagen und Standard-Passagiere wieder her.'
-            New-DepotOption '9' 'Schülergruppe' ('CHF ' + $schoolGroupPrice) 'Einsetzbares Personen-Item für 2.-Klasse-Wagen.'
-            New-DepotOption 'A' 'VIP-Gruppe' ('CHF ' + $vipGroupPrice) 'Einsetzbares Personen-Item für 1.-Klasse-Wagen.'
+            New-DepotOption '8' 'Service' 'GRATIS' ([string]$script:DepotUpgrades.Service.ShopDescription)
+            New-DepotOption '9' 'Schülergruppe' ('CHF ' + $schoolGroupPrice) ([string]$schoolGroup.ShopDescription)
+            New-DepotOption 'A' 'VIP-Gruppe' ('CHF ' + $vipGroupPrice) ([string]$vipGroup.ShopDescription)
         )
 
         # Gemeinsame Maximalbreiten verhindern verschobene [Taste]-Eintraege,
@@ -165,7 +171,7 @@ function Depot-Loop($Game) {
                 }
             }
             '5' {
-                if ($Game.Player.InspectorUpgrade -lt 3) {
+                if ($Game.Player.InspectorUpgrade -lt $maxComplianceLevel) {
                     if (Buy-Item $Game $compliancePrice) {
                         $Game.Player.InspectorUpgrade++
                         foreach ($wagon in @($Game.Player.Wagons)) {

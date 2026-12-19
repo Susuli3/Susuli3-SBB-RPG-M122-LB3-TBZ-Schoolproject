@@ -15,22 +15,5 @@ $script:PassengerGroups = Import-PowerShellDataFile -Path (Join-Path $PSScriptRo
 . (Join-Path $PSScriptRoot 'Werte.ps1')
 . (Join-Path $PSScriptRoot 'Passagiere.ps1')
 
-# Nur diese Funktionen dürfen andere Module, Tests und CLI aufrufen.
-Export-ModuleMember -Function @(
-    'Get-WagonDefinition',
-    'Get-PassengerItemDefinition',
-    'New-Wagon',
-    'Get-NextTrainEvolution',
-    'New-Train',
-    'Derail-Wagon',
-    'Restore-Wagons',
-    'Attach-Wagon',
-    'Has-Restaurant',
-    'Random-Number',
-    'Limit',
-    'Get-Stats',
-    'Clamp-HP',
-    'Eject-Passengers',
-    'Add-Passengers',
-    'Use-PassengerItem'
-)
+# Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
+# in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

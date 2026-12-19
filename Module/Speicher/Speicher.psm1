@@ -15,13 +15,5 @@ Import-Module (Join-Path $PSScriptRoot '..\Anzeige\Anzeige.psd1') -ErrorAction S
 . (Join-Path $PSScriptRoot 'Speicherdateien.ps1')
 . (Join-Path $PSScriptRoot 'SaveSchema.ps1')
 
-# Nur diese Funktionen dürfen andere Module, Tests und CLI aufrufen.
-Export-ModuleMember -Function @(
-    'New-Game',
-    'Set-SaveFile',
-    'Get-SaveFile',
-    'Write-SaveBackup',
-    'Save-Game',
-    'Load-Game',
-    'Update-SaveSchema'
-)
+# Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
+# in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

@@ -118,12 +118,13 @@ function Battle-Loop($Game) {
                         $answer = Read-Choice 'Eigene Wagennummer'
                         if ($answer -match '^\d+$') { $index = [int]$answer - 1 }
                     }
-                    $result = Use-Station $Game $option $index
-                    Say $result
-                    if ($result -like 'Bahnhof:*') {
-                        Add-GameLog $Game $result
+                    $result = Invoke-StationAction $Game $option $index
+                    Say $result.Message
+                    if ($result.ConsumesTurn) {
+                        Add-GameLog $Game $result.Message
                         $actionUsed = $true
-                    } else {
+                    }
+                    else {
                         Pause-Info
                     }
                 }
@@ -141,12 +142,13 @@ function Battle-Loop($Game) {
                 Show-MenuOption 'V' (Person-ItemDescription 'V')
                 Say ''
                 $type = Read-Choice '  Personengruppe'
-                $result = Use-PassengerItem $player $type
-                Say $result
-                if ($result -like 'Personen-Item:*') {
-                    Add-GameLog $Game $result
+                $result = Invoke-PassengerItemAction $player $type
+                Say $result.Message
+                if ($result.ConsumesTurn) {
+                    Add-GameLog $Game $result.Message
                     $actionUsed = $true
-                } else {
+                }
+                else {
                     Pause-Info
                 }
             }

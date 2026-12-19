@@ -7,43 +7,25 @@ Diese Implementierungsdatei wird von Anzeige.psm1 dot-sourced.
 Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 #>
 
-# Wagon-Label: Ersetzt interne englische Wagen-Typen durch lesbare deutsche Bezeichnungen.
+# Wagon-Label: Bestehende Anzeige-Funktion fuer alle Spielansichten.
+# Die Bezeichnung kommt aus dem Zug-Modul; dort liegen auch die Wagentypen.
 function Wagon-Label($Wagon) {
-    # Der sichtbare Name wird aus derselben Vorlage wie Kapazitaet und Preis gelesen.
-    $wagonDefinition = Get-WagonDefinition ([string]$Wagon.Kind)
-    if ($null -ne $wagonDefinition) {
-        $name = [string]$wagonDefinition.Name
-    }
-    else {
-        $name = [string]$Wagon.Kind
-    }
-    if ([int]$Wagon.Decks -gt 1) { $name += ' (Doppelstock)' }
-    return $name
+    return (Get-WagonLabel $Wagon)
 }
-
 
 # Wagon-EffectText: Liefert die Beschreibung eines Wagen-Effekts für das Depot.
 function Wagon-EffectText($Wagon) {
-    switch ($Wagon.Kind) {
-        'Second' {
-            if ([int]$Wagon.Decks -gt 1) {
-                return 'Viele Plätze, viel HP, wenig Schaden. Doppelstock = extra Kapazität.'
-            }
-            return 'Viele Plätze, viel HP, wenig Schaden.'
-        }
-        'First' {
-            if ([int]$Wagon.Decks -gt 1) {
-                return 'Weniger Plätze, dafür hoher Schaden. Doppelstock = mehr Komfort-Plätze.'
-            }
-            return 'Weniger Plätze, dafür hoher Schaden.'
-        }
-        'Restaurant' {
-            return 'Produziert pro eigener Runde 1 Essen. Essen heilt im Kampf.'
-        }
-        default { return 'Spezialwagen.' }
+    $definition = Get-WagonDefinition ([string]$Wagon.Kind)
+    if ($null -eq $definition) {
+        return 'Spezialwagen.'
     }
-}
 
+    if ([int]$Wagon.Decks -gt 1 -and $definition.ContainsKey('DoubleDeckDescription')) {
+        return [string]$definition.DoubleDeckDescription
+    }
+
+    return [string]$definition.EffectDescription
+}
 
 # Person-ItemDescription: Erklärt die zwei derzeitigen Verbrauchsgegenstände für Passagiergruppen.
 function Person-ItemDescription([string]$Code) {

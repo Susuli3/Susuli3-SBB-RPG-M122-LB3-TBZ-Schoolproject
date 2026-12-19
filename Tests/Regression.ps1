@@ -1,0 +1,180 @@
+﻿#requires -Version 5.1
+<#
+Regression.ps1 - Zusatztests fuer die v1.6-Architektur.
+
+Wird vom vorhandenen -SelfTest geladen und niemals beim normalen Spielen.
+Jeder Speichertest verwendet einen eigenen temporaeren Ordner. Spieler-Saves
+werden nicht beruehrt, auch wenn ein Test fehlschlaegt.
+#>
+
+function Run-RegressionTests {
+    Show-Subsection 'REGRESSIONSTESTS V1.6'
+
+    # Parser-Pruefung ohne Zusatzprogramme: alle Quell- und Daten-Dateien.
+    # Damit fallen versehentlich unvollstaendige Klammern oder Syntaxfehler
+    # schon bei -SelfTest auf, bevor die Menues gespielt werden.
+    $projectFolder = Split-Path -Parent $PSScriptRoot
+    $sourceFiles = Get-ChildItem -LiteralPath $projectFolder -Recurse -File |
+        Where-Object { $_.Extension -in '.ps1', '.psm1', '.psd1' }
+
+    $syntaxErrors = @()
+    foreach ($file in $sourceFiles) {
+        $tokens = $null
+        $errors = $null
+        [System.Management.Automation.Language.Parser]::ParseFile(
+            $file.FullName, [ref]$tokens, [ref]$errors
+        ) | Out-Null
+
+        foreach ($error in @($errors)) {
+            $syntaxErrors += ($file.Name + ': ' + $error.Message)
+        }
+    }
+
+    if ($syntaxErrors.Count -gt 0) {
+        throw ('Syntaxfehler gefunden: ' + ($syntaxErrors -join "`n"))
+    }
+    Assert-True $true ('Syntax aller ' + @($sourceFiles).Count + ' PowerShell-Dateien gueltig')
+
+    # Das neue Ergebnisobjekt muss Gameplay-Entscheidungen ohne Textvergleich erlauben.
+    $stationGame = New-Game (Offline-Route)
+    $stationGame.StationUnlocked = $true
+    $stationGame.Battle = [pscustomobject]@{
+        Enemy = (New-Enemy $stationGame)
+        Turn = 1
+        TurnStarted = 0
+        BattleLog = @()
+    }
+
+    $stationSuccess = Invoke-StationAction $stationGame 'E'
+    Assert-True (
+        $stationSuccess.Success -and
+        $stationSuccess.ConsumesTurn -and
+        ($stationSuccess.Message -eq 'Bahnhof: Energie vollständig aufgefüllt.') -and
+        ($stationGame.Player.LastStationTurn -eq 1)
+    ) 'Bahnhof: Erfolg und Spielzugverbrauch sind strukturierte Werte'
+
+    $stationGame.Battle.Turn = 2
+    $stationBlocked = Invoke-StationAction $stationGame 'E'
+    Assert-True (
+        (-not $stationBlocked.Success) -and
+        (-not $stationBlocked.ConsumesTurn) -and
+        ($stationGame.Player.LastStationTurn -eq 1)
+    ) 'Bahnhof: Gesperrte Aktion verbraucht keinen Zug'
+
+    $itemGame = New-Game (Offline-Route)
+    $itemGame.Player.SchoolGroups = 1
+    $passengersBefore = [int]$itemGame.Player.Wagons[0].Passengers
+
+    $itemSuccess = Invoke-PassengerItemAction $itemGame.Player 'S'
+    Assert-True (
+        $itemSuccess.Success -and
+        $itemSuccess.ConsumesTurn -and
+        ($itemGame.Player.SchoolGroups -eq 0) -and
+        ($itemGame.Player.Wagons[0].Passengers -eq ($passengersBefore + 6))
+    ) 'Personengruppe: Erfolgreiche Verwendung ist ein strukturierter Spielzug'
+
+    $itemBlocked = Invoke-PassengerItemAction $itemGame.Player 'S'
+    Assert-True (
+        (-not $itemBlocked.Success) -and
+        (-not $itemBlocked.ConsumesTurn) -and
+        ($itemGame.Player.SchoolGroups -eq 0)
+    ) 'Personengruppe: Fehlender Gegenstand verbraucht keinen Zug'
+
+    # Die bisherige Schnittstelle bleibt erhalten, falls andere Aufrufer
+    # noch eine Zeichenkette statt eines Ergebnisobjekts erwarten.
+    $legacyGame = New-Game (Offline-Route)
+    $legacyGame.Player.VIPGroups = 1
+    $legacyMessage = Use-PassengerItem $legacyGame.Player 'V'
+    Assert-True (
+        ($legacyMessage -is [string]) -and
+        $legacyMessage.StartsWith('Personen-Item:')
+    ) 'Personengruppe: Alte Text-Schnittstelle bleibt kompatibel'
+
+    # Daten aus einer einzigen Quelle statt hartcodierter Anzeigetexte.
+    $wagonDefinition = Get-WagonDefinition 'Second'
+    $wagon = New-Wagon 'Second' 1 20
+    Assert-True (
+        ((Wagon-EffectText $wagon) -eq $wagonDefinition.EffectDescription) -and
+        ($wagonDefinition.ShopDescription -like 'Robuster Standardwagen:*')
+    ) 'Wagen: Anzeige und Depot haben gemeinsame Datendefinitionen'
+
+    # Interne Funktionen sollen nicht als API fuer die CLI sichtbar sein.
+    $privateFunction = Get-Command -Name 'Test-SaveGameStructure' -ErrorAction SilentlyContinue
+    Assert-True ($null -eq $privateFunction) 'Modulschnittstellen: Speicher-Hilfsfunktion bleibt privat'
+
+    # Alle Speichertests arbeiten in einem isolierten temporaeren Verzeichnis.
+    $originalSavePath = Get-SaveFile
+    $testFolder = Join-Path ([System.IO.Path]::GetTempPath()) (
+        'SBB-JRPG-v1.6-' + [guid]::NewGuid().ToString('N')
+    )
+    New-Item -ItemType Directory -Path $testFolder -Force | Out-Null
+
+    try {
+        $testSavePath = Join-Path $testFolder 'regression.json'
+        Set-SaveFile $testSavePath
+
+        $saveGame = New-Game (Offline-Route)
+        $saveGame.Player.Money = 234
+        Save-Game $saveGame
+        $saveGame.Player.Money = 345
+        Save-Game $saveGame
+
+        $loadedGame = Load-Game
+        Assert-True (
+            ($loadedGame.Player.Money -eq 345) -and
+            (Test-Path -LiteralPath (Join-Path $testFolder 'backups\regression.backup1.json'))
+        ) 'Speichern: Aktueller Spielstand und Backup 1 stimmen'
+
+        # JSON-Schreibfehler simulieren: Das gueltige Backup muss erhalten bleiben.
+        [System.IO.File]::WriteAllText($testSavePath, '{ unvollstaendiges JSON')
+        $recovered = Load-Game
+        Assert-True (
+            ($null -ne $recovered) -and
+            ($recovered.Player.Money -eq 234)
+        ) 'Wiederherstellung: Backup 1 wird nach JSON-Schaden geladen'
+
+        # Auch bei einer neuen Speicherung darf das kaputte Hauptfile das
+        # letzte gesunde Backup nicht ueberschreiben.
+        $recovered.Player.Money = 456
+        Save-Game $recovered
+        $healthyBackup = Join-Path $testFolder 'backups\regression.backup1.json'
+        $backupGame = Get-Content -LiteralPath $healthyBackup -Raw -Encoding UTF8 |
+            ConvertFrom-Json -ErrorAction Stop
+        Assert-True (
+            ($backupGame.Player.Money -eq 234) -and
+            ((Load-Game).Player.Money -eq 456)
+        ) 'Wiederherstellung: Ein beschaedigtes Hauptfile wird nicht als Backup gesichert'
+
+        # Eine unvollstaendige Eingabestruktur darf den vorhandenen
+        # gueltigen Spielstand nicht zerstoeren.
+        $invalidGame = New-Game (Offline-Route)
+        $invalidGame.Route = [pscustomobject]@{ Source = 'Kaputt' }
+        $writeWasRejected = $false
+        try {
+            Save-Game $invalidGame
+        }
+        catch {
+            $writeWasRejected = $true
+        }
+
+        Assert-True (
+            $writeWasRejected -and
+            ((Load-Game).Player.Money -eq 456)
+        ) 'Speichern: Ungueltige Spielstruktur ersetzt keine gueltige Datei'
+
+        # Liegt nur das Backup vor, darf ein bestehender Slot wieder geladen
+        # werden, ohne dass ein neuer Spielstand erstellt werden muss.
+        Remove-Item -LiteralPath $testSavePath -Force
+        $recoveredWithoutMain = Load-Game
+        Assert-True (
+            ($null -ne $recoveredWithoutMain) -and
+            ($recoveredWithoutMain.Player.Money -eq 234)
+        ) 'Wiederherstellung: Laden funktioniert auch ohne Hauptdatei'
+    }
+    finally {
+        if (-not [string]::IsNullOrWhiteSpace($originalSavePath)) {
+            Set-SaveFile $originalSavePath
+        }
+        Remove-Item -LiteralPath $testFolder -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}

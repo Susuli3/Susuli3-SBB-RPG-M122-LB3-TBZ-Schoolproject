@@ -3,9 +3,24 @@
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v1.5.2. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v1.6. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
 
-## v1.5.2 – Layout-Reparatur (aktuell)
+## v1.6 – Stabilitaet, strukturierte Aktionen und sichere Saves (aktuell)
+
+**Grundlage:** v1.5.2 mit Dokumentationsarchiv.
+
+- Weitere automatische Regressionstests ohne zusaetzliche Pflichtmodule.
+- Bahnhof- und Personengruppen-Aktionen geben strukturierte Ergebnisse an
+  den Kampfablauf; Texte bestimmen nicht mehr den Zugverbrauch.
+- Atomare Save-Ersetzung und Wiederherstellung aus drei Backups.
+- Statische Beschreibungstexte und Compliance-Grenzen in `.psd1`-Tabellen.
+- Modulmanifeste als einzige Quelle der Funktions-Exporte; Zug ist nicht
+  mehr auf die Anzeige fuer Wagen-Bezeichnungen angewiesen.
+- Keine beabsichtigte Aenderung an Balancing, API, WPF oder Save-Feldnamen.
+
+Einzelheiten: `Versions/AENDERUNGEN-v1.6.md`.
+
+## v1.5.2 – Layout-Reparatur
 
 **Grundlage:** v1.5.1.
 

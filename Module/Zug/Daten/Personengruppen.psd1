@@ -7,6 +7,7 @@
         InventoryProperty = 'SchoolGroups'
         Price             = 12
         Description       = 'Schülergruppe: füllt einen aktiven 2.-Klasse-Wagen mit bis zu 6 Passagieren.'
+        ShopDescription   = 'Einsetzbares Personen-Item für 2.-Klasse-Wagen.'
     }
 
     V = @{
@@ -16,5 +17,6 @@
         InventoryProperty = 'VIPGroups'
         Price             = 15
         Description       = 'VIP-Gruppe: füllt einen aktiven 1.-Klasse-Wagen mit bis zu 4 Passagieren.'
+        ShopDescription   = 'Einsetzbares Personen-Item für 1.-Klasse-Wagen.'
     }
 }

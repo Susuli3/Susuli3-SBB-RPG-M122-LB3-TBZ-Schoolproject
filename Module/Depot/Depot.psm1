@@ -15,9 +15,5 @@ $script:DepotUpgrades = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot
 . (Join-Path $PSScriptRoot 'DepotService.ps1')
 . (Join-Path $PSScriptRoot 'DepotMenue.ps1')
 
-# Nur diese Funktionen dürfen andere Module, Tests und CLI aufrufen.
-Export-ModuleMember -Function @(
-    'Buy-Item',
-    'Repair-TrainAtDepot',
-    'Depot-Loop'
-)
+# Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
+# in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

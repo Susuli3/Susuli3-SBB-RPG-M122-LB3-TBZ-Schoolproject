@@ -12,31 +12,5 @@ Import-Module (Join-Path $PSScriptRoot '..\Zug\Zug.psd1') -ErrorAction Stop -Dis
 . (Join-Path $PSScriptRoot 'Meldungen.ps1')
 . (Join-Path $PSScriptRoot 'Zuganzeigen.ps1')
 
-# Nur diese Funktionen dürfen andere Module, Tests und CLI aufrufen.
-Export-ModuleMember -Function @(
-    'Say',
-    'Clear-ScreenSafe',
-    'Show-Section',
-    'Show-Subsection',
-    'Show-MenuOption',
-    'Format-InlineFields',
-    'Show-InlineFields',
-    'Format-MenuOptions',
-    'Format-WagonRows',
-    'Show-MenuOptions',
-    'Pause-Info',
-    'Read-Choice',
-    'Add-GameLog',
-    'Add-EnemyLog',
-    'Show-BattleLogs',
-    'Show-RecentLog',
-    'Wagon-Label',
-    'Wagon-EffectText',
-    'Person-ItemDescription',
-    'Show-BattleSummary',
-    'Show-DepotTrainSummary',
-    'Show-WagonGrid',
-    'Show-Train',
-    'Show-Stage',
-    'Get-RouteSourceLabel'
-)
+# Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
+# in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.

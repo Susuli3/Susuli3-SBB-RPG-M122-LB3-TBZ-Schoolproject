@@ -58,30 +58,63 @@ function Add-Passengers($Train, [int]$Count, [bool]$AllowOvercrowding = $true) {
 }
 
 
-# Use-PassengerItem: Verbraucht eine Schüler-/VIP-Gruppe; fügt passend zur Klasse neue Fahrgäste hinzu.
-function Use-PassengerItem($Train, [string]$Type) {
-    # Verbrauchbares Personen-Item: im Gegensatz zum Bahnhof überall nutzbar.
+# Invoke-PassengerItemAction: Fuehrt die Aktion aus und gibt ein klares Ergebnis zurueck.
+# Die Spiellogik muss die angezeigte Meldung nicht mehr nach Textmustern pruefen.
+# Erfolg und Verbrauch eines Kampfzuges sind damit unabhaengig von Uebersetzungen.
+function Invoke-PassengerItemAction($Train, [string]$Type) {
+    $outcome = [pscustomobject]@{
+        Success      = $false
+        ConsumesTurn = $false
+        Message      = ''
+    }
+
     $itemDefinition = Get-PassengerItemDefinition $Type
     if ($null -eq $itemDefinition) {
-        return 'Unbekannter Personentyp.'
+        $outcome.Message = 'Unbekannter Personentyp.'
+        return $outcome
     }
+
     $kind = [string]$itemDefinition.WagonKind
     $amount = [int]$itemDefinition.Passengers
-    $property = [string]$itemDefinition.InventoryProperty
-    if ([int]$Train.$property -le 0) {
-        return 'Keine solche Personengruppe im Inventar.'
+    $inventoryProperty = [string]$itemDefinition.InventoryProperty
+
+    if ([int]$Train.$inventoryProperty -le 0) {
+        $outcome.Message = 'Keine solche Personengruppe im Inventar.'
+        return $outcome
     }
+
     foreach ($wagon in @($Train.Wagons)) {
-        if ($wagon.Kind -ne $kind -or $wagon.Derailed) { continue }
+        if ($wagon.Kind -ne $kind -or $wagon.Derailed) {
+            continue
+        }
+
         $maximum = [int][Math]::Ceiling($wagon.Capacity * 1.25)
-        $addedPassengers = [Math]::Min($amount, [Math]::Max(0, $maximum - [int]$wagon.Passengers))
-        if ($addedPassengers -le 0) { continue }
+        $freeSpace = [Math]::Max(0, $maximum - [int]$wagon.Passengers)
+        $addedPassengers = [Math]::Min($amount, $freeSpace)
+        if ($addedPassengers -le 0) {
+            continue
+        }
+
         $wagon.Passengers = [int]$wagon.Passengers + $addedPassengers
-        $Train.$property = [int]$Train.$property - 1
-        $unitHP = Get-PassengerHPValue $kind
-        $Train.HP = [int]$Train.HP + [int][Math]::Ceiling($addedPassengers * $unitHP)
+        $Train.$inventoryProperty = [int]$Train.$inventoryProperty - 1
+        $hitPointsPerPassenger = Get-PassengerHPValue $kind
+        $Train.HP = [int]$Train.HP + [int][Math]::Ceiling($addedPassengers * $hitPointsPerPassenger)
         Clamp-HP $Train
-        return ('Personen-Item: +' + $addedPassengers + ' Passagiere in ' + (Wagon-Label $wagon))
+
+        $outcome.Success = $true
+        $outcome.ConsumesTurn = $true
+        $outcome.Message = ('Personen-Item: +' + $addedPassengers + ' Passagiere in ' + (Get-WagonLabel $wagon))
+        return $outcome
     }
-    return 'Kein geeigneter aktiver Wagen mit Platz.'
+
+    $outcome.Message = 'Kein geeigneter aktiver Wagen mit Platz.'
+    return $outcome
+}
+
+
+# Use-PassengerItem: Bestehende Text-Schnittstelle bleibt kompatibel.
+# Andere Module und die alten Tests koennen weiterhin eine Zeichenkette erwarten.
+function Use-PassengerItem($Train, [string]$Type) {
+    $outcome = Invoke-PassengerItemAction $Train $Type
+    return [string]$outcome.Message
 }

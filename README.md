@@ -1,4 +1,4 @@
-﻿# SBB JRPG v1.5.2 – PowerShell-Spiel (ICT M122)
+﻿# SBB JRPG v1.6 – PowerShell-Spiel (ICT M122)
 
 Ein rundenbasiertes Zug-JRPG für **Windows PowerShell 5.1**. Du steuerst einen
 Zug, kämpfst gegen andere Züge, kaufst Wagen und Verbesserungen im Depot und
@@ -56,7 +56,9 @@ Standardmässig sind Start und Ziel **Zürich HB** und **Bern**. Andere Orte:
   Nach einer Niederlage kommst du mit 0 HP zurück; erst Service `[8]` stellt
   den Zug wieder her.
 - **Spielstände:** JSON, Save-Slots, Autosave und drei rotierende Backups je
-  Spielstand. Alte Saves werden über `Update-SaveSchema` ergänzt; Schema-Version 1.
+  Spielstand. Neue Saves werden vor dem Ersetzen als temporaere Datei geprueft.
+  Wenn die Hauptdatei beschaedigt ist, wird das juengste gueltige Backup geladen.
+  Alte Saves werden ueber `Update-SaveSchema` ergaenzt; Schema-Version 1.
 
 ## Live-Daten und Offline-Modus
 
@@ -77,7 +79,7 @@ und bei `Zugstatus und Strecke` erkennbar:
 Auslastungsstufe nachgewiesen. Echte Gegnerformationen bleiben experimentell.
 Das sind bestehende Einschränkungen, keine Neuerungen dieser Dokumentation.
 
-## Darstellung in v1.5.2
+## Darstellung und Stabilitaet in v1.6
 
 `Module/Anzeige/Raster.ps1` berechnet Abstände und Textumbrüche dynamisch,
 **ohne** das vertraute Interface in Tabellen mit Spaltenüberschriften zu
@@ -97,6 +99,7 @@ Die Spieltexte und der Code enthalten keine Emojis.
 SBB-JRPG/
 ├── SBB-JRPG-Main.ps1                   Spiel-Launcher und Hauptmenü
 ├── SBB-JRPG-Tests.ps1                  -SelfTest und -Demo
+├── Tests/                              Zusätzliche automatische Regressionstests
 ├── SBB-JRPG-Core-Modules-Router.ps1    Importiert sieben Module
 ├── Module/
 │   ├── Zug/                            Wagen, Passagiere und Zugwerte
@@ -112,12 +115,28 @@ SBB-JRPG/
 │       └── Daten/                      Upgrade-Preise
 ├── README.md
 ├── CODE-GUIDE.md
-└── CHANGELOG.md
+├── CHANGELOG.md
+└── Versions/                           Versionseigene Änderungsnotizen
 ```
 
 Jedes der sieben Module besitzt eine gleichnamige `.psm1` und `.psd1` im
 Modulordner. Die **Daten-`.psd1`** liegen dagegen in `Daten/`. Das ist die
 konventionelle Unterscheidung zwischen Modulmanifest und Spieldatentabelle.
+
+## Was v1.6 anders macht
+
+- Der Kampfablauf verwendet ausdrueckliche Aktionsergebnisse mit `Success`,
+  `ConsumesTurn` und `Message`. Bisherige Textfunktionen bleiben verfuegbar.
+- Das Speichermodul prueft neue JSON-Dateien **vor** dem atomaren Ersetzen
+  und kann `backup1`, `backup2` oder `backup3` einlesen.
+- Depot-Texte, Wagen-Effekttexte und Upgrade-Grenzen stammen nun aus ihren
+  vorhandenen `.psd1`-Datentabellen statt aus mehrfachen Textkonstanten.
+- Die Modulmanifeste sind die einzige Liste oeffentlicher Funktionen.
+- `Tests/Regression.ps1` erweitert `-SelfTest` um Syntax-, Speicher-,
+  Modul- und Aktionsergebnis-Tests. Es braucht weder Pester noch Internet.
+
+Diese Version aendert keine beabsichtigten Kampfwerte, Kosten oder Ausgaben.
+Die API wird nicht erweitert; WPF ist weiterhin ein separates Vorhaben.
 
 ## Bestehende Spielstände übernehmen
 

@@ -16,18 +16,5 @@ Import-Module (Join-Path $PSScriptRoot '..\..\Strecke\Strecke.psd1') -ErrorActio
 . (Join-Path $PSScriptRoot 'GegnerKI.ps1')
 . (Join-Path $PSScriptRoot 'KampfstartUndEnde.ps1')
 
-# Nur diese Funktionen dürfen andere Module, Tests und CLI aufrufen.
-Export-ModuleMember -Function @(
-    'Deal-Damage',
-    'Action-Attack',
-    'Action-Derail',
-    'Action-Eat',
-    'Action-Defend',
-    'Action-Retreat',
-    'Can-Use-Station',
-    'Use-Station',
-    'Inspector-Check',
-    'Select-EnemyAction',
-    'Begin-Battle',
-    'End-Battle'
-)
+# Die öffentliche Schnittstelle steht ausschliesslich unter FunctionsToExport
+# in der gleichnamigen .psd1-Datei. Alle internen Hilfsfunktionen bleiben privat.
