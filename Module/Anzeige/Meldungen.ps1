@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Meldungen.ps1 - Ereignisprotokolle
 Fuehrt getrennte Listen für Spieler- und Gegnermeldungen.

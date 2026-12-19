@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Speicherdateien.ps1 - Speichern und Laden
 Verwaltet den Save-Pfad, JSON-Dateien und drei Sicherungsstufen.
@@ -71,7 +71,7 @@ function Test-SaveGameStructure($Game) {
 # Gibt das Originalobjekt zurueck; fehlende neuere Eigenschaften werden ergaenzt.
 function Read-SaveGameFile([string]$Path) {
     $content = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 -ErrorAction Stop
-    $game = ConvertFrom-Json -InputObject $content -ErrorAction Stop
+    $game = ConvertFrom-Json -InputObject $content -DateKind String -ErrorAction Stop
     [void](Test-SaveGameStructure $game)
     [void](Update-SaveSchema $game)
     return $game
@@ -93,14 +93,14 @@ function Save-Game($Game) {
 
     # Die bisherige JSON-Tiefe und das Dateiformat bleiben unveraendert.
     $content = ConvertTo-Json -InputObject $Game -Depth 24 -ErrorAction Stop
-    $converted = ConvertFrom-Json -InputObject $content -ErrorAction Stop
+    $converted = ConvertFrom-Json -InputObject $content -DateKind String -ErrorAction Stop
     [void](Test-SaveGameStructure $converted)
 
     # Eine GUID verhindert Kollisionen bei kurz aufeinanderfolgenden Autosaves.
     # Der gleiche Ordner ist fuer die atomare Dateiersetzung erforderlich.
     $tempFile = $script:SaveFile + '.' + [guid]::NewGuid().ToString('N') + '.tmp'
 
-    # File.Replace benötigt in Windows PowerShell 5.1 einen echten Backup-Pfad.
+    # Windows-Dateiersetzung benutzt weiterhin einen eigenen Backup-Pfad.
     # Bei $null kann die PowerShell-Bindung stattdessen eine leere Zeichenkette
     # an .NET übergeben. Das führt bei wiederholtem Speichern zu einem Fehler.
     # Diese zusätzliche Sicherung wird nur für die atomare Ersetzung benutzt.
@@ -136,12 +136,19 @@ function Save-Game($Game) {
 
             # NTFS/Windows: Die Ziel-Datei wird atomar ersetzt, statt direkt
             # ueberschrieben. Ein vollstaendiger Backup-Pfad vermeidet den
-            # PowerShell-5.1-Fehler bei der Uebergabe von $null an File.Replace.
-            [System.IO.File]::Replace(
-                $tempFile,
-                $script:SaveFile,
-                $replaceBackupFile
-            )
+            # Fehler bei der Uebergabe von $null an File.Replace.
+            if ($IsWindows) {
+                [System.IO.File]::Replace(
+                    $tempFile,
+                    $script:SaveFile,
+                    $replaceBackupFile
+                )
+            }
+            else {
+                # Unix: auf demselben Dateisystem durch atomisches Umbenennen
+                # ersetzen. Die drei Spielstands-Backups wurden schon erstellt.
+                [System.IO.File]::Move($tempFile, $script:SaveFile, $true)
+            }
         }
         else {
             [System.IO.File]::Move($tempFile, $script:SaveFile)

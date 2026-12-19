@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Strecke.psm1 - Live-Fahrplan, Offline-Daten und Gegnerformationen. Nur hier gibt es HTTP-Aufrufe.
 Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.
@@ -9,12 +9,12 @@ Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 $script:From = 'Zürich HB'
 $script:To = 'Bern'
 
-Import-Module (Join-Path $PSScriptRoot '..\Zug\Zug.psd1') -ErrorAction Stop -DisableNameChecking
-Import-Module (Join-Path $PSScriptRoot '..\Anzeige\Anzeige.psd1') -ErrorAction Stop -DisableNameChecking
+Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -DisableNameChecking
+Import-Module (Join-Path $PSScriptRoot '../Anzeige/Anzeige.psd1') -ErrorAction Stop -DisableNameChecking
 
 # Offline-Strecke und Gegner-Vorlagen sind reine Daten, keine HTTP-Abfragen.
-$script:OfflineTrackDefinition = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot 'Daten\OfflineStrecken.psd1') -ErrorAction Stop
-$script:EnemyFormations = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot 'Daten\Gegnerformationen.psd1') -ErrorAction Stop
+$script:OfflineTrackDefinition = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot 'Daten/OfflineStrecken.psd1') -ErrorAction Stop
+$script:EnemyFormations = Import-PowerShellDataFile -Path (Join-Path $PSScriptRoot 'Daten/Gegnerformationen.psd1') -ErrorAction Stop
 
 . (Join-Path $PSScriptRoot 'Streckenmodelle.ps1')
 . (Join-Path $PSScriptRoot 'Halteplan.ps1')

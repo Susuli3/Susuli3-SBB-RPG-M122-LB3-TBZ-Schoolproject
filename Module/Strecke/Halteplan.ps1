@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Halteplan.ps1 - Gespeicherte Bahnhofhalte und Spielzug-Abstaende
 

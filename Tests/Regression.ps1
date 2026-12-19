@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Regression.ps1 - Zusatztests fuer die v0.6-Architektur.
 

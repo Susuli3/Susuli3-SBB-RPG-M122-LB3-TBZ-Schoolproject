@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Regressionstests v0.10: Markt, Verträge, Fähigkeitskosten, Schwarzfahrer,
 Kontrolleur pro Fahrtabschnitt und unveränderte JSON-Save-Kompatibilität.

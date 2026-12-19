@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 HalteplanUndFormation.ps1 - Regressionstests fuer v0.8.
 

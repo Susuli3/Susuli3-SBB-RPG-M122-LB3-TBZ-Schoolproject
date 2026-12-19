@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Kampfabrechnung: Leistung als nachvollziehbare Zahlen und klare Grenzen.
 Keine Boni für blindes Spammen: nur wirksame Fähigkeiten werden gezählt.

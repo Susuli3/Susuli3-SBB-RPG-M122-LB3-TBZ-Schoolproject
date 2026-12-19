@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Billetkontrolle: eine Kontrolle pro Fahrtabschnitt zwischen zwei Halten.
 Zufällige Schwarzfahrer werden je Runde neu bestimmt; Klassenchaos-Tickets

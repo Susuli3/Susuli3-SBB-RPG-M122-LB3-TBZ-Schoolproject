@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Kampfmenue.ps1 - Interaktiver Kampfablauf
 Steuert Aktionen, Eingabepruefung und den Wechsel der Kampfphasen.

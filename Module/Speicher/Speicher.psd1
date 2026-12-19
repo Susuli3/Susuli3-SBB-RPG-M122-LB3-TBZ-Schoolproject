@@ -1,11 +1,12 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Speicher.psm1'
-    ModuleVersion     = '0.11.0'
+    ModuleVersion     = '0.12.0'
     GUID              = 'ddd9838f-3f8a-5cad-be42-fcceb2f396e9'
     Author            = 'SBB-JRPG Team'
     Description       = 'Spielstaende, JSON-Speicherung, Backups und Save-Kompatibilitaet.'
-    PowerShellVersion = '5.1'
+    PowerShellVersion = '7.6'
+    CompatiblePSEditions = @('Core')
 
     # Oeffentliche Funktionen sind explizit aufgelistet.
     # Einzige öffentliche Exportliste: die .psm1 wiederholt sie nicht.

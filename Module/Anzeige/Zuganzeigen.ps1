@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Zuganzeigen.ps1 - Zug- und Streckenanzeigen
 Formatiert Status, Wagen, Passagiere und Streckeninformationen.

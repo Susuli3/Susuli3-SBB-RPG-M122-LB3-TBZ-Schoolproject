@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SBB JRPG - Upgrades",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "ShopDescription": {
+        "type": "string"
+      },
+      "Price": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "MaxLevel": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "ShopDescription"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,10 +1,11 @@
 ﻿@{
     RootModule = 'Wirtschaft.psm1'
-    ModuleVersion = '0.11.0'
+    ModuleVersion = '0.12.0'
     GUID = 'b177de12-9d6a-4458-8209-0b61115a450c'
     Author = 'SBB-JRPG Team'
     Description = 'Dynamische Preise, Marktbestand, Auftraege, Ruf und Kampfabrechnung.'
-    PowerShellVersion = '5.1'
+    PowerShellVersion = '7.6'
+    CompatiblePSEditions = @('Core')
     FunctionsToExport = @(
         'Initialize-EconomyState', 'Get-ShopPrice', 'Get-ShopStock',
         'Complete-MarketPurchase', 'Complete-WagonResale', 'Complete-BattleMarketCycle',

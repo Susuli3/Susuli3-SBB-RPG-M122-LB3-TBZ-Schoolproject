@@ -1,11 +1,12 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Regeln.psm1'
-    ModuleVersion     = '0.11.0'
+    ModuleVersion     = '0.12.0'
     GUID              = 'ed931541-5df1-5a87-9e03-c88b1963023f'
     Author            = 'SBB-JRPG Team'
     Description       = 'Kampfregeln, Schaden, Spezialaktionen und Kampfergebnis.'
-    PowerShellVersion = '5.1'
+    PowerShellVersion = '7.6'
+    CompatiblePSEditions = @('Core')
 
     # Oeffentliche Funktionen sind explizit aufgelistet.
     # Einzige öffentliche Exportliste: die .psm1 wiederholt sie nicht.

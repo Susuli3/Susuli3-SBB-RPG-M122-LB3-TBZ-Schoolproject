@@ -1,6 +1,6 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 5.1, v0.11)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.12)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
@@ -18,7 +18,7 @@ param(
     [string]$SavePath = ''
 )
 
-# Gemeinsame UTF-8-Konfiguration fuer Spiel und Tests (Codepage 65001).
+# Gemeinsame UTF-8-Konfiguration fuer Spiel und Tests (plattformunabhaengiges UTF-8).
 . (Join-Path $PSScriptRoot 'SBB-JRPG-KonsolenEncoding.ps1')
 
 $ErrorActionPreference = 'Stop'
@@ -38,6 +38,7 @@ Set-SaveFile $SavePath
 . (Join-Path $PSScriptRoot 'Tests\SpielablaufUndBelohnungen.ps1')
 . (Join-Path $PSScriptRoot 'Tests\WirtschaftUndFaehigkeiten.ps1')
 . (Join-Path $PSScriptRoot 'Tests\Benutzerfreundlichkeit.ps1')
+. (Join-Path $PSScriptRoot 'Tests/PowerShell76.ps1')
 
 # ---------- Automatisierte Tests ----------
 # Die Tests pruefen Spielregeln und Persistenz mit der Offline-Strecke.
@@ -161,14 +162,10 @@ function Run-SelfTest {
         ) ('Manifest und Exporte korrekt: ' + $relativerPfad)
     }
 
-    # TEST 15: Sieben Datentabellen koennen als reine Daten gelesen werden.
+    # TEST 15: Drei PSD1-Datentabellen koennen als reine Daten gelesen werden.
     $datenDateien = @(
-        'Zug\Daten\Wagentypen.psd1'
-        'Zug\Daten\Zugtypen.psd1'
-        'Zug\Daten\Personengruppen.psd1'
         'Strecke\Daten\OfflineStrecken.psd1'
         'Strecke\Daten\Gegnerformationen.psd1'
-        'Depot\Daten\Upgrades.psd1'
         'Wirtschaft\Daten\Wirtschaft.psd1'
     )
 
@@ -176,6 +173,21 @@ function Run-SelfTest {
         $dateiPfad = Join-Path (Join-Path $PSScriptRoot 'Module') $relativerPfad
         $tabelle = Import-PowerShellDataFile -Path $dateiPfad -ErrorAction Stop
         Assert-True ($null -ne $tabelle -and $tabelle.Count -gt 0) ('Datentabelle lesbar: ' + $relativerPfad)
+    }
+
+    # Vier neue JSON-Tabellen werden mit ihren Schemas validiert.
+    $jsonFiles = @(
+        'Zug/Daten/Wagentypen.json'
+        'Zug/Daten/Zugtypen.json'
+        'Zug/Daten/Personengruppen.json'
+        'Depot/Daten/Upgrades.json'
+    )
+    foreach ($relativePath in $jsonFiles) {
+        $jsonPath = Join-Path (Join-Path $PSScriptRoot 'Module') $relativePath
+        $schemaPath = [System.IO.Path]::ChangeExtension($jsonPath, '.schema.json')
+        $json = Get-Content -LiteralPath $jsonPath -Raw -Encoding utf8
+        Assert-True (Test-Json -Json $json -SchemaFile $schemaPath -ErrorAction Stop) `
+            ('JSON-Werte und Schema gueltig: ' + $relativePath)
     }
 
     # TEST 16: Die bestehenden Wagen- und Evolution-Werte gelten weiterhin.
@@ -360,6 +372,7 @@ function Run-SelfTest {
     Run-GameplayQualityTests
     Run-EconomyAndAbilitiesTests
     Run-UsabilityTests
+    Run-PowerShell76Tests
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'
@@ -373,7 +386,7 @@ function Run-SelfTest {
     }
 }
 
-# ---------- Noninteractive mechanic demonstration (v0.11) ----------
+# ---------- Noninteractive mechanic demonstration (v0.12) ----------
 # Demo verwendet die echten Spielmodule, nicht eine zweite Modellimplementation.
 # Alle Zufallsentscheidungen mit Testwerten werden explizit vorgegeben.
 function Assert-Demo([bool]$Condition, [string]$Description) {
@@ -382,7 +395,7 @@ function Assert-Demo([bool]$Condition, [string]$Description) {
 }
 
 function Run-Demo {
-    Show-Section 'SBB JRPG v0.11 - SPIELREGEL-DEMO (OFFLINE)'
+    Show-Section 'SBB JRPG v0.12 - SPIELREGEL-DEMO (OFFLINE)'
     Say '    Keine Spielereingaben, keine Internetverbindung.'
     Say '    Das Demo prüft neue Wirtschaft und Wagenfähigkeiten, keine echten UI-Klicks.'
     $game = New-Game (Offline-Route)

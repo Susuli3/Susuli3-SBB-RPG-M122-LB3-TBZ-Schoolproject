@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 V0.11: Automatische, nicht-interaktive Kontrollen zu Benutzerfreundlichkeit.
 Komplette Menünavigation muss ergänzend manuell in Windows getestet werden.

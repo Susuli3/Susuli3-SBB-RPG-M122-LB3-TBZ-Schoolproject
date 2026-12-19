@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Zugformationen.ps1 - Formationsdaten und Gegner
 Erkennt Wagenklassen aus Formationsdaten oder erstellt Vorlagengegner.

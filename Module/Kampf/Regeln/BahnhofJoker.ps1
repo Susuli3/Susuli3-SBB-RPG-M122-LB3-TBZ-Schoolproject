@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 BahnhofJoker.ps1 - Bahnhof-Joker
 Prueft Stationsbedingungen und behandelt Reparatur / Nachfuellen.

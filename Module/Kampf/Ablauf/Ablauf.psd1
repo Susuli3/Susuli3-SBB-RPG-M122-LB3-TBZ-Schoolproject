@@ -1,11 +1,12 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Ablauf.psm1'
-    ModuleVersion     = '0.11.0'
+    ModuleVersion     = '0.12.0'
     GUID              = '41658bd1-492a-50ac-afc4-3e947fb59cf8'
     Author            = 'SBB-JRPG Team'
     Description       = 'Rundensteuerung und interaktiver Kampfablauf.'
-    PowerShellVersion = '5.1'
+    PowerShellVersion = '7.6'
+    CompatiblePSEditions = @('Core')
 
     # Oeffentliche Funktionen sind explizit aufgelistet.
     # Einzige öffentliche Exportliste: die .psm1 wiederholt sie nicht.

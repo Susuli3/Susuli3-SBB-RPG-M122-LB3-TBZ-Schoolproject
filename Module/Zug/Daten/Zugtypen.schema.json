@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SBB JRPG - Zugtypen",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "NextCategory": {
+        "type": "string"
+      },
+      "Cost": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "Label": {
+        "type": "string"
+      },
+      "Result": {
+        "type": "string"
+      },
+      "Description": {
+        "type": "string"
+      },
+      "NewName": {
+        "type": "string"
+      },
+      "BuyMessage": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "NextCategory",
+      "Cost",
+      "Label",
+      "Result",
+      "Description",
+      "NewName",
+      "BuyMessage"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Wagenfaehigkeiten (kein Kauf-Item):
 VIP: 20% der Passagiere der 1. Klasse wechseln in die 2. Klasse;

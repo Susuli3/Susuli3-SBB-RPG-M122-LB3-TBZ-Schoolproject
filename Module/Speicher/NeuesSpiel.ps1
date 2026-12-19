@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 NeuesSpiel.ps1 - Neuer Spielstand
 Initialisiert den Spieler, die Strecke und den Kampffortschritt.

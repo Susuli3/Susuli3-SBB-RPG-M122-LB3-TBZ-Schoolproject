@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 GegnerKI.ps1 - Gegnerentscheidung
 Waehlt die Gegneraktion anhand eines Zufallswurfs und der Ressourcen.

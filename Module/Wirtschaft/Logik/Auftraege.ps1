@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Auftraege: genau ein aktiver Auftrag und ein zeitlich begrenzter Vorteil.
 Aufträge werden bei gewonnener oder verlorener Begegnung aktualisiert.

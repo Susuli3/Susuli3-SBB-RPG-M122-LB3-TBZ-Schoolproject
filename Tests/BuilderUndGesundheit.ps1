@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 BuilderUndGesundheit.ps1 - Regressionstests fuer v0.7.
 

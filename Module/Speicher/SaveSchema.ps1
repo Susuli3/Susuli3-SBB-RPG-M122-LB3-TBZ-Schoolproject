@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 SaveSchema.ps1 - Kompatibilitaet alter Spielstaende
 Ergaenzt fehlende Eigenschaften ohne bestehende Werte zu überschreiben.

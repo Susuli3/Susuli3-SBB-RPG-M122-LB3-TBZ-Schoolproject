@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Konsole.ps1 - Terminal-Helfer
 Schreibt Text, Überschriften und Menüoptionen; liest die Eingabe.
@@ -28,12 +28,34 @@ function Get-DisplayWidth {
 }
 
 
+# Einfache Textausgabe bleibt in umgeleiteten/ungeeigneten Terminals verfuegbar.
+# ANSI-Ausgabe ist optional und hat KEINEN Einfluss auf die Spiellogik.
+function Test-CuiAnsiSupport {
+    if ($env:NO_COLOR -or $env:SBB_JRPG_NO_COLOR -eq '1') { return $false }
+    try {
+        if ([Console]::IsOutputRedirected) { return $false }
+        if (-not $Host.UI.SupportsVirtualTerminal) { return $false }
+        return $true
+    }
+    catch { return $false }
+}
+
+function Format-CuiAccent([string]$Text, [string]$Tone = 'Heading') {
+    if (-not (Test-CuiAnsiSupport)) { return $Text }
+    $foreground = switch ($Tone) {
+        'Key' { $PSStyle.Foreground.BrightCyan }
+        'Subheading' { $PSStyle.Foreground.BrightYellow }
+        default { $PSStyle.Foreground.BrightCyan + $PSStyle.Bold }
+    }
+    return ($foreground + $Text + $PSStyle.Reset)
+}
+
 # Show-Section: Zeigt eine grosse Überschrift als Bereichstrennung.
 function Show-Section([string]$Title) {
     Say ''
     $separatorWidth = [Math]::Min(72, (Get-DisplayWidth) - 1)
     Say ('=' * $separatorWidth)
-    Say ('  ' + $Title)
+    Say (Format-CuiAccent ('  ' + $Title))
     Say ('=' * $separatorWidth)
 }
 
@@ -41,7 +63,7 @@ function Show-Section([string]$Title) {
 # Show-Subsection: Zeigt eine kleine Überschrift für Informationen innerhalb einer Ansicht.
 function Show-Subsection([string]$Title) {
     Say ''
-    Say ('  ' + $Title)
+    Say (Format-CuiAccent ('  ' + $Title) 'Subheading')
     $separatorWidth = [Math]::Min(58, (Get-DisplayWidth) - 3)
     Say ('  ' + ('-' * $separatorWidth))
 }
@@ -50,6 +72,13 @@ function Show-Subsection([string]$Title) {
 # Show-MenuOption: Stellt eine auswählbare Menüoption einheitlich dar.
 function Show-MenuOption([string]$Key, [string]$Description) {
     foreach ($line in @(Format-SimpleMenuOption -Key $Key -Description $Description)) {
+        if (Test-CuiAnsiSupport) {
+            $pattern = '^(\s*)(\[[^]]+\])(.*)$'
+            if ($line -match $pattern) {
+                Say ($Matches[1] + (Format-CuiAccent $Matches[2] 'Key') + $Matches[3])
+                continue
+            }
+        }
         Say $line
     }
 }

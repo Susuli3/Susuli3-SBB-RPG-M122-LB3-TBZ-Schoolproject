@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 HaltEreignisse.ps1 - Rundenbasiertes Ankommen an Bahnhöfen.
 

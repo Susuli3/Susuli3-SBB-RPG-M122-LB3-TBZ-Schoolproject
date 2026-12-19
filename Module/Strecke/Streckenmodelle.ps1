@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Streckenmodelle.ps1 - Streckenmodell
 Definiert das Datenobjekt für einen einzelnen Streckenabschnitt.

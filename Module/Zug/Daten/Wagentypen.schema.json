@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SBB JRPG - Wagentypen",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "Name": {
+        "type": "string"
+      },
+      "CapacityPerDeck": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "HitPointsPerPassenger": {
+        "type": "number",
+        "minimum": 0
+      },
+      "AttackPerPassenger": {
+        "type": "number",
+        "minimum": 0
+      },
+      "Price": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "ShopDescription": {
+        "type": "string"
+      },
+      "EffectDescription": {
+        "type": "string"
+      },
+      "DoubleDeckDescription": {
+        "type": "string"
+      },
+      "StructuralHitPoints": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "Name",
+      "CapacityPerDeck",
+      "HitPointsPerPassenger",
+      "AttackPerPassenger",
+      "Price",
+      "ShopDescription",
+      "EffectDescription"
+    ],
+    "additionalProperties": false
+  }
+}

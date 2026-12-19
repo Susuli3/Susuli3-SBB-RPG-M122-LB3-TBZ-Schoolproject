@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Markt: Preis = Basispreis * Stufenmultiplikator * Nachfragefaktor.
 Verträge verändern nur den Endpreis. Keines dieser Systeme verändert

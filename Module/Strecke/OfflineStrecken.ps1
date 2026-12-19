@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 OfflineStrecken.ps1 - Offline-Strecke
 Definiert die simulierten Etappen als Fallback und für die Tests.

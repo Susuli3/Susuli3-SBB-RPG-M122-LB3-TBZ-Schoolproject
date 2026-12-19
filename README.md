@@ -1,3 +1,42 @@
+# SBB JRPG v0.12 - PowerShell 7.6 LTS Migration
+
+**Voraussetzung:** PowerShell 7.6 LTS (`pwsh`), nicht `powershell.exe` (5.1).
+Diese Ausgabe enthaelt den gesamten spielbaren CUI-Stand aus v0.11 sowie die
+7.6-Migration. Windows, Linux und macOS sind als CUI-Ziele vorgesehen;
+vorbehaltlich nativer Abnahmetests auf jedem Betriebssystem.
+
+## Erste Schritte
+
+Unter Windows `Start-SBB-JRPG.cmd` doppelklicken oder aus PowerShell 7.6:
+
+```powershell
+pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Offline
+pwsh -NoProfile -File ./SBB-JRPG-Tests.ps1 -SelfTest
+pwsh -NoProfile -File ./SBB-JRPG-Tests.ps1 -Demo
+```
+
+Linux/macOS: `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Offline`.
+Die CUI bleibt textbasiert, ohne GUI-Pflicht. Beim ersten Start ein neues Save anlegen.
+
+## Struktur und Kompatibilitaet
+
+- `.ps1`/`.psm1`: Spiellogik und CUI, `.psd1`: Modulmanifeste und komplexe
+  PowerShell-Daten, `.json`: statische Definitionen und Spielstaende.
+- `*.schema.json` validieren statische JSON-Tabellen schon beim Modulimport.
+- Bestehende Spielstaende behalten `Version = 1`; vor Migration bitte die
+  eigenen Dateien und Backups separat sichern.
+- JSON-Definitionen sind die einzige Quelle fuer Wagen, Zugtypen, historische
+  Passagiergruppen und Depot-Upgrades. Keine doppelten PSD1-Tabellen.
+- `SBB_JRPG_ANIMATIONS=0` deaktiviert Animationen, `NO_COLOR=1` Farben.
+- `-Demo` und `-SelfTest` laufen ohne Online-API; reale Laufzeitpruefungen
+  muessen auf einem System mit PowerShell 7.6 ausgefuehrt werden.
+- Der Build enthaelt keine Python-Dateien.
+
+**Hinweis:** Die Anleitung unten beschreibt die Gameplay-/Menuefunktionen
+von v0.11. Fuer den Einstieg und die PowerShell-Version gilt der Abschnitt oben.
+
+---
+
 # SBB JRPG v0.11 - Einfachere CUI, Einstieg und aktualisierte Demo
 
 Rundenbasiertes Zugsystem in **Windows PowerShell 5.1**. Die CUI ist vollständig

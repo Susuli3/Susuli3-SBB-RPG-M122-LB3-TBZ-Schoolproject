@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Werte.ps1 - Berechnete Zugwerte
 Berechnet HP, Angriff, Überfüllung und Ressourcen-Grenzen.

@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Wagen.ps1 - Wagen und Zugobjekte
 Erstellt Züge/Wagen und verwaltet Entgleisung und Wiederanhängen.

@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Runden.ps1 - Rundenphasen
 Aktualisiert Rundenressourcen und fuehrt den Gegnerzug aus.

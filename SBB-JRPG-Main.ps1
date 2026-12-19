@@ -1,6 +1,6 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
-SBB JRPG v0.11 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
+SBB JRPG v0.12 - Spieleinstieg und Navigation (PowerShell 7.6 LTS)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -28,7 +28,7 @@ param(
     [string]$FormationEVU = 'SBBP'
 )
 
-# Gemeinsame UTF-8-Konfiguration fuer Spiel und Tests (Codepage 65001).
+# Gemeinsame UTF-8-Konfiguration fuer Spiel und Tests (plattformunabhaengiges UTF-8).
 . (Join-Path $PSScriptRoot 'SBB-JRPG-KonsolenEncoding.ps1')
 
 $ErrorActionPreference = 'Stop'

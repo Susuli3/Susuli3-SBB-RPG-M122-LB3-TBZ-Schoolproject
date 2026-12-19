@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 DepotService.ps1 - Depot-Service und Kaufpruefung
 Prueft Kaufkosten und stellt den Zug auf ausdruecklichen Wunsch wieder her.

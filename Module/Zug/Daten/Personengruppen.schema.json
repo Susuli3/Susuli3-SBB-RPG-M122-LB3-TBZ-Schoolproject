@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SBB JRPG - Personengruppen",
+  "type": "object",
+  "minProperties": 1,
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "Name": {
+        "type": "string"
+      },
+      "WagonKind": {
+        "type": "string"
+      },
+      "Passengers": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "InventoryProperty": {
+        "type": "string"
+      },
+      "Price": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "Description": {
+        "type": "string"
+      },
+      "ShopDescription": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "Name",
+      "WagonKind",
+      "Passengers",
+      "InventoryProperty",
+      "Price",
+      "Description",
+      "ShopDescription"
+    ],
+    "additionalProperties": false
+  }
+}

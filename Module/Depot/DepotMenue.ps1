@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Depot-Shop (v0.10): Nachfrage, Warenbestand, Upgrades, Evolutionen.
 Preise werden immer neu aus Wirtschaft + Datentabellen gelesen.

@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Raster.ps1 - Gemeinsame Textausrichtung ohne Tabellenoptik.
 

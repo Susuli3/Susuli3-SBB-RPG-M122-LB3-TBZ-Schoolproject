@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 SchadenUndAktionen.ps1 - Schaden und Kampfaktionen
 Enthaelt Schaden, Angriff, Entgleisung, Essen, Verteidigung und Rückzug.

@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Passagiere.ps1 - Passagierverwaltung
 Steuert Ein- und Ausstieg sowie verbrauchbare Personengruppen.

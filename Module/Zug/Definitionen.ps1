@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.6
 <#
 Definitionen.ps1 - Zugriff auf die statischen Tabellen im Ordner Daten.
 
