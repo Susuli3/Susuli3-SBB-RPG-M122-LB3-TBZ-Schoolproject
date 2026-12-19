@@ -49,6 +49,24 @@ function Show-RecentLog($Game) {
     foreach ($entry in @($Game.EventLog | Select-Object -First 4)) { Say ('    - ' + $entry) }
 }
 
+# Add-EnemyLog: Erfasst Gegneraktionen in einem vom Spieler getrennten Verlauf.
+function Add-EnemyLog($Game, [string]$Message) {
+    Ensure-GameStateFields $Game
+    $Game.EnemyEventLog = @($Message) + @($Game.EnemyEventLog | Select-Object -First 9)
+}
+
+# Show-BattleLogs: Zwei kompakte Abschnitte, damit klar ist, wer gehandelt hat.
+function Show-BattleLogs($Game) {
+    if (@($Game.EventLog).Count -gt 0) {
+        Show-Subsection 'LETZTE MELDUNGEN - DEIN ZUG'
+        foreach ($entry in @($Game.EventLog | Select-Object -First 2)) { Say ('    - ' + $entry) }
+    }
+    if ($null -ne $Game.PSObject.Properties['EnemyEventLog'] -and @($Game.EnemyEventLog).Count -gt 0) {
+        Show-Subsection 'LETZTE MELDUNGEN - GEGNER'
+        foreach ($entry in @($Game.EnemyEventLog | Select-Object -First 2)) { Say ('    - ' + $entry) }
+    }
+}
+
 # Wagon-Label: Ersetzt interne englische Wagen-Typen durch lesbare deutsche Bezeichnungen.
 function Wagon-Label($Wagon) {
     $name = switch ($Wagon.Kind) { 'Second' { '2. Klasse' } 'First' { '1. Klasse' } 'Restaurant' { 'Restaurant' } default { $Wagon.Kind } }

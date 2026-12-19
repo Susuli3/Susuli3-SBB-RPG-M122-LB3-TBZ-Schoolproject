@@ -14,7 +14,24 @@ function New-Game($Route) {
         Version = 1; Player = $player; Route = $Route
         StageIndex = 0; InRun = $false; Battle = $null
         StationUnlocked = $false; Level = 1; XP = 0; Wins = 0; Losses = 0
-        Ending = ''; EventLog = @()
+        Ending = ''; EventLog = @(); EnemyEventLog = @()
+        # Nach einer Niederlage ist ein einmaliger Depot-Wechsel vorgemerkt.
+        ReturnToDepot = $false
+    }
+}
+
+# Ensure-GameStateFields: Ergänzt neue Felder in alten Spielständen und Testobjekten.
+# PSCustomObject erlaubt KEIN direktes Zuweisen einer noch unbekannten Eigenschaft.
+# Deshalb verwenden wir Add-Member für rückwärtskompatible Savefiles.
+function Ensure-GameStateFields($Game) {
+    if ($null -eq $Game.PSObject.Properties['ReturnToDepot']) {
+        $Game | Add-Member -NotePropertyName ReturnToDepot -NotePropertyValue $false
+    }
+    if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
+        $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
+    }
+    if ($null -eq $Game.PSObject.Properties['EventLog']) {
+        $Game | Add-Member -NotePropertyName EventLog -NotePropertyValue @()
     }
 }
 
@@ -52,6 +69,8 @@ function Load-Game {
     try {
         $loaded = Get-Content -Path $script:SaveFile -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($loaded.Version -ne 1 -or $null -eq $loaded.Player -or $null -eq $loaded.Route) { throw 'Falsches Saveformat' }
+        # Saves aus älteren PoC-Versionen enthalten diese Felder noch nicht.
+        Ensure-GameStateFields $loaded
         return $loaded
     }
     catch { Say ('Savefile konnte nicht gelesen werden: ' + $_.Exception.Message); return $null }

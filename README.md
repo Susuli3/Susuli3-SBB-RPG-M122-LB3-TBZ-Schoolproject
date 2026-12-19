@@ -45,12 +45,12 @@ PowerShell im Projektordner öffnen:
 
 ## Was wurde angepasst?
 
-- **Niederlage:** Beim Rücktransport ins Depot werden die HP wieder auf den *aktuellen* Maximalwert gesetzt, **bevor** das Ergebnis automatisch gespeichert wird. Andere Ressourcen werden nicht pauschal zurückgesetzt.
+- **Niederlage:** Der Zug kommt nach der Niederlage mit **0 HP** ins Depot. Erst Option **[8] Service** füllt Passagiere, HP und Energie auf. Der Zustand wird automatisch gespeichert.
 - **Wichtige Unterscheidung:** HP-Schaden verändert den Angriff nicht. Werden Passagiere entfernt, sinken HP-Obergrenze und möglicherweise Angriff.
 - **Gut lesbare Begriffe:** In der Anzeige steht ausgeschrieben **Passagiere**.
 - **Module:** Regeln, Benutzeroberfläche, API, Speichern und Depot sind getrennte Dateien.
 - **Kommentare:** Jede Funktion ist mit ihrer Aufgabe dokumentiert; komplizierte Regeln sind auch im Funktionskörper erklärt.
-- **Tests:** Ein neuer Test prüft, dass eine Niederlage volle HP erzeugt **und dass der Zustand im JSON gespeichert ist**.
+- **Tests:** Die Tests prüfen Depot-Rückkehr bei 0 HP, Reparatur über Option [8], das Speichern und ältere JSON-Savefiles.
 - **Keine Bildschirm-Löschung in Tests:** Die Konsole wird nur in der spielbaren CLI geleert.
 
 ## Spielregeln (der derzeitige Prototyp)
@@ -68,7 +68,7 @@ PowerShell im Projektordner öffnen:
 | Wiederanhängen | 2 erfolgreiche Joker-Nutzungen, die nicht aufeinanderfolgen dürfen |
 | Doppeldecker | Verdoppelt die Kapazität eines 1.-/2.-Klasse-Wagens |
 | Zug-Evolution | S -> IR: CHF 90; IR -> IC: CHF 140; im PoC vor allem Kategorie/Name |
-| Niederlage | CHF 10 Strafe, zurück ins Depot, alle Wagen wieder aktiv, HP voll |
+| Niederlage | CHF 10 Strafe, direkt ins Depot, 0 HP bis Service [8] |
 
 Wagen besitzen **noch keine einzelnen HP-Leisten**. Die Entgleisung folgt derzeit aus dem Spezialangriff und nicht aus einem individuellen „Wagen stirbt“-Ereignis.
 
@@ -93,6 +93,11 @@ Wagen besitzen **noch keine einzelnen HP-Leisten**. Die Entgleisung folgt derzei
 .\SBB-JRPG-Tests.ps1 -SelfTest
 ```
 
-Die Tests prüfen die wichtigsten Einzelregeln und die neue Niederlagen-Regeneration. Sie ersetzen **keinen vollständigen spielerischen Test**. Bei Problemen bitte die Fehlermeldung mitsamt Funktionsname angeben.
+Die Tests prüfen die wichtigsten Einzelregeln und die Depot-Rückkehr und Wiederherstellung über Service [8]. Sie ersetzen **keinen vollständigen spielerischen Test**. Bei Problemen bitte die Fehlermeldung mitsamt Funktionsname angeben.
 
 **Ausführung:** Die Dateien sind für Windows PowerShell 5.1 als UTF-8 mit BOM gespeichert. Das Refactoring wurde statisch geprüft; eine echte Ausführung ist in dieser Umgebung nicht möglich. Vor der Abgabe muss der Selbsttest auf deinem Windows-PC laufen.
+
+
+### Kompatibilität (Fix November 2026)
+
+`ReturnToDepot` und `EnemyEventLog` sind nun definierte Eigenschaften jedes neuen Spielstands. Alte JSON-Saves erhalten fehlende Eigenschaften beim Laden. Nach einer Niederlage bleibt HP bei 0, bis der Spieler im Depot **[8]** wählt. Gegner-Meldungen werden getrennt angezeigt.
