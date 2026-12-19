@@ -1,4 +1,11 @@
-﻿# KampfstartUndEnde: internes Kapitel von Regeln.psm1 (nicht direkt starten).
+﻿#requires -Version 5.1
+<#
+KampfstartUndEnde.ps1 - Kampfbeginn und Kampfende
+Vergibt Belohnungen/Strafen und setzt den nachfolgenden Spielzustand.
+
+Diese Implementierungsdatei wird von Regeln.psm1 dot-sourced.
+Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+#>
 
 # Begin-Battle: Erstellt den Gegner, setzt turnbezogene Werte zurück und autospeichert den Kampf.
 function Begin-Battle($Game) {
@@ -6,7 +13,12 @@ function Begin-Battle($Game) {
     $enemy = New-Enemy $Game
     $Game.Player.LastStationTurn = -99
     $Game.Player.Guard = $false
-    $Game.Battle = [pscustomobject]@{ Enemy = $enemy; Turn = 1; TurnStarted = 0; BattleLog = @() }
+    $Game.Battle = [pscustomobject]@{
+        Enemy = $enemy
+        Turn = 1
+        TurnStarted = 0
+        BattleLog = @()
+    }
     # Gegner-Meldungen gelten nur für den aktuellen Kampf.
     $Game.EnemyEventLog = @()
     Add-GameLog $Game ('Neuer Kampf gegen ' + $enemy.Name + ' gestartet.')
@@ -25,7 +37,10 @@ function End-Battle($Game) {
         $p.Money = [int]$p.Money + 35
         $Game.XP = [int]$Game.XP + 25
         $Game.Wins = [int]$Game.Wins + 1
-        if ($Game.XP -ge $Game.Level * 50) { $Game.Level++; Say ('LEVEL UP! Level ' + $Game.Level) }
+        if ($Game.XP -ge $Game.Level * 50) {
+            $Game.Level++
+            Say ('LEVEL UP! Level ' + $Game.Level)
+        }
         Restore-Wagons $p
         $Game.StageIndex++
         if ($Game.StageIndex -ge @($Game.Route.Stages).Count) {
@@ -57,4 +72,3 @@ function End-Battle($Game) {
     $Game.Battle = $null
     Save-Game $Game
 }
-

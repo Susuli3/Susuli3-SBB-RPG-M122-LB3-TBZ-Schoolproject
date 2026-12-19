@@ -1,14 +1,14 @@
 ﻿@{
     # Eindeutiger Modulname und konstante Identitaet fuer neue Releases.
     RootModule        = 'Anzeige.psm1'
-    ModuleVersion     = '1.1.0'
+    ModuleVersion     = '1.0.0'
     GUID              = '13bfec30-79bf-5152-9578-059e35918969'
     Author            = 'SBB-JRPG Team'
     Description       = 'Konsolenausgabe, Zugansichten und getrennte Kampfmeldungen.'
     PowerShellVersion = '5.1'
 
     # Oeffentliche Funktionen sind explizit aufgelistet.
-    # Einzige Exportliste: nicht zusätzlich in .psm1 pflegen.
+    # Bei neuen Exporten auch die Liste in der .psm1 aktualisieren.
     FunctionsToExport = @(
         'Say'
         'Clear-ScreenSafe'

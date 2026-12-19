@@ -1,10 +1,22 @@
-﻿# SchadenUndAktionen: internes Kapitel von Regeln.psm1 (nicht direkt starten).
+﻿#requires -Version 5.1
+<#
+SchadenUndAktionen.ps1 - Schaden und Kampfaktionen
+Enthaelt Schaden, Angriff, Entgleisung, Essen, Verteidigung und Rückzug.
+
+Diese Implementierungsdatei wird von Regeln.psm1 dot-sourced.
+Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+#>
 
 # Deal-Damage: Rechnet Schaden, Schutz und Überfüllungs-Effekte ein; ändert NUR HP, nicht Angriff.
 function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0) {
     $amount = [Math]::Max(0, $Amount - $StagePenalty)
-    if ($Victim.Guard) { $amount = [int][Math]::Ceiling($amount / 2.0); $Victim.Guard = $false }
-    if ((Get-Stats $Victim).Overcrowded -gt 0) { $amount = [int][Math]::Ceiling($amount * 1.15) }
+    if ($Victim.Guard) {
+        $amount = [int][Math]::Ceiling($amount / 2.0)
+        $Victim.Guard = $false
+    }
+    if ((Get-Stats $Victim).Overcrowded -gt 0) {
+        $amount = [int][Math]::Ceiling($amount * 1.15)
+    }
     $Victim.HP = [Math]::Max(0, [int]$Victim.HP - $amount)
     return $amount
 }
@@ -13,8 +25,12 @@ function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0) {
 # Action-Attack: Berechnet einen normalen Angriff, einschliesslich Baustellen-/Verspätungs-Debuffs.
 function Action-Attack($Attacker, $Victim, $Stage) {
     $power = (Get-Stats $Attacker).Attack
-    if ($Stage.Construction) { $power = [Math]::Max(1, [int][Math]::Floor($power * 0.85)) }
-    if ([int]$Stage.Delay -ge 3) { $power = [Math]::Max(1, [int][Math]::Floor($power * 0.90)) }
+    if ($Stage.Construction) {
+        $power = [Math]::Max(1, [int][Math]::Floor($power * 0.85))
+    }
+    if ([int]$Stage.Delay -ge 3) {
+        $power = [Math]::Max(1, [int][Math]::Floor($power * 0.90))
+    }
     $damage = [Math]::Max(2, [int][Math]::Floor($power * (Random-Number 65 95) / 100.0))
     $dealt = Deal-Damage $Victim $damage 0
     return ('{0} greift an: {1} HP Schaden.' -f $Attacker.Name,$dealt)
@@ -24,7 +40,9 @@ function Action-Attack($Attacker, $Victim, $Stage) {
 # Action-Derail: Spezialaktion: kostet Energie und hat eine feste Erfolgschance auf Entgleisung.
 function Action-Derail($Attacker, $Victim, [int]$Index) {
     if ($Attacker.Energy -lt 2) { return 'Nicht genug Energie (2 erforderlich).' }
-    if ($Index -lt 0 -or $Index -ge @($Victim.Wagons).Count -or $Victim.Wagons[$Index].Derailed) { return 'Ungültiges Ziel.' }
+    if ($Index -lt 0 -or $Index -ge @($Victim.Wagons).Count -or $Victim.Wagons[$Index].Derailed) {
+        return 'Ungültiges Ziel.'
+    }
     $Attacker.Energy = [int]$Attacker.Energy - 2
     $small = Deal-Damage $Victim 4
     # Derzeit entgleisen Wagen durch diese Aktion (60% Chance),
@@ -66,4 +84,3 @@ function Action-Retreat($Game) {
     $Game.StageIndex = 0
     return 'Rückzug: Kampf ohne Belohnung abgebrochen.'
 }
-

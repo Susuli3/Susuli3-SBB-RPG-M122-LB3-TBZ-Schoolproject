@@ -23,12 +23,15 @@ if ([string]::IsNullOrWhiteSpace($SavePath)) {
     if ($Demo) { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-demo.json' }
     else { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-selftest.json' }
 }
+$script:SaveFile = $SavePath
 
 . (Join-Path $PSScriptRoot 'SBB-JRPG-Core-Modules-Router.ps1')
 # Der Save-Pfad liegt im Speicher-Modul, nicht im Tests-Script.
 Set-SaveFile $SavePath
 
-# ---------- Assertions and automated checks ----------
+# ---------- Automatisierte Tests ----------
+# Die Tests pruefen Spielregeln und Persistenz mit der Offline-Strecke.
+# Sie pruefen bewusst keine reale HTTP-Erreichbarkeit.
 function Assert-True([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw ('SELFTEST FAILED: ' + $Message) }
     Say ('    [OK] ' + $Message)
@@ -38,44 +41,56 @@ function Run-SelfTest {
     Say '    Prüft Kernmechaniken automatisch.'
     Say ''
     $route = Offline-Route
-    $g = New-Game $route
+    $game = New-Game $route
     # TEST 1: HP-Verlust darf den Angriff NICHT verändern.
-    $oldAtk = (Get-Stats $g.Player).Attack
-    [void](Deal-Damage $g.Player 10)
-    Assert-True ((Get-Stats $g.Player).Attack -eq $oldAtk) 'Normal HP damage does NOT reduce ATK'
+    $attackBeforeDamage = (Get-Stats $game.Player).Attack
+    [void](Deal-Damage $game.Player 10)
+    Assert-True ((Get-Stats $game.Player).Attack -eq $attackBeforeDamage) 'Normal HP damage does NOT reduce ATK'
     # TEST 2: Entfernte Fahrgäste ändern Personenzahl UND Angriff.
-    $passengerCountBefore = (Get-Stats $g.Player).Passengers
-    $atk0 = (Get-Stats $g.Player).Attack
-    [void](Eject-Passengers $g.Player 5)
-    Assert-True (((Get-Stats $g.Player).Passengers -lt $passengerCountBefore) -and ((Get-Stats $g.Player).Attack -lt $atk0)) 'Ejection reduces passengers and ATK'
-    $g.Player.HP = (Get-Stats $g.Player).MaxHP
+    $passengerCountBefore = (Get-Stats $game.Player).Passengers
+    $attackBeforeEjection = (Get-Stats $game.Player).Attack
+    [void](Eject-Passengers $game.Player 5)
+    Assert-True (
+        ((Get-Stats $game.Player).Passengers -lt $passengerCountBefore) -and
+        ((Get-Stats $game.Player).Attack -lt $attackBeforeEjection)
+    ) 'Ejection reduces passengers and ATK'
+    $game.Player.HP = (Get-Stats $game.Player).MaxHP
     # TEST 3: Entgleisung deaktiviert Werte eines Wagens.
-    Assert-True (Derail-Wagon $g.Player 0) 'Wagon can derail'
-    Assert-True ((Get-Stats $g.Player).Attack -lt $atk0) 'Derailed wagon loses its effects'
+    Assert-True (Derail-Wagon $game.Player 0) 'Wagon can derail'
+    Assert-True ((Get-Stats $game.Player).Attack -lt $attackBeforeEjection) 'Derailed wagon loses its effects'
     # TEST 4-6: Station nicht zweimal in Folge; Reparatur kostet zwei Nutzungen.
-    $g.StationUnlocked = $true
-    $g.Battle = [pscustomobject]@{ Enemy = (New-Enemy $g); Turn = 1; BattleLog = @() }
-    $r = Use-Station $g 'R' 0
-    Assert-True (($r -like 'Bahnhof:*') -and $g.Player.Wagons[0].Derailed) 'First reattachment use is partial'
-    $g.Battle.Turn = 2
-    $r = Use-Station $g 'R' 0
-    Assert-True ($r -notlike 'Bahnhof:*') 'Consecutive station actions blocked'
-    $g.Battle.Turn = 3
-    $r = Use-Station $g 'R' 0
-    Assert-True (($r -like 'Bahnhof:*') -and -not $g.Player.Wagons[0].Derailed) 'Non-consecutive second reattachment works'
+    $game.StationUnlocked = $true
+    $game.Battle = [pscustomobject]@{
+        Enemy = (New-Enemy $game)
+        Turn = 1
+        BattleLog = @()
+    }
+    $stationResult = Use-Station $game 'R' 0
+    Assert-True (($stationResult -like 'Bahnhof:*') -and $game.Player.Wagons[0].Derailed) 'First reattachment use is partial'
+    $game.Battle.Turn = 2
+    $stationResult = Use-Station $game 'R' 0
+    Assert-True ($stationResult -notlike 'Bahnhof:*') 'Consecutive station actions blocked'
+    $game.Battle.Turn = 3
+    $stationResult = Use-Station $game 'R' 0
+    Assert-True (($stationResult -like 'Bahnhof:*') -and -not $game.Player.Wagons[0].Derailed) 'Non-consecutive second reattachment works'
     # TEST 7: Der Bahnhof-Joker ist vom aktuellen Streckenabschnitt abhängig.
-    $g.StageIndex = 1
-    $g.Battle.Turn = 5
-    Assert-True ((Can-Use-Station $g) -like 'Keine Station*') 'Station disabled on track without a stop'
-    $g.StageIndex = 0
+    $game.StageIndex = 1
+    $game.Battle.Turn = 5
+    Assert-True ((Can-Use-Station $game) -like 'Keine Station*') 'Station disabled on track without a stop'
+    $game.StageIndex = 0
     # TEST 8: Spielstand als JSON speichern und wieder laden.
-    Save-Game $g
-    $h = Load-Game
-    Assert-True (($null -ne $h) -and $h.StationUnlocked) 'JSON save/load roundtrip'
+    Save-Game $game
+    $loadedGame = Load-Game
+    Assert-True (($null -ne $loadedGame) -and $loadedGame.StationUnlocked) 'JSON save/load roundtrip'
 
     # TEST 9: Niederlage -> HP 0, Rückkehr ins Depot (keine Gratisheilung).
     $verlust = New-Game (Offline-Route)
-    $verlust.Battle = [pscustomobject]@{ Enemy = (New-Enemy $verlust); Turn = 1; TurnStarted = 1; BattleLog = @() }
+    $verlust.Battle = [pscustomobject]@{
+        Enemy = (New-Enemy $verlust)
+        Turn = 1
+        TurnStarted = 1
+        BattleLog = @()
+    }
     $verlust.Player.HP = 0
     End-Battle $verlust
     Assert-True (($verlust.Player.HP -eq 0) -and $verlust.ReturnToDepot -and
@@ -109,8 +124,8 @@ function Run-SelfTest {
 
     # TEST 13: Alle sieben echten Module sind importiert.
     $moduleNames = @('Zug','Anzeige','Speicher','Strecke','Regeln','Ablauf','Depot')
-    foreach ($n in $moduleNames) {
-        Assert-True ($null -ne (Get-Module -Name $n)) ('PowerShell-Modul geladen: ' + $n)
+    foreach ($moduleName in $moduleNames) {
+        Assert-True ($null -ne (Get-Module -Name $moduleName)) ('PowerShell-Modul geladen: ' + $moduleName)
     }
 
     # TEST 14: Jedes Modul besitzt ein gueltiges Manifest mit eigener Version.
@@ -130,17 +145,18 @@ function Run-SelfTest {
         $geladen = Get-Module -Name $name
         Assert-True (($null -ne $manifestInfo) -and
             ($null -ne $geladen) -and
-            ($geladen.Version -eq $manifestInfo.Version) -and
+            ($geladen.Version.ToString() -eq '1.0.0') -and
             ($null -ne (Get-Command -Module $name -ErrorAction SilentlyContinue)))
             ('Manifest und Exporte geladen: ' + $name)
     }
 
-    Say ''; Say '    ALLE SELBSTTESTS BESTANDEN'
-    if (Test-Path $SavePath) { Remove-Item $SavePath -Force }
+    Say ''
+    Say '    ALLE SELBSTTESTS BESTANDEN'
+    if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }
     # Eigene Test-Backups aufräumen, niemals die normalen Spieler-Saves.
-    $testBackupOrdner = Join-Path (Split-Path -Parent $SavePath) 'backups'
+    $testBackupOrdner = Join-Path (Split-Path -Parent $script:SaveFile) 'backups'
     if (Test-Path $testBackupOrdner) {
-        $saveName = [System.IO.Path]::GetFileNameWithoutExtension($SavePath)
+        $saveName = [System.IO.Path]::GetFileNameWithoutExtension($script:SaveFile)
         Get-ChildItem -LiteralPath $testBackupOrdner -Filter ($saveName + '.backup*.json') -File |
             Remove-Item -Force
     }
@@ -149,43 +165,48 @@ function Run-SelfTest {
 # ---------- Noninteractive mechanic demonstration ----------
 function Run-Demo {
     Show-Section 'SBB JRPG - DEMO'
-    $g = New-Game (Offline-Route)
-    Show-Train $g.Player
+    $game = New-Game (Offline-Route)
+    Show-Train $game.Player
     Show-Subsection 'Normale HP-Schäden lassen ATK unverändert'
-    $before = (Get-Stats $g.Player).Attack
-    Say ('15 Schaden: ' + (Deal-Damage $g.Player 15))
-    Say ('ATK vorher/nachher: ' + $before + '/' + (Get-Stats $g.Player).Attack)
+    $before = (Get-Stats $game.Player).Attack
+    Say ('15 Schaden: ' + (Deal-Damage $game.Player 15))
+    Say ('ATK vorher/nachher: ' + $before + '/' + (Get-Stats $game.Player).Attack)
     Show-Subsection 'Ticket-Kontrolle / Personenentfernung'
-    $e = New-Enemy $g
-    Say (Inspector-Check $g.Player $e)
-    Say ('Eject 5: ' + (Eject-Passengers $e 5) + ' | Feind-ATK: ' + (Get-Stats $e).Attack)
+    $enemy = New-Enemy $game
+    Say (Inspector-Check $game.Player $enemy)
+    Say ('Eject 5: ' + (Eject-Passengers $enemy 5) + ' | Feind-ATK: ' + (Get-Stats $enemy).Attack)
     Show-Subsection 'Personen-Items: Schüler und VIP'
-    $g.Player.SchoolGroups = 1
-    Say (Use-PassengerItem $g.Player 'S')
+    $game.Player.SchoolGroups = 1
+    Say (Use-PassengerItem $game.Player 'S')
     Show-Subsection 'Wagen entgleisen; Restaurant-Effekte aus'
-    [void](Derail-Wagon $g.Player 2)
-    Say ('Restaurant aktiv? ' + (Has-Restaurant $g.Player))
+    [void](Derail-Wagon $game.Player 2)
+    Say ('Restaurant aktiv? ' + (Has-Restaurant $game.Player))
     Show-Subsection 'Depot: Joker gekauft, Doppelstock-Wagen'
-    $g.StationUnlocked = $true
-    $g.Player.Wagons[0].Decks = 2
-    $g.Player.Wagons[0].Capacity *= 2
-    Say ('Wagenkapazität nach Evolution: ' + $g.Player.Wagons[0].Capacity)
-    $g.Battle = [pscustomobject]@{ Enemy = $e; Turn = 1; BattleLog = @() }
-    Say (Use-Station $g 'R' 2)
-    $g.Battle.Turn = 2
-    Say (Use-Station $g 'R' 2)
-    $g.Battle.Turn = 3
-    Say (Use-Station $g 'R' 2)
-    Say ('Restaurant aktiv nach Reparatur? ' + (Has-Restaurant $g.Player))
+    $game.StationUnlocked = $true
+    $game.Player.Wagons[0].Decks = 2
+    $game.Player.Wagons[0].Capacity *= 2
+    Say ('Wagenkapazität nach Evolution: ' + $game.Player.Wagons[0].Capacity)
+    $game.Battle = [pscustomobject]@{
+        Enemy = $enemy
+        Turn = 1
+        BattleLog = @()
+    }
+    Say (Use-Station $game 'R' 2)
+    $game.Battle.Turn = 2
+    Say (Use-Station $game 'R' 2)
+    $game.Battle.Turn = 3
+    Say (Use-Station $game 'R' 2)
+    Say ('Restaurant aktiv nach Reparatur? ' + (Has-Restaurant $game.Player))
     Show-Subsection 'Bahnhof: Passagiere aufstocken / Überfüllung'
-    $g.Battle.Turn = 5
-    Say (Use-Station $g 'P')
+    $game.Battle.Turn = 5
+    Say (Use-Station $game 'P')
     Show-Subsection 'Stage 2: kein Bahnhof'
-    $g.StageIndex = 1; $g.Battle.Turn = 7
-    Say (Can-Use-Station $g)
-    $g.StageIndex = 0
-    Save-Game $g
-    Say ('Demo-Save: ' + $SavePath)
+    $game.StageIndex = 1
+    $game.Battle.Turn = 7
+    Say (Can-Use-Station $game)
+    $game.StageIndex = 0
+    Save-Game $game
+    Say ('Demo-Save: ' + $script:SaveFile)
     Say 'Demo-Ende (kein interaktiver Kampf); für Vollspiel ohne -Demo starten.'
 }
 

@@ -1,8 +1,25 @@
-﻿# Wagen: internes Kapitel von Zug.psm1 (nicht direkt starten).
+﻿#requires -Version 5.1
+<#
+Wagen.ps1 - Wagen und Zugobjekte
+Erstellt Züge/Wagen und verwaltet Entgleisung und Wiederanhängen.
+
+Diese Implementierungsdatei wird von Zug.psm1 dot-sourced.
+Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+#>
 
 # New-Wagon: Erstellt einen Wagen als Objekt: Klasse, Etagen, Kapazität, Passagiere, Ticketstatus und Reparatur.
 function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {
-    $capacity = switch ($Kind) { 'Second' { 40 } 'First' { 24 } 'Restaurant' { 0 } default { 0 } }
+    $capacity = switch ($Kind) {
+        'Second' {
+            40
+        } 'First' {
+            24
+        } 'Restaurant' {
+            0
+        } default {
+            0
+        }
+    }
     $capacity *= $Decks
     if ($Passengers -lt 0) { $Passengers = [int][Math]::Floor($capacity * 0.85) }
     [pscustomobject]@{
@@ -22,9 +39,33 @@ function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {
 # Get-NextTrainEvolution: Berechnet Anzeige und Preis der NÄCHSTEN Zugklasse; nicht zufällig.
 function Get-NextTrainEvolution($Train) {
     switch ([string]$Train.Category) {
-        'S'  { return [pscustomobject]@{ Available = $true; Cost = 90; Label = 'S -> IR'; Result = 'InterRegio'; Description = 'Mehr Prestige; bessere Zugklasse.' } }
-        'IR' { return [pscustomobject]@{ Available = $true; Cost = 140; Label = 'IR -> IC'; Result = 'InterCity'; Description = 'Höhere Zugklasse; letztes Haupt-Upgrade.' } }
-        default { return [pscustomobject]@{ Available = $false; Cost = 0; Label = 'Maximal'; Result = 'Max'; Description = 'Höchste Klasse bereits erreicht.' } }
+        'S'  {
+            return [pscustomobject]@{
+                Available = $true
+                Cost = 90
+                Label = 'S -> IR'
+                Result = 'InterRegio'
+                Description = 'Mehr Prestige; bessere Zugklasse.'
+            }
+        }
+        'IR' {
+            return [pscustomobject]@{
+                Available = $true
+                Cost = 140
+                Label = 'IR -> IC'
+                Result = 'InterCity'
+                Description = 'Höhere Zugklasse; letztes Haupt-Upgrade.'
+            }
+        }
+        default {
+            return [pscustomobject]@{
+                Available = $false
+                Cost = 0
+                Label = 'Maximal'
+                Result = 'Max'
+                Description = 'Höchste Klasse bereits erreicht.'
+            }
+        }
     }
 }
 
@@ -32,11 +73,22 @@ function Get-NextTrainEvolution($Train) {
 # New-Train: Setzt Wagen zu einem Zug zusammen und legt Ressourcen/Startwerte fest.
 function New-Train([string]$Name, [string]$Category, [object[]]$Wagons, [bool]$Inspector = $false) {
     $train = [pscustomobject]@{
-        Name = $Name; Category = $Category; Wagons = @($Wagons)
-        HP = 1; Energy = 6; MaxEnergy = 6; Food = 1; Money = 0
-        Inspector = $Inspector; InspectorUpgrade = 0; InspectorCooldown = 0
-        SchoolGroups = 0; VIPGroups = 0
-        Guard = $false; FineTurns = 0; LastStationTurn = -99
+        Name = $Name
+        Category = $Category
+        Wagons = @($Wagons)
+        HP = 1
+        Energy = 6
+        MaxEnergy = 6
+        Food = 1
+        Money = 0
+        Inspector = $Inspector
+        InspectorUpgrade = 0
+        InspectorCooldown = 0
+        SchoolGroups = 0
+        VIPGroups = 0
+        Guard = $false
+        FineTurns = 0
+        LastStationTurn = -99
     }
     $train.HP = (Get-Stats $train).MaxHP
     return $train
@@ -46,10 +98,10 @@ function New-Train([string]$Name, [string]$Category, [object[]]$Wagons, [bool]$I
 # Derail-Wagon: Markiert einen Wagen als entgleist; er verliert alle passiven Effekte bis zum Wiederanhängen.
 function Derail-Wagon($Train, [int]$Index) {
     if ($Index -lt 0 -or $Index -ge @($Train.Wagons).Count) { return $false }
-    $w = $Train.Wagons[$Index]
-    if ($w.Derailed) { return $false }
-    $w.Derailed = $true
-    $w.RepairProgress = 0
+    $wagon = $Train.Wagons[$Index]
+    if ($wagon.Derailed) { return $false }
+    $wagon.Derailed = $true
+    $wagon.RepairProgress = 0
     Clamp-HP $Train
     return $true
 }
@@ -57,15 +109,22 @@ function Derail-Wagon($Train, [int]$Index) {
 
 # Restore-Wagons: Hängt nach dem Kampf alle entgleisten Wagen wieder an und gibt ihre HP-Beiträge zurück.
 function Restore-Wagons($Train) {
-    $restoreHP = 0
-    foreach ($w in @($Train.Wagons)) {
-        if ($w.Derailed) {
-            $mult = if ($w.Kind -eq 'Second') { 2.0 } elseif ($w.Kind -eq 'First') { 1.3 } else { 0.0 }
-            $restoreHP += [int][Math]::Ceiling($w.Passengers * $mult)
+    $restoredHP = 0
+    foreach ($wagon in @($Train.Wagons)) {
+        if ($wagon.Derailed) {
+            $hpMultiplier = if ($wagon.Kind -eq 'Second') {
+                2.0
+            } elseif ($wagon.Kind -eq 'First') {
+                1.3
+            } else {
+                0.0
+            }
+            $restoredHP += [int][Math]::Ceiling($wagon.Passengers * $hpMultiplier)
         }
-        $w.Derailed = $false; $w.RepairProgress = 0
+        $wagon.Derailed = $false
+        $wagon.RepairProgress = 0
     }
-    $Train.HP = [int]$Train.HP + $restoreHP
+    $Train.HP = [int]$Train.HP + $restoredHP
     Clamp-HP $Train
 }
 
@@ -84,4 +143,3 @@ function Attach-Wagon($Train, $Wagon) {
 function Has-Restaurant($Train) {
     return (@($Train.Wagons | Where-Object { $_.Kind -eq 'Restaurant' -and -not $_.Derailed }).Count -gt 0)
 }
-

@@ -1,4 +1,11 @@
-﻿# Meldungen: internes Kapitel von Anzeige.psm1 (nicht direkt starten).
+﻿#requires -Version 5.1
+<#
+Meldungen.ps1 - Ereignisprotokolle
+Fuehrt getrennte Listen für Spieler- und Gegnermeldungen.
+
+Diese Implementierungsdatei wird von Anzeige.psm1 dot-sourced.
+Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+#>
 
 # Add-GameLog: Speichert eine neue Spielmeldung vorne im Verlauf; höchstens zehn bleiben.
 function Add-GameLog($Game, [string]$Message) {
@@ -38,8 +45,9 @@ function Show-BattleLogs($Game) {
 
 # Show-RecentLog: Zeigt die vier aktuellsten Spielereignisse (z.B. Kauf oder Angriff).
 function Show-RecentLog($Game) {
-    if ($null -eq $Game -or $null -eq $Game.EventLog -or @($Game.EventLog).Count -eq 0) { return }
+    if ($null -eq $Game -or $null -eq $Game.EventLog -or @($Game.EventLog).Count -eq 0) {
+        return
+    }
     Show-Subsection 'LETZTE MELDUNGEN'
     foreach ($entry in @($Game.EventLog | Select-Object -First 4)) { Say ('    - ' + $entry) }
 }
-

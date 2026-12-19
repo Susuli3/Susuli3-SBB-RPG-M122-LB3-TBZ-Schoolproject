@@ -1,4 +1,11 @@
-﻿# Konsole: internes Kapitel von Anzeige.psm1 (nicht direkt starten).
+﻿#requires -Version 5.1
+<#
+Konsole.ps1 - Terminal-Helfer
+Schreibt Text, Überschriften und Menüoptionen; liest die Eingabe.
+
+Diese Implementierungsdatei wird von Anzeige.psm1 dot-sourced.
+Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+#>
 
 # Say: Gibt eine Textzeile aus; gemeinsame Ausgabestelle für alle Spielbereiche.
 function Say([string]$Message) { Write-Host $Message }
@@ -40,4 +47,3 @@ function Read-Choice([string]$Prompt) {
     $answer = Read-Host $Prompt
     return ([string]$answer).Trim().ToUpperInvariant()
 }
-

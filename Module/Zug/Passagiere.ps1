@@ -1,32 +1,39 @@
-﻿# Passagiere: internes Kapitel von Zug.psm1 (nicht direkt starten).
+﻿#requires -Version 5.1
+<#
+Passagiere.ps1 - Passagierverwaltung
+Steuert Ein- und Ausstieg sowie verbrauchbare Personengruppen.
+
+Diese Implementierungsdatei wird von Zug.psm1 dot-sourced.
+Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+#>
 
 # Eject-Passengers: Wirft zuerst Personen ohne gültige Tickets hinaus, danach ggf. weitere; reduziert HP und Schaden.
 function Eject-Passengers($Train, [int]$Count) {
     # Nach dem Auswurf sinken HP UND Angriff; normale Treffer ändern nur HP.
     $remaining = $Count
-    $lostHP = 0.0
+    $lostHitPoints = 0.0
     $wagons = @($Train.Wagons | Where-Object { -not $_.Derailed -and $_.Passengers -gt 0 })
     # 1) Verstösse zuerst: Passagiere ohne gültige Tickets verlassen den Zug.
-    foreach ($w in @($wagons | Sort-Object InvalidTickets -Descending)) {
+    foreach ($wagon in @($wagons | Sort-Object InvalidTickets -Descending)) {
         if ($remaining -le 0) { break }
-        $remove = [Math]::Min($remaining, [int]$w.InvalidTickets)
-        $w.Passengers = [int]$w.Passengers - $remove
-        $w.InvalidTickets = [int]$w.InvalidTickets - $remove
-        $lostHP += $remove * $(if ($w.Kind -eq 'Second') { 2.0 } else { 1.3 })
-        $remaining -= $remove
+        $removedPassengers = [Math]::Min($remaining, [int]$wagon.InvalidTickets)
+        $wagon.Passengers = [int]$wagon.Passengers - $removedPassengers
+        $wagon.InvalidTickets = [int]$wagon.InvalidTickets - $removedPassengers
+        $lostHitPoints += $removedPassengers * $(if ($wagon.Kind -eq 'Second') { 2.0 } else { 1.3 })
+        $remaining -= $removedPassengers
     }
     # 2) Falls nötig weitere Fahrgäste entfernen; HP und MaxHP sinken.
-    foreach ($w in @($wagons | Sort-Object Passengers -Descending)) {
+    foreach ($wagon in @($wagons | Sort-Object Passengers -Descending)) {
         if ($remaining -le 0) { break }
-        $remove = [Math]::Min($remaining, [int]$w.Passengers)
-        $w.Passengers = [int]$w.Passengers - $remove
-        $lostHP += $remove * $(if ($w.Kind -eq 'Second') { 2.0 } else { 1.3 })
-        $remaining -= $remove
+        $removedPassengers = [Math]::Min($remaining, [int]$wagon.Passengers)
+        $wagon.Passengers = [int]$wagon.Passengers - $removedPassengers
+        $lostHitPoints += $removedPassengers * $(if ($wagon.Kind -eq 'Second') { 2.0 } else { 1.3 })
+        $remaining -= $removedPassengers
     }
-    $actual = $Count - $remaining
-    $Train.HP = [Math]::Max(0, [int]$Train.HP - [int][Math]::Ceiling($lostHP))
+    $totalRemoved = $Count - $remaining
+    $Train.HP = [Math]::Max(0, [int]$Train.HP - [int][Math]::Ceiling($lostHitPoints))
     Clamp-HP $Train
-    return $actual
+    return $totalRemoved
 }
 
 
@@ -34,16 +41,16 @@ function Eject-Passengers($Train, [int]$Count) {
 function Add-Passengers($Train, [int]$Count, [bool]$AllowOvercrowding = $true) {
     $remaining = $Count
     $restored = 0.0
-    foreach ($w in @($Train.Wagons | Where-Object { -not $_.Derailed -and $_.Capacity -gt 0 })) {
+    foreach ($wagon in @($Train.Wagons | Where-Object { -not $_.Derailed -and $_.Capacity -gt 0 })) {
         if ($remaining -le 0) { break }
-        $max = [int]$w.Capacity
-        if ($AllowOvercrowding) { $max = [int][Math]::Ceiling($max * 1.25) }
-        $space = [Math]::Max(0, $max - [int]$w.Passengers)
-        $add = [Math]::Min($space, $remaining)
-        $w.Passengers = [int]$w.Passengers + $add
-        $w.InvalidTickets = [int]$w.InvalidTickets + [int][Math]::Floor($add * (Random-Number 5 20) / 100.0)
-        $restored += $add * $(if ($w.Kind -eq 'Second') { 2.0 } else { 1.3 })
-        $remaining -= $add
+        $maxPassengers = [int]$wagon.Capacity
+        if ($AllowOvercrowding) { $maxPassengers = [int][Math]::Ceiling($maxPassengers * 1.25) }
+        $space = [Math]::Max(0, $maxPassengers - [int]$wagon.Passengers)
+        $addedPassengers = [Math]::Min($space, $remaining)
+        $wagon.Passengers = [int]$wagon.Passengers + $addedPassengers
+        $wagon.InvalidTickets = [int]$wagon.InvalidTickets + [int][Math]::Floor($addedPassengers * (Random-Number 5 20) / 100.0)
+        $restored += $addedPassengers * $(if ($wagon.Kind -eq 'Second') { 2.0 } else { 1.3 })
+        $remaining -= $addedPassengers
     }
     $Train.HP = [int]$Train.HP + [int][Math]::Ceiling($restored)
     Clamp-HP $Train
@@ -54,22 +61,31 @@ function Add-Passengers($Train, [int]$Count, [bool]$AllowOvercrowding = $true) {
 # Use-PassengerItem: Verbraucht eine Schüler-/VIP-Gruppe; fügt passend zur Klasse neue Fahrgäste hinzu.
 function Use-PassengerItem($Train, [string]$Type) {
     # Verbrauchbares Personen-Item: im Gegensatz zum Bahnhof überall nutzbar.
-    if ($Type -eq 'S') { $kind = 'Second'; $amount = 6; $property = 'SchoolGroups' }
-    elseif ($Type -eq 'V') { $kind = 'First'; $amount = 4; $property = 'VIPGroups' }
+    if ($Type -eq 'S') {
+        $kind = 'Second'
+        $amount = 6
+        $property = 'SchoolGroups'
+    }
+    elseif ($Type -eq 'V') {
+        $kind = 'First'
+        $amount = 4
+        $property = 'VIPGroups'
+    }
     else { return 'Unbekannter Personentyp.' }
-    if ([int]$Train.$property -le 0) { return 'Keine solche Personengruppe im Inventar.' }
-    foreach ($w in @($Train.Wagons)) {
-        if ($w.Kind -ne $kind -or $w.Derailed) { continue }
-        $maximum = [int][Math]::Ceiling($w.Capacity * 1.25)
-        $add = [Math]::Min($amount, [Math]::Max(0, $maximum - [int]$w.Passengers))
-        if ($add -le 0) { continue }
-        $w.Passengers = [int]$w.Passengers + $add
+    if ([int]$Train.$property -le 0) {
+        return 'Keine solche Personengruppe im Inventar.'
+    }
+    foreach ($wagon in @($Train.Wagons)) {
+        if ($wagon.Kind -ne $kind -or $wagon.Derailed) { continue }
+        $maximum = [int][Math]::Ceiling($wagon.Capacity * 1.25)
+        $addedPassengers = [Math]::Min($amount, [Math]::Max(0, $maximum - [int]$wagon.Passengers))
+        if ($addedPassengers -le 0) { continue }
+        $wagon.Passengers = [int]$wagon.Passengers + $addedPassengers
         $Train.$property = [int]$Train.$property - 1
         $unitHP = if ($kind -eq 'Second') { 2.0 } else { 1.3 }
-        $Train.HP = [int]$Train.HP + [int][Math]::Ceiling($add * $unitHP)
+        $Train.HP = [int]$Train.HP + [int][Math]::Ceiling($addedPassengers * $unitHP)
         Clamp-HP $Train
-        return ('Personen-Item: +' + $add + ' Passagiere in ' + (Wagon-Label $w))
+        return ('Personen-Item: +' + $addedPassengers + ' Passagiere in ' + (Wagon-Label $wagon))
     }
     return 'Kein geeigneter aktiver Wagen mit Platz.'
 }
-

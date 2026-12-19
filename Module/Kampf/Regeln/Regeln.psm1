@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 <#
 Regeln.psm1 - Berechnungen und Zustandsänderungen. Keine interaktive Menüschleife.
-Ein richtiges PowerShell-Modul: eigener Scope; Exporte definiert das Manifest.
+Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.
 Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 #>
 
@@ -16,4 +16,18 @@ Import-Module (Join-Path $PSScriptRoot '..\..\Strecke\Strecke.psd1') -ErrorActio
 . (Join-Path $PSScriptRoot 'GegnerKI.ps1')
 . (Join-Path $PSScriptRoot 'KampfstartUndEnde.ps1')
 
-# Die öffentliche Schnittstelle wird nur im passenden .psd1-Manifest gepflegt.
+# Nur diese Funktionen dürfen andere Module, Tests und CLI aufrufen.
+Export-ModuleMember -Function @(
+    'Deal-Damage',
+    'Action-Attack',
+    'Action-Derail',
+    'Action-Eat',
+    'Action-Defend',
+    'Action-Retreat',
+    'Can-Use-Station',
+    'Use-Station',
+    'Inspector-Check',
+    'Select-EnemyAction',
+    'Begin-Battle',
+    'End-Battle'
+)

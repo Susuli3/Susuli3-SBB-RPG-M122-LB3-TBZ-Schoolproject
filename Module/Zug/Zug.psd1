@@ -1,14 +1,14 @@
 ﻿@{
     # Eindeutiger Modulname und konstante Identitaet fuer neue Releases.
     RootModule        = 'Zug.psm1'
-    ModuleVersion     = '1.1.0'
+    ModuleVersion     = '1.0.0'
     GUID              = '381f6475-bb96-56cb-8a44-5d208c3be130'
     Author            = 'SBB-JRPG Team'
     Description       = 'Zuege, Wagen, Passagiere, Werte und Entgleisung.'
     PowerShellVersion = '5.1'
 
     # Oeffentliche Funktionen sind explizit aufgelistet.
-    # Einzige Exportliste: nicht zusätzlich in .psm1 pflegen.
+    # Bei neuen Exporten auch die Liste in der .psm1 aktualisieren.
     FunctionsToExport = @(
         'New-Wagon'
         'Get-NextTrainEvolution'

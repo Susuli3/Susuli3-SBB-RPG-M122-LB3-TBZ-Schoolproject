@@ -1,46 +1,58 @@
-﻿# Runden: internes Kapitel von Ablauf.psm1 (nicht direkt starten).
+﻿#requires -Version 5.1
+<#
+Runden.ps1 - Rundenphasen
+Aktualisiert Rundenressourcen und fuehrt den Gegnerzug aus.
+
+Diese Implementierungsdatei wird von Ablauf.psm1 dot-sourced.
+Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+#>
 
 # Turn-Start: Beginn eigener Runde: Restaurant produziert Essen; Cooldowns sinken.
 function Turn-Start($Game) {
-    $p = $Game.Player
-    if (Has-Restaurant $p) {
-        $p.Food = [Math]::Min(5, [int]$p.Food + 1)
+    $player = $Game.Player
+    if (Has-Restaurant $player) {
+        $player.Food = [Math]::Min(5, [int]$player.Food + 1)
         Say 'Restaurantwagen produziert +1 Essen.'
     }
-    if ($p.InspectorCooldown -gt 0) { $p.InspectorCooldown-- }
-    if ($p.FineTurns -gt 0) { $p.FineTurns-- }
+    if ($player.InspectorCooldown -gt 0) { $player.InspectorCooldown-- }
+    if ($player.FineTurns -gt 0) { $player.FineTurns-- }
 }
 
 
 # Enemy-Turn: Einfache Gegner-KI wählt zwischen Kontrolle, Entgleisung, Essen und Angriff.
 function Enemy-Turn($Game) {
-    $e = $Game.Battle.Enemy
-    $p = $Game.Player
-    if ($e.HP -le 0 -or $p.HP -le 0) { return }
-    if ($e.InspectorCooldown -gt 0) { $e.InspectorCooldown-- }
-    if ($e.FineTurns -gt 0) { $e.FineTurns-- }
-    if (Has-Restaurant $e) { $e.Food = [Math]::Min(5, [int]$e.Food + 1) }
+    $enemy = $Game.Battle.Enemy
+    $player = $Game.Player
+    if ($enemy.HP -le 0 -or $player.HP -le 0) { return }
+    if ($enemy.InspectorCooldown -gt 0) { $enemy.InspectorCooldown-- }
+    if ($enemy.FineTurns -gt 0) { $enemy.FineTurns-- }
+    if (Has-Restaurant $enemy) { $enemy.Food = [Math]::Min(5, [int]$enemy.Food + 1) }
     # 70% Grundwahrscheinlichkeit für einen Angriff; Spezialzüge seltener.
-    $aktion = Select-EnemyAction $Game (Random-Number 1 100)
-    $meldung = ''
-    switch ($aktion) {
-        'Inspect' { $meldung = Inspector-Check $e $p }
+    $action = Select-EnemyAction $Game (Random-Number 1 100)
+    $message = ''
+    switch ($action) {
+        'Inspect' { $message = Inspector-Check $enemy $player }
         'Derail' {
             $candidates = @()
-            for ($i=0; $i -lt @($p.Wagons).Count; $i++) { if (-not $p.Wagons[$i].Derailed) { $candidates += $i } }
+            for ($i=0; $i -lt @($player.Wagons).Count; $i++) {
+                if (-not $player.Wagons[$i].Derailed) {
+                    $candidates += $i
+                }
+            }
             $target = $candidates | Get-Random
-            $meldung = Action-Derail $e $p $target
+            $message = Action-Derail $enemy $player $target
         }
         'Heal' {
-            $e.Food--
-            $e.HP = Limit ([int]$e.HP + 15) 0 (Get-Stats $e).MaxHP
-            $meldung = 'Restaurant: +15 HP.'
+            $enemy.Food--
+            $enemy.HP = Limit ([int]$enemy.HP + 15) 0 (Get-Stats $enemy).MaxHP
+            $message = 'Restaurant: +15 HP.'
         }
-        default { $meldung = Action-Attack $e $p $Game.Route.Stages[$Game.StageIndex] }
+        default {
+            $message = Action-Attack $enemy $player $Game.Route.Stages[$Game.StageIndex]
+        }
     }
     # Separater Verlauf für Gegnerzüge; wird im Save mitgespeichert.
-    $logEintrag = '[Gegner] ' + $meldung
+    $logEintrag = '[Gegner] ' + $message
     Say $logEintrag
     Add-EnemyLog $Game $logEintrag
 }
-

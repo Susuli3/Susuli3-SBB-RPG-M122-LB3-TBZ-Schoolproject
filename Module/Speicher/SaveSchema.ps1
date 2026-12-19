@@ -1,4 +1,11 @@
-﻿# SaveSchema: internes Kapitel von Speicher.psm1 (nicht direkt starten).
+﻿#requires -Version 5.1
+<#
+SaveSchema.ps1 - Kompatibilitaet alter Spielstaende
+Ergaenzt fehlende Eigenschaften ohne bestehende Werte zu überschreiben.
+
+Diese Implementierungsdatei wird von Speicher.psm1 dot-sourced.
+Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+#>
 
 # Update-SaveSchema: Alte Spielstände besitzen neue Eigenschaften noch nicht.
 # Add-Member ergänzt sie ohne die bestehenden Wagons, Käufe oder Werte zu verändern.
@@ -15,4 +22,3 @@ function Update-SaveSchema($Game) {
     }
     return $Game
 }
-

@@ -1,8 +1,25 @@
-﻿# Zuganzeigen: internes Kapitel von Anzeige.psm1 (nicht direkt starten).
+﻿#requires -Version 5.1
+<#
+Zuganzeigen.ps1 - Zug- und Streckenanzeigen
+Formatiert Status, Wagen, Passagiere und Streckeninformationen.
+
+Diese Implementierungsdatei wird von Anzeige.psm1 dot-sourced.
+Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+#>
 
 # Wagon-Label: Ersetzt interne englische Wagen-Typen durch lesbare deutsche Bezeichnungen.
 function Wagon-Label($Wagon) {
-    $name = switch ($Wagon.Kind) { 'Second' { '2. Klasse' } 'First' { '1. Klasse' } 'Restaurant' { 'Restaurant' } default { $Wagon.Kind } }
+    $name = switch ($Wagon.Kind) {
+        'Second' {
+            '2. Klasse'
+        } 'First' {
+            '1. Klasse'
+        } 'Restaurant' {
+            'Restaurant'
+        } default {
+            $Wagon.Kind
+        }
+    }
     if ([int]$Wagon.Decks -gt 1) { $name += ' (Doppelstock)' }
     return $name
 }
@@ -12,14 +29,20 @@ function Wagon-Label($Wagon) {
 function Wagon-EffectText($Wagon) {
     switch ($Wagon.Kind) {
         'Second' {
-            if ([int]$Wagon.Decks -gt 1) { return 'Viele Plätze, viel HP, wenig Schaden. Doppelstock = extra Kapazität.' }
+            if ([int]$Wagon.Decks -gt 1) {
+                return 'Viele Plätze, viel HP, wenig Schaden. Doppelstock = extra Kapazität.'
+            }
             return 'Viele Plätze, viel HP, wenig Schaden.'
         }
         'First' {
-            if ([int]$Wagon.Decks -gt 1) { return 'Weniger Plätze, dafür hoher Schaden. Doppelstock = mehr Komfort-Plätze.' }
+            if ([int]$Wagon.Decks -gt 1) {
+                return 'Weniger Plätze, dafür hoher Schaden. Doppelstock = mehr Komfort-Plätze.'
+            }
             return 'Weniger Plätze, dafür hoher Schaden.'
         }
-        'Restaurant' { return 'Produziert pro eigener Runde 1 Essen. Essen heilt im Kampf.' }
+        'Restaurant' {
+            return 'Produziert pro eigener Runde 1 Essen. Essen heilt im Kampf.'
+        }
         default { return 'Spezialwagen.' }
     }
 }
@@ -28,8 +51,12 @@ function Wagon-EffectText($Wagon) {
 # Person-ItemDescription: Erklärt die zwei derzeitigen Verbrauchsgegenstände für Passagiergruppen.
 function Person-ItemDescription([string]$Code) {
     switch ($Code) {
-        'S' { return 'Schülergruppe: füllt einen aktiven 2.-Klasse-Wagen mit bis zu 6 Passagieren.' }
-        'V' { return 'VIP-Gruppe: füllt einen aktiven 1.-Klasse-Wagen mit bis zu 4 Passagieren.' }
+        'S' {
+            return 'Schülergruppe: füllt einen aktiven 2.-Klasse-Wagen mit bis zu 6 Passagieren.'
+        }
+        'V' {
+            return 'VIP-Gruppe: füllt einen aktiven 1.-Klasse-Wagen mit bis zu 4 Passagieren.'
+        }
         default { return 'Unbekannter Personentyp.' }
     }
 }
@@ -44,11 +71,15 @@ function Show-BattleSummary($Game) {
     $gegnerWerte = Get-Stats $gegner
     Show-Subsection 'KAMPFSTATUS'
     Say ('    DU:     {0} [{1}]' -f $spieler.Name, $spieler.Category)
-    Say ('      HP {0}/{1} | ATK {2} | Passagiere {3}/{4}' -f $spieler.HP,$spielerWerte.MaxHP,$spielerWerte.Attack,$spielerWerte.Passengers,$spielerWerte.Capacity)
+    Say ('      HP {0}/{1} | ATK {2} | Passagiere {3}/{4}' -f $spieler.HP,
+        $spielerWerte.MaxHP, $spielerWerte.Attack,
+        $spielerWerte.Passengers, $spielerWerte.Capacity)
     Say ('      Energie {0}/{1} | Essen {2}' -f $spieler.Energy,$spieler.MaxEnergy,$spieler.Food)
     Say ('')
-	Say ('    GEGNER: {0} [{1}]' -f $gegner.Name, $gegner.Category)
-    Say ('      HP {0}/{1} | ATK {2} | Passagiere {3}/{4}' -f $gegner.HP,$gegnerWerte.MaxHP,$gegnerWerte.Attack,$gegnerWerte.Passengers,$gegnerWerte.Capacity)
+    Say ('    GEGNER: {0} [{1}]' -f $gegner.Name, $gegner.Category)
+    Say ('      HP {0}/{1} | ATK {2} | Passagiere {3}/{4}' -f $gegner.HP,
+        $gegnerWerte.MaxHP, $gegnerWerte.Attack,
+        $gegnerWerte.Passengers, $gegnerWerte.Capacity)
     Say ('      Energie {0}/{1} | Essen {2}' -f $gegner.Energy,$gegner.MaxEnergy,$gegner.Food)
 }
 
@@ -57,16 +88,22 @@ function Show-BattleSummary($Game) {
 function Show-DepotTrainSummary($Train) {
     $stats = Get-Stats $Train
     Show-Subsection 'DEIN ZUG'
-    Say ('    {0} [{1}]   CHF {2}   HP {3}/{4}   ATK {5}   Passagiere {6}/{7}   EN {8}/{9}   Food {10}' -f $Train.Name,$Train.Category,$Train.Money,$Train.HP,$stats.MaxHP,$stats.Attack,$stats.Passengers,$stats.Capacity,$Train.Energy,$Train.MaxEnergy,$Train.Food)
+    Say ('    {0} [{1}]   CHF {2}   HP {3}/{4}   ATK {5}   Passagiere {6}/{7}   EN {8}/{9}   Food {10}' -f
+        $Train.Name, $Train.Category, $Train.Money,
+        $Train.HP, $stats.MaxHP, $stats.Attack,
+        $stats.Passengers, $stats.Capacity,
+        $Train.Energy, $Train.MaxEnergy, $Train.Food)
     $labels = @()
-    $i = 1
-    foreach ($w in @($Train.Wagons)) {
-        $status = if ($w.Derailed) { 'ENTGLEIST' } else { 'ok' }
-        $labels += ('{0}:{1} {2}/{3} {4}' -f $i,(Wagon-Label $w),$w.Passengers,$w.Capacity,$status)
-        $i++
+    $wagonNumber = 1
+    foreach ($wagon in @($Train.Wagons)) {
+        $status = if ($wagon.Derailed) { 'ENTGLEIST' } else { 'ok' }
+        $labels += ('{0}:{1} {2}/{3} {4}' -f $wagonNumber,(Wagon-Label $wagon),$wagon.Passengers,$wagon.Capacity,$status)
+        $wagonNumber++
     }
     if ($labels.Count -gt 0) { Say ('    Wagen: ' + ($labels -join '  |  ')) }
-    if ($stats.Overcrowded -gt 0) { Say ('    Überfüllung: +' + $stats.Overcrowded + ' Passagiere -> Angriffs-/Abwehrmalus') }
+    if ($stats.Overcrowded -gt 0) {
+        Say ('    Überfüllung: +' + $stats.Overcrowded + ' Passagiere -> Angriffs-/Abwehrmalus')
+    }
 }
 
 
@@ -83,15 +120,15 @@ function Show-Train($Train) {
     }
     Say ''
     Say '      WAGEN'
-    $idx = 0
-    foreach ($w in @($Train.Wagons)) {
-        $status = if ($w.Derailed) { 'ENTGLEIST' } else { 'aktiv' }
-        Say ('        [{0}] {1} - {2}' -f ($idx + 1),(Wagon-Label $w),$status)
-        Say ('            Passagiere: {0}/{1}' -f $w.Passengers,$w.Capacity)
-        if ($w.Derailed) {
-            Say ('            Wiederanhängen: {0}/{1} Aktionen' -f $w.RepairProgress,$w.RepairNeeded)
+    $wagonIndex = 0
+    foreach ($wagon in @($Train.Wagons)) {
+        $status = if ($wagon.Derailed) { 'ENTGLEIST' } else { 'aktiv' }
+        Say ('        [{0}] {1} - {2}' -f ($wagonIndex + 1),(Wagon-Label $wagon),$status)
+        Say ('            Passagiere: {0}/{1}' -f $wagon.Passengers,$wagon.Capacity)
+        if ($wagon.Derailed) {
+            Say ('            Wiederanhängen: {0}/{1} Aktionen' -f $wagon.RepairProgress,$wagon.RepairNeeded)
         }
-        $idx++
+        $wagonIndex++
     }
 }
 
@@ -107,4 +144,3 @@ function Show-Stage($Game) {
     Say ('    Quelle: {0}' -f $Game.Route.Source)
     Say ('    Zugformation: {0}' -f $Game.Route.FormationSource)
 }
-
