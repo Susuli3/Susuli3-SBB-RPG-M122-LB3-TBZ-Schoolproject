@@ -12,6 +12,7 @@ $moduleRoot = Join-Path $PSScriptRoot 'Module'
 $moduleFiles = @(
     'Zug\Zug.psd1'
     'Anzeige\Anzeige.psd1'
+    'Wirtschaft\Wirtschaft.psd1'
     'Speicher\Speicher.psd1'
     'Strecke\Strecke.psd1'
     'Kampf\Regeln\Regeln.psd1'

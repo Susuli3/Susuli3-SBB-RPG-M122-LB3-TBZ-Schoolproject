@@ -1,49 +1,60 @@
 ﻿#requires -Version 5.1
 <#
-Billetkontrolle.ps1 - Billetkontrolle
-Berechnet Chancen und Folgen der Kontrolle von Passagieren.
-
-Diese Implementierungsdatei wird von Regeln.psm1 dot-sourced.
-Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
+Billetkontrolle: eine Kontrolle pro Fahrtabschnitt zwischen zwei Halten.
+Zufällige Schwarzfahrer werden je Runde neu bestimmt; Klassenchaos-Tickets
+bleiben ungültig. Nur wirklich ausgeworfene Personen verursachen CHF-Bussen,
+HP- und Angriffsverlust. Die Geldbusse ist prozentual begrenzt.
 #>
-
-# Inspector-Check: Chance-basierte Billetkontrolle mit kleinen Bussen, Malus oder Fahrgastentfernung.
-function Inspector-Check($Source, $Target) {
-    if (-not $Source.Inspector) { return 'Kein Kontrolleur im Personal-Slot.' }
-    if ($Source.InspectorCooldown -gt 0) {
-        return 'Kontrolleur ist noch nicht wieder bereit (Abklingzeit).'
+function Get-InspectorSegment($Game) {
+    if ($null -eq $Game -or $null -eq $Game.Battle) { return 0 }
+    if ($null -ne $Game.Battle.Journey) {
+        return [int]$Game.Battle.Journey.CurrentStopIndex
     }
-    $Source.InspectorCooldown = 3
-    # Ungültige Tickets sind pro Wagen simuliert (keine echten API-Personendaten).
+    return [int]$Game.StageIndex
+}
+
+function Can-Inspect($Game, $Source) {
+    if (-not $Source.Inspector) { return 'Kein Billetkontrolleur vorhanden.' }
+    if ($null -ne $Game -and $null -ne $Game.Battle -and
+        $null -ne $Game.Battle.Journey -and
+        [int]$Game.Battle.Journey.StationWindowTurn -eq [int]$Game.Battle.Turn) {
+        return 'Am Bahnhof keine Kontrolle: erst auf dem nächsten Streckenabschnitt.'
+    }
+    if ([int]$Source.InspectorUsedSegment -eq (Get-InspectorSegment $Game)) {
+        return 'Billetkontrolleur wurde auf diesem Streckenabschnitt bereits eingesetzt.'
+    }
+    return ''
+}
+
+function Inspector-Check($Source, $Target, $Game = $null) {
+    $reason = Can-Inspect $Game $Source
+    if ($reason) { return $reason }
+    $Source.InspectorUsedSegment = Get-InspectorSegment $Game
     $invalid = 0
     foreach ($wagon in @($Target.Wagons)) {
         if (-not $wagon.Derailed) { $invalid += [int]$wagon.InvalidTickets }
     }
-    if ($invalid -le 0) {
-        return 'Billetkontrolle: Alle Tickets gültig / keine Verstösse.'
-    }
+    if ($invalid -le 0) { return 'Billetkontrolle: Keine ungültigen Tickets vorhanden.' }
     $passengerCount = [Math]::Max(1, (Get-Stats $Target).Passengers)
-    # Grössere Quote ungültiger Tickets = höhere Erfolgswahrscheinlichkeit.
-    # Compliance-Upgrade des ZIELS senkt diese Chance.
-    $chance = Limit (40 + [int][Math]::Floor(100.0 * $invalid / $passengerCount) - ([int]$Target.InspectorUpgrade * 12)) 10 85
+    $chance = Limit (40 + [int][Math]::Floor(100.0 * $invalid / $passengerCount) -
+        ([int]$Target.InspectorUpgrade * 12)) 10 85
     if ((Random-Number 1 100) -gt $chance) {
         return 'Billetkontrolle: Keine Verstösse entdeckt.'
     }
-    $roll = Random-Number 1 100
-    if ($roll -le 45) {
-        $fine = Random-Number 5 12
-        $Target.Money = [Math]::Max(0, [int]$Target.Money - $fine)
-        $Target.FineTurns = 2
-        return ('Billetkontrolle: CHF ' + $fine + ' Busse und 2 Züge -15% Angriff.')
+    $maximumFound = [Math]::Min($invalid, 7)
+    $numberCaught = Random-Number 1 $maximumFound
+    $ejected = Eject-Passengers $Target $numberCaught
+    $fine = Get-InspectionFine $ejected ([int]$Target.Money)
+    $Target.Money = [Math]::Max(0, [int]$Target.Money - $fine)
+    if ($null -ne $Game -and $null -ne $Game.Battle -and $null -ne $Game.Battle.Performance) {
+        if ([object]::ReferenceEquals($Target, $Game.Player)) {
+            $Game.Battle.Performance.PlayerEjections = [int]$Game.Battle.Performance.PlayerEjections + $ejected
+            $Game.Reputation = [Math]::Max(0, [int]$Game.Reputation - [Math]::Min(5, $ejected))
+        }
+        else {
+            # Ziel ist der Gegner: erfolgreiche Kontrolle ist taktisch relevant.
+            $Game.Battle.Performance.EffectiveAbilityUses = [int]$Game.Battle.Performance.EffectiveAbilityUses + 1
+        }
     }
-    elseif ($roll -le 85) {
-        $removedPassengers = Eject-Passengers $Target ([Math]::Min($invalid, (Random-Number 3 7)))
-        return ('Billetkontrolle: ' + $removedPassengers + ' Personen hinausgeworfen. HP UND Schaden können sinken.')
-    }
-    else {
-        $removedPassengers = Eject-Passengers $Target ([Math]::Min($invalid, (Random-Number 2 4)))
-        $fine = Random-Number 4 9
-        $Target.Money = [Math]::Max(0, [int]$Target.Money - $fine)
-        return ('Billetkontrolle: ' + $removedPassengers + ' Personen entfernt und CHF ' + $fine + ' Busse.')
-    }
+    return ('Billetkontrolle: {0} Schwarzfahrer ausgeworfen. Dauerhafter HP-/Angriffsverlust; CHF {1} Busse.' -f $ejected, $fine)
 }

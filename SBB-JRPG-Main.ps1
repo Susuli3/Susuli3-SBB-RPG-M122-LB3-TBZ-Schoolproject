@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG v1.9 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
+SBB JRPG v2.0 - Spieleinstieg und Navigation (Windows PowerShell 5.1)
 
 Der Titelbildschirm ist nur ausserhalb eines laufenden Spielstandes sichtbar.
 Nach der Spielstandwahl befindet sich der Spieler im Depot. Dort sind Zug,
@@ -203,6 +203,8 @@ function Journey-Loop($Game) {
         Show-MenuOption '2' 'Zufallsfahrt: Strecke neu laden (API zuerst / Offline-Fallback)'
         Show-MenuOption '3' 'Offline-Teststrecke laden'
         Show-MenuOption '4' 'Fahrplan mit allen Halten anzeigen'
+        Show-MenuOption '5' ('Regionaler Fortschritt: ' + $Game.Region)
+        Show-MenuOption '6' 'Bosszug auf aktueller Strecke herausfordern'
         Show-MenuOption '0' 'Zurück zum Depot'
         Say ''
         $choice = Read-Choice '  Fahrt'
@@ -254,6 +256,52 @@ function Journey-Loop($Game) {
                 Show-Section 'FAHRPLAN'
                 Show-JourneyStopList $Game.Route
                 Pause-Info
+            }
+            '5' {
+                Clear-ScreenSafe
+                Show-Section 'REGIONEN - FREISCHALTUNGEN'
+                $regions = @(Get-RegionCatalog)
+                for ($i=0; $i -lt $regions.Count; $i++) {
+                    $region = $regions[$i]
+                    Show-MenuOption ([string]($i+1)) (
+                        '{0} (ab Stufe {1}, Ruf {2})' -f $region.Name,
+                        $region.MinimumLevel, $region.MinimumReputation
+                    )
+                }
+                Say 'Neue Regionen benötigen Stufe, Reputation und den vorherigen Regionalboss.'
+                Say 'Die Auswahl verändert zunächst nur regionale Begegnungen.'
+                Say 'Eine geografische Weltkarte wird später eingebaut.'
+                $answer = Read-Choice '  Region wählen'
+                $index = -1
+                if ($answer -match '^\d+$') { $index = [int]$answer - 1 }
+                if ($index -ge 0 -and $index -lt $regions.Count -and
+                    (Select-GameRegion $Game $regions[$index].Id)) {
+                    Say ('Region freigeschaltet: ' + $Game.Region)
+                    Save-Game $Game
+                }
+                else { Say 'Region noch gesperrt oder ungültige Eingabe.' }
+                Pause-Info
+            }
+            '6' {
+                if (-not (Get-BossUnlocked $Game)) {
+                    Say 'Bosszug erst ab Stufe 2 und mindestens 3 Siegen verfügbar.'
+                    Pause-Info
+                    continue
+                }
+                if ($null -ne $Game.Battle) {
+                    Say 'Laufenden Kampf zuerst abschliessen.'
+                    Pause-Info
+                    continue
+                }
+                $Game.NextBattleBoss = $true
+                if (-not $Game.InRun) {
+                    $Game.InRun = $true
+                    $Game.StageIndex = 0
+                }
+                Begin-Battle $Game
+                $battleResult = Battle-Loop $Game
+                if ($battleResult -eq 'Q') { return 'Q' }
+                return
             }
             '0' { return }
             default { Say 'Ungültige Eingabe.'; Pause-Info }

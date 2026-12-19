@@ -25,6 +25,19 @@ function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0, [int]$WagonI
 function Action-Attack($Attacker, $Victim, $Stage, [int]$AttackPercentage = 100) {
     $power = (Get-Stats $Attacker).Attack
 
+    # Temporäre Wagenfähigkeiten ändern nur den Klassenanteil der Attacke.
+    # Sie beeinflussen weder normale Wagen-HP noch die Passagieranzahl.
+    if ([int]$Attacker.VIPBoostAttacks -gt 0) {
+        $secondClassAttack = Get-ClassAttack $Attacker 'Second'
+        $power += [int][Math]::Floor($secondClassAttack * 0.30)
+        $Attacker.VIPBoostAttacks = [int]$Attacker.VIPBoostAttacks - 1
+    }
+    if ([int]$Attacker.FirstClassDisruptionAttacks -gt 0) {
+        $firstClassAttack = Get-ClassAttack $Attacker 'First'
+        $power = [Math]::Max(1, $power - [int][Math]::Ceiling($firstClassAttack * 0.30))
+        $Attacker.FirstClassDisruptionAttacks = [int]$Attacker.FirstClassDisruptionAttacks - 1
+    }
+
     # Spielerangriffe behalten immer 100% ihres berechneten Angriffswerts.
     # Gegnerangriffe koennen im Kampfablauf an die Spielerstufe angepasst
     # werden. Standardwert 100 bewahrt bisherige direkte Funktionsaufrufe.

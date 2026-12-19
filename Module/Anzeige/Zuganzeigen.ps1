@@ -100,6 +100,12 @@ function Show-BattleSummary($Game, [int]$EnemyAttackPercentage = 100) {
     $enemyStats = Get-Stats $enemy
 
     Show-Subsection 'KAMPFSTATUS'
+    if ($player.VIPBoostAttacks -gt 0) {
+        Say ('    VIP-Sponsoring aktiv: noch {0} Angriffe' -f $player.VIPBoostAttacks)
+    }
+    if ($player.FirstClassDisruptionAttacks -gt 0) {
+        Say ('    Klassenchaos wirkt auf deine 1. Klasse: noch {0} Angriffe' -f $player.FirstClassDisruptionAttacks)
+    }
 
     Say ('    DU: {0} [{1}]' -f $player.Name, $player.Category)
     Show-InlineFields -Fields @(

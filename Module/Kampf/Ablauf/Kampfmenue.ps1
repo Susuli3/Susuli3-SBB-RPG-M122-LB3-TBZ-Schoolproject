@@ -40,6 +40,20 @@ function Complete-BattleWithSummary($Game) {
     if ([int]$Game.Level -gt $levelBefore) {
         Say ('    Neue Stufe erreicht: {0}' -f $Game.Level)
     }
+    if ($null -ne $Game.LastBattleSettlement) {
+        $evaluation = $Game.LastBattleSettlement
+        Show-Subsection 'LEISTUNGSBEWERTUNG'
+        Show-InlineFields -Fields @(
+            ('Gegnerstufe: {0}%' -f $evaluation.LevelModifierPercent)
+            ('Gegnerstärke: {0}%' -f $evaluation.StrengthModifierPercent)
+        )
+        Show-InlineFields -Fields @(
+            ('Restgesundheit: {0}%' -f $evaluation.HealthModifierPercent)
+            ('Fähigkeiten: {0}%' -f $evaluation.AbilityModifierPercent)
+            ('Halte-Effizienz: {0}%' -f $evaluation.StationModifierPercent)
+        )
+        Say ('    Gesamtfaktor: {0}%' -f $evaluation.MultiplierPercent)
+    }
     Say ''
     Pause-Info 'Zum Depot: ENTER'
 }
@@ -74,14 +88,14 @@ function Battle-Loop($Game) {
         Show-Section ('KAMPF - RUNDE ' + $Game.Battle.Turn)
         Show-Stage $Game
         # Effektive Angriffskraft anzeigen, nicht den unskalierten Rohwert.
-        $enemyAttackPercentage = Get-EnemyAttackPercentage ([int]$Game.Level)
+        $enemyAttackPercentage = Get-RegionalEnemyAttackPercentage $Game
         Show-BattleSummary $Game $enemyAttackPercentage
         Show-BattleLogs $Game  # Getrennte und kompakte Spieler-/Gegner-Meldungen
         $inspectorMenuText = if (-not $player.Inspector) {
             'Billetkontrolleur (nicht vorhanden)'
         }
-        elseif ($player.InspectorCooldown -gt 0) {
-            'Billetkontrolleur (noch {0} Runden)' -f $player.InspectorCooldown
+        elseif (Can-Inspect $Game $player) {
+            'Billetkontrolleur (bereits eingesetzt oder am Bahnhof)'
         }
         else {
             'Billetkontrolleur (bereit)'
@@ -104,15 +118,15 @@ function Battle-Loop($Game) {
         Show-MenuOption '4' 'Essen verwenden (+20 HP)'
         Show-MenuOption '5' $stationMenuText
         Show-MenuOption '6' 'Verteidigen (nächster Treffer halbiert)'
-        Show-MenuOption '7' 'Personengruppe einsetzen (S / V)'
+        Show-MenuOption '7' 'Wagenfähigkeit aktivieren (S = Klassenchaos / V = VIP)'
         Show-MenuOption '8' 'Details zu allen Wagen anzeigen'
         Show-MenuOption '9' 'Kampf speichern und zum Hauptmenü'
         Show-MenuOption '0' 'Rückzug (Kampf aufgeben)'
         Say ''
         Show-InlineFields -Fields @(
-            ('Inventar: Schülergruppen {0}' -f $player.SchoolGroups)
-            ('VIP-Gruppen {0}' -f $player.VIPGroups)
-            ('Kontrolleur-CD {0}' -f $player.InspectorCooldown)
+            ('VIP-Cooldown {0}' -f $player.VIPAbilityCooldown)
+            ('Chaos-Cooldown {0}' -f $player.ChaosAbilityCooldown)
+            ('Kontrolleur: 1 je Abschnitt')
         )
         Say ''
         $choice = Read-Choice '  Aktion'
@@ -147,15 +161,14 @@ function Battle-Loop($Game) {
                 }
             }
             '3' {
-                if ($player.Inspector -and $player.InspectorCooldown -eq 0) {
-                    $message = Inspector-Check $player $enemy
+                if (-not (Can-Inspect $Game $player)) {
+                    $message = Inspector-Check $player $enemy $Game
                     Say $message
                     Add-GameLog $Game $message
                     $actionUsed = $true
                 }
                 else {
                     Say 'Kontrolleur nicht bereit.'
-                    Pause-Info
                     Pause-Info
                 }
             }
@@ -212,20 +225,21 @@ function Battle-Loop($Game) {
             }
             '7' {
                 Clear-ScreenSafe
-                Show-Section 'PERSONENGRUPPEN'
-                Show-MenuOption 'S' (Person-ItemDescription 'S')
-                Show-MenuOption 'V' (Person-ItemDescription 'V')
+                Show-Section 'WAGENFÄHIGKEITEN'
+                Say '    Diese Fähigkeiten kommen von den montierten Wagen.'
+                Say '    Sie brauchen keine gekauften Personen-Items.'
+                Show-MenuOption 'S' 'Klassenchaos: 15% ungültige Billette, gegnerische 1. Klasse -30% für 2 Angriffe'
+                Show-MenuOption 'V' 'VIP-Sponsoring: 20% Umklassierung, eigene 2. Klasse +30% für 2 Angriffe'
                 Say ''
-                $type = Read-Choice '  Personengruppe'
-                $result = Invoke-PassengerItemAction $player $type
+                $type = Read-Choice '  Fähigkeit'
+                $result = Invoke-WagonAbility $player $enemy $type
                 Say $result.Message
                 if ($result.ConsumesTurn) {
+                    $Game.Battle.Performance.EffectiveAbilityUses = [int]$Game.Battle.Performance.EffectiveAbilityUses + 1
                     Add-GameLog $Game $result.Message
                     $actionUsed = $true
                 }
-                else {
-                    Pause-Info
-                }
+                else { Pause-Info }
             }
             '8' {
                 Clear-ScreenSafe
@@ -260,6 +274,9 @@ function Battle-Loop($Game) {
         if ($null -eq $Game.Battle) { break }
         # Ungültige Aktionen kosten keinen Spielzug.
         if (-not $actionUsed) { continue }
+        if (@($player.Wagons | Where-Object { $_.Derailed }).Count -gt 0) {
+            $Game.Battle.Performance.PlayerDerailOccurred = $true
+        }
         Save-Game $Game
         if ($enemy.HP -le 0 -or $player.HP -le 0) {
             Complete-BattleWithSummary $Game

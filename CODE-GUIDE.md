@@ -1,8 +1,53 @@
 # SBB JRPG – Code-Guide
 
-Dieser Guide erklärt die **vorhandene Architektur von v1.9**, ohne die
+Dieser Guide erklärt die **vorhandene Architektur von v2.0**, ohne die
 Spiellogik zu ändern. Lernweg: erst Zugobjekte, dann Spielzustand, danach
 Kampf und Konsolenanzeige.
+
+## v2.0: Verantwortlichkeiten für die neuen Systeme
+
+| Datei | Verantwortung |
+|---|---|
+| `Module/Wirtschaft/Wirtschaft.psd1` | Richtiges Modulmanifest; exportiert öffentliche Wirtschaftsfunktionen. |
+| `Module/Wirtschaft/Daten/Wirtschaft.psd1` | Reine Datentabelle für Prozentsätze, Grundpreise und Drop-Raten. |
+| `Module/Wirtschaft/Logik/Markt.ps1` | Demand, Bestand, Preise, Rückkauf, Cooling Items. |
+| `Module/Wirtschaft/Logik/Auftraege.ps1` | Lieferantenverträge, Reputation-Voraussetzungen und Region-Sperren. |
+| `Module/Wirtschaft/Logik/Kampfabrechnung.ps1` | Leistungssnapshot und Sieg-/Niederlagen-Bewertung. |
+| `Module/Kampf/Regeln/Wagenfaehigkeiten.ps1` | Voraussetzungen und Zustandsänderungen der Klassenfähigkeiten. |
+| `Module/Kampf/Regeln/Billetkontrolle.ps1` | Eine Kontrolle je Streckenabschnitt; Auswurf und Geldbusse. |
+| `Module/Zug/Passagiere.ps1` | Fahrgasttransfer und zufällige/persistente ungültige Tickets. |
+| `Module/Depot/DepotMenue.ps1` | Anzeige und Auslösen von Shopkäufen; Preisberechnung kommt aus Wirtschaft. |
+| `Module/Speicher/SaveSchema.ps1` | Ergänzt ältere Saves ohne Verlust von Wagen, HP und Fortschritt. |
+
+**Abhängigkeiten:** `Zug` ist Basismodul. `Wirtschaft` importiert `Zug`;
+`Speicher`, `Depot` und `Kampf/Regeln` importieren `Wirtschaft`.
+`Kampf/Ablauf` kennt die Regeln, führt aber keine eigenen Preisformeln aus.
+Der Haupt-Router importiert alle acht Modulmanifeste; es existiert weiterhin
+**kein** separates CUI-Modul.
+
+**Daten vs. Zustand:** Basiswerte stehen in `.psd1`, aktuelle Nachfrage,
+Verträge, Buffs, permanente Tickets und Kampfsnapshots in JSON. Kein
+Komponente liest zur Laufzeit ihren Zustand direkt aus einer fremden
+Implementierungsdatei.
+
+### Wichtige Abläufe
+
+```text
+Kauf: Shop-Loop -> Get-ShopPrice -> Buy-Item -> Complete-MarketPurchase -> Save-Game
+Kampf: Battle-Loop -> Wagenfähigkeit/Kontrolle/Angriff -> Enemy-Turn
+      -> Advance-JourneyTurn -> Save-Game
+Ende: End-Battle -> Get-BattleSettlement -> Apply-BattleSettlement
+      -> Update-SupplierContract -> Complete-BattleMarketCycle -> Save-Game
+```
+
+Die Abrechnung wird genau einmal vergeben, weil `End-Battle` nach der
+Abrechnung das gespeicherte `Battle`-Objekt entfernt.
+
+**Migration:** Die aktuellen Module halten weiterhin das alte
+`Version = 1`-Saveformat kompatibel; fehlende Felder werden ergänzt.
+Alte Schüler-/VIP-Verbrauchsgegenstände werden einmalig vergütet.
+
+---
 
 ## Seit v1.7: So haengen Depot, Builder und Wagen-HP zusammen
 
@@ -112,7 +157,7 @@ Sechs `.psd1`-Datentabellen wurden in der offiziellen v1.3 eingeführt:
 |---|---|
 | `Zug/Daten/Wagentypen.psd1` | Kapazität, HP/Angriff pro Passagier, Wagenpreise |
 | `Zug/Daten/Zugtypen.psd1` | Zugentwicklungen S → IR → IC und deren Kosten |
-| `Zug/Daten/Personengruppen.psd1` | Schüler-/VIP-Gruppen, Mengen, Preise und Texte |
+| `Zug/Daten/Personengruppen.psd1` | Historische Schüler-/VIP-Gruppen für v1.9-Kompatibilität (in v2.0 keine Shop-Artikel) |
 | `Strecke/Daten/OfflineStrecken.psd1` | Die drei simulierten Streckenabschnitte |
 | `Strecke/Daten/Gegnerformationen.psd1` | Vorlagen für simulierte Gegnerzüge |
 | `Depot/Daten/Upgrades.psd1` | Preise für Doppelstock, Compliance und Bahnhof-Joker |

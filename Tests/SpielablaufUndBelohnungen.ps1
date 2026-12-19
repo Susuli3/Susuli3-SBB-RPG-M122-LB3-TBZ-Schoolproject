@@ -7,7 +7,7 @@ Die Tests nutzen einen eigenen Temp-Ordner und verändern keine Spielersaves.
 #>
 
 function Run-GameplayQualityTests {
-    Show-Subsection 'REGRESSIONSTESTS V1.9 - KAMPFERGEBNIS UND SPIELSTAND'
+    Show-Subsection 'REGRESSIONSTESTS V2.0 - KAMPFERGEBNIS UND SPIELSTAND'
 
     $previousSavePath = Get-SaveFile
     $testDirectory = Join-Path ([System.IO.Path]::GetTempPath()) (
@@ -46,20 +46,24 @@ function Run-GameplayQualityTests {
             TurnStarted = 3
             BattleLog   = @()
         }
+        [void](Update-SaveSchema $victoryGame)
+        $expectedVictory = Get-BattleSettlement $victoryGame $true
+        $expectedMoney = 120 + [int]$expectedVictory.Money
+        $expectedXP = [int]$expectedVictory.XP
         Set-TrainHealth $enemy 0
         End-Battle $victoryGame
 
         Assert-True (
-            ($victoryGame.Player.Money -eq 155) -and
-            ($victoryGame.XP -eq 25) -and
+            ($victoryGame.Player.Money -eq $expectedMoney) -and
+            ($victoryGame.XP -eq $expectedXP) -and
             ($victoryGame.Wins -eq 1) -and
             ($null -eq $victoryGame.Battle)
-        ) 'Sieg: CHF 35, 25 XP und ein Sieg werden gutgeschrieben'
+        ) 'Sieg: leistungsabhängige CHF und XP sowie ein Sieg werden gutgeschrieben'
 
         $reloadedVictory = Load-Game
         Assert-True (
-            ($reloadedVictory.Player.Money -eq 155) -and
-            ($reloadedVictory.XP -eq 25) -and
+            ($reloadedVictory.Player.Money -eq $expectedMoney) -and
+            ($reloadedVictory.XP -eq $expectedXP) -and
             ($reloadedVictory.Wins -eq 1) -and
             ($null -eq $reloadedVictory.Battle)
         ) 'Sieg: Belohnungen bleiben im JSON-Spielstand erhalten'
@@ -67,8 +71,8 @@ function Run-GameplayQualityTests {
         # Die Kampfabrechnung darf nicht versehentlich zweimal erfolgen.
         End-Battle $victoryGame
         Assert-True (
-            ($victoryGame.Player.Money -eq 155) -and
-            ($victoryGame.XP -eq 25) -and
+            ($victoryGame.Player.Money -eq $expectedMoney) -and
+            ($victoryGame.XP -eq $expectedXP) -and
             ($victoryGame.Wins -eq 1)
         ) 'Sieg: Mehrfaches Abschliessen zahlt keine doppelte Belohnung'
 
@@ -81,10 +85,12 @@ function Run-GameplayQualityTests {
             TurnStarted = 1
             BattleLog   = @()
         }
+        [void](Update-SaveSchema $levelGame)
+        $expectedLevelXP = [int]$levelGame.XP + [int](Get-BattleSettlement $levelGame $true).XP
         Set-TrainHealth $levelGame.Battle.Enemy 0
         End-Battle $levelGame
         Assert-True (
-            ($levelGame.XP -eq 70) -and ($levelGame.Level -eq 2)
+            ($levelGame.XP -eq $expectedLevelXP) -and ($levelGame.Level -ge 2)
         ) 'Aufstieg: 50-XP-Schwelle wird erreicht und Stufe erhöht'
 
         # Ein pausierter Kampf besteht aus Gegner, Rundenzahl und ggf. Reise.

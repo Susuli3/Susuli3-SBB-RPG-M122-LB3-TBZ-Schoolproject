@@ -25,6 +25,7 @@ function New-Wagon([string]$Kind, [int]$Decks = 1, [int]$Passengers = -1) {
         Capacity = $capacity
         Passengers = $Passengers
         InvalidTickets = [int][Math]::Floor($Passengers * (Random-Number 5 22) / 100.0)
+        PersistentInvalidTickets = 0
         Derailed = $false
         RepairProgress = 0
         RepairNeeded = 2
@@ -77,6 +78,11 @@ function New-Train([string]$Name, [string]$Category, [object[]]$Wagons, [bool]$I
         Inspector = $Inspector
         InspectorUpgrade = 0
         InspectorCooldown = 0
+        InspectorUsedSegment = -1
+        VIPAbilityCooldown = 0
+        ChaosAbilityCooldown = 0
+        VIPBoostAttacks = 0
+        FirstClassDisruptionAttacks = 0
         SchoolGroups = 0
         VIPGroups = 0
         Guard = $false
@@ -143,7 +149,16 @@ function Store-Wagon($Train, [int]$Index) {
 
 
 # Equip-OwnedWagon: Montiert einen zuvor gekauften oder abgenommenen Wagen.
+function Get-TrainWagonLimit($Train) {
+    switch ([string]$Train.Category) {
+        'IC' { return 9 }
+        'IR' { return 7 }
+        default { return 5 }
+    }
+}
+
 function Equip-OwnedWagon($Train, [int]$Index) {
+    if (@($Train.Wagons).Count -ge (Get-TrainWagonLimit $Train)) { return $false }
     if ($Index -lt 0 -or $Index -ge @($Train.OwnedWagons).Count) { return $false }
     $wagon = $Train.OwnedWagons[$Index]
     $remaining = @()

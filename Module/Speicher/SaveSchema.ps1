@@ -11,6 +11,10 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 # Add-Member ergänzt sie ohne die bestehenden Wagons, Käufe oder Werte zu verändern.
 # Auch neue Test-Spielobjekte können diese Funktion sicher aufrufen.
 function Update-SaveSchema($Game) {
+    [void](Initialize-EconomyState $Game)
+    if ($null -eq $Game.PSObject.Properties['LastBattleSettlement']) {
+        $Game | Add-Member -NotePropertyName LastBattleSettlement -NotePropertyValue $null
+    }
     if ($null -eq $Game.PSObject.Properties['ReturnToDepot']) {
         $Game | Add-Member -NotePropertyName ReturnToDepot -NotePropertyValue $false
     }
@@ -19,6 +23,16 @@ function Update-SaveSchema($Game) {
     }
     if ($null -eq $Game.PSObject.Properties['EventLog']) {
         $Game | Add-Member -NotePropertyName EventLog -NotePropertyValue @()
+    }
+    # V2: die alten kaufbaren Passagier-Items werden entfernt. Bereits
+    # bezahlte Exemplare gehen nicht verloren, sondern werden einmalig
+    # zum vormaligen Kaufpreis in CHF zurückerstattet.
+    if ($null -eq $Game.PSObject.Properties['LegacyPassengerItemsRefunded']) {
+        $refund = [int]$Game.Player.SchoolGroups * 12 + [int]$Game.Player.VIPGroups * 15
+        $Game.Player.Money = [int]$Game.Player.Money + $refund
+        $Game.Player.SchoolGroups = 0
+        $Game.Player.VIPGroups = 0
+        $Game | Add-Member -NotePropertyName LegacyPassengerItemsRefunded -NotePropertyValue $true
     }
     # v1.7: Gekaufte Wagen werden separat von der aktiven Formation verwaltet.
     # Ein altes Save besitzt diesen Bestand nicht: alle alten Wagen bleiben
@@ -29,6 +43,22 @@ function Update-SaveSchema($Game) {
     }
     foreach ($train in $trains) {
         if ($null -eq $train) { continue }
+        # V2: alte Spielstände behalten alle Personen und gekauften Wagen.
+        foreach ($field in @{
+            InspectorUsedSegment = -1
+            VIPAbilityCooldown = 0
+            ChaosAbilityCooldown = 0
+            VIPBoostAttacks = 0
+            FirstClassDisruptionAttacks = 0
+        }.GetEnumerator()) {
+            if ($null -eq $train.PSObject.Properties[$field.Key]) {
+                $train | Add-Member -NotePropertyName $field.Key -NotePropertyValue $field.Value
+            }
+        }
+        foreach ($wagon in @($train.Wagons) + @($train.OwnedWagons)) {
+            if ($null -eq $wagon -or $null -ne $wagon.PSObject.Properties['PersistentInvalidTickets']) { continue }
+            $wagon | Add-Member -NotePropertyName PersistentInvalidTickets -NotePropertyValue 0
+        }
         if ($null -eq $train.PSObject.Properties['OwnedWagons']) {
             $train | Add-Member -NotePropertyName OwnedWagons -NotePropertyValue @()
         }
@@ -67,6 +97,11 @@ function Update-SaveSchema($Game) {
         foreach ($wagon in @($train.OwnedWagons)) {
             Initialize-WagonHealth $wagon
         }
+    }
+    if ($null -ne $Game.Battle -and $null -eq $Game.Battle.PSObject.Properties['Performance']) {
+        # Ein alter angefangener Kampf erhaelt einen konsistenten Snapshot.
+        $performance = New-PerformanceRecord $Game $Game.Battle.Enemy $false
+        $Game.Battle | Add-Member -NotePropertyName Performance -NotePropertyValue $performance
     }
     return $Game
 }

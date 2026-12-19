@@ -11,7 +11,8 @@ function Get-WagonDefinition([string]$Kind) {
     return $script:WagonTypes[$Kind]
 }
 
-# Liest die Vorlage fuer eine Schueler- oder VIP-Gruppe.
+# Alte Schueler-/VIP-Itemdefinitionen bleiben für bestehende Tests/Saves lesbar.
+# Im neuen Shop sind sie nicht mehr kaufbar.
 function Get-PassengerItemDefinition([string]$Code) {
     return $script:PassengerGroups[$Code]
 }

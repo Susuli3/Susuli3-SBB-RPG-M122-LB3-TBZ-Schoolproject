@@ -89,6 +89,9 @@ function Invoke-StationAction($Game, [string]$Action, [int]$WagonIndex = -1) {
     }
 
     $player.LastStationTurn = [int]$Game.Battle.Turn
+    if ($null -ne $Game.Battle.Performance) {
+        $Game.Battle.Performance.StationActionsUsed = [int]$Game.Battle.Performance.StationActionsUsed + 1
+    }
     $outcome.Success = $true
     $outcome.ConsumesTurn = $true
     $outcome.Message = $message

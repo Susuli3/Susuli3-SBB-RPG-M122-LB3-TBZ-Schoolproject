@@ -25,6 +25,7 @@ function Repair-TrainAtDepot($Game) {
     foreach ($wagon in @($train.Wagons)) {
         $wagon.Passengers = [int][Math]::Floor($wagon.Capacity * 0.85)
         $wagon.InvalidTickets = [int][Math]::Floor($wagon.Passengers * 0.10)
+        $wagon.PersistentInvalidTickets = 0
         $wagon.Derailed = $false
         $wagon.RepairProgress = 0
         $wagon.HP = Get-WagonMaximumHP $wagon
@@ -49,6 +50,7 @@ function Refill-PassengersAtDepot($Game) {
         $oldMaximum = Get-WagonMaximumHP $wagon
         $wagon.Passengers = [int][Math]::Floor($wagon.Capacity * 0.85)
         $wagon.InvalidTickets = [int][Math]::Floor($wagon.Passengers * 0.10)
+        $wagon.PersistentInvalidTickets = 0
         if (-not $wagon.Derailed) {
             Update-WagonPassengerHealth $Game.Player $wagon $oldMaximum
         }

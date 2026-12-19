@@ -36,6 +36,7 @@ Set-SaveFile $SavePath
 . (Join-Path $PSScriptRoot 'Tests\BuilderUndGesundheit.ps1')
 . (Join-Path $PSScriptRoot 'Tests\HalteplanUndFormation.ps1')
 . (Join-Path $PSScriptRoot 'Tests\SpielablaufUndBelohnungen.ps1')
+. (Join-Path $PSScriptRoot 'Tests\WirtschaftUndFaehigkeiten.ps1')
 
 # ---------- Automatisierte Tests ----------
 # Die Tests pruefen Spielregeln und Persistenz mit der Offline-Strecke.
@@ -130,12 +131,13 @@ function Run-SelfTest {
     Assert-True (($probe.Player.HP -eq (Get-Stats $probe.Player).MaxHP) -and
         ($probe.Player.HP -gt 1) -and ((Get-Stats $probe.Player).Passengers -gt 0)) 'Depot-Service: HP und Passagiere wiederhergestellt'
 
-    # TEST 13-14: Alle sieben Module sind ueber ihre Manifeste geladen.
+    # TEST 13-14: Alle acht Module sind ueber ihre Manifeste geladen.
     # Die Manifeste haben wieder die offiziellen Modulnamen (z. B. Zug.psd1).
     # Geprueft wird trotzdem anhand des Ordners, damit auch verschachtelte Module passen.
     $manifestPfade = @(
         'Zug\Zug.psd1'
         'Anzeige\Anzeige.psd1'
+        'Wirtschaft\Wirtschaft.psd1'
         'Speicher\Speicher.psd1'
         'Strecke\Strecke.psd1'
         'Kampf\Regeln\Regeln.psd1'
@@ -158,7 +160,7 @@ function Run-SelfTest {
         ) ('Manifest und Exporte korrekt: ' + $relativerPfad)
     }
 
-    # TEST 15: Sechs Datentabellen koennen als reine Daten gelesen werden.
+    # TEST 15: Sieben Datentabellen koennen als reine Daten gelesen werden.
     $datenDateien = @(
         'Zug\Daten\Wagentypen.psd1'
         'Zug\Daten\Zugtypen.psd1'
@@ -166,6 +168,7 @@ function Run-SelfTest {
         'Strecke\Daten\OfflineStrecken.psd1'
         'Strecke\Daten\Gegnerformationen.psd1'
         'Depot\Daten\Upgrades.psd1'
+        'Wirtschaft\Daten\Wirtschaft.psd1'
     )
 
     foreach ($relativerPfad in $datenDateien) {
@@ -195,10 +198,10 @@ function Run-SelfTest {
     $trainForEvolution = New-Train 'Testzug' 'S' @((New-Wagon 'Second'))
     $evolution = Get-NextTrainEvolution $trainForEvolution
     Assert-True (
-        $evolution.Available -and $evolution.Cost -eq 90 -and
+        $evolution.Available -and $evolution.Cost -eq 180 -and
         $evolution.NextCategory -eq 'IR' -and
         $evolution.NewName -eq 'InterRegio Helvetia'
-    ) 'Zugtypen-Tabelle liefert die bisherige Evolution'
+    ) 'Zugtypen-Tabelle enthält die neue teurere Evolution'
 
     # TEST 17: Gruppenwerte und Bildschirmbeschreibung haben eine Quelle.
     $schoolGroup = Get-PassengerItemDefinition 'S'
@@ -354,6 +357,7 @@ function Run-SelfTest {
     Run-BuilderAndHealthTests
     Run-JourneyAndFormationTests
     Run-GameplayQualityTests
+    Run-EconomyAndAbilitiesTests
 
     Say ''
     Say '    ALLE SELBSTTESTS BESTANDEN'
@@ -380,9 +384,8 @@ function Run-Demo {
     $enemy = New-Enemy $game
     Say (Inspector-Check $game.Player $enemy)
     Say ('5 Fahrgäste entfernt: ' + (Eject-Passengers $enemy 5) + ' | Gegnerangriff: ' + (Get-Stats $enemy).Attack)
-    Show-Subsection 'Personen-Items: Schüler und VIP'
-    $game.Player.SchoolGroups = 1
-    Say (Use-PassengerItem $game.Player 'S')
+    Show-Subsection 'Wagenfähigkeit: Klassenchaos'
+    Say ((Invoke-WagonAbility $game.Player $enemy 'S').Message)
     Show-Subsection 'Wagen entgleisen; Restaurant-Effekte aus'
     [void](Derail-Wagon $game.Player 2)
     Say ('Restaurant aktiv? ' + (Has-Restaurant $game.Player))

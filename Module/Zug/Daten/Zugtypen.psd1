@@ -3,20 +3,20 @@
     # IC ist die Endstufe und hat darum keinen weiteren Eintrag.
     S = @{
         NextCategory = 'IR'
-        Cost         = 90
+        Cost         = 180
         Label        = 'S -> IR'
         Result       = 'InterRegio'
-        Description  = 'Mehr Prestige; bessere Zugklasse.'
+        Description  = 'Bis 7 Wagen und höhere Stufen bei Traktion/Energie; regionale Karriere.'
         NewName      = 'InterRegio Helvetia'
         BuyMessage   = 'Zug evolviert zu InterRegio!'
     }
 
     IR = @{
         NextCategory = 'IC'
-        Cost         = 140
+        Cost         = 360
         Label        = 'IR -> IC'
         Result       = 'InterCity'
-        Description  = 'Höhere Zugklasse; letztes Haupt-Upgrade.'
+        Description  = 'Bis 9 Wagen und zusätzliche Ausbau-Stufen.'
         NewName      = 'InterCity Helvetia'
         BuyMessage   = 'Zug evolviert zu InterCity!'
     }

@@ -34,10 +34,14 @@ function Builder-Loop($Game) {
         Show-Section 'DEPOT - ZUG-BUILDER'
         Show-DepotTrainSummary $Game.Player
         Show-OwnedWagons $Game.Player
+        Show-InlineFields -Fields @(
+            ('Aktive Wagen {0}/{1}' -f @($Game.Player.Wagons).Count, (Get-TrainWagonLimit $Game.Player))
+        )
         Say ''
         Show-MenuOption '1' 'Wagen aus dem Bestand montieren'
         Show-MenuOption '2' 'Montierten Wagen in den Bestand abstellen'
         Show-MenuOption '3' 'Wagen umpositionieren (Reihenfolge bestimmt Trefferziel)'
+        Show-MenuOption '4' 'Abgestellten Wagen zum Rücknahmepreis verkaufen'
         Show-MenuOption '0' 'Zurück zum Depot'
         Say ''
         $choice = Read-Choice '  Builder'
@@ -76,6 +80,23 @@ function Builder-Loop($Game) {
                     $message = 'Wagenreihenfolge aktualisiert.'
                 }
                 else { Say 'Ungültige Position.'; Pause-Info }
+            }
+            '4' {
+                if (@($Game.Player.OwnedWagons).Count -eq 0) {
+                    Say 'Keine Wagen im Lager.'
+                    Pause-Info
+                    continue
+                }
+                $answer = Read-Choice 'Bestandsnummer zum Verkaufen'
+                if ($answer -match '^\d+$' -and [int]$answer -ge 1 -and
+                    [int]$answer -le @($Game.Player.OwnedWagons).Count) {
+                    $wagon = $Game.Player.OwnedWagons[[int]$answer - 1]
+                    $definition = Get-WagonDefinition ([string]$wagon.Kind)
+                    $resale = Complete-WagonResale $Game ([int]$answer - 1) `
+                        ([int]$definition.Price) 65
+                    $message = 'Wagen verkauft: +' + $resale + ' CHF.'
+                }
+                else { Say 'Ungültige Bestandsnummer.'; Pause-Info }
             }
             '0' { return }
             default { Say 'Ungültige Eingabe.'; Pause-Info }
@@ -135,11 +156,13 @@ function Depot-Loop($Game) {
             ('XP {0}/{1}' -f $Game.XP, $nextLevelXP)
             ('Siege {0}' -f $Game.Wins)
             ('Niederlagen {0}' -f $Game.Losses)
+            ('Reputation {0}/100' -f $Game.Reputation)
+            ('Region {0}' -f $Game.Region)
         )
         Show-RecentLog $Game
         Say ''
         Show-MenuOption '1' 'Zug-Builder (Wagenbestand und Reihenfolge)'
-        Show-MenuOption '2' 'Shop (Wagen, Verbesserungen und Personengruppen)'
+        Show-MenuOption '2' 'Shop (Wagen, Upgrades, Markt und Verträge)'
         Show-MenuOption '3' 'Service (Wagen, HP, Passagiere und Energie)'
         Show-MenuOption '4' 'Zugstatus und aktuelle Strecke'
         Show-MenuOption '5' 'Inventar und Personal'
@@ -164,10 +187,12 @@ function Depot-Loop($Game) {
                 Show-Section 'INVENTAR UND PERSONAL'
                 Show-DepotTrainSummary $Game.Player
                 Show-InlineFields -Fields @(
-                    ('Schülergruppen: {0}' -f $Game.Player.SchoolGroups)
-                    ('VIP-Gruppen: {0}' -f $Game.Player.VIPGroups)
+                    ('1. Klasse: VIP-Sponsoring ab 4 Personen')
+                    ('2. Klasse: Klassenchaos ab 6 Personen')
                     ('Billetkontrolleur: {0}' -f $Game.Player.Inspector)
-                    ('Kontrolleur-Abklingzeit: {0}' -f $Game.Player.InspectorCooldown)
+                    ('Ein Einsatz je Fahrtabschnitt')
+                    ('Marktbeute: {0} Nachschub, {1} Marktberuhigung' -f
+                        $Game.Economy.CoolingSingle, $Game.Economy.CoolingAll)
                 )
                 Pause-Info
             }

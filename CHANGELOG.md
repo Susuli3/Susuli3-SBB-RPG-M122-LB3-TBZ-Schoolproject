@@ -13,7 +13,21 @@
 Dieser Verlauf fasst die früheren Dateien `AENDERUNGEN-v*.md` und die
 historischen Hinweise aus `LESBARKEIT.md` zusammen. Er beschreibt **die
 Änderungen der jeweiligen Version**, nicht zwingend die Darstellung der
-heutigen v1.9. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+heutigen v2.0. Aktuelle Bedienung: `README.md`; Code: `CODE-GUIDE.md`.
+
+## v2.0 - Ökonomie, Wagenfähigkeiten und regionale Herausforderungen (aktuell)
+
+- Neues Wirtschaft-Modul: Nachfrage, Lieferbestand, automatische Erholung,
+  Rückverkauf, Marktnachschub und Lieferantenaufträge.
+- Neue prozentuale Klassenfähigkeiten statt kaufbarer Schüler-/VIP-Items;
+  einmalige Erstattung alter Gegenstände.
+- Neue Schwarzfahrer-Verteilung pro Runde, dauerhafte Verstösse durch
+  Klassenchaos, Billetkontrolle einmal je Streckenabschnitt und Busse pro
+  tatsächlichem Auswurf mit prozentualem Deckel.
+- Dynamische Sieg-/Niederlagen-Belohnungen, Ausbaupreise ab Stufe zwei,
+  neue Traktion/Energie-Upgrades, stärkere Evolutionen und Boss-Regionen.
+- Neues Testpaket, alte Saves und Strecken-Snapshots bleiben nutzbar.
+- Details in `Versions/AENDERUNGEN-v2.0.md`.
 
 ## v1.9 – Kampfbelohnungen und CUI-Qualität (aktuell)
 

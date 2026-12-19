@@ -1,4 +1,6 @@
 ﻿@{
+    # Historische Daten der alten Schul-/VIP-Items (v1.9 und älter).
+    # Nicht mehr im Shop: v2.0-Wagenfähigkeiten kosten kein CHF.
     # Die Tasten S und V sind die bestehenden Inventar-IDs.
     S = @{
         Name              = 'Schülergruppe'

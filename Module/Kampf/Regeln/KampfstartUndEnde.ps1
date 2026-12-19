@@ -10,7 +10,17 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 # Begin-Battle: Erstellt den Gegner, setzt turnbezogene Werte zurück und autospeichert den Kampf.
 function Begin-Battle($Game) {
     [void](Update-SaveSchema $Game)
+    $isBoss = [bool]$Game.NextBattleBoss
     $enemy = New-Enemy $Game
+    if ($isBoss) {
+        $enemy.Name = 'Sonderzug - Boss'
+        Attach-Wagon $enemy (New-Wagon 'First')
+        Attach-Wagon $enemy (New-Wagon 'Second')
+        [void](Sync-TrainHealth $enemy)
+    }
+    $Game.NextBattleBoss = $false
+    $Game.Player.InspectorUsedSegment = -1
+    $enemy.InspectorUsedSegment = -1
     $Game.Player.LastStationTurn = -99
     $Game.Player.Guard = $false
     $Game.Battle = [pscustomobject]@{
@@ -19,6 +29,13 @@ function Begin-Battle($Game) {
         TurnStarted = 0
         BattleLog = @()
         Journey = (New-BattleJourney $Game.Route)
+        Performance = (New-PerformanceRecord $Game $enemy $isBoss)
+    }
+    # Klassische Offline-Etappen ohne Halte-Countdown behalten ihre
+    # einmalige Joker-Gelegenheit (sofern schon freigeschaltet).
+    if ($Game.StationUnlocked -and $null -eq $Game.Battle.Journey -and
+        $Game.Route.Stages[$Game.StageIndex].Station) {
+        $Game.Battle.Performance.StationOpportunities = 1
     }
     # Gegner-Meldungen gelten nur für den aktuellen Kampf.
     $Game.EnemyEventLog = @()
@@ -31,37 +48,45 @@ function Begin-Battle($Game) {
 # Auch nach einem Neustart darf ein abgeschlossener Kampf nicht erneut
 # Geld oder XP vergeben. Das Ergebnis steht zusätzlich im Ereignisprotokoll.
 function End-Battle($Game) {
-    if ($null -eq $Game.Battle) {
-        return
-    }
-
+    if ($null -eq $Game.Battle) { return }
     [void](Update-SaveSchema $Game)
     $player = $Game.Player
     $enemy = $Game.Battle.Enemy
+    $victory = ([int]$enemy.HP -le 0)
+    $performance = $Game.Battle.Performance
+    $settlement = Get-BattleSettlement $Game $victory
+    $Game.LastBattleSettlement = $settlement
+    Apply-BattleSettlement $Game $settlement
 
-    if ($enemy.HP -le 0) {
+    if ($victory) {
         $Game.ReturnToDepot = $false
-
-        # Die etablierten Belohnungen bleiben unverändert.
-        $rewardMoney = 35
-        $rewardXP = 25
-        $player.Money = [int]$player.Money + $rewardMoney
-        $Game.XP = [int]$Game.XP + $rewardXP
         $Game.Wins = [int]$Game.Wins + 1
-
-        $message = 'SIEG! +{0} CHF / +{1} XP.' -f $rewardMoney, $rewardXP
+        $message = ('SIEG! +{0} CHF / +{1} XP. Leistungsfaktor {2}%.' -f
+            $settlement.Money, $settlement.XP, $settlement.MultiplierPercent)
         Say $message
         Add-GameLog $Game $message
-
-        # XP ist ein kumulativer Wert. Die Schwellen steigen pro Stufe.
-        # Die Schleife behandelt auch künftig grössere XP-Belohnungen korrekt.
+        Add-GameLog $Game ('Bewertung: Level {0}%, Stärke {1}%, HP {2}%, Fähigkeiten {3}%, Halte {4}%.' -f
+            $settlement.LevelModifierPercent, $settlement.StrengthModifierPercent,
+            $settlement.HealthModifierPercent, $settlement.AbilityModifierPercent,
+            $settlement.StationModifierPercent)
         while ([int]$Game.XP -ge ([int]$Game.Level * 50)) {
             $Game.Level = [int]$Game.Level + 1
             $levelMessage = 'STUFENAUFSTIEG! Stufe ' + $Game.Level
             Say $levelMessage
             Add-GameLog $Game $levelMessage
         }
-
+        if ($performance.IsBoss) {
+            $region = [string]$Game.Region
+            if ($region -notin @($Game.Economy.DefeatedBossRegions)) {
+                $Game.Economy.DefeatedBossRegions = @($Game.Economy.DefeatedBossRegions) + @($region)
+                $Game.Reputation = [Math]::Min(100, [int]$Game.Reputation + 8)
+                $Game.Economy.CoolingSingle = [int]$Game.Economy.CoolingSingle + 1
+                Add-GameLog $Game ('Bosszug besiegt! Region ' + $region +
+                    ' abgeschlossen. Eine Nachschublieferung erhalten.')
+            }
+        }
+        $loot = Roll-MarketLoot $Game
+        if ($loot) { Add-GameLog $Game ('Seltene Marktbeute: ' + $loot) }
         Restore-Wagons $player
         $Game.StageIndex = [int]$Game.StageIndex + 1
         if ($Game.StageIndex -ge @($Game.Route.Stages).Count) {
@@ -73,25 +98,24 @@ function End-Battle($Game) {
         }
     }
     else {
-        $penalty = 10
-        $player.Money = [Math]::Max(0, [int]$player.Money - $penalty)
         $Game.Losses = [int]$Game.Losses + 1
         $Game.InRun = $false
         $Game.StageIndex = 0
         $Game.Ending = 'NIEDERLAGE'
-
-        # Entgleisungen sind nur kampfbedingt; Passagierverluste bleiben.
         Restore-Wagons $player
-        # Kein automatisches Heilen nach Niederlage: Depot-Service wählen.
         Set-TrainHealth $player 0
         $Game.ReturnToDepot = $true
-
-        $message = 'NIEDERLAGE! Zurück zum Depot, -{0} CHF.' -f $penalty
+        $message = ('NIEDERLAGE! Zurück zum Depot, {0} CHF.' -f $settlement.Money)
         Say $message
         Add-GameLog $Game $message
         Add-GameLog $Game 'Zug fahrunfähig. Im Depot unter Service instand setzen.'
     }
 
+    $contractMessage = Update-SupplierContract $Game $victory $performance
+    if ($contractMessage) { Add-GameLog $Game $contractMessage }
+    Complete-BattleMarketCycle $Game
+    # Nur hier wird ein Kampf endgültig entfernt. Save/Reload kann ihn deshalb
+    # weder nochmals abrechnen noch die seltene Beute erneut würfeln.
     $Game.Battle = $null
     Save-Game $Game
 }

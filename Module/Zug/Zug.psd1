@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Zug.psm1'
-    ModuleVersion     = '1.2.1'
+    ModuleVersion     = '2.0.0'
     GUID              = '381f6475-bb96-56cb-8a44-5d208c3be130'
     Author            = 'SBB-JRPG Team'
     Description       = 'Zuege, Wagen, Passagiere, Werte und Entgleisung.'
@@ -28,6 +28,7 @@
         'Restore-Wagons'
         'Attach-Wagon'
         'Store-Wagon'
+        'Get-TrainWagonLimit'
         'Equip-OwnedWagon'
         'Move-Wagon'
         'Has-Restaurant'
@@ -39,6 +40,10 @@
         'Add-Passengers'
         'Invoke-PassengerItemAction'
         'Use-PassengerItem'
+        'Shuffle-InvalidTickets'
+        'Move-VIPPassengers'
+        'Invalidate-ClassTickets'
+        'Get-ClassAttack'
     )
     CmdletsToExport   = @()
     VariablesToExport = @()

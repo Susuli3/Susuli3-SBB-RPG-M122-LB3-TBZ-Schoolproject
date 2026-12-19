@@ -1,7 +1,7 @@
 ﻿@{
     # MANIFEST: Metadaten, Versionsangaben und oeffentliche Exporte.
     RootModule        = 'Regeln.psm1'
-    ModuleVersion     = '1.9.0'
+    ModuleVersion     = '2.0.0'
     GUID              = 'ed931541-5df1-5a87-9e03-c88b1963023f'
     Author            = 'SBB-JRPG Team'
     Description       = 'Kampfregeln, Schaden, Spezialaktionen und Kampfergebnis.'
@@ -22,6 +22,9 @@
         'Invoke-StationAction'
         'Use-Station'
         'Inspector-Check'
+        'Can-Inspect'
+        'Get-InspectorSegment'
+        'Invoke-WagonAbility'
         'Select-EnemyAction'
         'Begin-Battle'
         'End-Battle'
@@ -37,6 +40,7 @@
         'BahnhofJoker.ps1'
         'HaltEreignisse.ps1'
         'Billetkontrolle.ps1'
+        'Wagenfaehigkeiten.ps1'
         'GegnerKI.ps1'
         'KampfstartUndEnde.ps1'
         'SchadenUndAktionen.ps1'

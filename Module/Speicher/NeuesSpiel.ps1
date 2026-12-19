@@ -11,7 +11,7 @@ Sie ist kein eigenstaendiges PowerShell-Modul und wird nicht direkt gestartet.
 function New-Game($Route) {
     $player = New-Train 'S-Bahn Helvetia' 'S' @((New-Wagon 'Second'), (New-Wagon 'First'), (New-Wagon 'Restaurant')) $true
     $player.Money = 120
-    [pscustomobject]@{
+    $game = [pscustomobject]@{
         Version = 1
         Player = $player
         Route = $Route
@@ -28,4 +28,6 @@ function New-Game($Route) {
         EnemyEventLog = @()
         ReturnToDepot = $false
     }
+    [void](Initialize-EconomyState $game)
+    return $game
 }

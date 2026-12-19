@@ -53,6 +53,8 @@ function Get-Stats($Train) {
     # Überfüllung: der Zug erhält einen 25%-Angriffsmalus.
     if ($extraPassengers -gt 0) { $attackPower *= 0.75 }
     if ([int]$Train.FineTurns -gt 0) { $attackPower *= 0.85 }
+    # Jede Traktionsstufe erhöht nur den Angriff (keine zusätzliche Heilung).
+    $attackPower *= (1.0 + ([int]$Train.TraktionLevel * 0.05))
     [pscustomobject]@{
         MaxHP = [Math]::Max(1, [int][Math]::Ceiling($hitPoints))
         Attack = [Math]::Max(1, [int][Math]::Floor($attackPower))
@@ -68,4 +70,18 @@ function Get-Stats($Train) {
 function Clamp-HP($Train) {
     $maximum = (Get-Stats $Train).MaxHP
     [void](Sync-TrainHealth $Train)
+}
+
+
+# Angriff einer bestimmten Klasse, fuer wagonbasierte Buffs/Debuffs.
+function Get-ClassAttack($Train, [string]$Kind) {
+    $total = 0.0
+    $definition = Get-WagonDefinition $Kind
+    if ($null -eq $definition) { return 0 }
+    foreach ($wagon in @($Train.Wagons)) {
+        if (-not $wagon.Derailed -and $wagon.Kind -eq $Kind) {
+            $total += [int]$wagon.Passengers * [double]$definition.AttackPerPassenger
+        }
+    }
+    return [int][Math]::Floor($total * (1.0 + ([int]$Train.TraktionLevel * 0.05)))
 }
