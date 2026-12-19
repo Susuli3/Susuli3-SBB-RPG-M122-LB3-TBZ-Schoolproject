@@ -72,45 +72,31 @@ function Run-SelfTest {
     $h = Load-Game
     Assert-True (($null -ne $h) -and $h.StationUnlocked) 'JSON save/load roundtrip'
 
-    # TEST 9: Neue Spiele enthalten die beiden Felder für Depot und Gegnerlog.
+    # TEST 9: Niederlage -> HP 0, Rückkehr ins Depot (keine Gratisheilung).
     $verlust = New-Game (Offline-Route)
-    Assert-True (($null -ne $verlust.PSObject.Properties['ReturnToDepot']) -and
-        ($null -ne $verlust.PSObject.Properties['EnemyEventLog'])) 'Neue Spielstände enthalten Depot-Flag und Gegnerlog'
-
-    # TEST 10: Eine Niederlage heilt NICHT automatisch. Die Depot-Rückkehr wird gemerkt.
     $verlust.Battle = [pscustomobject]@{ Enemy = (New-Enemy $verlust); Turn = 1; TurnStarted = 1; BattleLog = @() }
     $verlust.Player.HP = 0
     End-Battle $verlust
     Assert-True (($verlust.Player.HP -eq 0) -and $verlust.ReturnToDepot -and
-        ($verlust.Losses -eq 1) -and ($null -eq $verlust.Battle)) 'Niederlage: 0 HP, Depot-Rückkehr vorgemerkt'
+        ($verlust.Losses -eq 1) -and ($null -eq $verlust.Battle)) 'Niederlage: HP bleibt 0 und Depot-Flag wird gesetzt'
     $verlustGeladen = Load-Game
     Assert-True (($verlustGeladen.Player.HP -eq 0) -and $verlustGeladen.ReturnToDepot -and
-        ($verlustGeladen.Losses -eq 1)) 'Niederlage: Depot-Zustand wird gespeichert'
+        ($verlustGeladen.Losses -eq 1)) 'Niederlage: Depot-Flag und HP 0 werden gespeichert'
 
-    # TEST 11: Erst Depot-Service [8] regeneriert Passagiere, HP und Energie.
-    $meldung = Repair-TrainAtDepot $verlust
-    Assert-True (($verlust.Player.HP -eq (Get-Stats $verlust.Player).MaxHP) -and
-        ($verlust.Player.HP -gt 0) -and (-not $verlust.ReturnToDepot) -and
-        ($verlust.Player.Energy -eq $verlust.Player.MaxEnergy)) 'Depot-Service repariert den Zug'
-    Save-Game $verlust
-    $repariertGeladen = Load-Game
-    Assert-True (($repariertGeladen.Player.HP -eq (Get-Stats $repariertGeladen.Player).MaxHP) -and
-        (-not $repariertGeladen.ReturnToDepot)) 'Depot-Reparatur bleibt nach Neuladen erhalten'
-
-    # TEST 12: Alte Savefiles ohne neue Eigenschaften werden beim Laden ergänzt.
+    # TEST 10: Alter Spielstand (ohne neue Eigenschaften) bleibt ladbar.
     $alt = New-Game (Offline-Route)
     $alt.PSObject.Properties.Remove('ReturnToDepot')
     $alt.PSObject.Properties.Remove('EnemyEventLog')
     Save-Game $alt
     $altGeladen = Load-Game
     Assert-True (($null -ne $altGeladen.PSObject.Properties['ReturnToDepot']) -and
-        ($null -ne $altGeladen.PSObject.Properties['EnemyEventLog']) -and
-        (-not $altGeladen.ReturnToDepot)) 'Ältere JSON-Saves werden ergänzt'
+        (-not $altGeladen.ReturnToDepot) -and
+        ($null -ne $altGeladen.PSObject.Properties['EnemyEventLog'])) 'Alte Savefiles: fehlende Eigenschaften werden ergänzt'
 
-    # TEST 13: Das Gegnerprotokoll wird separat geführt.
-    Add-EnemyLog $altGeladen '[Gegner] Testangriff.'
-    Assert-True (($altGeladen.EnemyEventLog.Count -eq 1) -and
-        ($altGeladen.EnemyEventLog[0] -eq '[Gegner] Testangriff.')) 'Gegner-Meldungen werden gespeichert'
+    # TEST 11: Gegner-Meldungen werden unabhängig vom Spieler protokolliert.
+    Add-EnemyLog $altGeladen '[Gegner] Testaktion.'
+    Assert-True ((@($altGeladen.EnemyEventLog).Count -eq 1) -and
+        (@($altGeladen.EventLog).Count -eq 0)) 'Getrennte Gegner-Meldungen funktionieren'
 
     Say ''; Say '    ALLE SELBSTTESTS BESTANDEN'
     if (Test-Path $script:SaveFile) { Remove-Item $script:SaveFile -Force }

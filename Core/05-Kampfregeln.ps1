@@ -18,7 +18,7 @@ function Deal-Damage($Victim, [int]$Amount, [int]$StagePenalty = 0) {
 
 # Begin-Battle: Erstellt den Gegner, setzt turnbezogene Werte zurück und autospeichert den Kampf.
 function Begin-Battle($Game) {
-    Ensure-GameStateFields $Game
+    [void](Update-SaveSchema $Game)
     $enemy = New-Enemy $Game
     $Game.Player.LastStationTurn = -99
     $Game.Player.Guard = $false
@@ -153,8 +153,7 @@ function Select-EnemyAction($Game, [int]$Roll) {
 
 # End-Battle: Gibt Belohnung oder Niederlagenstrafe, repariert temporäre Entgleisungen und speichert.
 function End-Battle($Game) {
-    # Funktioniert auch mit einem alten, nur im Speicher vorhandenen Spielobjekt.
-    Ensure-GameStateFields $Game
+    [void](Update-SaveSchema $Game)
     $p = $Game.Player
     $e = $Game.Battle.Enemy
     if ($e.HP -le 0) {

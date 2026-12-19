@@ -13,22 +13,6 @@ function Buy-Item($Game, [int]$Cost) {
     return $true
 }
 
-# Repair-TrainAtDepot: Führt den Depot-Service aus (Option 8).
-# Anders als das Kampfende stellt ERST dieser Service Passagiere, HP und Energie wieder her.
-# Als eigene Funktion lässt sich die Wiederherstellung ohne CLI testen.
-function Repair-TrainAtDepot($Game) {
-    Ensure-GameStateFields $Game
-    Restore-Wagons $Game.Player
-    foreach ($w in @($Game.Player.Wagons)) {
-        $w.Passengers = [int][Math]::Floor($w.Capacity * 0.85)
-        $w.InvalidTickets = [int][Math]::Floor($w.Passengers * 0.10)
-    }
-    $Game.Player.HP = (Get-Stats $Game.Player).MaxHP
-    $Game.Player.Energy = $Game.Player.MaxEnergy
-    $Game.ReturnToDepot = $false
-    return 'Zug instandgesetzt und Passagiere neu aufgenommen.'
-}
-
 # Depot-Loop: Beinhaltet den Depot-Shop; jede Menüaktion wird über Funktionen verarbeitet und gespeichert.
 function Depot-Loop($Game) {
     while ($true) {
@@ -102,7 +86,11 @@ function Depot-Loop($Game) {
                 else { Say 'Höchste Klasse erreicht.'; Pause-Info }
             }
             '8' {
-                $msg = Repair-TrainAtDepot $Game
+                Restore-Wagons $Game.Player
+                foreach ($w in @($Game.Player.Wagons)) { $w.Passengers = [int][Math]::Floor($w.Capacity * 0.85); $w.InvalidTickets = [int][Math]::Floor($w.Passengers * 0.10) }
+                $Game.Player.HP = (Get-Stats $Game.Player).MaxHP
+                $Game.Player.Energy = $Game.Player.MaxEnergy
+                $msg = 'Zug instandgesetzt und Passagiere neu aufgenommen.'
                 Say $msg
                 Add-GameLog $Game $msg
             }

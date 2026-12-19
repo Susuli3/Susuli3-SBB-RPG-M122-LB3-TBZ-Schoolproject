@@ -14,24 +14,7 @@ function New-Game($Route) {
         Version = 1; Player = $player; Route = $Route
         StageIndex = 0; InRun = $false; Battle = $null
         StationUnlocked = $false; Level = 1; XP = 0; Wins = 0; Losses = 0
-        Ending = ''; EventLog = @(); EnemyEventLog = @()
-        # Nach einer Niederlage ist ein einmaliger Depot-Wechsel vorgemerkt.
-        ReturnToDepot = $false
-    }
-}
-
-# Ensure-GameStateFields: Ergänzt neue Felder in alten Spielständen und Testobjekten.
-# PSCustomObject erlaubt KEIN direktes Zuweisen einer noch unbekannten Eigenschaft.
-# Deshalb verwenden wir Add-Member für rückwärtskompatible Savefiles.
-function Ensure-GameStateFields($Game) {
-    if ($null -eq $Game.PSObject.Properties['ReturnToDepot']) {
-        $Game | Add-Member -NotePropertyName ReturnToDepot -NotePropertyValue $false
-    }
-    if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
-        $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
-    }
-    if ($null -eq $Game.PSObject.Properties['EventLog']) {
-        $Game | Add-Member -NotePropertyName EventLog -NotePropertyValue @()
+        Ending = ''; EventLog = @(); EnemyEventLog = @(); ReturnToDepot = $false
     }
 }
 
@@ -63,14 +46,29 @@ function Save-Game($Game) {
     [System.IO.File]::WriteAllText($script:SaveFile, $content, (New-Object System.Text.UTF8Encoding($false)))
 }
 
+# Update-SaveSchema: Alte Spielstände besitzen neue Eigenschaften noch nicht.
+# Add-Member ergänzt sie ohne die bestehenden Wagons, Käufe oder Werte zu verändern.
+# Auch neue Test-Spielobjekte können diese Funktion sicher aufrufen.
+function Update-SaveSchema($Game) {
+    if ($null -eq $Game.PSObject.Properties['ReturnToDepot']) {
+        $Game | Add-Member -NotePropertyName ReturnToDepot -NotePropertyValue $false
+    }
+    if ($null -eq $Game.PSObject.Properties['EnemyEventLog']) {
+        $Game | Add-Member -NotePropertyName EnemyEventLog -NotePropertyValue @()
+    }
+    if ($null -eq $Game.PSObject.Properties['EventLog']) {
+        $Game | Add-Member -NotePropertyName EventLog -NotePropertyValue @()
+    }
+    return $Game
+}
+
 # Load-Game: Lädt JSON und prüft, ob eine bekannte Save-Version mit Zug und Route vorliegt.
 function Load-Game {
     if (-not (Test-Path $script:SaveFile)) { return $null }
     try {
         $loaded = Get-Content -Path $script:SaveFile -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($loaded.Version -ne 1 -or $null -eq $loaded.Player -or $null -eq $loaded.Route) { throw 'Falsches Saveformat' }
-        # Saves aus älteren PoC-Versionen enthalten diese Felder noch nicht.
-        Ensure-GameStateFields $loaded
+        [void](Update-SaveSchema $loaded)
         return $loaded
     }
     catch { Say ('Savefile konnte nicht gelesen werden: ' + $_.Exception.Message); return $null }

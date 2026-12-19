@@ -94,16 +94,16 @@ try {
     Say ('Spielstand: ' + $script:SaveFile)
     # Hauptmenü-Schleife. Ein gespeicherter Kampf wird direkt fortgesetzt.
     while ($true) {
-        if ($null -ne $game.Battle) { Battle-Loop $game; continue }
-        # Nach einer Niederlage einmalig und direkt ins Depot wechseln.
-        # Vor dem Öffnen quittieren und speichern, damit der Spieler auch
-        # ohne Reparatur ins Hauptmenü zurückkehren oder das Spiel beenden kann.
+        # Nach Niederlage (auch nach Neustart) direkt ins Depot zur Reparatur.
+        # Das Flag wird vor dem Depot-Aufruf zurückgesetzt und gesichert,
+        # damit kein endloses automatisches Öffnen entsteht.
         if ($game.ReturnToDepot) {
             $game.ReturnToDepot = $false
             Save-Game $game
             Depot-Loop $game
             continue
         }
+        if ($null -ne $game.Battle) { Battle-Loop $game; continue }
         Clear-ScreenSafe
         Show-Section 'HAUPTMENÜ'
         Say ('    Savefile: ' + [System.IO.Path]::GetFileName($script:SaveFile))
@@ -123,10 +123,12 @@ try {
         $choice = Read-Choice 'Auswahl'
         switch ($choice) {
             '1' {
-                # Ohne HP ist der Zug fahrunfähig; nur Depot-Service hilft.
+                # Besiegte Züge müssen erst den kostenlosen Depot-Service nutzen.
                 if ([int]$game.Player.HP -le 0) {
-                    Say 'Zug fahrunfähig (0 HP). Bitte im Depot mit [8] instandsetzen.'
+                    Clear-ScreenSafe
+                    Say 'Zug fahrunfähig. Im Depot [8] Service nutzen.'
                     Pause-Info
+                    Depot-Loop $game
                 }
                 else {
                     if (-not $game.InRun) { $game.StageIndex = 0; $game.InRun = $true; $game.Ending = '' }

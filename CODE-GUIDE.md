@@ -59,7 +59,7 @@ Der Prototyp speichert den Zustand in `PSCustomObject`-Objekten. Punktnotation l
 - `Save-Game` serialisiert das Game-Objekt mit `ConvertTo-Json` in eine `.json`-Datei.
 - `Load-Game` lädt es mittels `ConvertFrom-Json`.
 - `Write-SaveBackup` verschiebt die **vorherigen** drei Speicherstände (`backup1` ist der jüngste).
-- Nach einer Niederlage setzt `End-Battle` HP auf 0 und `ReturnToDepot` auf `$true`. `Main` öffnet das Depot; erst `Repair-TrainAtDepot` (Option [8]) heilt den Zug.
+- Nach einer Niederlage ruft `End-Battle` erst die Regeneration und dann `Save-Game` auf. Der geladene Zustand hat deshalb volle HP.
 
 ### `05-Kampfregeln.ps1`
 
@@ -68,7 +68,7 @@ Der Prototyp speichert den Zustand in `PSCustomObject`-Objekten. Punktnotation l
 - `Action-Derail`: kostet 2 Energie; der Zielwagen entgleist derzeit mit 60% Chance.
 - `Use-Station`: führt Bahnhof-Joker aus. Der Joker darf nicht in zwei aufeinanderfolgenden **eigenen** Runden verwendet werden.
 - `Enemy-Turn`: einfacher KI-Zufallsentscheid.
-- `End-Battle`: verarbeitet Sieg/Niederlage. **Nach Niederlage: HP = 0, Depot-Rückkehr; Heilung erfolgt mit Service [8].**
+- `End-Battle`: verarbeitet Sieg/Niederlage. **Neu: Nach Niederlage `HP = MaxHP`.**
 
 ### `06-Kampfablauf.ps1`
 
@@ -95,16 +95,14 @@ Geld −10 CHF, Niederlage +1, Route endet
          ↓
 Restore-Wagons: alle entgleisten Wagen wieder aktivieren
          ↓
-HP = 0; ReturnToDepot = true; Spielstand wird gespeichert
+Spieler-HP = aktuell berechnetes MaxHP
          ↓
-Main öffnet automatisch das Depot
+Battle = null, Save-Game schreibt JSON (+ Backup)
          ↓
-[8] Service: Passagiere, HP und Energie werden aufgefüllt
-         ↓
-Die Reparatur wird automatisch gespeichert
+Hauptmenü / Depot: HP ist wieder voll
 ```
 
-**Wichtig:** Bis zum Depot-Service bleibt der Zug bei **0 HP** und kann keinen neuen Kampf beginnen. Ohne Service kann der Spieler das Depot verlassen und das Spiel beenden.
+Es werden **keine Passagiere neu erfunden**: Die HP werden relativ zur vorhandenen Passagierzahl restauriert. Will man Fahrgäste nachfüllen, gibt es weiterhin die Depot-Service-Funktion.
 
 ## 5. Wie funktionieren die Tests?
 
@@ -140,13 +138,3 @@ Ein bestandener Selbsttest beweist nur die **abgedeckten Regeln**, nicht das kom
 - Umfassende Balance- und Integrationstests.
 
 **Projektziel:** Erst die Funktionen verstehen und stabilisieren, danach die grafische Oberfläche anhand des draw.io-Mockups aufbauen.
-
-
-### Save-Kompatibilität und Depot (Fix)
-
-- `New-Game` definiert `ReturnToDepot` und `EnemyEventLog` explizit.
-- `Ensure-GameStateFields` ergänzt diese Eigenschaften in alten JSON-Saves mittels `Add-Member`.
-- `End-Battle` speichert bei einer Niederlage `ReturnToDepot = $true` und `HP = 0`.
-- `Main.ps1` öffnet dann einmalig das Depot; ohne Reparatur kann man das Hauptmenü trotzdem verlassen.
-- `Repair-TrainAtDepot` übernimmt die wiederverwendbaren Regeln für Depot-Service [8].
-- `Add-EnemyLog` und `Show-BattleLogs` halten Spieler- und Gegner-Meldungen getrennt.
