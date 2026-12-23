@@ -70,3 +70,8 @@ try {
     $key.Dispose()
     $temp.Delete($true)
 }
+
+# Die letzte absichtlich ungültige Signatur liefert im Kindprozess Exitcode 1.
+# GitHub Actions wertet den letzten Exitcode aus. Nur nach allen bestandenen
+# Prüfungen und erfolgreichem Aufräumen meldet dieser Test selbst Erfolg.
+exit 0
