@@ -9,10 +9,28 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+# Den Quellpfad vor dem Aufruf von csc vollständig auflösen. Der ältere
+# Framework-Compiler erhält nur einfache Dateinamen ohne relative Verzeichnisse.
+$sourcePath = Join-Path $PSScriptRoot '../../../Anzeige/Fenster/Spielstart/Spielstart.cs'
+$source = (Get-Item -LiteralPath $sourcePath -ErrorAction Stop).FullName
+$target = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputFile)
 $temp = [IO.Directory]::CreateTempSubdirectory('sbb-start-')
 try {
-    $constants = Join-Path $temp.FullName 'Build.cs'
-    'internal static class Build { public const string Tag="' + $Tag + '", Pin="' + $Pin.ToUpperInvariant() + '"; }' |
-        Set-Content -LiteralPath $constants -Encoding utf8BOM
-    & $compiler /nologo /noconfig /target:winexe /platform:anycpu /optimize+ /codepage:65001 "/out:$OutputFile" /reference:System.dll /reference:System.Security.dll /reference:System.Windows.Forms.dll "$PSScriptRoot/../../../Anzeige/Fenster/Spielstart/Spielstart.cs" $constants
+    [IO.File]::Copy($source, (Join-Path $temp.FullName 'Spielstart.cs'))
+    Push-Location -LiteralPath $temp.FullName
+    try {
+        'internal static class Build { public const string Tag="' + $Tag + '", Pin="' + $Pin.ToUpperInvariant() + '"; }' |
+            Set-Content -LiteralPath 'Build.cs' -Encoding utf8BOM
+        $options = @(
+            '/nologo', '/noconfig', '/target:winexe', '/platform:anycpu', '/optimize+'
+            '/codepage:65001', '/out:Spielstart.exe'
+            '/reference:System.dll', '/reference:System.Security.dll', '/reference:System.Windows.Forms.dll'
+            'Spielstart.cs', 'Build.cs'
+        )
+        & $compiler @options
+        if ($LASTEXITCODE -ne 0) { throw "Windows-Starter konnte nicht gebaut werden ($LASTEXITCODE)." }
+    } finally { Pop-Location }
+
+    # Den endgültigen Namen mit Leerzeichen erst nach erfolgreichem Build vergeben.
+    [IO.File]::Copy((Join-Path $temp.FullName 'Spielstart.exe'), $target)
 } finally { $temp.Delete($true) }
