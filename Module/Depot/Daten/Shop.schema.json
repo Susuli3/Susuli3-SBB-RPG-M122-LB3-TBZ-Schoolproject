@@ -3,7 +3,8 @@
     "type": "object",
     "required": [
         "Kategorien",
-        "Wagen"
+        "Wagen",
+        "Verbesserungen"
     ],
     "additionalProperties": false,
     "properties": {
@@ -51,6 +52,34 @@
                 },
                 "3": {
                     "const": "Restaurant"
+                }
+            },
+            "additionalProperties": false
+        },
+        "Verbesserungen": {
+            "type": "object",
+            "required": [
+                "4",
+                "5",
+                "6",
+                "7",
+                "8"
+            ],
+            "properties": {
+                "4": {
+                    "const": "Doppelstock"
+                },
+                "5": {
+                    "const": "Compliance"
+                },
+                "6": {
+                    "const": "BahnhofJoker"
+                },
+                "7": {
+                    "const": "ZugEvolution"
+                },
+                "8": {
+                    "const": "Traktion"
                 }
             },
             "additionalProperties": false

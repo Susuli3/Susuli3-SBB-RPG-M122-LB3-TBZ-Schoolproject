@@ -24,9 +24,9 @@ function Show-DeveloperArchive {
         $history = @(Get-ArchiveMarkdownRecords (Join-Path $script:ArchiveProjectRoot 'CHANGELOG.md'))
         # Museumsexponate verwenden die Originalmasken und dokumentierte Entwicklungsgeschichte.
         $museum = @(
-            [pscustomobject]@{ Title='Exponat 01 – Die erste Pixel-Lok'; Art=$script:VisualSprites.LokRechts; Text='Die erste native Pixel-Generation ist hier erhalten. Heute verwendet die Engine zwei Farben pro Terminalzelle. Im Archiv bleibt diese Lok bewusst ein historisches Stück.' }
-            [pscustomobject]@{ Title='Exponat 02 – Der Doppelstock'; Art=$script:VisualSprites.Doppelstock; Text='Vom einfachen Zug zur variablen Formation. Seit v0.7 sind Wagen eigenständige Bestandteile mit eigenen Werten. Hier steht das ursprüngliche Vollblock-Modell.' }
-            [pscustomobject]@{ Title='Exponat 03 – Der Rahmenkrieg'; Art=$script:VisualSprites.Entgleist; Text='Ein Rahmen, ein Pfeil, mehrere Subversionen. Die Werkstatt lernte einiges über Terminalgeometrie. Die Chronik hält die einzelnen Schritte fest.' }
+            [pscustomobject]@{ Title='Exponat 01 – Die erste Pixel-Lok'; Art=$script:VisualOriginal.Zuege.LokRechts; Text='Die erste native Pixel-Generation ist hier erhalten. Heute verwendet die Engine zwei Farben pro Terminalzelle. Im Archiv bleibt diese Lok bewusst ein historisches Stück.' }
+            [pscustomobject]@{ Title='Exponat 02 – Der Doppelstock'; Art=$script:VisualOriginal.Zuege.Doppelstock; Text='Vom einfachen Zug zur variablen Formation. Seit v0.7 sind Wagen eigenständige Bestandteile mit eigenen Werten. Hier steht das ursprüngliche Vollblock-Modell.' }
+            [pscustomobject]@{ Title='Exponat 03 – Der Rahmenkrieg'; Art=$script:VisualOriginal.Zuege.Entgleist; Text='Ein Rahmen, ein Pfeil, mehrere Subversionen. Die Werkstatt lernte einiges über Terminalgeometrie. Die Chronik hält die einzelnen Schritte fest.' }
         )
         $museum += @($technical | Where-Object { $_.Id -in @('pixel','navigation','entscheidungen','archiv','mitwirkende') })
         $terminal = @(Get-Content -LiteralPath (Join-Path $script:ArchiveProjectRoot 'Assets/Sprites/Archiv/Terminal.txt') -Encoding utf8)
@@ -34,7 +34,7 @@ function Show-DeveloperArchive {
             [pscustomobject]@{ Title='Projektakte'; Art=$terminal; Text="README / $($project.Count) Abschnitte. Der Weg von der Schulaufgabe zur eigenen Werkstatt." }
             [pscustomobject]@{ Title='Technische Betriebsakten'; Text="CODE-GUIDE / $($technical.Count) Akten. Die echten technischen Kapitel, hier in der internen Leseansicht." }
             [pscustomobject]@{ Title='Entwicklungschronik'; Text="CHANGELOG / $($history.Count) Einträge. Alle dokumentierten Entwicklungsstände. Auch Umwege gehören dazu." }
-            [pscustomobject]@{ Title='Werkstattmuseum'; Art=$script:VisualSprites.LokRechts; Text="$($museum.Count) Exponate und Akten. Historische Pixelmasken, alte Entscheidungen und Erinnerungen." }
+            [pscustomobject]@{ Title='Werkstattmuseum'; Art=$script:VisualOriginal.Zuege.LokRechts; Text="$($museum.Count) Exponate und Akten. Historische Pixelmasken, alte Entscheidungen und Erinnerungen." }
             [pscustomobject]@{ Title='Die Verantwortlichen'; Text='Martim & Loris – ICT M122 LB3. Eine persönliche Nachricht aus dem Maschinenraum.' }
             [pscustomobject]@{ Title='Archiv verlassen'; Text='Die normale Spieloberfläche wird wiederhergestellt. Kein Spielstand wurde verändert.' }
         )

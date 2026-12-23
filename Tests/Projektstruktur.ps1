@@ -33,7 +33,8 @@ function Run-ProjectStructureTests {
         'Module/Anzeige/Konsole/VisualDaten.ps1'
         'Module/Anzeige/Konsole/Produktansicht.ps1'
         'Assets/Themes/Standard.json'
-        'Assets/Animationen/Kampf.json'
+        'Assets/Animationen/Kampf.xml'
+        'Assets/Animationen/Kampf.xsd'
         'Assets/Sprites/Kompakt/LokRechts.txt'
         'Tests/Visualisierung.ps1'
         'Tests/Dokumentation.ps1'
@@ -76,6 +77,10 @@ function Run-ProjectStructureTests {
         Assert-True (Test-Path -LiteralPath (Join-Path $projectRoot $relativePath) -PathType Leaf) ('Datei vorhanden: ' + $relativePath)
     }
     foreach ($powerShellFile in Get-ChildItem -LiteralPath $projectRoot -Recurse -File | Where-Object { $_.Extension -in @('.ps1', '.psm1', '.psd1') }) {
+        # Genau eine UTF-8-Signatur (ein doppelter BOM beschädigt #requires).
+        $bytes = [System.IO.File]::ReadAllBytes($powerShellFile.FullName)
+        $prefix = [Convert]::ToHexString($bytes, 0, [Math]::Min(6, $bytes.Length))
+        Assert-True ($prefix.StartsWith('EFBBBF') -and $prefix -ne 'EFBBBFEFBBBF') ('UTF-8 mit genau einem BOM: ' + $powerShellFile.FullName)
         $tokens = $null
         $parseErrors = $null
         [void][System.Management.Automation.Language.Parser]::ParseFile($powerShellFile.FullName, [ref]$tokens, [ref]$parseErrors)

@@ -31,7 +31,7 @@ function Show-JrpgScreen {
         switch ($part.LocalName) {
             'Logo' {
                 if ($value) {
-                    $rows = Format-DetailSprite -Original $script:VisualLogo -Detail $script:VisualDetail.Umgebung.Logo -Role 'Spieler' -Styled
+                    $rows = Format-DetailSprite -Original $script:VisualOriginal.Umgebung.Logo -Detail $script:VisualDetail.Umgebung.Logo -Role 'Spieler' -Styled
                     foreach ($row in $rows) { Show-CenteredLine $row }
                 } else { Show-CenteredLine (Format-CuiAccent 'S B B   J R P G' 'Titel') }
             }

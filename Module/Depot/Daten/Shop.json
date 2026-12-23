@@ -9,5 +9,12 @@
         "1": "Second",
         "2": "First",
         "3": "Restaurant"
+    },
+    "Verbesserungen": {
+        "4": "Doppelstock",
+        "5": "Compliance",
+        "6": "BahnhofJoker",
+        "7": "ZugEvolution",
+        "8": "Traktion"
     }
 }

@@ -28,7 +28,7 @@ try {
     $stage = Join-Path $temp.FullName 'SBB-JRPG'
     $source = Join-Path $temp.FullName 'source.zip'
     $paths = @(
-        'Assets', 'Dokumentation', 'Handbuch', 'Module', 'Sprache', 'Tests', 'Versions',
+        'Assets', 'Dokumentation', 'Handbuch', 'Module', 'Sprache', 'Tests',
         'README.md', 'CHANGELOG.md', 'SBB-JRPG-Main.ps1', 'SBB-JRPG-Tests.ps1'
     )
     git -C $root archive --format=zip --output=$source HEAD -- @paths

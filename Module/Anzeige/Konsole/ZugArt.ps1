@@ -22,9 +22,12 @@ function Format-VisualSpriteRow {
 # Die Grössenwahl bestimmt ausschliesslich die Maske. Werte und Reihenfolge des Zuges bleiben unangetastet.
 function Format-VisualSprite {
     param([string]$Name, [string]$Role, [switch]$Styled, [switch]$Mini, [switch]$Micro)
-    $colorRows = if ($Micro) { $script:VisualMicroSprites[$Name] } elseif ($Mini) { $script:VisualMiniSprites[$Name] } else { $script:VisualSprites[$Name] }
     $folder = if ($Micro) { 'Mikro' } elseif ($Mini) { 'Kompakt' } else { 'Zuege' }
-    $rows = Format-DetailSprite -Original $colorRows -Detail $script:VisualDetail[$folder][$Name] -Role $Role -Styled:$Styled
+    # In sechs Spalten unterscheiden sich die drei Wagen durch ihre Farbrolle.
+    $mask = if ($Micro -and $Name -in 'ErsteKlasse','ZweiteKlasse','Restaurant') { 'Wagen' } else { $Name }
+    $original = $script:VisualOriginal[$folder][$mask]
+    $detail = $script:VisualDetail[$folder][$mask]
+    $rows = Format-DetailSprite -Original $original -Detail $detail -Role $Role -Styled:$Styled
     if ($script:DisplaySession.Active -eq 'Avalonia' -and $Styled) {
         # Breitenneutrale Markierung für den Lichtreflex. Nie ans Terminal senden.
         foreach ($row in $rows) { "`e[901m$row`e[902m" }
@@ -116,8 +119,8 @@ function Show-TrainArt($Train) {
 function Show-TitleArt {
     $width = Get-DisplayWidth
     $height = Get-DisplayHeight
-    if ($width -ge $script:VisualTitle[0].Length -and $height -ge 36) {
-        foreach ($row in @(Format-DetailSprite -Original $script:VisualTitle -Detail $script:VisualDetail.Umgebung.Titel -Role 'Spieler' -Styled)) {
+    if ($width -ge $script:VisualOriginal.Umgebung.Titel[0].Length -and $height -ge 36) {
+        foreach ($row in @(Format-DetailSprite -Original $script:VisualOriginal.Umgebung.Titel -Detail $script:VisualDetail.Umgebung.Titel -Role 'Spieler' -Styled)) {
             if ($script:DisplaySession.Active -eq 'Avalonia') { $row = "`e[901m$row`e[902m" }
             Show-CenteredLine $row
         }
@@ -134,16 +137,15 @@ function Show-TitleArt {
 
 function Show-GameTitleScreen([System.Collections.IDictionary]$Options) {
     $height = Get-DisplayHeight
-    $showLargeLogo = $height -ge 44 -and (Get-DisplayWidth) -ge $script:VisualLogo[0].Length
-    $estimatedHeight = if ($showLargeLogo) { 34 } elseif ($height -ge 36 -and (Get-DisplayWidth) -ge $script:VisualTitle[0].Length) { 27 } else { 17 }
+    $showLargeLogo = $height -ge 44 -and (Get-DisplayWidth) -ge $script:VisualOriginal.Umgebung.Logo[0].Length
+    $estimatedHeight = if ($showLargeLogo) { 34 } elseif ($height -ge 36 -and (Get-DisplayWidth) -ge $script:VisualOriginal.Umgebung.Titel[0].Length) { 27 } else { 17 }
     $topMargin = [Math]::Max(0,[int][Math]::Floor(($height - $estimatedHeight) / 2))
     for ($rowIndex = 0; $rowIndex -lt $topMargin; $rowIndex++) { Write-GameMessage '' }
+    $displayName = if ($script:DisplaySession.Active -eq 'Avalonia') { 'Avalonia' } else { 'Terminal' }
     Show-JrpgScreen 'Titel' @{
         Large = $showLargeLogo
         Subtitle = Get-GameText 'Visual.TitelUnterzeile'
-        Version = Format-CuiAccent $(if ($script:DisplaySession.Active -eq 'Avalonia') {
-            'v0.24   •   PowerShell 7.6 LTS   •   Avalonia'
-        } else { 'v0.24   •   PowerShell 7.6 LTS   •   Terminal' }) 'NebenText'
+        Version = Format-CuiAccent "$(Get-JrpgVersion)   •   PowerShell 7.6 LTS   •   $displayName" 'NebenText'
         Options = @(foreach ($key in $Options.Keys) {
             [pscustomobject]@{ Key = $key; Label = $Options[$key] }
         })
@@ -153,12 +155,12 @@ function Show-GameTitleScreen([System.Collections.IDictionary]$Options) {
 # Ein kleines Szenenbild neben der Überschrift; bei wenig Platz bleibt die farbige Kopfzeile.
 function Show-SceneHeader([string]$Title, [string]$Scene) {
     $width = Get-DisplayWidth
-    if ((Get-DisplayHeight) -lt 42 -or $width -lt 70 -or -not $script:VisualScenes.ContainsKey($Scene)) {
+    if ((Get-DisplayHeight) -lt 42 -or $width -lt 70 -or -not $script:VisualOriginal.Umgebung.ContainsKey($Scene)) {
         Show-Section $Title
         return
     }
     $sceneRole = if ($Scene -eq 'Shop') { 'Restaurant' } elseif ($Scene -eq 'Depot') { 'Spieler' } else { 'Auswahl' }
-    $sceneRows = @(Format-DetailSprite -Original $script:VisualScenes[$Scene] -Detail $script:VisualDetail.Umgebung[$Scene] -Role $sceneRole -Styled)
+    $sceneRows = @(Format-DetailSprite -Original $script:VisualOriginal.Umgebung[$Scene] -Detail $script:VisualDetail.Umgebung[$Scene] -Role $sceneRole -Styled)
     $titleRows = @(Split-DisplayText -Text $Title -Width ($width - 20))
     $rowCount = [Math]::Max($sceneRows.Count,$titleRows.Count)
     $titleStart = [int][Math]::Floor(($rowCount - $titleRows.Count) / 2)

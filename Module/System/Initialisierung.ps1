@@ -2,7 +2,7 @@
 <#
 Gemeinsame Initialisierung für Spiel und Tests, per Dot-Sourcing geladen.
 Erst nach der Prüfung bzw. dem Wechsel der PowerShell-Laufzeit aufrufen.
-Konfiguriert UTF-8 für die Konsole und importiert die acht Spielmodule
+Konfiguriert UTF-8 für die Konsole und importiert das gemeinsame Datenmodul und die acht Spielmodule
 in ihrer bestehenden Reihenfolge. Kein separates Spielmodul.
 #>
 
@@ -15,7 +15,11 @@ try { [Console]::OutputEncoding = $utf8Encoding } catch { Write-Verbose ('Konsol
 
 # Importiere die Modulmanifeste relativ zu Module/System.
 $moduleRoot = Split-Path -Parent $PSScriptRoot
+# Die Einstellungen lädt der Spielstart bereits vor der Fensterwahl.
+# Im Testbetrieb genügt der Import mit den unveränderten Standardwerten.
+Import-Module (Join-Path $moduleRoot 'Einstellungen/Einstellungen.psd1') -ErrorAction Stop
 $moduleFiles = @(
+    'Gemeinsam/Gemeinsam.psd1'
     'Zug\Zug.psd1'
     'Anzeige\Anzeige.psd1'
     'Wirtschaft\Wirtschaft.psd1'
@@ -30,5 +34,5 @@ foreach ($relativePath in $moduleFiles) {
     if (-not (Test-Path -LiteralPath $modulePath -PathType Leaf)) {
         throw ('Fehlendes PowerShell-Modulmanifest: ' + $modulePath)
     }
-    Import-Module $modulePath -ErrorAction Stop -DisableNameChecking -Force
+    Import-Module $modulePath -ErrorAction Stop -DisableNameChecking
 }

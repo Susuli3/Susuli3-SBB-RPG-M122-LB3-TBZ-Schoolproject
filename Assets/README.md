@@ -1,6 +1,6 @@
-# Assets – v0.23
+# Assets – v0.25
 
-`Sprites/Detail/` spiegelt 35 Originalmasken in doppelter vertikaler Auflösung. Standardzüge wurden neu gestaltet; kleine Zugvarianten behalten ihre Silhouette. Produkt-Icons sind neu 8 × 8 Bildpunkte (8 × 4 Zellen), Szenen und Titel/Logo sind individuell verfeinert. Die klassische Grafik bleibt unverändert. Die ursprünglichen Masken bleiben als Fallback erhalten. `Sprites/Archiv/Terminal.txt` ist eine bewusst niedrig aufgelöste Werkstatt-OS-Grafik. Kein Bildformat oder externer Renderer erforderlich.
+`Sprites/Detail/` spiegelt 33 Originalmasken in doppelter vertikaler Auflösung. Standardzüge wurden neu gestaltet; kleine Zugvarianten behalten ihre Silhouette. Produkt-Icons sind neu 8 × 8 Bildpunkte (8 × 4 Zellen), Szenen und Titel/Logo sind individuell verfeinert. Die klassische Grafik bleibt unverändert. Die ursprünglichen Masken bleiben als Fallback erhalten. `Sprites/Archiv/Terminal.txt` ist eine bewusst niedrig aufgelöste Werkstatt-OS-Grafik. Kein Bildformat oder externer Renderer erforderlich.
 
 ## Schweizer Weltkarte
 
@@ -12,25 +12,26 @@ PowerShell skaliert zuerst die Landschaft, legt die Gleise und danach die gewäh
 
 - `Sprites/Zuege`: 15 × 5 Zellen, Standardauflösung.
 - `Sprites/Kompakt`: 9 × 3 Zellen für kleinere Fenster.
-- `Sprites/Mikro`: 6 × 3 Zellen für lange Formationen oder sehr wenig Platz.
+- `Sprites/Mikro`: 6 × 3 Zellen für lange Formationen oder sehr wenig Platz. Die beiden Wagenklassen und das Restaurant teilen sich `Wagen.txt`. Der Renderer weist die Farben pro Wagen zu.
 - `Sprites/Umgebung`: Pixel-Logo, Titelbild und Szenenbilder.
 - `Sprites/Produkte`: Pixel-Icons für Verbesserungen.
 - `Themes/Standard.json`: RGB-Farben.
-- `Animationen/Kampf.json`: Bewegungsabläufe, Pixel-Effekte und Dauer.
+- `Animationen/Kampf.xml` und `Kampf.xsd` beschreiben und prüfen Bewegungen, Effekte und Dauer für beide Pixelmodi.
 
 Masken: `.` transparent, `D` Dach, `B` Wagenfarbe, `W` Fenster, `R` Streifen, `K` Räder, `H` Heilung, `X` Schaden, `S` Schiene, `M/N` Landschaft, `P` Bahnsteig, `Y` Gold. Keine ASCII-Zeichnungen und keine externen Renderer. Bei einem Host ohne Farbe bleiben Pixelumrisse und beschriftete Werte sichtbar. `SBB_JRPG_ANIMATIONS=0` deaktiviert Bewegung.
 
 
 ## Shop-Icons
 
-Numbered shop assets now have descriptive names; `VisualDaten.ps1` maps stable shop IDs to those names.
+Die internen Shop-IDs werden in `VisualDaten.ps1` den folgenden Masken zugeordnet.
 
-| File | Product |
+| Datei | Artikel |
 |---|---|
-| Doppelstockwagen.txt | Double deck conversion |
-| Billetkontrolle.txt | Compliance / ticket inspection |
-| BahnhofJoker.txt | Station actions |
-| ZugEvolution.txt | Train evolution |
-| Traktionsantrieb.txt | Traction upgrade |
+| Doppelstockwagen.txt | Doppelstock |
+| Billetkontrolle.txt | Billetgültigkeit |
+| BahnhofJoker.txt | Bahnhof-Joker |
+| ZugEvolution.txt | Zug-Evolution |
+| Traktionsantrieb.txt | Traktionsantrieb |
 
-Each matching file under `Detail/Produkte/` is the higher-resolution version. Pixel rows must remain free of comments because the renderer validates every row as image data. This table and loader mapping document their meaning.
+Die Detailvarianten liegen unter `Detail/Produkte/`. Jede Zeile einer Maske ist Bildinhalt.
+Kommentare zur Zuordnung gehören in die Dokumentation oder in den Lader.

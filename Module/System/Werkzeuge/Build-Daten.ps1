@@ -8,7 +8,6 @@ foreach ($source in Get-ChildItem -Path "$root/*" -Recurse -File -Include '*.ps1
     if ($errors.Count) { throw ($source.FullName + [Environment]::NewLine + ($errors -join [Environment]::NewLine)) }
 }
 . (Join-Path $root 'Module/System/Initialisierung.ps1')
-Import-Module (Join-Path $root 'Module/Einstellungen/Einstellungen.psd1')
 $catalog = (Get-JrpgSession).Catalog
 $settings = Get-Content (Join-Path $root 'Module/Einstellungen/Konfiguration/Standard.json') -Raw
 if (-not (Test-Json -Json $settings -SchemaFile (Join-Path $root 'Module/Einstellungen/Konfiguration/Einstellungen.schema.json'))) {

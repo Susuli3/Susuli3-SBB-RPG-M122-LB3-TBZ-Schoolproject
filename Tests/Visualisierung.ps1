@@ -10,10 +10,12 @@ function Run-VisualTests {
         $rows = @(Get-Content -LiteralPath $spriteFile.FullName -Encoding utf8)
         Assert-True ($rows.Count -eq 3 -and @($rows | Where-Object { $_ -notmatch '^[.DBWRKHX]{9}$' }).Count -eq 0) ('Kompaktmaske: ' + $spriteFile.Name)
     }
-    foreach ($resource in @('Assets/Themes/Standard.json','Assets/Animationen/Kampf.json')) {
-        $resourcePath = Join-Path $projectRoot $resource
-        $schemaPath = [System.IO.Path]::ChangeExtension($resourcePath,'.schema.json')
-        Assert-True (Test-Json -Path $resourcePath -SchemaFile $schemaPath -ErrorAction Stop) ('Visuelles Schema: ' + $resource)
+    $theme = Join-Path $projectRoot 'Assets/Themes/Standard.json'
+    Assert-True (Test-Json -Path $theme -SchemaFile ([IO.Path]::ChangeExtension($theme,'.schema.json')) -ErrorAction Stop) 'Farbschema'
+    $timelines = & (Get-Module Anzeige) { $script:VisualAnimations }
+    foreach ($id in 'Angriff','Heilung','Verteidigung','Entgleisung','Kontrolle','Bahnhof','Faehigkeit','Gegner') {
+        $clip = $timelines[$id]
+        Assert-True ($clip.Bewegung.Count -ge 2 -and $clip.Bewegung.Count -eq $clip.Effekt.Count) "Animationspaare: $id"
     }
     $sampleGame = New-Game (Get-OfflineRoute)
     $originalState = $sampleGame.Player | ConvertTo-Json -Depth 50 -Compress
@@ -30,7 +32,14 @@ function Run-VisualTests {
     $compactLeft = (Format-TrainArt -Train $sampleGame.Player -MaxWidth 120 -Compact) -join ' '
     $compactRight = (Format-TrainArt -Train $sampleGame.Player -MaxWidth 120 -Compact -FacingRight) -join ' '
     Assert-True ($compactLeft -match '<LOK.*1:XX' -and $compactRight -match '1:XX.*LOK>') 'Wagennummern bleiben bei Fahrtrichtung und Entgleisung erhalten'
-    Assert-True (@(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'Assets/Sprites/Mikro') -Filter '*.txt').Count -eq 7) 'Sieben Mikro-Pixelmasken vorhanden'
+    # Auch mit gemeinsamem Wagenbild müssen alle sieben logischen Typen rendern.
+    $micro = & (Get-Module Anzeige) {
+        foreach ($name in 'LokLinks','LokRechts','ErsteKlasse','ZweiteKlasse','Restaurant','Doppelstock','Entgleist') {
+            $rows = @(Format-VisualSprite -Name $name -Role 'Spieler' -Micro)
+            $rows.Count -eq 3 -and @($rows | Where-Object { $_.Length -ne 6 }).Count -eq 0
+        }
+    }
+    Assert-True ($micro.Count -eq 7 -and $micro -notcontains $false) 'Alle sieben Mikrotypen verwenden gültige Masken'
     Assert-True (-not (Test-Path -LiteralPath (Join-Path $projectRoot 'Assets/ASCII'))) 'Keine ASCII-Zeichnungen im Spiel'
     Assert-True ($null -eq (Get-Command Action-Derail -ErrorAction SilentlyContinue)) 'Keine direkte Entgleisungsaktion'
     foreach ($sceneFile in Get-ChildItem -LiteralPath (Join-Path $projectRoot 'Assets/Sprites/Umgebung') -Filter '*.txt') {

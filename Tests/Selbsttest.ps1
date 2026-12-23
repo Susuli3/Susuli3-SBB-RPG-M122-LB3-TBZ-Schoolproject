@@ -87,33 +87,18 @@ function Run-SelfTest {
     Assert-True (($probe.Player.HP -eq (Get-Stats $probe.Player).MaxHP) -and
         ($probe.Player.HP -gt 1) -and ((Get-Stats $probe.Player).Passengers -gt 0)) 'Depot-Service: HP und Passagiere wiederhergestellt'
 
-    # TEST 13-14: Alle acht Module sind ueber ihre Manifeste geladen.
-    # Die Manifeste haben wieder die offiziellen Modulnamen (z. B. Zug.psd1).
-    # Geprueft wird trotzdem anhand des Ordners, damit auch verschachtelte Module passen.
-    $manifestPfade = @(
-        'Zug\Zug.psd1'
-        'Anzeige\Anzeige.psd1'
-        'Wirtschaft\Wirtschaft.psd1'
-        'Speicher\Speicher.psd1'
-        'Strecke\Strecke.psd1'
-        'Kampf\Regeln\Regeln.psd1'
-        'Kampf\Ablauf\Ablauf.psd1'
-        'Depot\Depot.psd1'
-    )
-
-    foreach ($relativerPfad in $manifestPfade) {
-        $manifestPfad = Join-Path (Join-Path $script:TestProjectRoot 'Module') $relativerPfad
-        $manifestInfo = Test-ModuleManifest -Path $manifestPfad -ErrorAction Stop
-        $moduleOrdner = Split-Path -Parent $manifestPfad
-        $geladen = Get-Module | Where-Object { $_.ModuleBase -eq $moduleOrdner } |
-            Select-Object -First 1
-
-        Assert-True ($null -ne $geladen) ('Echtes Modul geladen: ' + $relativerPfad)
+    # TEST 13-14: Jedes Manifest muss zum tatsächlich geladenen Modul passen.
+    $moduleRoot = Join-Path $script:TestProjectRoot 'Module'
+    $shared = @(Get-Module Gemeinsam -All | Where-Object ModuleBase -eq (Join-Path $moduleRoot 'Gemeinsam'))
+    Assert-True ($shared.Count -eq 1) 'Genau eine Instanz des gemeinsamen Datenmoduls'
+    foreach ($manifest in Get-ChildItem -LiteralPath $moduleRoot -Filter '*.psd1' -Recurse -File) {
+        $info = Test-ModuleManifest -Path $manifest.FullName -ErrorAction Stop
+        $loaded = @(Get-Module | Where-Object ModuleBase -eq $manifest.DirectoryName)
+        Assert-True ($loaded.Count -eq 1) ('Modul geladen: ' + $manifest.Name)
         Assert-True (
-            ($null -ne $manifestInfo) -and
-            ($geladen.Version.ToString() -eq $manifestInfo.Version.ToString()) -and
-            (@($geladen.ExportedCommands.Keys).Count -gt 0)
-        ) ('Manifest und Exporte korrekt: ' + $relativerPfad)
+            $loaded[0].Version -eq $info.Version -and $info.Version -eq $shared[0].Version -and
+            $loaded[0].ExportedCommands.Count -gt 0
+        ) ('Manifest, Version und Exporte korrekt: ' + $manifest.Name)
     }
 
     # TEST 15: Statische JSON-Tabellen und ihre Schemas, ohne ausführbare Daten.

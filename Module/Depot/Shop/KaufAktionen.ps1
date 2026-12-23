@@ -15,33 +15,30 @@ function Invoke-ShopPurchase {
     $maximumTractionLevel = Get-UpgradeMaximum $Game 'Traktion'
     $purchaseSucceeded = $false
     $message = ''
+    $priceName = Get-ShopPriceKey $ProductKey
     switch ($ProductKey) {
-        '1' {
-            if ((Get-ShopStock $Game 'Second') -le 0) { $message = (Get-GameText 'DepotMenue.2KlasseIstAusverkauft') }
-            elseif (Buy-Item $Game $prices.Second -Quiet) {
+        { $script:ShopDefinition.Wagen.Contains($_) } {
+            # Dieselbe Transaktion für alle drei Wagenarten. Die bisherigen
+            # Meldungen bleiben für die Sprachdateien und alte Spielstände erhalten.
+            if ((Get-ShopStock $Game $priceName) -le 0) {
+                $textKey = switch ($priceName) {
+                    'Second'     { 'DepotMenue.2KlasseIstAusverkauft' }
+                    'First'      { 'DepotMenue.1KlasseIstAusverkauft' }
+                    'Restaurant' { 'DepotMenue.RestaurantwagenSindAusverkauft' }
+                }
+                $message = Get-GameText $textKey
+            } elseif (Buy-Item $Game $prices.$priceName -Quiet) {
                 $purchaseSucceeded = $true
-                $player.OwnedWagons = @($player.OwnedWagons) + @(New-Wagon 'Second')
-                Complete-MarketPurchase $Game 'Second'
-                $message = (Get-GameText 'DepotMenue.2KlasseWagenGekauftUndImBestand')
+                $player.OwnedWagons = @($player.OwnedWagons) + @(New-Wagon $priceName)
+                Complete-MarketPurchase $Game $priceName
+                $textKey = switch ($priceName) {
+                    'Second'     { 'DepotMenue.2KlasseWagenGekauftUndImBestand' }
+                    'First'      { 'DepotMenue.1KlasseWagenGekauftUndImBestand' }
+                    'Restaurant' { 'DepotMenue.RestaurantwagenGekauftUndImBestandAbgelegt' }
+                }
+                $message = Get-GameText $textKey
             }
-        }
-        '2' {
-            if ((Get-ShopStock $Game 'First') -le 0) { $message = (Get-GameText 'DepotMenue.1KlasseIstAusverkauft') }
-            elseif (Buy-Item $Game $prices.First -Quiet) {
-                $purchaseSucceeded = $true
-                $player.OwnedWagons = @($player.OwnedWagons) + @(New-Wagon 'First')
-                Complete-MarketPurchase $Game 'First'
-                $message = (Get-GameText 'DepotMenue.1KlasseWagenGekauftUndImBestand')
-            }
-        }
-        '3' {
-            if ((Get-ShopStock $Game 'Restaurant') -le 0) { $message = (Get-GameText 'DepotMenue.RestaurantwagenSindAusverkauft') }
-            elseif (Buy-Item $Game $prices.Restaurant -Quiet) {
-                $purchaseSucceeded = $true
-                $player.OwnedWagons = @($player.OwnedWagons) + @(New-Wagon 'Restaurant')
-                Complete-MarketPurchase $Game 'Restaurant'
-                $message = (Get-GameText 'DepotMenue.RestaurantwagenGekauftUndImBestandAbgelegt')
-            }
+            break
         }
         '4' {
             if ($player.Category -eq 'S') { $message = 'Doppelstock benötigt die RegioExpress-Evolution.'; break }
@@ -102,10 +99,6 @@ function Invoke-ShopPurchase {
         }
     }
     if (-not $purchaseSucceeded -and -not $message) {
-        $priceName = switch ($ProductKey) {
-            '1' { 'Second' }; '2' { 'First' }; '3' { 'Restaurant' }; '4' { 'Doppelstock' }
-            '5' { 'Compliance' }; '6' { 'BahnhofJoker' }; '7' { 'ZugEvolution' }; '8' { 'Traktion' }
-        }
         $message = (Get-GameText 'DepotService.ZuTeuerBenotigtChf') + $prices.$priceName
     }
     return [pscustomobject]@{ Success = $purchaseSucceeded; ProductKey = $ProductKey; Message = $message }

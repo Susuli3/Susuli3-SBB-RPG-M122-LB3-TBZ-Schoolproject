@@ -5,8 +5,7 @@ Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.
 Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 #>
 
-. (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
-. (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
+Import-Module (Join-Path $PSScriptRoot '../Gemeinsam/Gemeinsam.psd1') -ErrorAction Stop
 
 # Statische Vorlagen werden nur einmal pro Modulimport eingelesen.
 $script:WagonTypes = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/Wagentypen.json')

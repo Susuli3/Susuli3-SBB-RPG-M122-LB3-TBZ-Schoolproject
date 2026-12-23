@@ -22,10 +22,10 @@ function Start-ShopLoop($Game) {
         $wagonOptions = @(foreach ($wagonOptionKey in ($script:ShopDefinition.Wagen.Keys | Sort-Object)) {
             $wagonType = $script:ShopDefinition.Wagen[$wagonOptionKey]
             $wagonPrice = (Get-GameText 'DepotMenue.Chf') + $prices.$wagonType
-            $wagonDescription = (Get-GameText 'DepotMenue.Bestand') + (Get-ShopStock $Game $wagonType) +
+            $stock = Get-ShopStock $Game $wagonType
+            $wagonDescription = (Get-GameText 'DepotMenue.Bestand') + $stock +
                 ' | ' + (Get-WagonDefinition $wagonType).ShopDescription
             $product = New-DepotOption $wagonOptionKey (Get-GameText "Produkte.$wagonType") $wagonPrice $wagonDescription
-            $stock = Get-ShopStock $Game $wagonType
             $canBuy = $stock -gt 0 -and $player.Money -ge $prices.$wagonType
             $availability = if ($stock -le 0) { Get-GameText 'Visual.Ausverkauft' } elseif (-not $canBuy) { Get-GameText 'Visual.ZuWenigGeld' } else { Get-GameText 'Visual.Kaufbar' }
             $product | Add-Member -NotePropertyName Kind -NotePropertyValue $wagonType
@@ -59,8 +59,7 @@ function Start-ShopLoop($Game) {
         if ($choice -eq 'M') { Show-ShopMarketMenu $Game; continue }
         if ($choice -eq 'K') { Show-ShopContractMenu $Game; continue }
         if ($choice -match '^[1-8]$') {
-            $priceKey = if ($choice -in @('1','2','3')) { $script:ShopDefinition.Wagen[$choice] }
-                else { @('Doppelstock','Compliance','BahnhofJoker','ZugEvolution','Traktion')[[int]$choice - 4] }
+            $priceKey = Get-ShopPriceKey $choice
             $amount = $prices.$priceKey
             $ask = $script:Prefs.Purchase -eq 'Immer' -or ($script:Prefs.Purchase -eq 'Ab CHF 100' -and $amount -ge 100)
             if ($ask -and $amount -gt 0 -and $player.Money -ge $amount) {

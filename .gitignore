@@ -9,6 +9,8 @@
 # Spielstände und Sicherungen
 /saves/
 /backups/
+/SBB-JRPG-demo.json
+/SBB-JRPG-selftest.json
 
 # .NET und Avalonia
 **/bin/
@@ -20,6 +22,10 @@
 *.pfx
 *.p12
 *.key
+*.pem
+*.snk
+.env
+.env.*
 
 # Betriebssystem
 .DS_Store

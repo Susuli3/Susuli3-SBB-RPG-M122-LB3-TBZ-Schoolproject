@@ -4,55 +4,26 @@ $visualAssetDirectory = Join-Path $PSScriptRoot '../../../Assets'
 $script:VisualTheme = Import-JrpgStaticData (Join-Path $visualAssetDirectory 'Themes/Standard.json')
 $script:NormalTheme = $script:VisualTheme
 Update-JrpgStyle
-function Import-AnimationTimeline {
-    $visualAssetDirectory = Join-Path $PSScriptRoot '../../../Assets'
-    # Klassische Darstellung behält die bisherigen JSON-Sequenzen.
-    if (($env:SBB_JRPG_CLASSIC_PIXELS -eq '1' -or $script:Prefs.Pixels -eq 'Klassisch')) {
-        $script:VisualAnimations = Import-JrpgStaticData (Join-Path $visualAssetDirectory 'Animationen/Kampf.json')
-    } else {
-        $script:VisualAnimations = @{}
-        $timelines = Read-JrpgXml (Join-Path $visualAssetDirectory 'Animationen/Kampf.xml') (Join-Path $visualAssetDirectory 'Animationen/Kampf.xsd')
-        foreach ($action in $timelines.SelectNodes('/Animationen/Aktion')) {
-            $script:VisualAnimations[$action.id] = @{
-                DauerMillisekunden = [int]$action.dauer
-                Bewegung = @($action.Bild | ForEach-Object { [int]$_.versatz })
-                Effekt = @($action.Bild | ForEach-Object { $_.GetAttribute('effekt') })
-            }
+# Die Pixeleinstellung ändert nur den Renderer. Für die Zeitachse ist jedes
+# XML-Bild ein zusammengehöriges Paar aus Bewegung und Effekt.
+function Import-AnimationTimeline([string]$Directory) {
+    $document = Read-JrpgXml (Join-Path $Directory 'Kampf.xml') (Join-Path $Directory 'Kampf.xsd')
+    $animations = @{}
+    foreach ($action in $document.SelectNodes('/Animationen/Aktion')) {
+        if ($animations.ContainsKey($action.id)) { throw "Doppelte Animation: $($action.id)" }
+        $animations[$action.id] = @{
+            DauerMillisekunden = [int]$action.dauer
+            Bewegung = @($action.Bild | ForEach-Object { [int]$_.versatz })
+            Effekt = @($action.Bild | ForEach-Object { $_.GetAttribute('effekt') })
         }
     }
-}
-Import-AnimationTimeline
-$script:VisualSprites = @{}
-$script:VisualMicroSprites = @{}
-$script:VisualMiniSprites = @{}
-foreach ($spriteName in @('LokRechts','LokLinks','ErsteKlasse','ZweiteKlasse','Restaurant','Doppelstock','Entgleist')) {
-    $script:VisualSprites[$spriteName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Zuege/$spriteName.txt") -Encoding utf8)
-    $script:VisualMicroSprites[$spriteName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Mikro/$spriteName.txt") -Encoding utf8)
-    $script:VisualMiniSprites[$spriteName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Kompakt/$spriteName.txt") -Encoding utf8)
-    if ($script:VisualSprites[$spriteName].Count -ne 5 -or
-        @($script:VisualSprites[$spriteName] | Where-Object { $_ -notmatch '^[.DBWRKHX]{15}$' }).Count -ne 0 -or
-        $script:VisualMiniSprites[$spriteName].Count -ne 3 -or
-        @($script:VisualMiniSprites[$spriteName] | Where-Object { $_ -notmatch '^[.DBWRKHX]{9}$' }).Count -ne 0 -or
-        $script:VisualMicroSprites[$spriteName].Count -ne 3 -or
-        @($script:VisualMicroSprites[$spriteName] | Where-Object { $_ -notmatch '^[.DBWRKHX]{6}$' }).Count -ne 0) {
-        throw "Ungültige Sprite-Datei: $spriteName (Assets)"
+    foreach ($id in 'Angriff','Heilung','Verteidigung','Entgleisung','Kontrolle','Bahnhof','Faehigkeit','Gegner') {
+        if (-not $animations.ContainsKey($id)) { throw "Animation fehlt: $id" }
     }
+    return $animations
 }
-foreach ($animationName in $script:VisualAnimations.Keys) {
-    $animation = $script:VisualAnimations[$animationName]
-    if ($animation.Bewegung.Count -ne $animation.Effekt.Count) { throw "Ungleiche Animationslängen: $animationName" }
-}
+$script:VisualAnimations = Import-AnimationTimeline (Join-Path $visualAssetDirectory 'Animationen')
 
-$script:VisualTitle = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory 'Sprites/Umgebung/Titel.txt') -Encoding utf8)
-
-$script:VisualScenes = @{}
-foreach ($sceneName in @('Depot','Shop','Bahnhof','Fahrten','Service','Sieg','Niederlage')) {
-    $script:VisualScenes[$sceneName] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory "Sprites/Umgebung/$sceneName.txt") -Encoding utf8)
-}
-
-$script:VisualLogo = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory 'Sprites/Umgebung/Logo.txt') -Encoding utf8)
-
-$script:VisualProductIcons = @{}
 # Semantische IDs halten die Produktgrafiken auch ausserhalb des Shops lesbar.
 $script:productSprites = [ordered]@{
     '[4]' = 'Doppelstockwagen'
@@ -61,18 +32,33 @@ $script:productSprites = [ordered]@{
     '[7]' = 'ZugEvolution'
     '[8]' = 'Traktionsantrieb'
 }
-foreach ($icon in $productSprites.GetEnumerator()) {
-    $script:VisualProductIcons[$icon.Key] = @(Get-Content -LiteralPath (Join-Path $visualAssetDirectory ("Sprites/Produkte/" + $icon.Value + '.txt')) -Encoding utf8)
-}
 
-# Originalmasken bleiben für klassische Darstellung und Archiv erhalten.
+# Jede Datei genau einmal lesen. Die klassische Maske bestimmt die Abmessungen
+# der zugehörigen Detailmaske. Die kleinen Shopbilder haben ein eigenes Format.
+$trainNames = @('LokRechts','LokLinks','ErsteKlasse','ZweiteKlasse','Restaurant','Doppelstock','Entgleist')
+$sets = [ordered]@{
+    Zuege = $trainNames
+    Kompakt = $trainNames
+    Mikro = @('LokRechts','LokLinks','Wagen','Doppelstock','Entgleist')
+    Umgebung = @('Depot','Shop','Bahnhof','Fahrten','Service','Sieg','Niederlage','Titel','Logo')
+    Produkte = $script:productSprites.Values
+}
+$dimensions = @{ Zuege = @(15,5); Kompakt = @(9,3); Mikro = @(6,3) }
+$script:VisualOriginal = @{}
 $script:VisualDetail = @{}
-foreach ($folder in @('Zuege','Kompakt','Mikro','Umgebung','Produkte')) {
+foreach ($folder in $sets.Keys) {
+    $script:VisualOriginal[$folder] = @{}
     $script:VisualDetail[$folder] = @{}
-    $originalFolder = Join-Path $visualAssetDirectory "Sprites/$folder"
-    foreach ($file in Get-ChildItem -LiteralPath $originalFolder -Filter '*.txt' -File) {
-        $original = @(Get-Content -LiteralPath $file.FullName -Encoding utf8)
-        $detailPath = Join-Path $visualAssetDirectory "Sprites/Detail/$folder/$($file.Name)"
-        $script:VisualDetail[$folder][$file.BaseName] = @(Import-DetailMask -Path $detailPath -Original $original -ProductIcon:($folder -eq 'Produkte'))
+    foreach ($name in $sets[$folder]) {
+        $path = Join-Path $visualAssetDirectory "Sprites/$folder/$name.txt"
+        $original = @(Get-Content -LiteralPath $path -Encoding utf8 -ErrorAction Stop)
+        if ($dimensions.ContainsKey($folder)) {
+            $width, $height = $dimensions[$folder]
+            $invalid = @($original | Where-Object { $_.Length -ne $width -or $_ -cnotmatch '^[.DBWRKHX]+$' })
+            if ($original.Count -ne $height -or $invalid.Count) { throw "Ungültige Zugmaske: $path" }
+        }
+        $detailPath = Join-Path $visualAssetDirectory "Sprites/Detail/$folder/$name.txt"
+        $script:VisualOriginal[$folder][$name] = $original
+        $script:VisualDetail[$folder][$name] = @(Import-DetailMask -Path $detailPath -Original $original -ProductIcon:($folder -eq 'Produkte'))
     }
 }

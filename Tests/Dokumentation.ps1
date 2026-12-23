@@ -71,7 +71,7 @@ function Run-DocumentationTests {
             SeparationCorrect=$separationCorrect
             ProjectSections=$project.Count
             HistorySections=$history.Count
-            HasLatest=(@($history | Where-Object Title -like 'v0.24 *').Count -eq 1)
+            HasLatest=(@($history | Where-Object Title -like "$(Get-JrpgVersion) *").Count -eq 1)
             Shortcut=(Test-ArchiveShortcut $shortcut)
             RejectsOtherKeys=((-not (Test-ArchiveShortcut $unsafe)) -and (-not (Test-ArchiveShortcut $plain)) -and (-not (Test-ArchiveShortcut $wrongModifier)))
             DetailCount=$detailCount
@@ -92,6 +92,6 @@ function Run-DocumentationTests {
     Assert-True $result.RawScriptCorrect 'JavaScript ohne versehentliche XML-Entities'
     Assert-True ($result.ProjectSections -ge 8 -and $result.HistorySections -ge 38 -and $result.HasLatest) 'Projektakte und vollständige Entwicklungschronik'
     Assert-True ($result.Shortcut -and $result.RejectsOtherKeys) 'Archivshortcut ohne Alt+F4'
-    Assert-True ($result.DetailCount -eq 35 -and $result.BadMasks -eq 0 -and $result.Glyphs) 'Detailmasken und Halbpixelgeometrie'
+    Assert-True ($result.DetailCount -eq 33 -and $result.BadMasks -eq 0 -and $result.Glyphs) 'Detailmasken und Halbpixelgeometrie'
     Assert-True ($result.HasCode -and $result.HasNotes -and $result.AdapterCorrect -and $result.ReadingWidthCorrect -and $result.FrameWidthCorrect) 'Archivadapter erhält Text, Code, Tabellen und Notizen; Skripte ignoriert'
 }

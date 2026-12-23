@@ -64,7 +64,6 @@ function Show-OptionGroup([string]$Group) {
                 $position = [array]::IndexOf($values,$script:Prefs[$current.Id])
                 $step = if ($key -eq 'LeftArrow') { -1 } else { 1 }
                 $script:Prefs[$current.Id] = $values[($position + $step + $values.Count) % $values.Count]
-                if ($current.Id -eq 'Pixels') { Import-AnimationTimeline }
                 if ($current.Id -eq 'Remember') { $state.Memory.Clear() }
                 if ($current.Id -eq 'LastSlot') { $script:Prefs.LastFile = '' }
                 if ($current.Id -eq 'Cache') { $state.CacheRevision = 1 + [int]$state.CacheRevision }
@@ -106,7 +105,6 @@ function Show-JrpgOptions([switch]$OfflineForced) {
                 Clear-ScreenSafe
                 if (Read-SafeConfirmation 'Einstellungen zurücksetzen? Spielstände bleiben erhalten.') {
                     Reset-JrpgPreferences
-                    Import-AnimationTimeline
                     $state.CacheRevision = 1 + [int]$state.CacheRevision
                     Update-JrpgStyle
                 }

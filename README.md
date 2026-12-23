@@ -1,4 +1,4 @@
-# SBB JRPG v0.24 – Alpenfenster und Einstellungen
+# SBB JRPG v0.25 – Projektstruktur und Datenpflege
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
@@ -36,6 +36,14 @@ Versionsverwaltung direkt über Git und GitHub. Neue Commits werden
 fortlaufend im Rahmen der regulären Projektentwicklung erstellt.
 
 Die finale Veröffentlichung des Spiels ist mit Version v1.0 vorgesehen.
+
+## Was ändert sich in v0.25?
+
+Spielregeln, Eingaben und Speicherformat bleiben erhalten. Terminal und Alpenfenster
+verwenden dieselben Animationsdaten. Wer den Quellcode liest, findet den zentralen
+Textkatalog unter `Module/Gemeinsam` und die früheren Berichte unter
+[Dokumentation/Archiv](Dokumentation/Archiv/). Die [Projektprüfung](Dokumentation/Projektpruefung.md)
+erklärt, welche Dateien zusammengelegt wurden und wie man den Stand überprüft.
 
 ## Wechsel von einer früheren Ausgabe
 
@@ -115,7 +123,7 @@ Für eine Vorführung im Modul M122 startest du mit `./SBB-JRPG-Main.ps1 -Render
 
 Die automatische Skalierung gibt den beiden Zügen im Kampf mehr Platz nebeneinander. Auf den Zugfenstern wandert ein Lichtreflex. Unter Bewegung schaltest du ihn mit Animationen oder Reduzierte Bewegung aus.
 
-## Einstellungen in v0.24
+## Einstellungen
 
 Wähle im Titelmenü **Einstellungen**. Mit ↑ und ↓ wechselst du die Zeile, mit ← und → den Wert. Enter und Leertaste wählen den nächsten Wert. Esc geht zurück. Das Profil speichert Änderungen direkt. Ein anderer Grafikmodus wirkt ab dem nächsten Start. Die Vorschau unter Darstellung zeigt den Zug bei ausreichender Höhe und aktiven Farben.
 
@@ -216,9 +224,10 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 | `Module/Einstellungen/Konfiguration`, `Module/Einstellungen` | Standardwerte, Optionskatalog, JSON-Schema, Profil und Fensterstart |
 | `Module/Anzeige/Fenster/Quellcode`, `Module/Anzeige/Fenster/FensterStart` | AXAML-Fenster, Raster und Ladehilfe im Quellcode |
 | `Module/Anzeige/Fenster/Laufzeit` | Kompilierte Anzeige, Plattformbibliotheken und Lizenzhinweise |
-| `Module/System/Werkzeuge` | Datenbuild, Fensterbuild und Export des Streckenregisters |
+| `Module/System/Werkzeuge` | Daten- und Fensterbuild, Projektprüfung und Signierung |
 | `Assets/Oberflaeche` | XML-Ansichten und zugehörige XSD-Dateien im Unterordner Schemas |
 | `Module/Strecke/Daten/Import` | Lokale Fahrpläne im railML-Format |
+| `Module/Gemeinsam` | Ein Textkatalog, Datenleser und Versionsanzeige für alle Spielmodule |
 | `Module/System` | Startbrücke, Initialisierung und Sitzungskoordination |
 | `Module/Zug` | Wagen, Werte, Passagiere und HP |
 | `Module/Kampf/Regeln`, `Module/Kampf/Ablauf` | Mechaniken, Phasen, Aktionsresultate und Steuerung |
@@ -229,15 +238,16 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 | `Module/Anzeige` | Native Darstellung, Navigation, Handbuch und Archiv |
 | `Assets`, `Sprache`, `Handbuch` | Pixelmasken, Daten, Texte und Spielerbibliothek |
 | `Dokumentation` | Technisches Handbuch, Gestaltung und Browserinteraktion |
-| `Tests`, `Versions` | Selbsttests, Demos, historische Berichte |
+| `Tests` | Selbsttests, Demos, Referenzdaten und Entwicklungsanleitung |
+| `Dokumentation/Archiv` | Historische Versionsberichte und frühere Testprotokolle |
 
 [Technisches Handbuch (HTML)](Dokumentation/CODE-GUIDE.html) direkt im Browser öffnen. Es arbeitet vollständig offline und enthält Kapitel, Suche, Codebeispiele und technische Erläuterungen. HTML (Inhalt), CSS (Gestaltung) und JavaScript (Interaktion) liegen als drei separat lesbare, kommentierte Dateien unter `Dokumentation/`. Für die Browseransicht alle drei Dateien zusammen lassen. Das Werkstattarchiv liest nur das XML-kompatible HTML. Suche und Hell/Dunkel benötigen JavaScript; die Kapitel sind auch ohne Skripte lesbar. [Änderungsverlauf](CHANGELOG.md) beschreibt alle belegten Entwicklungsversionen. Das Spielerhandbuch ist unabhängig davon in `Handbuch/` gespeichert.
 
 ## Qualität, Signierung und Bereitstellung
 
-Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.24 wurden die Anzeige und mehrere Menüs unter Linux ohne Desktop gerendert. Die native Fensterbedienung auf den drei Systemen steht noch zur Abnahme aus.
+Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Dokumentation/Archiv/Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.24 wurden die Anzeige und mehrere Menüs unter Linux ohne Desktop gerendert. Die native Fensterbedienung auf den drei Systemen steht noch zur Abnahme aus.
 
-Der [Leitfaden zur Signierung](Dokumentation/Sicherheit/Signierung.md) beschreibt Einrichtung, Freigabe und Prüfung. GitHub Actions prüft Änderungen auf `main` und Pull Requests. Ein Versions-Tag wie `v0.24` startet den Releasebau. Die Umgebung `release` verlangt vor dem Signieren eine Freigabe. Historische Tags unter `archiv/` bleiben davon unberührt.
+Der [Leitfaden zur Signierung](Dokumentation/Sicherheit/Signierung.md) beschreibt Einrichtung, Freigabe und Prüfung. GitHub Actions prüft Änderungen auf `main` und Pull Requests. Ein Versions-Tag wie `v0.25` startet den Releasebau. Die Umgebung `release` verlangt vor dem Signieren eine Freigabe. Historische Tags unter `archiv/` bleiben davon unberührt.
 
 Für Windows das angehängte Spiel-ZIP aus **Releases** wählen. Nur dort sind die PowerShell-Dateien signiert. Der Quellcode und lokale Testpakete bleiben unsigniert. Ein selbstsigniertes Zertifikat erfordert eine einmalige Vertrauensentscheidung.
 
@@ -256,4 +266,4 @@ Martim Lopes Mena und eigentlich Loris Mariotti – ICT M122 LB3. Technische Ums
 
 ## Neu bauen
 
-Zum Spielen genügen das entpackte Paket und die oben beschriebenen Laufzeiten. Nur bei Änderungen an der Fensteransicht brauchst du das .NET-10-SDK und beim ersten Build eine Verbindung zu NuGet. Starte im Projektordner `./Module/System/Werkzeuge/Build-Fenster.ps1`. Die kompilierte Ausgabe liegt in `Module/Anzeige/Fenster/Laufzeit/Avalonia`. `./Module/System/Werkzeuge/Build-Daten.ps1` prüft die PowerShell-Syntax, lädt die Module, liest den Atlas und erzeugt die Einstellungsreferenz sowie das HTML-Streckenregister. Der Datenbuild benötigt kein SDK.
+Zum Spielen genügen das entpackte Paket und die oben beschriebenen Laufzeiten. Für den Git-Checkout oder nach Änderungen an der Fensteransicht brauchst du das .NET-10-SDK und beim ersten Build eine Verbindung zu NuGet. Starte im Projektordner `./Module/System/Werkzeuge/Build-Fenster.ps1`. Die kompilierte Ausgabe liegt in `Module/Anzeige/Fenster/Laufzeit/Avalonia`. `./Module/System/Werkzeuge/Build-Daten.ps1` prüft die PowerShell-Syntax, lädt die Module, liest den Atlas und erzeugt die Einstellungsreferenz sowie das HTML-Streckenregister. Der Datenbuild benötigt kein SDK.

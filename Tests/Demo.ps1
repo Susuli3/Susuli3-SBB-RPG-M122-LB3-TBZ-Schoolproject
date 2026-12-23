@@ -2,7 +2,7 @@
 # Deterministische Offline-Demonstration der Spielmechaniken.
 
 function Run-Demo {
-    Show-Section 'SBB JRPG v0.24 - SPIELREGEL-DEMO (OFFLINE)'
+    Show-Section "SBB JRPG $(Get-JrpgVersion) - SPIELREGEL-DEMO (OFFLINE)"
     Write-GameMessage '    Keine Spielereingaben, keine Internetverbindung.'
     Write-GameMessage '    Das Demo prüft neue Wirtschaft und Wagenfähigkeiten, keine echten UI-Klicks.'
     $game = New-Game (Get-OfflineRoute)

@@ -1,6 +1,6 @@
 ﻿#requires -Version 5.1
 <#
-SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.24)
+SBB JRPG - Automatische Selbsttests und Demo (PowerShell 7.6, v0.25)
 
 Run:
     .\SBB-JRPG-Tests.ps1 -SelfTest  # Prueft alle Spielregeln automatisch
@@ -33,11 +33,6 @@ if ($version.Major -lt 7 -or ($version.Major -eq 7 -and $version.Minor -lt 6)) {
 }
 
 $ErrorActionPreference = 'Stop'
-if ([string]::IsNullOrWhiteSpace($SavePath)) {
-    if ($Demo) { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-demo.json' }
-    else { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-selftest.json' }
-}
-$script:SaveFile = $SavePath
 $script:TestProjectRoot = $PSScriptRoot
 
 # Gemeinsame Initialisierung: UTF-8 und Spielmodule.
@@ -67,8 +62,6 @@ if ($VisualDemo) {
     Run-VisualDemo
     return
 }
-# Der Save-Pfad liegt im Speicher-Modul, nicht im Tests-Script.
-Set-SaveFile $SavePath
 
 . (Join-Path $PSScriptRoot 'Tests\Regression.ps1')
 . (Join-Path $PSScriptRoot 'Tests\BuilderUndGesundheit.ps1')
@@ -95,8 +88,20 @@ Set-SaveFile $SavePath
 # ohne Warteschleife nutzbar.
 $pauseAfterTests = (-not $SelfTest.IsPresent) -and (-not $Demo.IsPresent)
 $testsFailed = $false
+$testDirectory = $null
 
 try {
+    # Ein eigener Pfad pro Selbsttest verhindert konkurrierende Backups und
+    # lässt das Repository auch nach einem abgebrochenen Test unverändert.
+    if ([string]::IsNullOrWhiteSpace($SavePath)) {
+        if ($Demo) { $SavePath = Join-Path $PSScriptRoot 'SBB-JRPG-demo.json' }
+        else {
+            $testDirectory = [IO.Directory]::CreateTempSubdirectory('sbb-selftest-')
+            $SavePath = Join-Path $testDirectory.FullName 'SBB-JRPG-selftest.json'
+        }
+    }
+    $script:SaveFile = $SavePath
+    Set-SaveFile $SavePath
     if ($Demo) {
         Run-Demo
     }
@@ -110,6 +115,7 @@ catch {
     $testsFailed = $true
 }
 finally {
+    if ($null -ne $testDirectory) { $testDirectory.Delete($true) }
     if ($pauseAfterTests) {
         Write-Host ''
         [void](Read-Host 'Tests beendet. Mit Enter Fenster schliessen')

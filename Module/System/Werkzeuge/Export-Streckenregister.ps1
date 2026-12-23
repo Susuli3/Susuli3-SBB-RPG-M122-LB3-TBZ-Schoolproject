@@ -1,7 +1,7 @@
 ﻿#requires -Version 7.6
 # Die Referenz wird immer aus demselben Netz wie der Atlas erzeugt.
 $ErrorActionPreference = 'Stop'
-. (Join-Path $PSScriptRoot '../../../Module/Gemeinsam/XmlDaten.ps1')
+Import-Module (Join-Path $PSScriptRoot '../../Gemeinsam/Gemeinsam.psd1') -Function Read-JrpgXml -ErrorAction Stop
 $base = Join-Path $PSScriptRoot '../../../Module/Strecke/Daten'
 $docs = Join-Path $PSScriptRoot '../../../Dokumentation'
 $source = Read-JrpgXml (Join-Path $base 'Schweiz.xml') (Join-Path $base 'Schweiz.xsd')

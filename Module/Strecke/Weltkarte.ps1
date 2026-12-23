@@ -6,19 +6,7 @@ function Get-WorldMapNetwork {
 
     # Ein Lesefehler darf kein teilweise geladenes Netz zurückgeben.
     $ErrorActionPreference = 'Stop'
-    $settings = [System.Xml.XmlReaderSettings]::new()
-    $settings.DtdProcessing = [System.Xml.DtdProcessing]::Prohibit
-    $settings.XmlResolver = $null
-    $settings.ValidationType = [System.Xml.ValidationType]::Schema
-    $settings.Schemas.XmlResolver = $null
-    [void]$settings.Schemas.Add($null, (Join-Path $PSScriptRoot 'Daten/Schweiz.xsd'))
-    $reader = [System.Xml.XmlReader]::Create($Path, $settings)
-    try {
-        $document = [System.Xml.XmlDocument]::new()
-        $document.XmlResolver = $null
-        $document.Load($reader)
-    }
-    finally { $reader.Dispose() }
+    $document = Read-JrpgXml -Path $Path -Schema (Join-Path $PSScriptRoot 'Daten/Schweiz.xsd')
 
     # Die Reihenfolge der Datei bestimmt auch die Reihenfolge der Tab-Taste.
     $stations = [ordered]@{}

@@ -3,14 +3,14 @@
 ## Spiel herunterladen und prüfen
 
 Unter [Releases](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases)
-das angehängte **SBB-JRPG-v0.24.zip** oder die gewünschte neuere Version wählen.
+das angehängte **SBB-JRPG-v0.25.zip** oder die gewünschte neuere Version wählen.
 Die automatisch erzeugten «Source code»-Archive enthalten den unsignierten Quellcode.
 Die zugehörige Datei `.zip.sha256` und `SBB-JRPG-Release.cer` ebenfalls herunterladen.
 
 In PowerShell 7.6 im Downloadordner die Versionsnummer anpassen und prüfen.
 
 ```powershell
-$zip = 'SBB-JRPG-v0.24.zip'
+$zip = 'SBB-JRPG-v0.25.zip'
 $erwartet = (Get-Content -LiteralPath "$zip.sha256" -Raw).Split(' ')[0]
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $erwartet) {
     throw 'ZIP stimmt nicht mit der Prüfsumme überein.'
@@ -125,8 +125,8 @@ Testlauf einmalig den passenden freien Tag auf dem geprüften Commit anlegen.
 ```powershell
 git switch main
 git pull --ff-only
-git tag v0.24
-git push origin refs/tags/v0.24
+git tag v0.25
+git push origin refs/tags/v0.25
 ```
 
 Unter **Actions → Release** den Commit prüfen, **Review deployments** öffnen,
@@ -139,7 +139,7 @@ Lauf für denselben unveränderten Tag wiederholen.
 | Prozess | Verhalten |
 | --- | --- |
 | Push auf `main` oder Pull Request | Windows baut das Alpenfenster mit .NET 10 und testet das entpackte Paket ohne Signiergeheimnisse. |
-| Versions-Tag wie `v0.24` oder `v0.24.1` | Der Build prüft die Herkunft auf `main` und baut den Tag neu. |
+| Versions-Tag wie `v0.25` oder `v0.26` | Der Build prüft die Herkunft auf `main` und baut den Tag neu. |
 | Freigabe der Umgebung | Eine eigene GitHub-Windows-VM signiert alle `.ps1`, `.psm1` und `.psd1` und prüft sie nach erneutem Entpacken. Nur dort wird der geprüfte öffentliche Schlüssel kurzzeitig im Stammzertifikatsspeicher hinterlegt und anschliessend entfernt. |
 | Publikation | Ein separater Job mit Schreibrecht kontrolliert Tag und Prüfsummen und veröffentlicht ZIP, CER und beide SHA-256-Dateien. Er erhält keine Signiergeheimnisse. |
 
@@ -154,7 +154,7 @@ Mit Git, PowerShell 7.6 und .NET-10-SDK im Checkout ausführen.
 
 ```powershell
 $ziel = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-pwsh -NoProfile -File ./Module/System/Werkzeuge/Build-Release.ps1 -Tag v0.24 -OutputDirectory $ziel
+pwsh -NoProfile -File ./Module/System/Werkzeuge/Build-Release.ps1 -Tag v0.25 -OutputDirectory $ziel
 ```
 
 Der Build verwendet ausschliesslich den letzten Git-Commit. Für den ersten Build

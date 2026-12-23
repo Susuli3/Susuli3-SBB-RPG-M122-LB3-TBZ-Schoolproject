@@ -1,6 +1,15 @@
 # SBB JRPG – Änderungsverlauf
 
-Aktuelle Entwicklungsversion: **v0.24**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Versions/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+Aktuelle Entwicklungsversion: **v0.25**. Die Einträge beschreiben historische Änderungen, nicht die heutige Bedienung. Aktuell: [README](README.md) und [Code Guide](Dokumentation/CODE-GUIDE.html). Ältere Detailberichte liegen unter `Dokumentation/Archiv/Versionen/`. Unbekannte Veröffentlichungsdaten werden nicht ergänzt.
+
+## v0.25 – Projektstruktur und Datenpflege
+
+- Gemeinsam lädt die sieben Sprachdateien einmal pro Sitzung. Die Weltkarte nutzt denselben geprüften XML-Leser wie die weiteren Spieldaten.
+- Beide Grafikmodi beziehen alle acht Kampfanimationen aus Kampf.xml. Die drei kleinen Wagenbilder teilen sich pro Auflösung eine Maske. Farben und Abmessungen bleiben erhalten.
+- Wagenkauf und Preisbestätigung greifen auf dieselbe Zuordnung im Shopkatalog zu. Die drei Wagenarten durchlaufen eine gemeinsame Transaktion.
+- Die historischen Versions- und Testberichte liegen unter `Dokumentation/Archiv`. Die unveränderten Lizenzhinweise von HarfBuzzSharp und SkiaSharp stehen gemeinsam in einer Datei.
+- Selbsttests verwenden standardmässig einen temporären Ordner. Die Projektprüfung erfasst alle Git-Dateien und meldet identische Inhalte.
+- Keine Änderung an Parametern für Kämpfe, Routen oder Wirtschaft. Bestehende Spielstände behalten ihr Format.
 
 ## v0.24 – Alpenfenster und Einstellungen
 
@@ -92,12 +101,12 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 ## v0.19.3.1 – Zwischenkorrektur der Rahmen
 
 - Zusätzliche Rahmenzeilen vorübergehend entfernt, um die bisherige Rasterhöhe zu erhalten. Der sichtbare Auswahlpfeil und vollständige Rahmen fehlten; v0.19.4 korrigierte diese Einschränkung.
-- Historische Details: `Versions/v0.19.3.1-Shop-Auswahlrahmen-Testfix.md`.
+- Historische Details: `Dokumentation/Archiv/Versionen/v0.19.3.1-Shop-Auswahlrahmen-Testfix.md`.
 
 ## v0.19.3 – Shop-Auswahlrahmen
 
 - Geschlossene Kartenrahmen eingeführt. Die erste Implementierung hatte einen Fehler bei unterschiedlicher Kartenhöhe und älteren Layouttests.
-- Historische Details: `Versions/v0.19.3-Shop-Auswahlrahmen.md`.
+- Historische Details: `Dokumentation/Archiv/Versionen/v0.19.3-Shop-Auswahlrahmen.md`.
 
 ## v0.19.2 – Sicherheitsabfrage beim Beenden
 
@@ -114,7 +123,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 
 - Persistierte Kampfphasen, strukturierte Aktionsresultate, getrennte Kaufregeln und sichere Menüeingaben.
 - Verb-Noun-Konvention mit Kompatibilitätsaliasen, erweiterte native Tests und optionale Entwicklerwerkzeuge.
-- Pixel-CUI und Balancing unverändert; siehe `Versions/v0.19-Code-Professionalisierung.md`.
+- Pixel-CUI und Balancing unverändert; siehe `Dokumentation/Archiv/Versionen/v0.19-Code-Professionalisierung.md`.
 
 ## v0.18.1 – Kampfmenüs und Layout
 
@@ -212,7 +221,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 
 - Wechsel zu PowerShell Core 7.6; erste statische Tabellen nach JSON mit Schema migriert.
 - Gleiche Save-Version 1; atomarer Austausch unter Windows und Unix, optionaler ANSI-Farbmodus.
-- Historischer CMD-Starter, später entfernt. Details: `Versions/AENDERUNGEN-v0.12.md`.
+- Historischer CMD-Starter, später entfernt. Details: `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.12.md`.
 
 ## v0.11 – CUI-Einstieg, Menükategorien und Demo
 
@@ -229,7 +238,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
   Wagenfähigkeiten, Verträge, Marktbeute, Bossfreischaltung und JSON-Persistenz.
 - Neue, nicht-interaktive UI-/Onboarding-Regressionsprüfungen. Realer
   Windows-PowerShell-5.1-Test und manuelle UX-Abnahme bleiben erforderlich.
-- Details: `Versions/AENDERUNGEN-v0.11.md`.
+- Details: `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.11.md`.
 
 ## v0.10 – Ökonomie, Wagenfähigkeiten und regionale Herausforderungen
 
@@ -243,7 +252,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 - Dynamische Sieg-/Niederlagen-Belohnungen, Ausbaupreise ab Stufe zwei,
   neue Traktion/Energie-Upgrades, stärkere Evolutionen und Boss-Regionen.
 - Neues Testpaket, alte Saves und Strecken-Snapshots bleiben nutzbar.
-- Details in `Versions/AENDERUNGEN-v0.10.md`.
+- Details in `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.10.md`.
 
 ## v0.9 – Kampfbelohnungen und CUI-Qualität
 
@@ -259,7 +268,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 - Shop-Meldungen bleiben bei Kauf, Fehler und Upgrade bis zur Bestätigung
   sichtbar; weitere Offline-Regressionschecks.
 - Keine Änderungen an Schadensformeln, Wagen-HP, Gegnerbalance oder API-Antworten.
-- `Versions/AENDERUNGEN-v0.9.md` enthält die Details.
+- `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.9.md` enthält die Details.
 
 ## v0.8.2 – Fruehspiel-Balance und Zeichensatz
 
@@ -267,7 +276,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 - Einheitliche UTF-8-Konsolenkonfiguration fuer Launcher und Tests; weiterhin `chcp.com 65001`.
 - Deutsche Meldungen und Testtexte vereinheitlicht, ohne API-Logik oder Speicherschema zu aendern.
 - Zusaetzliche Regressionstests zur Angriffs-Skalierung und zu einzelnen BOMs.
-- Einzelheiten: `Versions/AENDERUNGEN-v0.8.2.md`.
+- Einzelheiten: `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.8.2.md`.
 
 ## v0.8.1 – Windows-PowerShell-Kompatibilitaet und Testkorrekturen
 
@@ -278,7 +287,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 - Main und Tests setzen bei klassischem Windows-Konsolenhost `chcp.com 65001`.
 - Selbsttests pruefen jetzt auch BOM-Duplikate und den Modulvertrag.
 - Kampfmechanik, Halteplan, Formationsdaten, Saveformat und Menues bleiben
-  unveraendert. Details in `Versions/AENDERUNGEN-v0.8.1.md`.
+  unveraendert. Details in `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.8.1.md`.
 
 ## v0.8 – Halteplan, Countdown und Formationsdaten
 
@@ -295,7 +304,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 - Neue Offline-Regressionstests fuer Umstiege, Countdown, Station, Saves,
   Formation und klassische Altstrecken.
 - Kein WPF und keine Weltkarte. Weitere Angaben in
-  `Versions/AENDERUNGEN-v0.8.md`.
+  `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.8.md`.
 
 ## v0.7 – Depot-Hub, Zug-Builder und segmentierte Wagen-HP
 
@@ -313,7 +322,7 @@ Fahrten folgen wieder der ursprünglichen API-Rundenskalierung (4 Minuten je Run
 - Neue Regressionstests für HP, Builder, Migration und Save/Load.
 - API-Ausbau, WPF und Weltkarte sind weiterhin bewusst ausgenommen.
 
-Einzelheiten: `Versions/AENDERUNGEN-v0.7.md`.
+Einzelheiten: `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.7.md`.
 
 ## v0.6.2 – Klarere Testmeldungen
 
@@ -327,7 +336,7 @@ Einzelheiten: `Versions/AENDERUNGEN-v0.7.md`.
 - Die Tests bleiben unveraendert streng: Alle Assertions laufen wie zuvor.
 - Keine Aenderungen an Spiellogik, Saves, API, Layout oder Modulen.
 
-Einzelheiten: `Versions/AENDERUNGEN-v0.6.2.md`.
+Einzelheiten: `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.6.2.md`.
 
 ## v0.6.1 – Fehlerbehebung bei wiederholtem Speichern
 
@@ -343,7 +352,7 @@ Einzelheiten: `Versions/AENDERUNGEN-v0.6.2.md`.
   gespeicherten Etappenfortschritt, Backup-Rotation und Dateibereinigung.
 - Keine beabsichtigten Aenderungen an Kampf, API, GUI, Daten oder Layout.
 
-Einzelheiten: `Versions/AENDERUNGEN-v0.6.1.md`.
+Einzelheiten: `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.6.1.md`.
 
 ## v0.6 – Stabilitaet, strukturierte Aktionen und sichere Saves
 
@@ -358,7 +367,7 @@ Einzelheiten: `Versions/AENDERUNGEN-v0.6.1.md`.
   mehr auf die Anzeige fuer Wagen-Bezeichnungen angewiesen.
 - Keine beabsichtigte Aenderung an Balancing, API, WPF oder Save-Feldnamen.
 
-Einzelheiten: `Versions/AENDERUNGEN-v0.6.md`.
+Einzelheiten: `Dokumentation/Archiv/Versionen/AENDERUNGEN-v0.6.md`.
 
 ## v0.5.2 – Layout-Reparatur
 
@@ -459,7 +468,7 @@ und zählt **nicht** als eigenständige offizielle Version.
 ## v0.2 – Vereinfachung ohne Gameplay-Änderungen
 
 - Manifeste als einzige Exportliste; doppelte Exporte entfernt, Save-Pfad zentralisiert.
-- Sieben damalige Module; keine absichtlichen Änderungen an Spielregeln. Details: `Versions/CHANGELOG-v0.2.md`.
+- Sieben damalige Module; keine absichtlichen Änderungen an Spielregeln. Details: `Dokumentation/Archiv/Versionen/CHANGELOG-v0.2.md`.
 
 ## v0.1R – Historischer Lesbarkeits-Refactor
 

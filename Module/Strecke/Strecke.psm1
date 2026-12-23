@@ -5,6 +5,8 @@ Ein richtiges PowerShell-Modul: eigene Session-Scope und explizite Exporte.
 Die .ps1-Unterdateien sind interne Kapitel und KEINE einzelnen Module.
 #>
 
+Import-Module (Join-Path $PSScriptRoot '../Gemeinsam/Gemeinsam.psd1') -ErrorAction Stop
+
 # Standardwerte für echte API-Abfragen; Launcher kann sie ändern.
 $script:From = 'Zürich HB'
 $script:To = 'Bern'
@@ -17,9 +19,6 @@ Import-Module (Join-Path $PSScriptRoot '../Zug/Zug.psd1') -ErrorAction Stop -Dis
 Import-Module (Join-Path $PSScriptRoot '../Anzeige/Anzeige.psd1') -ErrorAction Stop -DisableNameChecking
 
 # Offline-Strecke und Gegner-Vorlagen sind reine Daten, keine HTTP-Abfragen.
-. (Join-Path $PSScriptRoot '../Gemeinsam/Sprache.ps1')
-. (Join-Path $PSScriptRoot '../Gemeinsam/JsonDaten.ps1')
-. (Join-Path $PSScriptRoot '../Gemeinsam/XmlDaten.ps1')
 $script:OfflineTrackDefinition = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/OfflineStrecken.json') -LegacyHashtable
 $script:EnemyFormations = Import-JrpgStaticData (Join-Path $PSScriptRoot 'Daten/Gegnerformationen.json') -LegacyHashtable
 

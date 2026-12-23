@@ -1,5 +1,5 @@
 ﻿#requires -Version 7.6
-# Die Dateien werden pro Modul-Scope einmal zu einem Textkatalog zusammengeführt.
+# Die Dateien werden einmal pro Sitzung zu einem Textkatalog zusammengeführt.
 $languageDirectory = Join-Path $PSScriptRoot '../../Sprache/de-CH'
 $script:JrpgLanguage = [ordered]@{}
 $languageFileNames = @(

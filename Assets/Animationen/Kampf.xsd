@@ -1,18 +1,37 @@
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Für beide Pixeldarstellungen gelten dieselben Grenzen. Jedes Bild
+         enthält seinen Versatz und Effekt zusammen. -->
+    <xs:simpleType name="Dauer">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:minInclusive value="100"/>
+            <xs:maxInclusive value="3000"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Versatz">
+        <xs:restriction base="xs:unsignedByte">
+            <xs:maxInclusive value="6"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Effekt">
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="16"/>
+            <xs:pattern value="[ ■]*"/>
+        </xs:restriction>
+    </xs:simpleType>
     <xs:element name="Animationen">
         <xs:complexType><xs:sequence>
             <xs:element name="Aktion" maxOccurs="unbounded">
                 <xs:complexType>
                     <xs:sequence>
-                        <xs:element name="Bild" maxOccurs="80">
+                        <xs:element name="Bild" minOccurs="2" maxOccurs="16">
                             <xs:complexType>
-                                <xs:attribute name="versatz" type="xs:unsignedByte" use="required"/>
-                                <xs:attribute name="effekt" type="xs:string" use="required"/>
+                                <xs:attribute name="versatz" type="Versatz" use="required"/>
+                                <xs:attribute name="effekt" type="Effekt" use="required"/>
                             </xs:complexType>
                         </xs:element>
                     </xs:sequence>
                     <xs:attribute name="id" type="xs:ID" use="required"/>
-                    <xs:attribute name="dauer" type="xs:positiveInteger" use="required"/>
+                    <xs:attribute name="dauer" type="Dauer" use="required"/>
                 </xs:complexType>
             </xs:element>
         </xs:sequence></xs:complexType>

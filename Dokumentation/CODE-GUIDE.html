@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title>SBB JRPG – Technisches Handbuch v0.24</title>
+        <title>SBB JRPG – Technisches Handbuch v0.25</title>
         <!-- Lokale Gestaltung: gleicher Ordner, auch offline verfügbar. -->
         <link rel="stylesheet" href="CODE-GUIDE.css"/>
     </head>
@@ -11,7 +11,7 @@
         <!-- Titel und Umschalter für das Farbschema. -->
         <header>
             <h1>SBB JRPG / Technical Reference</h1>
-            <p>ICT M122 LB3 · v0.24 · Native PowerShell 7.6 · Technisches Handbuch</p>
+            <p>ICT M122 LB3 · v0.25 · Native PowerShell 7.6 · Technisches Handbuch</p>
             <button id="theme" type="button" aria-pressed="false">Hell / Dunkel</button>
             <noscript>Suche und Farbumschaltung benötigen JavaScript. Alle Kapitel bleiben lesbar.</noscript>
         </header>
@@ -49,7 +49,7 @@
                     <p>
                         SBB JRPG ist ein rundenbasiertes Eisenbahnspiel im ICT-Modul M122 LB3. Das Team zeigt native
                         PowerShell-Programmierung, strukturierte Zustände, Datenhaltung und Bedienbarkeit. Die
-                        Entwicklungsversion v0.24 ist kein finaler Release.
+                        Entwicklungsversion v0.25 ist kein finaler Release.
                     </p>
                     <h3>Abgrenzung</h3>
                     <p>
@@ -85,10 +85,12 @@
                     </p>
                     <h3>Modulgrenzen</h3>
                     <p>
-                        Neun PowerShell-Module besitzen je ein Manifest und eine RootModule-Datei. Interne
+                        Zehn PowerShell-Module besitzen je ein Manifest und eine RootModule-Datei. Interne
                         PS1-Dateien werden per Dot-Sourcing in den Modul-Scope geladen. Die Manifestliste
                         FunctionsToExport ist die öffentliche Schnittstelle; ältere Namen bleiben über AliasesToExport
-                        verfügbar. Gemeinsam und System sind Hilfsordner, keine zusätzlichen Module.
+                        verfügbar. Das Modul Gemeinsam stellt die Datenleser, die Versionsanzeige und den Textkatalog bereit.
+                        System enthält die Startskripte und Werkzeuge. Die sieben Sprachdateien werden einmal
+                        pro Sitzung eingelesen. Get-GameText bleibt auch über Anzeige aufrufbar.
                     </p>
                     <h3>Datenfluss</h3>
                     <p>
@@ -221,7 +223,8 @@
                     <h3>Terminal</h3>
                     <p>
                         VollbildStart.ps1 versucht den Windows-Terminal-Start; Windowed überspringt ihn. Initialisierung
-                        setzt UTF-8 und importiert acht Spielmodule. Das neunte Modul Einstellungen wird schon vor der Fensterwahl geladen. Der Teststarter arbeitet mit Standardwerten.
+                        setzt UTF-8 und importiert Gemeinsam sowie acht Spielmodule. Einstellungen wird vor der
+                        Fensterwahl geladen. Im Testbetrieb gelten die Standardwerte.
                     </p>
                     <h3>Beispiel</h3>
                     <pre><code>.\SBB-JRPG-Main.ps1 -Offline -Windowed
@@ -613,8 +616,9 @@ $wege.BE.Turns</code></pre>
                         DetailPixel.ps1 verarbeitet je zwei Zeilen einer Detailmaske zu einer Terminalzeile. Gleiche
                         Farben verwenden █, obere Hälfte ▀, untere Hälfte ▄. Sind beide Pixel verschieden und
                         undurchsichtig, setzt der Renderer Vorder- und Hintergrund unabhängig. Farbfolgen enden mit
-                        Reset; Format-CuiPanelLine stellt den Panel-Hintergrund wieder her. Die 35 Detailmasken wurden
-                        individuell gestaltet. Zug- und Szenenmasken behalten ihre Zellgeometrie; die fünf Produkt-Icons
+                        Reset; Format-CuiPanelLine stellt den Panel-Hintergrund wieder her. Die 33 Detailmasken werden beim Start
+                        jeweils zusammen mit ihrer klassischen Vorlage geladen. Im Mikroformat verwenden beide
+                        Klassen und das Restaurant Wagen.txt mit unterschiedlichen Farben. Zug- und Szenenmasken behalten ihre Zellgeometrie; die fünf Produkt-Icons
                         belegen neu 8 × 4 Zellen (8 × 8 Bildpunkte).
                     </p>
                     <h3>Darstellung</h3>
@@ -945,7 +949,9 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                         In Abfahrt.xml legt die Reihenfolge die Überdeckung fest. Die Ebenen laufen mit
                         einem, zwei und vier Pixeln pro Bild. Die Lok und ein Wagen liegen vor dem Wald.
                         Show-DepartureScene kombiniert erst die Pixel und schreibt dann je zwei Zeilen als Halbpixel.
-                        Kampf.xml definiert die Bewegungen im Detailmodus. Der klassische Modus liest Kampf.json.
+                        Kampf.xml definiert die acht Animationen für beide Modi. Kampf.xsd prüft die Grenzen
+                        für Bildanzahl, Versatz, Effekte und Dauer. Ein Wechsel des Pixelmodus verändert
+                        die Bildausgabe und behält die bereits geladene Zeitachse bei.
                     </p>
                     <p>
                         Show-CuiAnimationFrames überschreibt nur den Framebereich, bricht bei Grössenänderungen ab und
@@ -964,7 +970,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                             <a href="../Module/Anzeige/Konsole.ps1">Module/Anzeige/Konsole.ps1</a>
                         </li>
                         <li>
-                            <a href="../Assets/Animationen/Kampf.json">Assets/Animationen/Kampf.json</a>
+                            <a href="../Assets/Animationen/Kampf.xml">Assets/Animationen/Kampf.xml</a>
                         </li>
                     </ul>
                 </section>
@@ -1185,7 +1191,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                             <a href="../Tests/ENTWICKLUNG.md">Tests/ENTWICKLUNG.md</a>
                         </li>
                         <li>
-                            <a href="../Tests/TESTSTATUS-v0.22.md">Tests/TESTSTATUS-v0.22.md</a>
+                            <a href="Archiv/Tests/TESTSTATUS-v0.22.md">Archiv/Tests/TESTSTATUS-v0.22.md</a>
                         </li>
                     </ul>
                 </section>
@@ -1211,13 +1217,25 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                         HTML-Abschnitte bleiben XML-kompatibel; CSS und JavaScript sind lokale, getrennte Dateien.
                         Keine Netzressourcen oder Skriptausführung im Archiv.
                     </p>
+                    <h3>Projektprüfung</h3>
+                    <p>
+                        Pruefe-Projekt.ps1 vergleicht die Git-Dateien anhand ihrer SHA-256-Werte und prüft
+                        Modulgrenzen. Ein zweiter Pfad mit demselben Inhalt ist ein Anlass zur Prüfung.
+                        Die lesbare Auswertung erklärt die gemeinsamen Quellen und die Kompatibilitätstests.
+                    </p>
+                    <ul>
+                        <li><a href="Projektpruefung.md">Projektprüfung und Testumfang</a></li>
+                        <li><a href="Sicherheit/Signierung.md">Leitfaden zur Signierung</a></li>
+                        <li><a href="../Module/Gemeinsam/Gemeinsam.psd1">Gemeinsame Modulschnittstelle</a></li>
+                    </ul>
                     <h3>Bereitstellung</h3>
                     <p>
-                        Vollständiges ZIP mit SBB-JRPG-Ordner ausliefern. Externes Build-Release.ps1 verwendet Windows
-                        CurrentUser/My Code-Signing-Zertifikat CN=SBB-JRPG-Development, signiert PS-Dateien mit SHA256
-                        und exportiert nur das öffentliche Zertifikat. Projektordner und separate Build-Datei sind
-                        Nachbarn. Save-Ordner und private Schlüssel nicht mitliefern; Test-Saves vor Build entfernen.
-                        Signatur ist keine inhaltliche Testgarantie.
+                        Build-Release.ps1 erstellt ein Paket aus dem Git-Commit. Die Selbsttests laufen auf
+                        einer frisch entpackten Kopie. Nach der Freigabe in GitHub Actions signiert
+                        Sign-Release.ps1 die PowerShell-Dateien und prüft ihre Signaturen erneut im fertigen ZIP.
+                        Das öffentliche Zertifikat und die Prüfsummen gehören zur Vorabversion.
+                        Der private Schlüssel bleibt ausserhalb des Projekts. Die einmalige Einrichtung und
+                        die Kontrolle beim Empfänger beschreibt der Leitfaden zur Signierung.
                     </p>
                     <h3>Implementierungsstellen</h3>
                     <ul>
@@ -1244,7 +1262,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                         PS7.6, v0.13 die Handbuchbibliothek, v0.15 JSON-Datenorganisation, v0.17 native Pixelgrafik,
                         v0.19 persistierte Phasen, v0.19.1 Pfeiltasten, v0.19.4 robuste Rahmen und v0.19.5 die
                         wiederhergestellte Wagenansicht. v0.20 ergänzte das Werkstattarchiv und v0.21 die Schweizer
-                        Weltkarte. Historische Versionen bleiben unter Versions.
+                        Weltkarte. Die früheren Berichte liegen in Dokumentation/Archiv/Versionen.
                     </p>
                     <h3>Bewusst nicht umgesetzt</h3>
                     <p>
@@ -1262,13 +1280,13 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <h3>Implementierungsstellen</h3>
                     <ul>
                         <li>
-                            <a href="../Versions/CODE-GUIDE-v0.19.5.md">Versions/CODE-GUIDE-v0.19.5.md</a>
+                            <a href="Archiv/Versionen/CODE-GUIDE-v0.19.5.md">Archiv/Versionen/CODE-GUIDE-v0.19.5.md</a>
                         </li>
                         <li>
-                            <a href="../Versions/v0.19.4-Auswahlfokus.md">Versions/v0.19.4-Auswahlfokus.md</a>
+                            <a href="Archiv/Versionen/v0.19.4-Auswahlfokus.md">Archiv/Versionen/v0.19.4-Auswahlfokus.md</a>
                         </li>
                         <li>
-                            <a href="../Versions/v0.19.5-Wagenansicht.md">Versions/v0.19.5-Wagenansicht.md</a>
+                            <a href="Archiv/Versionen/v0.19.5-Wagenansicht.md">Archiv/Versionen/v0.19.5-Wagenansicht.md</a>
                         </li>
                     </ul>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
@@ -1293,7 +1311,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <p>
                         Für Spielbedienung README und Spielhandbuch nutzen; für historische Details den
                         Änderungsverlauf; für Fehler die relevanten Tests und den Teststatus. Diese Datei beschreibt die
-                        aktuelle Architektur v0.24.
+                        aktuelle Architektur v0.25.
                     </p>
                     <!-- Nur im Werkstattarchiv sichtbar. -->
                     <aside data-view="archive">Für alle, die sich gefragt haben, warum Züge kämpfen: Die Werkstatt übernimmt keine Verantwortung für verspätete Fantasie-Fahrpläne. Danke fürs Spielen und fürs genaue Hinschauen.</aside>

@@ -23,6 +23,10 @@
 | SkiaSharp.NativeAssets.Win32 | 2.88.9 | MIT | © Microsoft Corporation. All rights reserved. |
 | Tmds.DBus.Protocol | 0.21.2 | MIT | Tom Deseyn |
 
+Für SkiaSharp und HarfBuzzSharp einschliesslich der oben aufgeführten
+NativeAssets gilt derselbe [vollständige Lizenztext mit beiden Rechtevermerken](SkiaSharp-HarfBuzzSharp.txt).
+Die Datei ist unverändert aus den beiden Paketen übernommen.
+
 ## MIT
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of

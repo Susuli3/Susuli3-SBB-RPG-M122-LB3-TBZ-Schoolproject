@@ -12,8 +12,10 @@ function New-DepotOption([string]$Key, [string]$Name, [string]$PriceText, [strin
     }
 }
 
-function Show-DepotOptions([object[]]$Options, [object[]]$AllOptions) {
-    Show-MenuOptions -Options $Options -WidthOptions $AllOptions
+# Bestätigung und Kauf verwenden dieselbe Zuordnung der internen Produkttasten.
+function Get-ShopPriceKey([string]$Key) {
+    if ($script:ShopDefinition.Wagen.Contains($Key)) { return $script:ShopDefinition.Wagen[$Key] }
+    return $script:ShopDefinition.Verbesserungen[$Key]
 }
 
 # Preise werden zur Laufzeit aus dem aktuellen Wirtschafts- und Zugzustand abgeleitet.

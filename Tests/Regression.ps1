@@ -10,62 +10,39 @@ werden nicht beruehrt, auch wenn ein Test fehlschlaegt.
 function Run-RegressionTests {
     Show-Subsection 'REGRESSIONSTESTS V0.8.2'
 
-    # Parser-Pruefung ohne Zusatzprogramme: alle Quell- und Daten-Dateien.
-    # Damit fallen versehentlich unvollstaendige Klammern oder Syntaxfehler
-    # schon bei -SelfTest auf, bevor die Menues gespielt werden.
-    $projectFolder = Split-Path -Parent $PSScriptRoot
-    $sourceFiles = Get-ChildItem -LiteralPath $projectFolder -Recurse -File |
-        Where-Object { $_.Extension -in '.ps1', '.psm1', '.psd1' }
+    # Syntax und UTF-8 werden in Projektstruktur.ps1 gemeinsam geprüft.
+    # Prüfe den Vertrag für jede Wagenart mit einem frischen Markt.
+    $wagonTypes = @('Second','First','Restaurant')
+    foreach ($key in 1..3) {
+        $kind = $wagonTypes[$key - 1]
+        $shopGame = New-Game (Get-OfflineRoute)
+        $buyer = $shopGame.Player
+        $stock = Get-ShopStock $shopGame $kind
+        $count = @($buyer.OwnedWagons).Count
+        $price = Get-ShopPrice $shopGame $kind ([int](Get-WagonDefinition $kind).Price)
+        $buyer.Money = $price - 1
+        $result = Invoke-ShopPurchase $shopGame "$key"
+        Assert-True (
+            -not $result.Success -and $buyer.Money -eq ($price - 1) -and
+            (Get-ShopStock $shopGame $kind) -eq $stock -and @($buyer.OwnedWagons).Count -eq $count
+        ) "Wagen $kind – ein Franken fehlt, Bestand und Geld bleiben gleich"
 
-    $syntaxErrors = @()
-    foreach ($file in $sourceFiles) {
-        $tokens = $null
-        $errors = $null
-        [System.Management.Automation.Language.Parser]::ParseFile(
-            $file.FullName, [ref]$tokens, [ref]$errors
-        ) | Out-Null
+        $buyer.Money = $price
+        $result = Invoke-ShopPurchase $shopGame "$key"
+        Assert-True (
+            $result.Success -and $buyer.Money -eq 0 -and
+            (Get-ShopStock $shopGame $kind) -eq ($stock - 1) -and
+            @($buyer.OwnedWagons).Count -eq ($count + 1) -and $buyer.OwnedWagons[-1].Kind -eq $kind
+        ) "Wagen $kind – exakter Preis, genau ein Wagen im Lager ergänzt"
 
-        foreach ($error in @($errors)) {
-            $syntaxErrors += ($file.Name + ': ' + $error.Message)
-        }
+        $shopGame.Economy.Stock.$kind = 0
+        $buyer.Money = 5000
+        $result = Invoke-ShopPurchase $shopGame "$key"
+        Assert-True (
+            -not $result.Success -and $result.Message -match 'ausverkauft' -and
+            $buyer.Money -eq 5000 -and @($buyer.OwnedWagons).Count -eq ($count + 1)
+        ) "Wagen $kind – ausverkauft, keine Abbuchung"
     }
-
-    if ($syntaxErrors.Count -gt 0) {
-        throw ('Syntaxfehler gefunden: ' + ($syntaxErrors -join "`n"))
-    }
-    Assert-True $true ('Syntax aller ' + @($sourceFiles).Count + ' PowerShell-Dateien gültig')
-
-    # Windows PowerShell 5.1 verarbeitet genau einen UTF-8-BOM am Dateianfang.
-    # Ein doppelter BOM macht aus dem nachfolgenden #requires ein unbekanntes
-    # Kommando. Das wurde in v0.8 bei DepotHub.ps1 uebersehen.
-    $filesWithDoubleBom = @()
-    foreach ($file in $sourceFiles) {
-        $fileBytes = [System.IO.File]::ReadAllBytes($file.FullName)
-        $hasDoubleBom = (
-            $fileBytes.Length -ge 6 -and
-            $fileBytes[0] -eq 239 -and $fileBytes[1] -eq 187 -and
-            $fileBytes[2] -eq 191 -and $fileBytes[3] -eq 239 -and
-            $fileBytes[4] -eq 187 -and $fileBytes[5] -eq 191
-        )
-        if ($hasDoubleBom) {
-            $filesWithDoubleBom += $file.FullName
-        }
-    }
-    if ($filesWithDoubleBom.Count -gt 0) {
-        throw ('Doppelter UTF-8-BOM gefunden: ' + ($filesWithDoubleBom -join ', '))
-    }
-    Assert-True $true 'UTF-8-Dateien besitzen keinen doppelten BOM'
-
-    $filesWithoutBom = @()
-    foreach ($file in $sourceFiles) {
-        $bytes = [System.IO.File]::ReadAllBytes($file.FullName)
-        if ($bytes.Length -lt 3 -or $bytes[0] -ne 239 -or
-            $bytes[1] -ne 187 -or $bytes[2] -ne 191) {
-            $filesWithoutBom += $file.FullName
-        }
-    }
-    Assert-True ($filesWithoutBom.Count -eq 0) `
-        ('UTF-8: Alle PowerShell-Dateien haben genau einen BOM; fehlend: ' + ($filesWithoutBom -join ', '))
 
     # Fruehspiel-Balance: Spieler und alte Funktionsaufrufe bleiben bei 100%,
     # nur gegnerische Rundenangriffe erhalten die Stufen-Skalierung.
