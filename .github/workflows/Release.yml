@@ -19,8 +19,12 @@ jobs:
       - name: Version und Herkunft prüfen
         shell: pwsh
         run: |
-          if ($env:GITHUB_REF_NAME -cnotmatch '^v[0-9]+(\.[0-9]+){1,3}$') {
-              throw 'Erwartet wird ein Tag wie v0.24 oder v0.24.1.'
+          if ($env:GITHUB_REF_NAME -cnotmatch '^v[0-9]+(\.[0-9]+){1,3}(?:-pakete)?$') {
+              throw 'Erwartet wird ein Tag wie v0.25 oder v0.25-pakete.'
+          }
+          Import-Module ./Module/Gemeinsam/Gemeinsam.psd1 -ErrorAction Stop
+          if (($env:GITHUB_REF_NAME -split '-', 2)[0] -cne (Get-JrpgVersion)) {
+              throw 'Der Tag passt nicht zur Spielversion im Modulmanifest.'
           }
           git merge-base --is-ancestor HEAD refs/remotes/origin/main
           if ($LASTEXITCODE -ne 0) { throw 'Der Commit muss auf main liegen.' }
@@ -89,20 +93,46 @@ jobs:
           $repo = $env:GITHUB_REPOSITORY
           $commit = gh api "repos/$repo/commits/$tag" --jq .sha
           if ($commit -ne $env:GITHUB_SHA) { throw 'Der Tag wurde zwischenzeitlich geändert.' }
-          $zip = "signed/SBB-JRPG-$tag.zip"
-          $cer = 'signed/SBB-JRPG-Release.cer'
-          foreach ($file in $zip,$cer) {
-              $expected = (Get-Content "$file.sha256" -Raw).Split(' ')[0]
-              if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $expected) { throw "Prüfsumme: $file" }
+          # Der Tag identifiziert den Build. Im Download steht die Spielversion.
+          $version = ($tag -split '-', 2)[0]
+          $title = "SBB JRPG $version"
+          if ($tag -cne $version) { $title += ' – Spielpakete' }
+          $zip = "signed/SBB-JRPG-$version.zip"
+          $tar = "signed/SBB-JRPG-$version.tar.gz"
+          $meta = Get-Content -LiteralPath signed/release.json -Raw | ConvertFrom-Json
+          if ($meta.Tag -cne $tag -or $meta.Signer -cnotmatch '^[A-F0-9]{64}$' -or
+              $meta.Launcher -cnotmatch '^[A-F0-9]{64}$') { throw 'Ungültige Release-Daten.' }
+          foreach ($ext in 'zip','tar.gz') {
+              $file = "signed/SBB-JRPG-$version.$ext"
+              if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -cne $meta.$ext) {
+                  throw "Prüfsumme weicht ab – $file"
+              }
           }
-          $pin = (Get-FileHash $cer -Algorithm SHA256).Hash
+          $url = "https://github.com/$repo/releases/download/$tag/SBB-JRPG-$version"
           $notes = @"
-          Lade **SBB-JRPG-$tag.zip** mit Alpenfenster herunter. Die automatischen Source-Code-Archive sind unsigniert.
+          ## Spiel herunterladen
 
-          Die PowerShell-Dateien sind selbstsigniert. Vergleiche den Zertifikatsfingerabdruck über einen unabhängigen Kanal, bevor du dem Herausgeber vertraust.
+          **[Windows · ZIP]($url.zip)**  |  **[macOS und Linux · TAR.GZ]($url.tar.gz)**
 
-          Zertifikat (SHA-256): $pin
+          Beide Pakete enthalten dasselbe vollständige Spiel. Eines genügt.
+          Entpacke es vollständig in einen neuen Ordner. Spielstände liegen in **saves**.
 
-          [Anleitung zur Signaturprüfung](https://github.com/$repo/blob/$tag/Dokumentation/Sicherheit/Signierung.md)
+          - **Windows** – Doppelklick auf **Spiel starten.exe**. Die einmalige Einrichtung erläutert das Zertifikat.
+          - **macOS und Linux** – Im Spielordner mit **pwsh -NoProfile -File ./Start.ps1** starten.
+
+          [Installation und Hilfe](https://github.com/$repo/blob/$tag/README.md) · [Sicherheit](https://github.com/$repo/blob/$tag/Dokumentation/Sicherheit/Signierung.md)
+
+          Die beiden automatischen «Source code»-Links sind für die Entwicklung gedacht.
+
+          <details>
+          <summary>Technische Prüfdaten</summary>
+
+              ZIP SHA-256    $($meta.zip)
+              TAR.GZ SHA-256 $($meta.'tar.gz')
+              SBB-Zertifikat-SHA256=$($meta.Signer)
+              SBB-Start-SHA256=$($meta.Launcher)
+
+          </details>
           "@
-          gh release create $tag $zip "$zip.sha256" $cer "$cer.sha256" --repo $repo --verify-tag --prerelease --title "SBB JRPG $tag" --notes $notes
+          $notes | Set-Content -LiteralPath release.md -Encoding utf8
+          gh release create $tag $zip $tar --repo $repo --verify-tag --prerelease --title $title --notes-file release.md

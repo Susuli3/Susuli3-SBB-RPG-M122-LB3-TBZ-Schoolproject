@@ -9,7 +9,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidatePattern('^v[0-9]+(\.[0-9]+){1,3}$')]
+    [ValidatePattern('^v[0-9]+(\.[0-9]+){1,3}(?:-pakete)?$')]
     [string]$Tag,
     [string]$OutputDirectory = (Join-Path ([IO.Path]::GetTempPath()) 'SBB-Build'),
     # Für lokale Offline-Builds mit bereits kompiliertem Alpenfenster.
@@ -72,7 +72,22 @@ try {
     Push-Location (Join-Path $check 'SBB-JRPG')
     try { & (Join-Path $PSHOME 'pwsh') -NoProfile -File ./SBB-JRPG-Tests.ps1 -SelfTest }
     finally { Pop-Location }
-    [IO.File]::Move($candidate, $archive)
+    # Erst die komplette Entwicklungskopie prüfen. Erst danach das Spiel
+    # ohne Testdaten, Entwicklerwerkzeuge und Compilerquellen zusammenstellen.
+    . (Join-Path $PSScriptRoot 'Spielpaket/Paket.ps1')
+    $player = Join-Path $temp.FullName 'player/SBB-JRPG'
+    New-PlayerCopy $stage $player
+    Push-Location $player
+    try {
+        & (Join-Path $PSHOME 'pwsh') -NoProfile -Command {
+            $ErrorActionPreference = 'Stop'
+            . ./Module/System/Initialisierung.ps1
+            $game = New-Game (Get-OfflineRoute)
+            if ($null -eq $game.Player) { throw 'Spielstart im Paket fehlgeschlagen.' }
+            Write-Host "Spielpaket $(Get-JrpgVersion) offline geladen."
+        }
+    } finally { Pop-Location }
+    [IO.Compression.ZipFile]::CreateFromDirectory($player, $archive, 'Optimal', $true)
     Write-Host "Geprüft und unsigniert: $archive"
 } finally {
     # Ein kurzzeitiger Dateizugriff unter Windows darf weder ein geprüftes ZIP

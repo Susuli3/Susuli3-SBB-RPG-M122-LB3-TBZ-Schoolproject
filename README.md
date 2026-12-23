@@ -1,4 +1,20 @@
-# SBB JRPG v0.25 – Projektstruktur und Datenpflege
+# SBB JRPG v0.25 – Spiel herunterladen und starten
+
+**[Windows · ZIP](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete/SBB-JRPG-v0.25.zip)**  |  **[macOS und Linux · TAR.GZ](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete/SBB-JRPG-v0.25.tar.gz)**
+
+[Alle Versionen](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases) · [Installation](#voraussetzungen-und-installation) · [Sicherheit](Dokumentation/Sicherheit/Signierung.md)
+
+Die Direktlinks gelten ab Freigabe der neuen Spielpakete für v0.25. Beide Archive enthalten dasselbe Spiel.
+Entpacke eines davon vollständig in einen neuen Ordner.
+
+- **Windows** – ZIP herunterladen und im Ordner `SBB-JRPG` auf **Spiel starten.exe** doppelklicken.
+  Falls das Zertifikat noch fehlt, fragt der Starter vor dem einmaligen Abgleich mit GitHub und vor der Einrichtung des Vertrauens für dein Konto nach.
+- **macOS und Linux** – TAR.GZ herunterladen. Öffne im Ordner `SBB-JRPG` das Terminal und starte `pwsh -NoProfile -File ./Start.ps1`.
+
+Du brauchst PowerShell 7.6 oder neuer. Beide Starter prüfen die Spieldateien vor dem Start.
+Du musst keine Prüfsummen eintippen. Die automatischen «Source code»-Archive enthalten den Entwicklungsstand.
+
+## Über das Spiel
 
 Ein rundenbasiertes Eisenbahn-JRPG aus dem ICT-Modul M122 (LB3). Züge kämpfen gegen Züge; Wagen, Passagiere, Fahrplan, Handel und Fortschritt bilden das Spielsystem. Die Spiellogik und die interaktive Pixel-CUI laufen nativ in PowerShell. Das Projekt ist eine Vorabversion; v1.0 bleibt dem finalen Release vorbehalten.
 
@@ -37,24 +53,16 @@ fortlaufend im Rahmen der regulären Projektentwicklung erstellt.
 
 Die finale Veröffentlichung des Spiels ist mit Version v1.0 vorgesehen.
 
-## Was ändert sich in v0.25?
-
-Spielregeln, Eingaben und Speicherformat bleiben erhalten. Terminal und Alpenfenster
-verwenden dieselben Animationsdaten. Wer den Quellcode liest, findet den zentralen
-Textkatalog unter `Module/Gemeinsam` und die früheren Berichte unter
-[Dokumentation/Archiv](Dokumentation/Archiv/). Die [Projektprüfung](Dokumentation/Projektpruefung.md)
-erklärt, welche Dateien zusammengelegt wurden und wie man den Stand überprüft.
-
 ## Wechsel von einer früheren Ausgabe
 
-Entpacke das ZIP in einen leeren Ordner. Übernimm bei Bedarf deinen bisherigen Ordner `saves`. Eigene railML-Dateien aus dem früheren Importordner gehören nach `Module/Strecke/Daten/Import`. Das persönliche Einstellungsprofil bleibt am bisherigen Speicherort. Beim Entpacken über eine alte Installation bleiben überzählige Ordner stehen.
+Entpacke das Spiel in einen leeren Ordner. Übernimm bei Bedarf deinen bisherigen Ordner `saves`. Eigene railML-Dateien aus dem früheren Importordner gehören nach `Module/Strecke/Daten/Import`. Das persönliche Einstellungsprofil bleibt am bisherigen Speicherort. Beim Entpacken über eine alte Installation bleiben überzählige Ordner stehen.
 
 ## Voraussetzungen und Installation
 
-- PowerShell 7.6 LTS oder neuer (`pwsh`), vollständigen ZIP-Inhalt entpacken.
+- PowerShell 7.6 LTS oder neuer (`pwsh`), vollständiges Spielarchiv entpacken.
 - Für Farben, Halbpixel und Pfeiltasten: interaktiver ConsoleHost mit ANSI/VT-Unterstützung, geeigneter Monospace-Schrift und genügend Platz. Windows Terminal empfohlen. Linux und macOS sind vorgesehen, nicht vollständig abgenommen.
 - Im Terminal genügt PowerShell. Offline-Strecken sind enthalten.
-- Das Spiel-ZIP unter **Releases** enthält die kompilierten Avalonia-Bibliotheken. Bei einem Git-Checkout oder Quellcode-ZIP zuerst mit dem .NET-10-SDK `./Module/System/Werkzeuge/Build-Fenster.ps1` ausführen. Windows und Linux nutzen die .NET-Laufzeit von PowerShell 7.6. Unter Linux wird ein grafischer Desktop mit X11 oder XWayland und den üblichen Systembibliotheken für Schriften und Grafik benötigt. Auf macOS wird zusätzlich die .NET-10-Laufzeit mit dem Befehl `dotnet` benötigt.
+- Jedes Spielarchiv unter **Releases** enthält die kompilierten Avalonia-Bibliotheken. Bei einem Git-Checkout oder Quellcode-ZIP zuerst mit dem .NET-10-SDK `./Module/System/Werkzeuge/Build-Fenster.ps1` ausführen. Windows und Linux nutzen die .NET-Laufzeit von PowerShell 7.6. Unter Linux wird ein grafischer Desktop mit X11 oder XWayland und den üblichen Systembibliotheken für Schriften und Grafik benötigt. Auf macOS wird zusätzlich die .NET-10-Laufzeit mit dem Befehl `dotnet` benötigt.
 - Das Paket enthält Windows und Linux (glibc) für x64 und ARM64 sowie die macOS-Bibliotheken. Das Spiel lädt beim Start keine Grafikpakete aus dem Netz.
 - Windows PowerShell 5.1 dient nur als Startbrücke zur installierten PS7.6. Keine automatische Installation und keine Änderung der Execution Policy.
 
@@ -86,21 +94,16 @@ Wenn PowerShell 7.6 oder neuer und eine Zeile mit `Microsoft.NETCore.App 10.0.` 
 
 ### 4. Spiel starten
 
-Entpacke das gesamte ZIP im Finder. Öffne den Ordner, in dem `SBB-JRPG-Main.ps1` liegt. Tippe im Terminal `cd` gefolgt von einem Leerzeichen, ziehe diesen Ordner ins Terminal und drücke Enter. So funktionieren auch Pfade mit Leerzeichen.
-
-Für das Grafikfenster kannst du den ersten Start ohne Fahrplanabfrage durchführen.
-
-```sh
-pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Renderer Avalonia -Windowed -Offline
-```
-
-Auf dem Titelbildschirm steht **Avalonia**, wenn der Fensterstart gelungen ist. Lass Terminal während des Spiels geöffnet. Für die Terminalansicht ohne separate .NET-Installation verwende diesen Befehl.
+Entpacke den Download im Finder. Öffne den Ordner mit `Start.ps1`. Tippe im Terminal
+`cd` und ein Leerzeichen, ziehe diesen Ordner ins Terminal und drücke Enter.
+Lass das Terminal während des Spiels geöffnet.
 
 ```sh
-pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Renderer PowerShell -Offline
+pwsh -NoProfile -File ./Start.ps1
 ```
 
-Für den normalen Start mit deinen gespeicherten Einstellungen genügt `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1`.
+Für einen Start ohne API-Anfrage ergänze `-Offline`, für das Terminal zusätzlich `-Renderer PowerShell`.
+Auf dem Titelbildschirm steht **Avalonia**, wenn der Fensterstart gelungen ist.
 
 ### Wenn das Fenster ausbleibt
 
@@ -109,7 +112,7 @@ Für den normalen Start mit deinen gespeicherten Einstellungen genügt `pwsh -No
 - **Das Spiel öffnet sich im Terminal** – Lies den Hinweis auf dem Titelbildschirm. Prüfe, ob `Module/Anzeige/Fenster/Laufzeit/Avalonia/Alpenfenster.dll` und der Unterordner `Module/Anzeige/Fenster/Laufzeit/Avalonia/runtimes/osx/native` mit entpackt wurden. Mit der Terminalansicht kannst du weiterspielen.
 - **Skript nicht gefunden** – Prüfe mit `ls ./SBB-JRPG-Main.ps1`, ob du im richtigen Ordner bist.
 
-## Schnellstart
+## Start aus dem Git-Checkout
 
 Öffne im entpackten Projektordner PowerShell und starte `./SBB-JRPG-Main.ps1`. Automatisch versucht zuerst das Avalonia-Fenster. Das Terminal bleibt währenddessen geöffnet. Falls der Fensterstart scheitert, erscheint das Spiel dort mit einem Hinweis. Beende das Spiel über die Menüoption oder bestätige im Fenster mit J. Esc bricht das Schliessen ab.
 
@@ -137,7 +140,7 @@ Wähle im Titelmenü **Einstellungen**. Mit ↑ und ↓ wechselst du die Zeile, 
 
 Das Profil liegt unter `[Environment]::GetFolderPath('LocalApplicationData')` im Unterordner `SBB-JRPG` als `Einstellungen.json`. Unter Windows ist das normalerweise `%LOCALAPPDATA%\SBB-JRPG`. Die optionale Diagnose schreibt nur Zeit, Anzeige und Ereignis in `Diagnose.log`. Standardwerte zurücksetzen betrifft alle Einstellungen, deine Spielstände bleiben bestehen.
 
-## Starten und testen
+## Entwicklung – Starten und testen
 
 ```powershell
 .\SBB-JRPG-Main.ps1
@@ -247,9 +250,12 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 
 Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Dokumentation/Archiv/Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.24 wurden die Anzeige und mehrere Menüs unter Linux ohne Desktop gerendert. Die native Fensterbedienung auf den drei Systemen steht noch zur Abnahme aus.
 
-Der [Leitfaden zur Signierung](Dokumentation/Sicherheit/Signierung.md) beschreibt Einrichtung, Freigabe und Prüfung. GitHub Actions prüft Änderungen auf `main` und Pull Requests. Ein Versions-Tag wie `v0.25` startet den Releasebau. Die Umgebung `release` verlangt vor dem Signieren eine Freigabe. Historische Tags unter `archiv/` bleiben davon unberührt.
+Der [Leitfaden zur Signierung](Dokumentation/Sicherheit/Signierung.md) beschreibt Einrichtung, Freigabe und Prüfung. GitHub Actions prüft Änderungen auf `main` und Pull Requests. Ein Tag wie `v0.25-pakete` startet den Releasebau. Die Umgebung `release` verlangt vor dem Signieren eine Freigabe. Historische Tags unter `archiv/` bleiben davon unberührt.
 
-Für Windows das angehängte Spiel-ZIP aus **Releases** wählen. Nur dort sind die PowerShell-Dateien signiert. Der Quellcode und lokale Testpakete bleiben unsigniert. Ein selbstsigniertes Zertifikat erfordert eine einmalige Vertrauensentscheidung.
+Die zwei Spielarchive enthalten die signierten Skripte und ein signiertes Dateiverzeichnis.
+Der Quellcode und lokale Entwicklungspakete bleiben unsigniert. Die einmalige Entscheidung
+für den Herausgeber gilt auf Windows für das Benutzerkonto und alle mit diesem Zertifikat
+signierten Programme. Auf verwalteten Geräten gelten die Vorgaben der IT.
 
 ## Fehlerbehebung und Grenzen
 

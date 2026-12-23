@@ -24,3 +24,6 @@ jobs:
         shell: pwsh
         run: |
           ./Module/System/Werkzeuge/Build-Release.ps1 -Tag v0.0 -OutputDirectory "$env:RUNNER_TEMP/test"
+      - name: Beide Archive und Schutz vor veränderten Dateien testen
+        shell: pwsh
+        run: ./Tests/Spielpaket.ps1 -Archive "$env:RUNNER_TEMP/test/SBB-JRPG-v0.0-unsigned.zip"

@@ -1,65 +1,56 @@
-# SBB JRPG – Releases und Signaturen
+# Spielpakete und Vertrauen
 
-## Spiel herunterladen und prüfen
+## Für Spielerinnen und Spieler
 
-Unter [Releases](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases)
-das angehängte **SBB-JRPG-v0.25.zip** oder die gewünschte neuere Version wählen.
-Die automatisch erzeugten «Source code»-Archive enthalten den unsignierten Quellcode.
-Die zugehörige Datei `.zip.sha256` und `SBB-JRPG-Release.cer` ebenfalls herunterladen.
+Öffne die [offiziellen Vorabversionen](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases).
+Lade nur **ein** Spielarchiv aus dem Beschreibungstext herunter. Die letzten zwei Links mit «Source code»
+erzeugt GitHub automatisch für die Entwicklung. Diese Anleitung gilt für die erneuerten Spielpakete zu v0.25 und neuere Ausgaben.
 
-In PowerShell 7.6 im Downloadordner die Versionsnummer anpassen und prüfen.
+1. Entpacke das Spiel vollständig in einen leeren Ordner. Bei einem Update kannst du `saves` übernehmen.
+2. Unter Windows öffnest du **Spiel starten.exe**. Auf macOS oder Linux führst du im Spielordner
+   `pwsh -NoProfile -File ./Start.ps1` aus. PowerShell 7.6 oder neuer ist auf allen Systemen erforderlich.
+3. Die Prüfung liest das signierte Dateiverzeichnis und prüft alle darin verzeichneten Dateien.
+   Bei einem Fehler bleibt das Spiel geschlossen. Entpacke die offizielle Ausgabe erneut.
+   Es gibt keine separate CER-Datei und kein Eingabefeld für einen Fingerabdruck.
 
-```powershell
-$zip = 'SBB-JRPG-v0.25.zip'
-$erwartet = (Get-Content -LiteralPath "$zip.sha256" -Raw).Split(' ')[0]
-if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $erwartet) {
-    throw 'ZIP stimmt nicht mit der Prüfsumme überein.'
-}
-(Get-FileHash -LiteralPath .\SBB-JRPG-Release.cer -Algorithm SHA256).Hash
-```
+### Erste Einrichtung unter Windows
 
-Der letzte Wert ist der **SHA-256-Fingerabdruck des öffentlichen Zertifikats**.
-Vom Autor auf einem zweiten Weg bestätigen lassen, etwa persönlich in der Schule.
-Die Prüfsumme auf derselben Downloadseite allein beweist die Herkunft nicht.
-Bei Abweichung weder installieren noch starten.
+Ein selbstsigniertes Programm kann vor dem Öffnen eine Windows-Warnung auslösen.
+Prüfe vor dem Start den Herausgeber und die Herkunft des Downloads. Brich bei Zweifeln ab.
+Schalte keine Schutzfunktion aus. Auf verwalteten Geräten hilft die zuständige IT.
 
-### Windows und einmaliges Vertrauen
+Sind Stammzertifikat und Herausgeber schon bekannt, entfällt der Einrichtungsdialog.
+Andernfalls fragt der Starter, ob er die öffentliche GitHub-API für diesen Tag aufrufen darf.
+Er vergleicht den SHA-256-Wert des Starters und den Fingerabdruck des Zertifikats mit den
+veröffentlichten Werten. Bei einem Netzwerkfehler oder Widerspruch bricht er ab.
 
-Das Projekt verwendet ein selbstsigniertes Zertifikat. Wer dem Herausgeber dauerhaft
-vertraut, kann nach dem unabhängigen Vergleich die öffentliche CER über `certmgr.msc`
-nur für den **aktuellen Benutzer** importieren. Im jeweiligen Ordner unter
-«Zertifikate» per Rechtsklick «Alle Aufgaben» → «Importieren» wählen.
+Erst ein zweites ausdrückliches Ja erlaubt den Eintrag des öffentlichen Zertifikats
+in die Speicher **Vertrauenswürdige Stammzertifizierungsstellen** und **Vertrauenswürdige
+Herausgeber** des aktuellen Windows-Kontos. Diese Entscheidung gilt für alle mit diesem
+Zertifikat signierten Programme. Windows kann zusätzlich nachfragen. Ein Nein im
+Starter beendet ihn ohne Eintrag. Die Ausführungsrichtlinie bleibt unverändert.
+Die einmalige Freigabe gilt bis zum Wechsel, Ablauf oder Entfernen des Zertifikats.
 
-1. «Vertrauenswürdige Stammzertifizierungsstellen» für das geprüfte selbstsignierte Zertifikat.
-2. «Vertrauenswürdige Herausgeber» für die dauerhafte Freigabe in PowerShell.
+Zum Widerruf öffne `certmgr.msc`. Entferne in beiden genannten Speichern unter
+«Zertifikate» ausschliesslich den bestätigten Eintrag **SBB-JRPG-Release**.
+Der persönliche Schlüssel des Entwicklers gehört nicht zu diesen beiden Speichern.
 
-Diese Entscheidung betrifft auch andere Skripte mit demselben Signaturschlüssel.
-Nur auf eigenen Geräten und gemäss den geltenden Regeln durchführen. Auf verwalteten
-Schulgeräten ist die IT zuständig. Bei einem Zertifikatswechsel erneut vergleichen.
-Zum Widerrufen den entsprechenden Eintrag in beiden Ordnern entfernen.
-Das Spiel verändert weder diese Speicher noch die Ausführungsrichtlinie.
+### Was die Prüfung abdeckt
 
-ZIP in einen neuen Ordner entpacken. Im entpackten Spielordner vor dem ersten Start
-den bestätigten 64-stelligen SHA-256-Wert eingeben und alle PowerShell-Dateien prüfen.
+Das signierte CMS-Verzeichnis `Module/System/Paket.p7m` enthält das öffentliche Zertifikat
+und SHA-256-Werte für die Programmdateien, Bibliotheken, Grafiken und Daten.
+Die Starter vergleichen die Signatur mit dem beim Bau eingesetzten Fingerabdruck.
+Der Paketstart lehnt fehlende und geänderte Dateien sowie zusätzliche Programmdateien ab.
+Spielstände und eigene Fahrpläne sind nicht Teil der signierten Liste.
+Für einen reinen Prüflauf dient `pwsh -NoProfile -File ./Start.ps1 -Pruefen`.
+Die Erfolgsmeldung erscheint erst nach der gesamten Prüfung.
 
-```powershell
-$pin = (Read-Host 'Bestätigter SHA-256-Fingerabdruck').Trim()
-if ($pin -notmatch '^[0-9a-f]{64}$') { throw 'Ungültiger Fingerabdruck.' }
-$dateien = @(Get-ChildItem -File -Recurse -Force | Where-Object Extension -In '.ps1','.psm1','.psd1')
-if (-not (Test-Path .\SBB-JRPG-Main.ps1 -PathType Leaf)) { throw 'Spielordner öffnen.' }
-foreach ($datei in $dateien) {
-    $sig = Get-AuthenticodeSignature -LiteralPath $datei.FullName
-    if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.GetCertHashString('SHA256') -ne $pin) {
-        throw "Nicht bestätigt: $($datei.FullName)"
-    }
-}
-Write-Host "$($dateien.Count) PowerShell-Dateien geprüft."
-```
-
-Danach `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1` starten. Für die Authenticode-Prüfung
-ist Windows erforderlich. Unter macOS und Linux lässt sich die ZIP-Prüfsumme vergleichen.
-Die Signaturen betreffen PowerShell-Dateien. Der ZIP-Hash deckt auch die kompilierten
-Bibliotheken, Daten und Grafiken ab. Er ist selbst keine digitale Signatur.
+Die Prüfung im Paket ersetzt keine unabhängige Herkunftskontrolle des Starters.
+Ein vollständiger Austausch des Downloads inklusive Starter ist durch eine Prüfung
+im selben Download allein nicht auszuschliessen. Wer unabhängig prüfen möchte, vergleicht
+den Fingerabdruck mit dem vom Projektteam separat mitgeteilten Wert. Unter «Technische
+Prüfdaten» in den Release-Hinweisen stehen auch die beiden Archivprüfsummen.
+Der direkte Aufruf von `SBB-JRPG-Main.ps1` in der Entwicklung enthält keine Paketprüfung.
 
 ## Einmalige Einrichtung durch den Maintainer
 
@@ -119,14 +110,20 @@ ein frisches Zertifikat mit neuem Fingerabdruck bereitstellen.
 
 ## Eine Vorabversion veröffentlichen
 
+Ein reines Paketupdate erhält einen eigenen Git-Tag mit dem Zusatz `-pakete`.
+Der Tag `v0.25-pakete` kennzeichnet den neuen Build und lässt den ursprünglichen
+Tag `v0.25` und dessen Dateien unangetastet. Beide stehen für dieselbe Spielversion.
+Die Downloadnamen bleiben `SBB-JRPG-v0.25.zip` und `SBB-JRPG-v0.25.tar.gz`.
+Der Windows-Starter nutzt für die Prüfung den vollständigen Git-Tag.
+
 Zuerst alle gewünschten Änderungen auf `main` committen und pushen. Nach grünem
 Testlauf einmalig den passenden freien Tag auf dem geprüften Commit anlegen.
 
 ```powershell
 git switch main
 git pull --ff-only
-git tag v0.25
-git push origin refs/tags/v0.25
+git tag -a v0.25-pakete -m "SBB JRPG v0.25 – Spielpakete"
+git push origin refs/tags/v0.25-pakete
 ```
 
 Unter **Actions → Release** den Commit prüfen, **Review deployments** öffnen,
@@ -139,9 +136,9 @@ Lauf für denselben unveränderten Tag wiederholen.
 | Prozess | Verhalten |
 | --- | --- |
 | Push auf `main` oder Pull Request | Windows baut das Alpenfenster mit .NET 10 und testet das entpackte Paket ohne Signiergeheimnisse. |
-| Versions-Tag wie `v0.25` oder `v0.26` | Der Build prüft die Herkunft auf `main` und baut den Tag neu. |
-| Freigabe der Umgebung | Eine eigene GitHub-Windows-VM signiert alle `.ps1`, `.psm1` und `.psd1` und prüft sie nach erneutem Entpacken. Nur dort wird der geprüfte öffentliche Schlüssel kurzzeitig im Stammzertifikatsspeicher hinterlegt und anschliessend entfernt. |
-| Publikation | Ein separater Job mit Schreibrecht kontrolliert Tag und Prüfsummen und veröffentlicht ZIP, CER und beide SHA-256-Dateien. Er erhält keine Signiergeheimnisse. |
+| Versions-Tag wie `v0.25-pakete` oder `v0.26` | Der Build prüft die Herkunft auf `main` und baut den Tag neu. |
+| Freigabe der Umgebung | Eine eigene GitHub-Windows-VM signiert die Skripte, den Windows-Starter und das Verzeichnis. Sie prüft beide Archive nach dem Entpacken und entfernt das für den Build eingerichtete temporäre Vertrauen. |
+| Publikation | Ein separater Job mit Schreibrecht kontrolliert Tag und Prüfsummen und veröffentlicht nur ZIP und TAR.GZ. Die Prüfsummen in den Hinweisen dienen auch dem Windows-Starter. Die Zeilen SBB-Zertifikat-SHA256 und SBB-Start-SHA256 deshalb unverändert lassen. Er erhält keine Signiergeheimnisse. |
 
 Optional kann die Umgebungsvariable `SIGNING_TIMESTAMP_URL` auf einen kompatiblen
 Authenticode-Zeitstempeldienst mit HTTP-URL zeigen. Dann ist ein Zeitstempel für
@@ -154,10 +151,10 @@ Mit Git, PowerShell 7.6 und .NET-10-SDK im Checkout ausführen.
 
 ```powershell
 $ziel = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-pwsh -NoProfile -File ./Module/System/Werkzeuge/Build-Release.ps1 -Tag v0.25 -OutputDirectory $ziel
+pwsh -NoProfile -File ./Module/System/Werkzeuge/Build-Release.ps1 -Tag v0.25-pakete -OutputDirectory $ziel
 ```
 
 Der Build verwendet ausschliesslich den letzten Git-Commit. Für den ersten Build
 werden die NuGet-Abhängigkeiten benötigt. Lokale Änderungen vorher committen.
-Die lokale ZIP trägt den Zusatz `-unsigned`. Das Skript überschreibt keine Pakete.
+Die interne ZIP trägt den Zusatz `-unsigned` und ist eine Vorstufe ohne Windows-Starter und ohne gültiges Dateiverzeichnis. Für den normalen lokalen Start den Git-Checkout verwenden. Das Skript überschreibt keine Pakete.
 Die Kampfsimulationen gehören nicht zu diesem Ablauf.

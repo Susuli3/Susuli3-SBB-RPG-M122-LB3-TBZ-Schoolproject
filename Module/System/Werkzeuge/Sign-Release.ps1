@@ -8,7 +8,7 @@ using namespace System.Security.Cryptography.X509Certificates
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidatePattern('^v[0-9]+(\.[0-9]+){1,3}$')]
+    [ValidatePattern('^v[0-9]+(\.[0-9]+){1,3}(?:-pakete)?$')]
     [string]$Tag,
     [Parameter(Mandatory)][string]$InputDirectory,
     [Parameter(Mandatory)][string]$OutputDirectory
@@ -64,9 +64,13 @@ try {
         throw 'Kein vollständiges Spielpaket.'
     }
     $output = New-Item -ItemType Directory -Path $OutputDirectory -Force
-    $cer = Join-Path $output.FullName 'SBB-JRPG-Release.cer'
-    [IO.File]::WriteAllBytes($cer, $public.RawData)
-    Copy-Item -LiteralPath $cer -Destination $game
+    . (Join-Path $PSScriptRoot 'Spielpaket/Paket.ps1')
+    $start = Join-Path $game 'Start.ps1'
+    $template = Get-Content -LiteralPath $start -Raw -Encoding utf8
+    if (-not $template.Contains('__SIGNING_SHA256__')) { throw 'Fingerabdruck im Einstieg fehlt.' }
+    $template.Replace('__SIGNING_SHA256__',$pin) | Set-Content -LiteralPath $start -NoNewline -Encoding utf8BOM
+    $launcher = Join-Path $game 'Spiel starten.exe'
+    & (Join-Path $PSScriptRoot 'Spielpaket/Build-Start.ps1') -Tag $Tag -Pin $pin -OutputFile $launcher
 
     # Windows prüft Authenticode gegen den lokalen Speicher. Nur auf der
     # isolierten VM kurzzeitig dem geprüften öffentlichen Zertifikat vertrauen.
@@ -78,30 +82,47 @@ try {
     }
     $options = @{ Certificate = $cert; HashAlgorithm = 'SHA256'; IncludeChain = 'Signer' }
     if ($env:SIGNING_TIMESTAMP_URL) { $options.TimestampServer = $env:SIGNING_TIMESTAMP_URL }
-    foreach ($script in $scripts) {
+    foreach ($script in ($scripts + @(Get-Item -LiteralPath $launcher))) {
         $signature = Set-AuthenticodeSignature -LiteralPath $script.FullName @options
         if ($signature.Status -ne 'Valid') { throw "$($script.Name): $($signature.StatusMessage)" }
     }
 
-    # Nur das fertige, erneut entpackte ZIP zählt. Keine Spielskripte mit Secrets ausführen.
-    $name = "SBB-JRPG-$Tag.zip"
-    $zip = Join-Path $output.FullName $name
-    [IO.Compression.ZipFile]::CreateFromDirectory($game, $zip, 'Optimal', $true)
-    $check = Join-Path $work.FullName 'check'
-    [IO.Compression.ZipFile]::ExtractToDirectory($zip, $check)
-    $files = @(Get-Scripts $check)
-    if ($files.Count -ne $scripts.Count) { throw 'Skriptanzahl stimmt nicht überein.' }
-    foreach ($file in $files) {
-        $sig = Get-AuthenticodeSignature -LiteralPath $file.FullName
-        if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.GetCertHashString('SHA256') -ne $pin -or
-            ($env:SIGNING_TIMESTAMP_URL -and -not $sig.TimeStamperCertificate)) {
-            throw "Signaturprüfung fehlgeschlagen: $($file.Name)"
-        }
+    # Die signierte Liste enthält alle fertigen Nutzdateien einschliesslich Starter.
+    # Die beiden gepackten Kopien werden getrennt geprüft. Keine davon ausführen.
+    Write-SignedIndex $game $cert
+    # Nur die öffentlichen Dateinamen tragen ausschliesslich die Spielversion.
+    $version = ($Tag -split '-', 2)[0]
+    New-PlayerArchives $game $output.FullName $version
+    $index = Get-PackageIndex $game
+    $meta = [ordered]@{
+        Tag = $Tag
+        Signer = $pin
+        Launcher = (Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash
     }
-    $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
-    "$hash  $name" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
-    "$pin  SBB-JRPG-Release.cer" | Set-Content -LiteralPath "$cer.sha256" -Encoding ascii
-    Write-Host "$($files.Count) PowerShell-Dateien geprüft. Zertifikat SHA-256: $pin"
+    foreach ($extension in 'zip','tar.gz') {
+        $archive = Join-Path $output.FullName "SBB-JRPG-$version.$extension"
+        $copy = Expand-PlayerArchive $archive (Join-Path $work.FullName $extension)
+        $cms = [Security.Cryptography.Pkcs.SignedCms]::new()
+        $cms.Decode([IO.File]::ReadAllBytes((Join-Path $copy 'Module/System/Paket.p7m')))
+        $cms.CheckSignature($true)
+        if ($cms.SignerInfos.Count -ne 1 -or $cms.SignerInfos[0].Certificate.GetCertHashString('SHA256') -ne $pin -or
+            [Text.Encoding]::UTF8.GetString($cms.ContentInfo.Content) -cne $index -or (Get-PackageIndex $copy) -cne $index) {
+            throw "Inhalt oder Signatur stimmt nicht – $archive"
+        }
+        $files = @(Get-Scripts $copy) + @(Get-Item -LiteralPath (Join-Path $copy 'Spiel starten.exe'))
+        if ($files.Count -ne ($scripts.Count + 1)) { throw 'Dateianzahl stimmt nicht überein.' }
+        foreach ($file in $files) {
+            $sig = Get-AuthenticodeSignature -LiteralPath $file.FullName
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.GetCertHashString('SHA256') -ne $pin -or
+                ($env:SIGNING_TIMESTAMP_URL -and -not $sig.TimeStamperCertificate)) {
+                throw "Signaturprüfung fehlgeschlagen – $($file.Name)"
+            }
+        }
+        $meta[$extension] = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash
+        Write-Host "$extension – $($files.Count) Authenticode-Signaturen und alle Nutzdateien bestätigt."
+    }
+    # Nur interner Datenaustausch zwischen zwei Jobs, kein zusätzlicher Download.
+    $meta | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $output.FullName 'release.json') -Encoding utf8
 } finally {
     try { if ($added) { $store.Remove($public) } }
     finally {

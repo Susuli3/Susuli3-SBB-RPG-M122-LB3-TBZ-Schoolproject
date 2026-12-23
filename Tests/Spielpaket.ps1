@@ -1,0 +1,72 @@
+﻿#requires -Version 7.6
+<#
+    Integrationstest mit flüchtigem Schlüssel. Installiert keine Zertifikate.
+    Nie das zum Test erzeugte Paket verteilen.
+#>
+[CmdletBinding()]
+param([Parameter(Mandatory)][string]$Archive)
+$ErrorActionPreference = 'Stop'
+$tools = Join-Path $PSScriptRoot '../Module/System/Werkzeuge/Spielpaket'
+. "$tools/Paket.ps1"
+
+function Assert-PackageCheck([string]$Root, [bool]$Expected, [string]$Case) {
+    # Fehler gehören hier zu den Testfällen. Der ganze Prozess muss korrekt enden.
+    $PSNativeCommandUseErrorActionPreference = $false
+    $output = & (Join-Path $PSHOME 'pwsh') -NoLogo -NoProfile -File (Join-Path $Root 'Start.ps1') -Pruefen 2>&1
+    if (($LASTEXITCODE -eq 0) -ne $Expected -or [bool]($output -match 'Dateien erfolgreich geprüft') -ne $Expected) {
+        throw "Unerwartetes Prüfergebnis ($Case) – $output"
+    }
+    Write-Host "[OK] $Case"
+}
+
+$temp = [IO.Directory]::CreateTempSubdirectory('sbb test ')
+$key = [Security.Cryptography.RSA]::Create(2048)
+$cert = $null
+try {
+    $request = [Security.Cryptography.X509Certificates.CertificateRequest]::new(
+        'CN=SBB-Pakettest', $key, [Security.Cryptography.HashAlgorithmName]::SHA256,
+        [Security.Cryptography.RSASignaturePadding]::Pkcs1)
+    $cert = $request.CreateSelfSigned([DateTimeOffset]::UtcNow.AddMinutes(-5), [DateTimeOffset]::UtcNow.AddHours(1))
+    $pin = $cert.GetCertHashString('SHA256')
+    $game = Expand-PlayerArchive $Archive (Join-Path $temp.FullName 'eingang')
+    foreach ($name in 'Tests','SBB-JRPG-Tests.ps1','Module/Anzeige/Fenster/Spielstart','Module/System/Werkzeuge','.github','.gitignore','Dokumentation/Archiv') {
+        if (Test-Path -LiteralPath (Join-Path $game $name)) { throw "Überzählige Datei – $name" }
+    }
+    $exe = Join-Path $game 'Spiel starten.exe'
+    if ($IsWindows) {
+        & "$tools/Build-Start.ps1" -Tag v0.0-pakete -Pin $pin -OutputFile $exe
+    } else {
+        # Der echte Framework-Compiler steht ausschliesslich auf Windows bereit.
+        Set-Content -LiteralPath $exe -Value 'Nur für die Prüfung der Paketliste'
+    }
+    $entry = Join-Path $game 'Start.ps1'
+    (Get-Content -LiteralPath $entry -Raw).Replace('__SIGNING_SHA256__',$pin) |
+        Set-Content -LiteralPath $entry -NoNewline -Encoding utf8BOM
+    Write-SignedIndex $game $cert
+    New-PlayerArchives $game $temp.FullName 'v0.0'
+    foreach ($ext in 'zip','tar.gz') {
+        $copy = Expand-PlayerArchive (Join-Path $temp.FullName "SBB-JRPG-v0.0.$ext") (Join-Path $temp.FullName $ext)
+        Assert-PackageCheck $copy $true "$ext vollständig, Pfad mit Leerzeichen"
+    }
+    $saves = New-Item -ItemType Directory -Path (Join-Path $copy 'saves')
+    Set-Content -LiteralPath "$saves/Spiel.json" -Value '{}'
+    Assert-PackageCheck $copy $true 'Eigener Spielstand erlaubt'
+    $extra = Join-Path $copy 'Module/Fremd.dll'
+    Set-Content -LiteralPath $extra -Value 'Test'
+    Assert-PackageCheck $copy $false 'Zusätzliche DLL abgelehnt'
+    Remove-Item -LiteralPath $extra
+    $target = Join-Path $copy 'Assets/Animationen/Kampf.xml'
+    Add-Content -LiteralPath $target -Value 'Test'
+    Assert-PackageCheck $copy $false 'Geänderte Daten abgelehnt'
+    Remove-Item -LiteralPath $target
+    Assert-PackageCheck $copy $false 'Fehlende Datei abgelehnt'
+    $packet = Join-Path $game 'Module/System/Paket.p7m'
+    $bytes = [IO.File]::ReadAllBytes($packet)
+    $bytes[-1] = $bytes[-1] -bxor 1
+    [IO.File]::WriteAllBytes($packet,$bytes)
+    Assert-PackageCheck $game $false 'Ungültige Signatur abgelehnt'
+} finally {
+    if ($cert) { $cert.Dispose() }
+    $key.Dispose()
+    $temp.Delete($true)
+}

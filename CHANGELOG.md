@@ -4,6 +4,16 @@ Aktuelle Entwicklungsversion: **v0.25**. Die Einträge beschreiben historische �
 
 ## v0.25 – Projektstruktur und Datenpflege
 
+### Aktualisierte Spielpakete (`v0.25-pakete`)
+
+- Zwei direkte Spiel-Downloads, ZIP und TAR.GZ. Beide enthalten dieselben signierten Dateien und das Alpenfenster.
+- Das öffentliche Zertifikat ist im signierten Dateiverzeichnis enthalten. Archivprüfsummen stehen in den Release-Hinweisen.
+- Der Windows-Starter bietet eine einmalige Einrichtung mit ausdrücklicher Zustimmung an. Der Paketstart überprüft die Dateien auch unter macOS und Linux.
+- Entwicklerwerkzeuge, Tests und historische Einzelberichte bleiben im Git-Projekt. Spielhandbuch, Archivansicht und Lizenzhinweise bleiben im Spiel.
+- Spielregeln und Speicherformat bleiben unverändert.
+
+### Ursprünglicher Entwicklungsstand
+
 - Gemeinsam lädt die sieben Sprachdateien einmal pro Sitzung. Die Weltkarte nutzt denselben geprüften XML-Leser wie die weiteren Spieldaten.
 - Beide Grafikmodi beziehen alle acht Kampfanimationen aus Kampf.xml. Die drei kleinen Wagenbilder teilen sich pro Auflösung eine Maske. Farben und Abmessungen bleiben erhalten.
 - Wagenkauf und Preisbestätigung greifen auf dieselbe Zuordnung im Shopkatalog zu. Die drei Wagenarten durchlaufen eine gemeinsame Transaktion.
