@@ -3,20 +3,21 @@ SBB JRPG   /   SPIELSTART
 Entpacke genau ein Spielarchiv vollständig in einen neuen Ordner.
 Beim Aktualisieren kannst du den Ordner «saves» übernehmen.
 
-WINDOWS
-Doppelklicke auf «Spiel starten.exe». PowerShell 7.6 oder neuer ist nötig.
-Beim ersten Start kannst du der Signatur für dein Windows-Konto zustimmen.
-Lies die Meldung vor der Entscheidung. Auf Schulgeräten fragst du bei
-gesperrten Funktionen die IT. Ändere keine Sicherheitsrichtlinien.
+WINDOWS, MACOS UND LINUX
+Öffne ein Terminal im Ordner mit dieser Datei. PowerShell 7.6 oder neuer
+ist erforderlich. Starte das Spiel mit diesem Befehl
 
-MACOS UND LINUX
-Öffne das Terminal im Ordner mit dieser Datei und starte
-    pwsh -NoProfile -File ./Start.ps1
+    pwsh -NoProfile -File ./SBB-JRPG-Main.ps1
+
+Das Spiel prüft seine Dateien vor dem Start. Mit dem Zusatz -Pruefen
+endet der Aufruf nach der Prüfung. Das Spiel installiert keine Zertifikate.
+Falls Windows den Start auf einem Schulgerät sperrt, frage die IT.
+
 Das Alpenfenster auf dem Mac benötigt zusätzlich die .NET-10-Laufzeit.
 Ohne Fenster ist das Spiel im Terminal spielbar.
 
-Die Paketprüfung läuft vor dem Spiel. Falls eine Datei fehlt oder verändert
-ist, entpacke das Archiv neu. Kopiere keine alten Programmdateien darüber.
+Bei fehlenden oder veränderten Dateien entpacke das Archiv neu.
+Kopiere keine alten Programmdateien darüber.
 
 Hilfe und Installation
 https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject#readme

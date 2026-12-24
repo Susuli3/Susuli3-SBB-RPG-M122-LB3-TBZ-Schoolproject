@@ -8,19 +8,33 @@ function New-PlayerCopy([string]$Source, [string]$Target) {
     # Der verborgene Lesemodus verwendet diese drei Dokumente direkt.
     $docs = New-Item -ItemType Directory -Path (Join-Path $Target 'Dokumentation')
     Copy-Item -LiteralPath (Join-Path $Source 'Dokumentation/CODE-GUIDE.html') -Destination $docs.FullName
-    foreach ($part in 'Module/System/Werkzeuge','Module/Anzeige/Fenster/FensterStart','Module/Anzeige/Fenster/Spielstart') {
+    foreach ($part in 'Module/System/Werkzeuge','Module/Anzeige/Fenster/FensterStart') {
         Remove-Item -LiteralPath (Join-Path $Target $part) -Recurse -Force
     }
     $window = Join-Path $Target 'Module/Anzeige/Fenster'
     Get-ChildItem -LiteralPath "$window/Quellcode" -Force |
         Where-Object Name -ne 'Start-Fenster.ps1' | Remove-Item -Recurse -Force
     Get-ChildItem -LiteralPath "$window/Laufzeit" -Recurse -File -Filter '*.pdb' | Remove-Item -Force
-    Copy-Item -LiteralPath "$PSScriptRoot/Start.ps1","$PSScriptRoot/SPIELEN.txt" -Destination $Target
+    Copy-Item -LiteralPath "$PSScriptRoot/SPIELEN.txt" -Destination $Target
 
     foreach ($name in 'Module/System/Initialisierung.ps1','Module/Anzeige/Fenster/Quellcode/Start-Fenster.ps1',
         'Module/Anzeige/Fenster/Laufzeit/Avalonia/Alpenfenster.dll','Assets/Animationen/Kampf.xml') {
         if (-not (Test-Path -LiteralPath (Join-Path $Target $name) -PathType Leaf)) { throw "Im Spiel fehlt $name" }
     }
+}
+
+# Die leere Zuweisung existiert ausschliesslich im Entwicklungsstand.
+# Dieselbe Bindung wird im Signierjob und mit einem flüchtigen Testzertifikat verwendet.
+function Set-PlayerSigner {
+    param([string]$Game, [ValidatePattern('^[0-9A-F]{64}$')][string]$Pin)
+    $entry = Join-Path $Game 'SBB-JRPG-Main.ps1'
+    $source = Get-Content -LiteralPath $entry -Raw -Encoding utf8
+    $marker = '$packagePin = ' + "''"
+    if ([regex]::Matches($source, [regex]::Escape($marker)).Count -ne 1) {
+        throw 'Der Platzhalter für den Herausgeber fehlt oder ist nicht eindeutig.'
+    }
+    $source.Replace($marker, ('$packagePin = ' + "'$Pin'")) |
+        Set-Content -LiteralPath $entry -NoNewline -Encoding utf8BOM
 }
 
 # Das Verzeichnis wird erst NACH Authenticode gebildet, damit die Signaturen
@@ -29,6 +43,7 @@ function Get-PackageIndex([string]$Game) {
     $lines = foreach ($file in Get-ChildItem -LiteralPath $Game -Recurse -Force -File) {
         $name = [IO.Path]::GetRelativePath($Game,$file.FullName).Replace('\','/')
         if ($name -eq 'Module/System/Paket.p7m') { continue }
+        if ($name -eq 'Start.ps1' -or $file.Extension -eq '.exe') { throw "Unerwarteter Starter – $name" }
         if ($file.LinkType -or $name -match '[\r\n]') { throw "Unzulässiger Eintrag – $name" }
         (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash + '  ' + $name
     }

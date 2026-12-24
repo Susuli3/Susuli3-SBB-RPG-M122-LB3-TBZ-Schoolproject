@@ -12,7 +12,7 @@ $tools = Join-Path $PSScriptRoot '../Module/System/Werkzeuge/Spielpaket'
 function Assert-PackageCheck([string]$Root, [bool]$Expected, [string]$Case) {
     # Fehler gehören hier zu den Testfällen. Der ganze Prozess muss korrekt enden.
     $PSNativeCommandUseErrorActionPreference = $false
-    $output = & (Join-Path $PSHOME 'pwsh') -NoLogo -NoProfile -File (Join-Path $Root 'Start.ps1') -Pruefen 2>&1
+    $output = & (Join-Path $PSHOME 'pwsh') -NoLogo -NoProfile -File (Join-Path $Root 'SBB-JRPG-Main.ps1') -Pruefen 2>&1
     if (($LASTEXITCODE -eq 0) -ne $Expected -or [bool]($output -match 'Dateien erfolgreich geprüft') -ne $Expected) {
         throw "Unerwartetes Prüfergebnis ($Case) – $output"
     }
@@ -29,19 +29,11 @@ try {
     $cert = $request.CreateSelfSigned([DateTimeOffset]::UtcNow.AddMinutes(-5), [DateTimeOffset]::UtcNow.AddHours(1))
     $pin = $cert.GetCertHashString('SHA256')
     $game = Expand-PlayerArchive $Archive (Join-Path $temp.FullName 'eingang')
-    foreach ($name in 'Tests','SBB-JRPG-Tests.ps1','Module/Anzeige/Fenster/Spielstart','Module/System/Werkzeuge','.github','.gitignore','Dokumentation/Archiv') {
+    foreach ($name in 'Tests','SBB-JRPG-Tests.ps1','Start.ps1','Spiel starten.exe','Module/System/Werkzeuge','.github','.gitignore','Dokumentation/Archiv') {
         if (Test-Path -LiteralPath (Join-Path $game $name)) { throw "Überzählige Datei – $name" }
     }
-    $exe = Join-Path $game 'Spiel starten.exe'
-    if ($IsWindows) {
-        & "$tools/Build-Start.ps1" -Tag v0.0-pakete -Pin $pin -OutputFile $exe
-    } else {
-        # Der echte Framework-Compiler steht ausschliesslich auf Windows bereit.
-        Set-Content -LiteralPath $exe -Value 'Nur für die Prüfung der Paketliste'
-    }
-    $entry = Join-Path $game 'Start.ps1'
-    (Get-Content -LiteralPath $entry -Raw).Replace('__SIGNING_SHA256__',$pin) |
-        Set-Content -LiteralPath $entry -NoNewline -Encoding utf8BOM
+    if (Get-ChildItem -LiteralPath $game -Recurse -File -Filter '*.exe') { throw 'EXE im Spielpaket.' }
+    Set-PlayerSigner -Game $game -Pin $pin
     Write-SignedIndex $game $cert
     New-PlayerArchives $game $temp.FullName 'v0.0'
     foreach ($ext in 'zip','tar.gz') {
@@ -60,18 +52,31 @@ try {
     Assert-PackageCheck $copy $false 'Geänderte Daten abgelehnt'
     Remove-Item -LiteralPath $target
     Assert-PackageCheck $copy $false 'Fehlende Datei abgelehnt'
+    # Auch ein gelöschtes Verzeichnis darf das Spiel nicht in den Entwicklungsmodus versetzen.
     $packet = Join-Path $game 'Module/System/Paket.p7m'
     $bytes = [IO.File]::ReadAllBytes($packet)
+    Remove-Item -LiteralPath $packet
+    Assert-PackageCheck $game $false 'Fehlende Paketliste abgelehnt'
     $bytes[-1] = $bytes[-1] -bxor 1
     [IO.File]::WriteAllBytes($packet,$bytes)
     Assert-PackageCheck $game $false 'Ungültige Signatur abgelehnt'
+    # Eine gültige Signatur eines anderen Schlüssels darf das Paket nicht bestätigen.
+    $otherKey = [Security.Cryptography.RSA]::Create(2048)
+    try {
+        $otherRequest = [Security.Cryptography.X509Certificates.CertificateRequest]::new(
+            'CN=SBB-Fremdtest', $otherKey, [Security.Cryptography.HashAlgorithmName]::SHA256,
+            [Security.Cryptography.RSASignaturePadding]::Pkcs1)
+        $otherCert = $otherRequest.CreateSelfSigned([DateTimeOffset]::UtcNow.AddMinutes(-5), [DateTimeOffset]::UtcNow.AddHours(1))
+        try { Write-SignedIndex $game $otherCert } finally { $otherCert.Dispose() }
+        Assert-PackageCheck $game $false 'Fremder Herausgeber abgelehnt'
+    } finally { $otherKey.Dispose() }
 } finally {
     if ($cert) { $cert.Dispose() }
     $key.Dispose()
     $temp.Delete($true)
 }
 
-# Die letzte absichtlich ungültige Signatur liefert im Kindprozess Exitcode 1.
+# Die letzte absichtlich fremde Signatur liefert im Kindprozess Exitcode 1.
 # GitHub Actions wertet den letzten Exitcode aus. Nur nach allen bestandenen
 # Prüfungen und erfolgreichem Aufräumen meldet dieser Test selbst Erfolg.
 exit 0

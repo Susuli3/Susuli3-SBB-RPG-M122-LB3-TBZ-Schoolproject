@@ -8,7 +8,7 @@ using namespace System.Security.Cryptography.X509Certificates
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidatePattern('^v[0-9]+(\.[0-9]+){1,3}(?:-pakete)?$')]
+    [ValidatePattern('^v[0-9]+(\.[0-9]+){1,3}(?:-pakete(?:-[1-9][0-9]*)?)?$')]
     [string]$Tag,
     [Parameter(Mandatory)][string]$InputDirectory,
     [Parameter(Mandatory)][string]$OutputDirectory
@@ -65,12 +65,7 @@ try {
     }
     $output = New-Item -ItemType Directory -Path $OutputDirectory -Force
     . (Join-Path $PSScriptRoot 'Spielpaket/Paket.ps1')
-    $start = Join-Path $game 'Start.ps1'
-    $template = Get-Content -LiteralPath $start -Raw -Encoding utf8
-    if (-not $template.Contains('__SIGNING_SHA256__')) { throw 'Fingerabdruck im Einstieg fehlt.' }
-    $template.Replace('__SIGNING_SHA256__',$pin) | Set-Content -LiteralPath $start -NoNewline -Encoding utf8BOM
-    $launcher = Join-Path $game 'Spiel starten.exe'
-    & (Join-Path $PSScriptRoot 'Spielpaket/Build-Start.ps1') -Tag $Tag -Pin $pin -OutputFile $launcher
+    Set-PlayerSigner -Game $game -Pin $pin
 
     # Windows prüft Authenticode gegen den lokalen Speicher. Nur auf der
     # isolierten VM kurzzeitig dem geprüften öffentlichen Zertifikat vertrauen.
@@ -82,12 +77,12 @@ try {
     }
     $options = @{ Certificate = $cert; HashAlgorithm = 'SHA256'; IncludeChain = 'Signer' }
     if ($env:SIGNING_TIMESTAMP_URL) { $options.TimestampServer = $env:SIGNING_TIMESTAMP_URL }
-    foreach ($script in ($scripts + @(Get-Item -LiteralPath $launcher))) {
+    foreach ($script in $scripts) {
         $signature = Set-AuthenticodeSignature -LiteralPath $script.FullName @options
         if ($signature.Status -ne 'Valid') { throw "$($script.Name): $($signature.StatusMessage)" }
     }
 
-    # Die signierte Liste enthält alle fertigen Nutzdateien einschliesslich Starter.
+    # Die signierte Liste enthält alle fertigen Nutzdateien einschliesslich SBB-JRPG-Main.ps1.
     # Die beiden gepackten Kopien werden getrennt geprüft. Keine davon ausführen.
     Write-SignedIndex $game $cert
     # Nur die öffentlichen Dateinamen tragen ausschliesslich die Spielversion.
@@ -97,7 +92,6 @@ try {
     $meta = [ordered]@{
         Tag = $Tag
         Signer = $pin
-        Launcher = (Get-FileHash -LiteralPath $launcher -Algorithm SHA256).Hash
     }
     foreach ($extension in 'zip','tar.gz') {
         $archive = Join-Path $output.FullName "SBB-JRPG-$version.$extension"
@@ -109,8 +103,8 @@ try {
             [Text.Encoding]::UTF8.GetString($cms.ContentInfo.Content) -cne $index -or (Get-PackageIndex $copy) -cne $index) {
             throw "Inhalt oder Signatur stimmt nicht – $archive"
         }
-        $files = @(Get-Scripts $copy) + @(Get-Item -LiteralPath (Join-Path $copy 'Spiel starten.exe'))
-        if ($files.Count -ne ($scripts.Count + 1)) { throw 'Dateianzahl stimmt nicht überein.' }
+        $files = @(Get-Scripts $copy)
+        if ($files.Count -ne $scripts.Count) { throw 'Dateianzahl stimmt nicht überein.' }
         foreach ($file in $files) {
             $sig = Get-AuthenticodeSignature -LiteralPath $file.FullName
             if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.GetCertHashString('SHA256') -ne $pin -or

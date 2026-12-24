@@ -57,7 +57,7 @@ function Run-VisualTests {
     $columns = @(Format-CuiColumns -Left @($coloredLine) -Right @('Gegner') -MaxWidth 100)
     $plainLine = [regex]::Replace($columns[0], '\x1b\[[0-9;]*m','')
     Assert-True ($columns.Count -eq 1 -and $plainLine.Length -le 100 -and $plainLine -match 'Spieler.*Gegner') 'ANSI zählt nicht zur Spaltenbreite'
-    # Nur die Fensteradapter für Spiel und Windows-Start dürfen C# enthalten.
+    # C# gehört ausschliesslich zum optionalen Alpenfenster.
     $windowRoot = (Resolve-Path (Join-Path $projectRoot 'Module/Anzeige/Fenster')).Path + [IO.Path]::DirectorySeparatorChar
     $outside = @(Get-ChildItem -LiteralPath $projectRoot -Recurse -File -Filter '*.cs' |
         Where-Object { -not $_.FullName.StartsWith($windowRoot, [StringComparison]::OrdinalIgnoreCase) })

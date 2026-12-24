@@ -19,8 +19,8 @@ jobs:
       - name: Version und Herkunft prüfen
         shell: pwsh
         run: |
-          if ($env:GITHUB_REF_NAME -cnotmatch '^v[0-9]+(\.[0-9]+){1,3}(?:-pakete)?$') {
-              throw 'Erwartet wird ein Tag wie v0.25 oder v0.25-pakete.'
+          if ($env:GITHUB_REF_NAME -cnotmatch '^v[0-9]+(\.[0-9]+){1,3}(?:-pakete(?:-[1-9][0-9]*)?)?$') {
+              throw 'Erwartet wird ein Tag wie v0.25 oder v0.25-pakete-2.'
           }
           Import-Module ./Module/Gemeinsam/Gemeinsam.psd1 -ErrorAction Stop
           if (($env:GITHUB_REF_NAME -split '-', 2)[0] -cne (Get-JrpgVersion)) {
@@ -96,12 +96,12 @@ jobs:
           # Der Tag identifiziert den Build. Im Download steht die Spielversion.
           $version = ($tag -split '-', 2)[0]
           $title = "SBB JRPG $version"
-          if ($tag -cne $version) { $title += ' – Spielpakete' }
+          if ($tag -cmatch '-pakete-(\d+)$') { $title += " – Spielpakete $($Matches[1])" }
+          elseif ($tag -cne $version) { $title += ' – Spielpakete' }
           $zip = "signed/SBB-JRPG-$version.zip"
           $tar = "signed/SBB-JRPG-$version.tar.gz"
           $meta = Get-Content -LiteralPath signed/release.json -Raw | ConvertFrom-Json
-          if ($meta.Tag -cne $tag -or $meta.Signer -cnotmatch '^[A-F0-9]{64}$' -or
-              $meta.Launcher -cnotmatch '^[A-F0-9]{64}$') { throw 'Ungültige Release-Daten.' }
+          if ($meta.Tag -cne $tag -or $meta.Signer -cnotmatch '^[A-F0-9]{64}$') { throw 'Ungültige Release-Daten.' }
           foreach ($ext in 'zip','tar.gz') {
               $file = "signed/SBB-JRPG-$version.$ext"
               if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -cne $meta.$ext) {
@@ -117,8 +117,11 @@ jobs:
           Beide Pakete enthalten dasselbe vollständige Spiel. Eines genügt.
           Entpacke es vollständig in einen neuen Ordner. Spielstände liegen in **saves**.
 
-          - **Windows** – Doppelklick auf **Spiel starten.exe**. Die einmalige Einrichtung erläutert das Zertifikat.
-          - **macOS und Linux** – Im Spielordner mit **pwsh -NoProfile -File ./Start.ps1** starten.
+          **Windows, macOS und Linux** – Im entpackten Ordner mit PowerShell 7.6 oder neuer starten.
+
+              pwsh -NoProfile -File ./SBB-JRPG-Main.ps1
+
+          Die Spieldateien werden vor dem Start automatisch geprüft. Es gibt keinen separaten EXE-Starter.
 
           [Installation und Hilfe](https://github.com/$repo/blob/$tag/README.md) · [Sicherheit](https://github.com/$repo/blob/$tag/Dokumentation/Sicherheit/Signierung.md)
 
@@ -130,7 +133,6 @@ jobs:
               ZIP SHA-256    $($meta.zip)
               TAR.GZ SHA-256 $($meta.'tar.gz')
               SBB-Zertifikat-SHA256=$($meta.Signer)
-              SBB-Start-SHA256=$($meta.Launcher)
 
           </details>
           "@

@@ -1202,7 +1202,7 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <p>
                         Lesbarkeit vor Kompaktheit. Öffentliche neue Funktionen verwenden Verb-Noun, fachlich gruppierte
                         PS1-Dateien, klare Parameter und normale PowerShell-Objekte. Daten als JSON plus Schema,
-                        Manifeste als PSD1, Masken als Text. Die Spiellogik bleibt in PowerShell. C# dient nur der Fensteranzeige und dem Windows-Startdialog.
+                        Manifeste als PSD1, Masken als Text. Die Spiellogik bleibt in PowerShell. C# dient nur der Fensteranzeige.
                     </p>
                     <h3>Änderung einer Funktion</h3>
                     <p>
@@ -1232,8 +1232,8 @@ Write-Host ($foreground + $background + '▀' + $PSStyle.Reset)</code></pre>
                     <p>
                         Build-Release.ps1 erstellt ein Paket aus dem Git-Commit. Die Selbsttests laufen auf
                         einer frisch entpackten Kopie. Nach der Freigabe in GitHub Actions signiert
-                        Sign-Release.ps1 die PowerShell-Dateien, den Windows-Starter und das Dateiverzeichnis.
-                        ZIP und TAR.GZ werden separat entpackt und geprüft. Start.ps1 prüft die Nutzdateien vor dem Spielstart.
+                        Sign-Release.ps1 die PowerShell-Dateien und das Dateiverzeichnis.
+                        ZIP und TAR.GZ werden separat entpackt und geprüft. SBB-JRPG-Main.ps1 prüft die Nutzdateien vor dem Spielstart.
                         Der private Schlüssel bleibt ausserhalb des Projekts. Die einmalige Einrichtung und
                         die Kontrolle beim Empfänger beschreibt der Leitfaden zur Signierung.
                     </p>

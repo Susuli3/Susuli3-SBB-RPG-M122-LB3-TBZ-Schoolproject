@@ -12,11 +12,13 @@ Im laufenden Kartenkampf zeigt das Pausenmenue den Fahrtverlauf.
 
 Beispiele:
   .\SBB-JRPG-Main.ps1
+  .\SBB-JRPG-Main.ps1 -Pruefen
   .\SBB-JRPG-Main.ps1 -Offline -NewGame
   .\SBB-JRPG-Main.ps1 -Offline -SavePath '.\saves\Test.json'
 #>
 [CmdletBinding()]
 param(
+    [switch]$Pruefen,
     [switch]$Offline,
     [switch]$Windowed,
     [ValidateSet('Automatisch','PowerShell','Avalonia')]
@@ -31,6 +33,75 @@ param(
     [string]$FormationEVU = 'SBBP'
 )
 
+# Die Prüfung steht im signierten Einstieg. Vor ihrem Abschluss werden keine
+# Dateien aus dem Spiel ausgeführt, auch nicht die Brücke zu PowerShell 7.
+function Test-JrpgPackage([string]$root, [string]$pin) {
+    Write-Host 'SBB JRPG   |   Spieldateien werden geprüft …'
+    $path = Join-Path $root 'Module/System/Paket.p7m'
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw 'Das signierte Dateiverzeichnis fehlt.' }
+    if ($PSVersionTable.PSEdition -eq 'Desktop') { Add-Type -AssemblyName System.Security }
+    $packet = [System.Security.Cryptography.Pkcs.SignedCms]::new()
+    $packet.Decode([IO.File]::ReadAllBytes($path))
+    $packet.CheckSignature($true)
+    if ($packet.SignerInfos.Count -ne 1) { throw 'Genau eine Paketsignatur ist erforderlich.' }
+    # Auch Windows PowerShell 5.1 muss vor dem Laden der Startbrücke prüfen können.
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { $fingerprint = [BitConverter]::ToString($sha.ComputeHash($packet.SignerInfos[0].Certificate.RawData)).Replace('-', '') }
+    finally { $sha.Dispose() }
+    if ($fingerprint -cne $pin) {
+        throw 'Das Paket stammt nicht vom erwarteten Herausgeber.'
+    }
+
+    # Die signierte Liste schützt neben den Skripten auch DLLs, Bilder und Daten.
+    $text = [Text.Encoding]::UTF8.GetString($packet.ContentInfo.Content)
+    $expected = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+    foreach ($line in $text.Split([char]10)) {
+        if ($line -cnotmatch '^([A-F0-9]{64})  (.+)$') { throw 'Ungültiger Eintrag im Paketverzeichnis.' }
+        $hash = $Matches[1]
+        $name = $Matches[2]
+        if ($name -match '(^/|\\|:|(^|/)\.\.?(?:/|$))' -or -not $expected.Add($name)) {
+            throw "Ungültiger Dateiname im Paket – $name"
+        }
+        $file = Join-Path $root $name
+        if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Datei fehlt – $name" }
+        if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $hash) {
+            throw "Datei wurde verändert – $name"
+        }
+    }
+    foreach ($required in 'SBB-JRPG-Main.ps1','Module/System/PowerShellStart.ps1','Module/System/Initialisierung.ps1') {
+        if (-not $expected.Contains($required)) { throw "Unvollständiges Paket – $required" }
+    }
+    # Eigene Spielstände und zusätzliche Fahrpläne dürfen neben dem Paket liegen.
+    # Unerwarteter Programmcode kann dagegen die Modul- oder DLL-Suche verändern.
+    foreach ($file in Get-ChildItem -LiteralPath $root -File -Force -Recurse) {
+        $name = $file.FullName.Substring($root.Length + 1).Replace('\','/')
+        if ($expected.Contains($name)) { continue }
+        if ($name -match '\.(ps1|psm1|psd1|ps1xml|dll|exe|com|bat|cmd|dylib|so(\.\d+)*|config|deps\.json|runtimeconfig\.json)$') {
+            throw "Zusätzliche Programmdatei – $name"
+        }
+    }
+    return $expected.Count
+}
+
+$ErrorActionPreference = 'Stop'
+# In der Release-Kopie setzt der Signierjob den öffentlichen SHA-256-Wert ein.
+$packagePin = ''
+if ($packagePin) {
+    try {
+        $checkedFiles = Test-JrpgPackage $PSScriptRoot $packagePin
+        if ($Pruefen) {
+            Write-Host "$checkedFiles Dateien erfolgreich geprüft." -ForegroundColor Green
+            return
+        }
+    } catch {
+        Write-Host "Start gestoppt. $($_.Exception.Message)" -ForegroundColor Red
+        Write-Host 'Entpacke den offiziellen Download erneut in einen leeren Ordner. Behalte deine Spielstände.'
+        exit 1
+    }
+} elseif ($Pruefen -or (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'Module/System/Paket.p7m'))) {
+    throw 'Dieser Quellcode-Einstieg gehört zu keinem signierten Spielpaket. Verwende die vollständige Ausgabe aus Releases.'
+}
+
 # Der Einstieg bleibt absichtlich mit Windows PowerShell 5.1 parsbar.
 # Erst nach dem Laufzeitwechsel werden die PowerShell-7-Module geladen.
 $version = $PSVersionTable.PSVersion
@@ -40,7 +111,6 @@ if ($version.Major -lt 7 -or ($version.Major -eq 7 -and $version.Minor -lt 6)) {
     exit $LASTEXITCODE
 }
 
-$ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot 'Module/Einstellungen/Einstellungen.psd1') -ErrorAction Stop
 $script:DisplaySession = Initialize-JrpgPreferences
 $script:Prefs = $script:DisplaySession.Options

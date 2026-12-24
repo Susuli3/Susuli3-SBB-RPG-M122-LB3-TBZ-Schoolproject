@@ -9,7 +9,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidatePattern('^v[0-9]+(\.[0-9]+){1,3}(?:-pakete)?$')]
+    [ValidatePattern('^v[0-9]+(\.[0-9]+){1,3}(?:-pakete(?:-[1-9][0-9]*)?)?$')]
     [string]$Tag,
     [string]$OutputDirectory = (Join-Path ([IO.Path]::GetTempPath()) 'SBB-Build'),
     # Für lokale Offline-Builds mit bereits kompiliertem Alpenfenster.

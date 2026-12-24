@@ -4,6 +4,12 @@ Aktuelle Entwicklungsversion: **v0.25**. Die Einträge beschreiben historische �
 
 ## v0.25 – Projektstruktur und Datenpflege
 
+### Gemeinsamer PowerShell-Start (`v0.25-pakete-2`)
+
+- SBB-JRPG-Main.ps1 prüft das signierte Paket vor dem Laden der Spielmodule. Mit -Pruefen endet der Start nach der Prüfung.
+- Der separate Windows-Starter und Start.ps1 entfallen. Das Spiel installiert keine Zertifikate und benötigt zur Paketprüfung keinen GitHub-Zugriff.
+- Spielversion, Spielstände, Spielregeln und Alpenfenster bleiben unverändert.
+
 ### Aktualisierte Spielpakete (`v0.25-pakete`)
 
 - Zwei direkte Spiel-Downloads, ZIP und TAR.GZ. Beide enthalten dieselben signierten Dateien und das Alpenfenster.

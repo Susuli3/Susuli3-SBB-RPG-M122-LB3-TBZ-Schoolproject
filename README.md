@@ -1,18 +1,23 @@
 # SBB JRPG v0.25 – Spiel herunterladen und starten
 
-**[Windows · ZIP](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete/SBB-JRPG-v0.25.zip)**  |  **[macOS und Linux · TAR.GZ](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete/SBB-JRPG-v0.25.tar.gz)**
+**[Windows · ZIP](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete-2/SBB-JRPG-v0.25.zip)**  |  **[macOS und Linux · TAR.GZ](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete-2/SBB-JRPG-v0.25.tar.gz)**
 
 [Alle Versionen](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases) · [Installation](#voraussetzungen-und-installation) · [Sicherheit](Dokumentation/Sicherheit/Signierung.md)
 
 Die Direktlinks gelten ab Freigabe der neuen Spielpakete für v0.25. Beide Archive enthalten dasselbe Spiel.
 Entpacke eines davon vollständig in einen neuen Ordner.
 
-- **Windows** – ZIP herunterladen und im Ordner `SBB-JRPG` auf **Spiel starten.exe** doppelklicken.
-  Falls das Zertifikat noch fehlt, fragt der Starter vor dem einmaligen Abgleich mit GitHub und vor der Einrichtung des Vertrauens für dein Konto nach.
-- **macOS und Linux** – TAR.GZ herunterladen. Öffne im Ordner `SBB-JRPG` das Terminal und starte `pwsh -NoProfile -File ./Start.ps1`.
+Öffne im entpackten Ordner `SBB-JRPG` das Terminal. Auf Windows, macOS und Linux
+startest du das Spiel mit PowerShell 7.6 oder neuer über denselben Befehl.
 
-Du brauchst PowerShell 7.6 oder neuer. Beide Starter prüfen die Spieldateien vor dem Start.
-Du musst keine Prüfsummen eintippen. Die automatischen «Source code»-Archive enthalten den Entwicklungsstand.
+```powershell
+pwsh -NoProfile -File ./SBB-JRPG-Main.ps1
+```
+
+In der signierten Ausgabe prüft der Einstieg alle mitgelieferten Dateien automatisch und offline.
+Es gibt keinen zusätzlichen EXE-Starter und keine Zertifikatsinstallation durch das Spiel.
+Windows kann je nach Richtlinie eine Freigabe verlangen. Die beiden «Source code»-Archive
+enthalten den Entwicklungsstand.
 
 ## Über das Spiel
 
@@ -94,12 +99,12 @@ Wenn PowerShell 7.6 oder neuer und eine Zeile mit `Microsoft.NETCore.App 10.0.` 
 
 ### 4. Spiel starten
 
-Entpacke den Download im Finder. Öffne den Ordner mit `Start.ps1`. Tippe im Terminal
+Entpacke den Download im Finder. Öffne den Ordner mit `SBB-JRPG-Main.ps1`. Tippe im Terminal
 `cd` und ein Leerzeichen, ziehe diesen Ordner ins Terminal und drücke Enter.
 Lass das Terminal während des Spiels geöffnet.
 
 ```sh
-pwsh -NoProfile -File ./Start.ps1
+pwsh -NoProfile -File ./SBB-JRPG-Main.ps1
 ```
 
 Für einen Start ohne API-Anfrage ergänze `-Offline`, für das Terminal zusätzlich `-Renderer PowerShell`.
@@ -250,12 +255,11 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 
 Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Dokumentation/Archiv/Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.24 wurden die Anzeige und mehrere Menüs unter Linux ohne Desktop gerendert. Die native Fensterbedienung auf den drei Systemen steht noch zur Abnahme aus.
 
-Der [Leitfaden zur Signierung](Dokumentation/Sicherheit/Signierung.md) beschreibt Einrichtung, Freigabe und Prüfung. GitHub Actions prüft Änderungen auf `main` und Pull Requests. Ein Tag wie `v0.25-pakete` startet den Releasebau. Die Umgebung `release` verlangt vor dem Signieren eine Freigabe. Historische Tags unter `archiv/` bleiben davon unberührt.
+Der [Leitfaden zur Signierung](Dokumentation/Sicherheit/Signierung.md) beschreibt Einrichtung, Freigabe und Prüfung. GitHub Actions prüft Änderungen auf `main` und Pull Requests. Ein Tag wie `v0.25-pakete-2` startet den Releasebau. Die Umgebung `release` verlangt vor dem Signieren eine Freigabe. Historische Tags unter `archiv/` bleiben davon unberührt.
 
-Die zwei Spielarchive enthalten die signierten Skripte und ein signiertes Dateiverzeichnis.
-Der Quellcode und lokale Entwicklungspakete bleiben unsigniert. Die einmalige Entscheidung
-für den Herausgeber gilt auf Windows für das Benutzerkonto und alle mit diesem Zertifikat
-signierten Programme. Auf verwalteten Geräten gelten die Vorgaben der IT.
+Die Spielarchive enthalten signierte PowerShell-Dateien und ein signiertes Dateiverzeichnis.
+Mit `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Pruefen` prüfst du ein entpacktes Spielpaket
+ohne Spielstart. Der Git-Checkout und lokale Entwicklungspakete sind unsigniert.
 
 ## Fehlerbehebung und Grenzen
 
