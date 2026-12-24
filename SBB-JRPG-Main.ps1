@@ -118,10 +118,35 @@ $script:ForceOffline = [bool]$Offline
 $script:OfflineMode = $script:ForceOffline -or $script:Prefs.Source -eq 'Offline'
 if (-not $Renderer) { $Renderer = $script:Prefs.Renderer }
 
+# Die Startbrücke von Windows PowerShell 5.1 darf nach dem Fensterstart
+# zurückkehren. Nur Windows und normale interaktive Spielstarts verwenden sie.
+$windowHandoff = $env:SBB_JRPG_WINDOW_HANDOFF
+if ($windowHandoff) {
+    Remove-Item Env:SBB_JRPG_WINDOW_HANDOFF
+    if ($windowHandoff -cnotmatch '^SBB-JRPG-[0-9a-f]{32}$' -or
+        -not [Console]::IsInputRedirected -or -not [Console]::IsOutputRedirected) {
+        throw 'Ungültige Startübergabe.'
+    }
+}
+. (Join-Path $PSScriptRoot 'Module/System/VollbildStart.ps1')
+if ($IsWindows -and -not $windowHandoff -and $Renderer -ne 'PowerShell' -and
+    $Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected -and
+    -not [Console]::IsOutputRedirected -and
+    (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'Module/Anzeige/Fenster/Laufzeit/Avalonia/Alpenfenster.dll'))) {
+    $startup = Start-JrpgWindowSession -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters
+    if ($startup -eq 'Fenster') { return }
+    if ($startup -eq 'Terminal') {
+        # Bei einem Fehler bleibt genau das ursprüngliche Terminal bedienbar.
+        $Renderer = 'PowerShell'
+        $Windowed = $true
+        $script:DisplaySession.Notice = 'Terminal aktiv · Das Alpenfenster konnte nicht starten.'
+    }
+}
+
 try {
     Start-JrpgDisplay $Renderer ([bool]$Windowed)
+    if ($windowHandoff -and $script:DisplaySession.Active -ne 'Avalonia') { return }
     if ($Renderer -eq 'PowerShell' -and -not $Windowed) {
-        . (Join-Path $PSScriptRoot 'Module/System/VollbildStart.ps1')
         if (Start-GameFullscreen -EntryPath $PSCommandPath -EntryParameters $PSBoundParameters) { return }
     }
     Write-JrpgDiagnostic 'Spielstart'
@@ -138,6 +163,8 @@ try {
     . (Join-Path $PSScriptRoot 'Module/System/Spielstart/Weltkarte.ps1')
     . (Join-Path $PSScriptRoot 'Module/System/Spielstart/FahrtenMenue.ps1')
     . (Join-Path $PSScriptRoot 'Module/System/Spielstart/SpielSchleife.ps1')
+    # Erst nach dem BEREIT-Signal von Avalonia und allen Modulimporten übergeben.
+    if ($windowHandoff) { Confirm-JrpgWindowSession $windowHandoff }
     # Ein expliziter SavePath bleibt als praktischer Direktstart fuer Tests erhalten.
     # Ohne SavePath beginnt der Spieler im richtigen Titelbildschirm.
     if (-not [string]::IsNullOrWhiteSpace($SavePath)) {

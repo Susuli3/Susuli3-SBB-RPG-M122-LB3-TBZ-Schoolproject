@@ -1,6 +1,6 @@
 # SBB JRPG v0.25 – Spiel herunterladen und starten
 
-**[Windows · ZIP](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete-2/SBB-JRPG-v0.25.zip)**  |  **[macOS und Linux · TAR.GZ](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete-2/SBB-JRPG-v0.25.tar.gz)**
+**[Windows · ZIP](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete-3/SBB-JRPG-v0.25.zip)**  |  **[macOS und Linux · TAR.GZ](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases/download/v0.25-pakete-3/SBB-JRPG-v0.25.tar.gz)**
 
 [Alle Versionen](https://github.com/Susuli3/Susuli3-SBB-RPG-M122-LB3-TBZ-Schoolproject/releases) · [Installation](#voraussetzungen-und-installation) · [Sicherheit](Dokumentation/Sicherheit/Signierung.md)
 
@@ -13,6 +13,10 @@ startest du das Spiel mit PowerShell 7.6 oder neuer über denselben Befehl.
 ```powershell
 pwsh -NoProfile -File ./SBB-JRPG-Main.ps1
 ```
+
+**Windows** – Beim Start über «Mit PowerShell ausführen» kann die Konsole kurz erscheinen.
+Sobald das Alpenfenster bereit ist, benötigt das Spiel keine zusätzliche Taskleisten-Schaltfläche.
+Bereits offene Terminals und andere Sitzungen bleiben unverändert.
 
 In der signierten Ausgabe prüft der Einstieg alle mitgelieferten Dateien automatisch und offline.
 Es gibt keinen zusätzlichen EXE-Starter und keine Zertifikatsinstallation durch das Spiel.
@@ -119,7 +123,7 @@ Auf dem Titelbildschirm steht **Avalonia**, wenn der Fensterstart gelungen ist.
 
 ## Start aus dem Git-Checkout
 
-Öffne im entpackten Projektordner PowerShell und starte `./SBB-JRPG-Main.ps1`. Automatisch versucht zuerst das Avalonia-Fenster. Das Terminal bleibt währenddessen geöffnet. Falls der Fensterstart scheitert, erscheint das Spiel dort mit einem Hinweis. Beende das Spiel über die Menüoption oder bestätige im Fenster mit J. Esc bricht das Schliessen ab.
+Öffne im entpackten Projektordner PowerShell und starte `./SBB-JRPG-Main.ps1`. Automatisch versucht zuerst das Avalonia-Fenster. Unter Windows kehrt der normale Start nach dem Öffnen des Alpenfensters zurück. Eine nur für das Spiel gestartete Konsole kann sich schliessen. Ein zuvor geöffnetes Terminal bleibt benutzbar. Falls der Fensterstart scheitert, erscheint das Spiel dort mit einem Hinweis. Beende das Spiel über die Menüoption oder bestätige im Fenster mit J. Esc bricht das Schliessen ab.
 
 Für eine Vorführung im Modul M122 startest du mit `./SBB-JRPG-Main.ps1 -Renderer PowerShell -Offline`. Für die grafische Variante im Fenster wählst du `./SBB-JRPG-Main.ps1 -Renderer Avalonia -Windowed`. Startparameter überschreiben die Profilwahl nur für diesen Aufruf.
 
@@ -255,7 +259,7 @@ Normale Spielstände liegen unter `saves/`, rotierende Sicherungen unter `saves/
 
 Native Selbsttests verwenden die echten Spielmodule. Mit `./SBB-JRPG-Tests.ps1 -Balance` sind 1650 feste Kampffälle reproduzierbar; `-Career` simuliert sechs Laufbahnen ab CHF 0. Beide exportieren eine CSV in den temporären Ordner, optional mit `-SimulationOutput <Pfad>`. Die Referenzergebnisse liegen in Tests/. Die Simulationen verwenden keine normalen Saves. Optionale Werkzeuge: [Entwicklungsprüfungen](Tests/ENTWICKLUNG.md). Der bisherige [Teststatus](Dokumentation/Archiv/Tests/TESTSTATUS-v0.22.md) beschreibt v0.22. Für v0.24 wurden die Anzeige und mehrere Menüs unter Linux ohne Desktop gerendert. Die native Fensterbedienung auf den drei Systemen steht noch zur Abnahme aus.
 
-Der [Leitfaden zur Signierung](Dokumentation/Sicherheit/Signierung.md) beschreibt Einrichtung, Freigabe und Prüfung. GitHub Actions prüft Änderungen auf `main` und Pull Requests. Ein Tag wie `v0.25-pakete-2` startet den Releasebau. Die Umgebung `release` verlangt vor dem Signieren eine Freigabe. Historische Tags unter `archiv/` bleiben davon unberührt.
+Der [Leitfaden zur Signierung](Dokumentation/Sicherheit/Signierung.md) beschreibt Einrichtung, Freigabe und Prüfung. GitHub Actions prüft Änderungen auf `main` und Pull Requests. Ein Tag wie `v0.25-pakete-3` startet den Releasebau. Die Umgebung `release` verlangt vor dem Signieren eine Freigabe. Historische Tags unter `archiv/` bleiben davon unberührt.
 
 Die Spielarchive enthalten signierte PowerShell-Dateien und ein signiertes Dateiverzeichnis.
 Mit `pwsh -NoProfile -File ./SBB-JRPG-Main.ps1 -Pruefen` prüfst du ein entpacktes Spielpaket

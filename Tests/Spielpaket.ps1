@@ -29,6 +29,22 @@ try {
     $cert = $request.CreateSelfSigned([DateTimeOffset]::UtcNow.AddMinutes(-5), [DateTimeOffset]::UtcNow.AddHours(1))
     $pin = $cert.GetCertHashString('SHA256')
     $game = Expand-PlayerArchive $Archive (Join-Path $temp.FullName 'eingang')
+    # Die Fensterübergabe läuft auch auf einem Runner ohne Desktop.
+    . (Join-Path $game 'Module/System/VollbildStart.ps1')
+    $probe = Join-Path $temp.FullName 'Testfenster.ps1'
+    @'
+param([string]$Renderer, [switch]$Offline, [switch]$NewGame, [switch]$Windowed)
+$ErrorActionPreference = 'Stop'
+if ($Renderer -ne 'Avalonia' -or -not ($Offline -and $NewGame -and $Windowed)) { exit 1 }
+. (Join-Path $PSScriptRoot 'eingang/SBB-JRPG/Module/System/VollbildStart.ps1')
+Write-Host 'Paketprüfung'
+Confirm-JrpgWindowSession $env:SBB_JRPG_WINDOW_HANDOFF
+'@ | Set-Content -LiteralPath $probe -Encoding utf8BOM
+    $flags = @{ Offline = $true; NewGame = $true; Windowed = $true }
+    if ((Start-JrpgWindowSession $probe $flags) -ne 'Fenster') { throw 'Fensterübergabe fehlgeschlagen.' }
+    if ((Start-JrpgWindowSession $probe @{}) -ne 'Terminal') { throw 'Terminalrückfall fehlt.' }
+    if ((Start-JrpgWindowSession $probe @{SavePath='Test'}) -ne 'Direkt') { throw 'Direktstart fehlt.' }
+    Write-Host '[OK] Fensterübergabe, Terminalrückfall und Direktstart'
     foreach ($name in 'Tests','SBB-JRPG-Tests.ps1','Start.ps1','Spiel starten.exe','Module/System/Werkzeuge','.github','.gitignore','Dokumentation/Archiv') {
         if (Test-Path -LiteralPath (Join-Path $game $name)) { throw "Überzählige Datei – $name" }
     }

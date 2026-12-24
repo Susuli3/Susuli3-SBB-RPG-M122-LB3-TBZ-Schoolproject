@@ -102,8 +102,8 @@ ein frisches Zertifikat mit neuem Fingerabdruck bereitstellen.
 
 ## Eine Vorabversion veröffentlichen
 
-Ein reines Paketupdate erhält einen eigenen Git-Tag. Für die zweite Zusammenstellung
-von v0.25 lautet er `v0.25-pakete-2`. Die Git-Tags `v0.25` und `v0.25-pakete` bleiben
+Ein reines Paketupdate erhält einen eigenen Git-Tag. Für die dritte Zusammenstellung
+von v0.25 lautet er `v0.25-pakete-3`. Die Git-Tags `v0.25` und `v0.25-pakete` bleiben
 unverändert. Beide Downloads behalten die Spielversion im Dateinamen.
 
 Zuerst alle gewünschten Änderungen auf `main` committen und pushen. Nach grünem
@@ -112,8 +112,8 @@ Testlauf einmalig den passenden freien Tag auf dem geprüften Commit anlegen.
 ```powershell
 git switch main
 git pull --ff-only
-git tag -a v0.25-pakete-2 -m "SBB JRPG v0.25 – PowerShell-Start"
-git push origin refs/tags/v0.25-pakete-2
+git tag -a v0.25-pakete-3 -m "SBB JRPG v0.25 – Ein Spielfenster"
+git push origin refs/tags/v0.25-pakete-3
 ```
 
 Unter **Actions → Release** den Commit prüfen, **Review deployments** öffnen,
@@ -141,7 +141,7 @@ Mit Git, PowerShell 7.6 und .NET-10-SDK im Checkout ausführen.
 
 ```powershell
 $ziel = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-pwsh -NoProfile -File ./Module/System/Werkzeuge/Build-Release.ps1 -Tag v0.25-pakete-2 -OutputDirectory $ziel
+pwsh -NoProfile -File ./Module/System/Werkzeuge/Build-Release.ps1 -Tag v0.25-pakete-3 -OutputDirectory $ziel
 ```
 
 Der Build verwendet ausschliesslich den letzten Git-Commit. Für den ersten Build

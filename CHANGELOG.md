@@ -4,6 +4,11 @@ Aktuelle Entwicklungsversion: **v0.25**. Die Einträge beschreiben historische �
 
 ## v0.25 – Projektstruktur und Datenpflege
 
+### Ein Spielfenster unter Windows (`v0.25-pakete-3`)
+
+- Sobald die grafische Oberfläche und alle Spielmodule bereit sind, gibt der normale Windows-Start die Konsole frei. Ein bereits vorhandenes Terminal bleibt bedienbar.
+- Schlägt der Fensterstart fehl, übernimmt das ursprüngliche Terminal. Spielregeln, Speicherformat und Signaturprüfung bleiben unverändert.
+
 ### Gemeinsamer PowerShell-Start (`v0.25-pakete-2`)
 
 - SBB-JRPG-Main.ps1 prüft das signierte Paket vor dem Laden der Spielmodule. Mit -Pruefen endet der Start nach der Prüfung.

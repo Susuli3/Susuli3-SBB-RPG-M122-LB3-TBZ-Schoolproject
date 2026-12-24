@@ -33,3 +33,66 @@ function Start-GameFullscreen {
     }
     catch { return $false }
 }
+
+# Ein eigener Spielprozess ohne Konsole hält das Alpenfenster am Leben.
+# Das aufrufende Terminal wird weder versteckt noch geschlossen.
+function Start-JrpgWindowSession {
+    param([string]$EntryPath, [System.Collections.IDictionary]$EntryParameters)
+
+    # Aufrufe mit Save-, API- oder Diagnoseparametern bleiben synchron.
+    foreach ($key in $EntryParameters.Keys) {
+        if ($key -notin 'Renderer','Windowed','Offline','NewGame') { return 'Direkt' }
+    }
+    $process = $null
+    try {
+        $name = 'SBB-JRPG-' + [guid]::NewGuid().ToString('N')
+        $info = [Diagnostics.ProcessStartInfo]::new()
+        $info.FileName = Join-Path $PSHOME $(if ($IsWindows) { 'pwsh.exe' } else { 'pwsh' })
+        $info.UseShellExecute = $false
+        $info.CreateNoWindow = $true
+        $info.RedirectStandardOutput = $true
+        $info.RedirectStandardInput = $true
+        $info.StandardOutputEncoding = $info.StandardInputEncoding = [Text.UTF8Encoding]::new($false)
+        $info.WorkingDirectory = Split-Path -Parent $EntryPath
+        $info.Environment['SBB_JRPG_WINDOW_HANDOFF'] = $name
+        foreach ($value in '-NoLogo','-NoProfile','-NonInteractive','-File',$EntryPath,'-Renderer','Avalonia') {
+            $info.ArgumentList.Add($value)
+        }
+        foreach ($switchName in 'Offline','NewGame','Windowed') {
+            if ($EntryParameters[$switchName]) { $info.ArgumentList.Add('-' + $switchName) }
+        }
+
+        $process = [Diagnostics.Process]::Start($info)
+        # Nur die zum Start gehörende Rückmeldung zählt. Vorher dürfen
+        # Meldungen der Paketprüfung auf demselben Ausgabekanal erscheinen.
+        $timer = [Diagnostics.Stopwatch]::StartNew()
+        while ($timer.ElapsedMilliseconds -lt 40000) {
+            $line = $process.StandardOutput.ReadLineAsync()
+            $remaining = [Math]::Max(1, 40000 - [int]$timer.ElapsedMilliseconds)
+            if (-not $line.Wait($remaining) -or $null -eq $line.Result) { break }
+            if ($line.Result -ceq $name) {
+                $process.StandardInput.WriteLine($name)
+                $process.StandardInput.Flush()
+                return 'Fenster'
+            }
+        }
+        return 'Terminal'
+    } catch {
+        Write-Verbose $_.Exception.Message
+        return 'Terminal'
+    } finally {
+        if ($process) {
+            # Bei Zeitüberschreitung erhält der Spielprozess keine Bestätigung.
+            # Er beendet sich dann vor der Spielschleife und schliesst sein Fenster.
+            $process.StandardInput.Dispose()
+            $process.StandardOutput.Dispose()
+            $process.Dispose()
+        }
+    }
+}
+
+function Confirm-JrpgWindowSession([string]$Name) {
+    [Console]::Out.WriteLine($Name)
+    [Console]::Out.Flush()
+    if ([Console]::In.ReadLine() -cne $Name) { throw 'Fensterstart abgebrochen.' }
+}
